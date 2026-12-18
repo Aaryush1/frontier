@@ -1,0 +1,39 @@
+schema: 1
+id: 20261218-aaryush1-c05d70
+problem: oeisa92243.conjecture1
+kind: proof
+title: "A positive prime-gap score at index 261150"
+claim: "This proof attempt establishes a(261150) = 1 via a bitwise sieve and a count of adjacent gap comparisons. It addresses only the existence claim."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: C++ (g++)
+    provider: tool
+    role: search
+  - name: Python
+    provider: tool
+    role: verification
+  - name: SymPy
+    provider: tool
+    role: verification
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-18
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true
