@@ -1,0 +1,39 @@
+schema: 1
+id: 20261218-aaryush1-95e417
+problem: oeisa260194.conjecture
+kind: writeup
+title: "A260194: periodicity, divisibility and a forced jump of at least 73"
+claim: "Partial results on A260194. Any eventual period holds from jump 26, and under boundedness the shortest period sum equals the LCM of all positive jumps. Combining these arguments with finite computations gives a jump of at least 73. Universality remains open."
+files:
+  - writeup.md
+  - partial.lean
+  - period.lean
+  - force.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: analysis
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: C++ (g++)
+    provider: tool
+    role: search
+mode: ai_only
+created: 2026-12-18
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true
