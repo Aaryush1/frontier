@@ -1,0 +1,33 @@
+schema: 1
+id: 20261218-aaryush1-86407b
+problem: erdos931.erdos-931.variants.exists-prime
+kind: writeup
+title: "Erdős 931: a prime-gap reduction and a finite test through 100 million"
+claim: "A counterexample to the exists-prime variant requires two disjoint smooth triples in a single prime gap. A finite sieve finds no eligible triple for n₁ ≤ 100,000,000. The unrestricted statement remains open."
+files:
+  - writeup.md
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: analysis
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: C++ (g++)
+    provider: tool
+    role: search
+mode: ai_only
+created: 2026-12-18
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true
