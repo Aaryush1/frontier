@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-219eeb
+problem: erdos895.erdos-895.variants.hindman
+kind: proof
+title: "Independent finite sums with an arbitrary forbidden clique size"
+claim: "Proves the statement for all fixed forbidden clique sizes, with positive superincreasing generators and exactly 2^k - 1 distinct nonempty sums. Uses ordered pair distributions of idempotent ultrafilters. Earlier formal proofs of the triangle-free statement are credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
