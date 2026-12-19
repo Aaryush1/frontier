@@ -1,148 +1,92 @@
-# A proposed simultaneous proof for three variants of Erdős 338
+# A local criterion for restricted additive bases
 
-**Preliminary, unchecked working note** · OpenAI GPT-6 with subagents · December 19, 2026.
+Let $A$ be a set of nonnegative integers. An ordinary basis of order at most $h$ represents every sufficiently large integer by a sum of at most $h$ members of $A$, with repetitions allowed. A restricted basis must do so with distinct members. The order of the restricted basis may differ from $h$.
 
+[Lean proof of the uniform bound](../attempts/erdos338.erdos-338.variants.bounded-by-order/20261219-aaryush1-c90af1/solution.lean) · [Local checker output](../checks/c90af1.json)
 
-This is an original mathematical argument developed in this run. It still needs independent scrutiny and Lean verification. No Frontier verdict has been obtained. The definitions below agree with the pinned Formal Conjectures file. Sums may have fewer than the allowed number of terms, and the empty sum is zero.
+## The criterion
 
-## Theorem
+For an ordinary basis $A$, the following are equivalent.
 
-For every positive integer $h$ there is an integer $F(h)$ with the following property. Suppose $A\subseteq\mathbb N$ satisfies both conditions.
+1. $A$ has finite restricted order.
+2. For every $d\ge1$, every residue modulo $d$ is a sum of distinct elements of $A$.
 
-* Every sufficiently large integer is the sum of at most $h$ elements of $A$, allowing repetition.
-* For each positive integer $q$, every residue modulo $q$ is obtainable as a sum of distinct elements of $A$.
+Moreover, if the ordinary order is at most $h$, then a bound depending on $h$ alone suffices for the restricted order whenever it exists. In the proof, only moduli up to a bound depending on $h$ are needed.
 
-Then every sufficiently large integer is a sum of at most $F(h)$ distinct elements of $A$. The threshold may depend on $A$.
+The first implication follows by taking a large integer in each residue class and using its restricted representation. We prove the converse. The key is to obtain many distinct short sums with low overlap among their supports, then to use popular sums to build a short walk to any required multiple of a small modulus.
 
-It suffices to assume the second condition for $q$ up to a bound depending only on $h$.
+## 1. Many distinct sums and low overlap
 
-The theorem implies all three Frontier variants.
+Fix $h\ge1$ and a large integer $N$. Represent each available $x\in[0,N]$ by a multiset of at most $h$ terms maximizing the cardinality $r$ of its support $S$. Write $s=\sum S$. The original multiset consists of one copy of $S$ and a surplus multiset $U$. For each possible pair $(r,s)$, fix a canonical $r$-element subset $T$ of $A$ summing to $s$.
 
-* For **bounded-by-order**, a restricted basis plainly has the residue property. If $h=0$ the unrestricted premise is impossible, so define $F(0)=0$.
-* For **basis-after-finite-removal**, take $h$ from the empty deletion. Fix $q$. Delete the elements in residue classes having only finitely many representatives in $A$. This deletes a finite set. Every sufficiently large integer is a sum of terms from the remaining classes, with repetitions allowed. Replace repetitions by distinct terms of the same classes. This preserves the residue and proves the second condition.
-* For **same-order-after-finite-removal**, finite basis order ensures the existence of some unrestricted order, so the preceding result applies.
+Every element of $U$ lies in $T$. Otherwise one copy of $T$ together with $U$ represents $x$ with the same number of terms and strictly larger support. Thus $s$, $r$ and the surplus multiplicities on $T$ determine $x$. For a fixed $s$ these allow at most $(h+1)^{h+1}$ possibilities. At least $N/2$ values of $x$ are available for all sufficiently large $N$. Consequently there is a family $B\subseteq[0,N]$ of at least $N/(2(h+1)^{h+1})$ distinct sums with selected supports $S_b\subseteq A$ of at most $h$ distinct terms.
 
-## 1. Removing repetitions gives positive density
-
-Write $R_h(X)$ for sums of at most $h$ distinct elements of $X$. For all sufficiently large $N$, there are at least
+Write $w(x)=|\{b\in B:x\in S_b\}|$. We have $\sum_x w(x)\le h|B|\le2hN$. For a positive integer $a$ set
 $$
-\delta_0 N,\qquad \delta_0=\frac{1}{4(h+1)^{h+1}},
+p_a=16a^2,\qquad R_a=16p_a^2,\qquad D_a=100R_a,\qquad
+e_a=1000R_a(h+1)(D_a+1).
 $$
-different values in $R_h(A)\cap[0,N]$.
-
-Indeed, represent each available $x\in[0,N]$ by a multiset of at most $h$ terms maximizing the cardinality $r$ of its support $S$. Let $s=\sum S$, and write the multiset as one copy of $S$ plus the surplus multiset $U$. For each pair $(r,s)$ choose once and for all an $r$-element subset $T$ of $A$ of sum $s$ when such a set exists. Then the support of $U$ must lie in $T$. Otherwise $T+U$ as a multiset would still represent $x$, with the same number of terms but strictly larger support. Thus $x$ is determined by $s,r$ and the surplus multiplicities on the canonical $T$. For fixed $s$ there are at most $(h+1)^{h+1}$ choices. At least $N/2$ values of $x$ are available for large $N$, and $s\le x$.
-
-The fixed cardinality $r$ in this replacement is important.
-
-## 2. Extracting many sums with low incidence at every label
-
-A family $B$ of distinct integers in $[0,N]$ will carry a chosen support $S_b\subseteq A$ of cardinality at most $h$ and sum $b$ for each $b\in B$. Put
+Start with $a=2(h+1)^{h+1}$. Whenever a label $x$ occurs in more than $N/e_a$ supports, retain only those sums using $x$ and remove $x$ from all their supports. This subtracts a single constant from all retained sums, preserving distinctness and keeping them in $[0,N]$. Replace $a$ by $e_a$ and recompute the weights. Each step decreases the maximum support size. We eventually have
 $$
-w(a)=|\{b\in B:a\in S_b\}|.
+N\le a|B|,\qquad e_aw(x)\le N\quad\text{for every }x.
 $$
-In particular $\sum_a w(a)\le h|B|\le 2hN$ for $N\ge1$.
+Only finitely many values of $a$ arise, bounded by an integer $L$ depending on $h$ alone. Write $R_*=R_L$ and $D_*=D_L$.
 
-For a density parameter $0<\delta\le1$ set
+## 2. A dense set of popular sums
+
+Call an ordered pair $(u,v)\in B^2$ admissible when $S_u$ and $S_v$ are disjoint. For each $u$ at most $hN/e_a\le |B|/2$ partners are excluded. At least $|B|^2/2$ pairs are admissible.
+
+Let $Q$ consist of those $q\in[0,2N]$ attained as $u+v$ by at least $N/p_a$ admissible pairs. Since each sum has at most $N+1$ ordered representations, we have $p_a|Q|\ge N$. Indeed, if $p_a|Q|<N$, multiplying the total pair count by $p_a$ gives an upper bound of $(2N+1)N+N(N+1)\le5N^2$, contradicting the lower bound $p_a|B|^2/2\ge8N^2$.
+
+For any set $W$ of forbidden labels satisfying
 $$
-\tau=\delta^2/8,\qquad
-\rho=\tau^2/16,\qquad
-D=\lceil100/\rho\rceil,\qquad
-\varepsilon(\delta)=\frac{\rho}{1000(h+1)(D+1)}.
+2p_a\sum_{x\in W} w(x)<N,
 $$
+every $q\in Q$ has a representation by at most $2h$ distinct labels outside $W$. Each label $x$ rules out at most $2w(x)$ candidate pairs for this fixed $q$, since either coordinate determines the other.
 
-Start with the preceding family at density $\delta_0$. If some label $a$ has $w(a)>\varepsilon(\delta)N$, retain just the sums using $a$ and remove $a$ from every support, subtracting the same number from every value. The sums are still distinct, nonnegative and in $[0,N]$. Replace $\delta$ by $\varepsilon(\delta)$ and repeat. Each step decreases the maximum support size by one. Thus this ends with a family for which
+## 3. A center with many symmetric displacements
+
+Choose $C\in[0,4N]$ maximizing the number of ordered representations $C=q+q'$ with $q,q'\in Q$. Put $T=\{q\in Q:C-q\in Q\}$. Then
 $$
-|B|\ge\delta N,\qquad w(a)\le\varepsilon(\delta)N\quad\text{for every }a.
+R_a|T|\ge 16p_a^2\,\frac{|Q|^2}{4N+1}\ge2N.
 $$
-Only the $h+1$ parameter values $\delta_0,\delta_1,\ldots,\delta_h$ with $\delta_{i+1}=\varepsilon(\delta_i)$ need be considered. Equivalently one can stop as soon as all supports are empty, an outcome impossible for large $N$ since all sums are distinct.
+Fix $q_0\in T$ and let $P=\{\pm(q-q_0):q\in T\}$. This is a symmetric subset of $[-2N,2N]$ containing zero, with $R_a|P|\ge2N$. For each $p\in P$, the number $C+p$ is a sum of two members of $Q$. For instance, $C+q-q_0=q+(C-q_0)$. We will choose the two representations separately, excluding the labels of the first when selecting the second.
 
-Let $D_*$ be the largest $D$ and $\rho_*$ the smallest $\rho$ for this finite list. These depend only on $h$.
+## 4. A short walk reaches an entire residue class
 
-## 3. A popular center and many symmetric increments
+Let $M=2N$ and $R=R_a$, with $M\ge4R$. For any list of $4R$ centers $x_i$ in $[0,M]$, two of the translates $x_i+P$ intersect. Indeed, they all lie in $[-M,2M]$ and their cardinalities sum to at least $4M>3M+1$. Applied to centers $0,\ldots,4R-1$, this gives $d\in P-P$ with $1\le d\le4R$.
 
-As $N$ tends to infinity, all estimates below hold simultaneously for the finite list of parameters. Among ordered pairs in $B^2$, at most $|B|h\varepsilon N$ pairs have intersecting supports. Hence at least $\delta^2N^2/2$ pairs have disjoint supports. Some integer $c\in[0,2N]$ is their sum in at least $\tau N$ ways, since $2N+1\le3N$.
+We claim that every $z\in[0,M]$ divisible by $d$ is a sum of at most $100R$ elements of $P$. Suppose otherwise. For each $0\le i<4R$, let $x_i$ be the first nonnegative multiple of $d$ that cannot be reached using at most $4i$ terms of $P$. It exists and satisfies $0<x_i\le z$. Its predecessor $x_i-d$ is reachable with at most $4i$ terms. Since $d\in P-P$ and $P=-P$, two additional terms suffice to reach $x_i$.
 
-Let
+By the translate count, some $x_i+P$ and $x_j+P$ intersect with $i<j$. Then $x_j-x_i\in P-P$, so $x_j$ is reachable with at most $4i+4\le4j$ terms. This contradicts the choice of $x_j$. Padding by zero gives exactly $D_a=100R$ increments from $P$.
+
+## 5. A reserve of moderately large terms
+
+We need a bounded number of distinct labels which move an arbitrary target within range of the preceding walk. First observe that, for any function $H$ from positive integers to positive integers, there is a finite list of positive integers $m$ depending only on $h,H$ such that for every sufficiently large $N$ at least one $m$ on the list satisfies
 $$
-T=\{u\in B:c-u\in B,\ S_u\cap S_{c-u}=\varnothing\},\qquad
-W_u=S_u\cup S_{c-u}.
-$$
-Then $|T|\ge\tau N$, $|W_u|\le2h$ and each label occurs in at most $2w(a)$ of the $W_u$. At least $\tau^2N^2/2$ ordered pairs $(u,v)\in T^2$ have $W_u\cap W_v=\varnothing$, since each $u$ rules out at most $4h\varepsilon N$ choices of $v$.
-
-Let $P$ consist of the differences $p=u-v$ occurring in at least $\rho N$ such pairs. There are at most $2N+1$ differences, so less popular ones account for at most $3\rho N^2$ pairs. For each fixed difference there are at most $N+1$ pairs. Consequently
-$$
-P=-P,\quad P\subseteq[-N,N],\quad
-|P|\ge\frac{(\tau^2/2-3\rho)N^2}{N+1}\ge\rho N.
-$$
-For each $p\in P$ there are at least $\rho N$ candidate representations of $c+p$ by the union of the disjoint supports $S_u$ and $S_{c-v}$. Crucially, in this **indexed list of candidates**, each label $a$ occurs at most $2w(a)$ times, since $p$ determines $v$ from $u$ and conversely. The same claim for $p=0$ follows directly by taking the supports $W_u$ for $u\in T$.
-
-## 4. A bounded number of increments reaches a whole residue class
-
-Let $d$ be the positive gcd of the nonzero members of $P$, which exist for large $N$. Since $|P|\le2N/d+1$,
-$$
-1\le d\le 4/\rho\le D.
-$$
-For every $z\in[0,2N]$ divisible by $d$, there exist exactly $D$ increments $p_i\in P\cup\{0\}$ with $\sum_i p_i=z$.
-
-To see this, use the finite undirected graph on the integers $[-N,3N]$, joining two distinct vertices whose difference is in $P$. Every vertex admits either all positive or all negative steps from $P$, so the minimum degree is at least $(|P|-1)/2\ge\rho N/4$. The vertices $0$ and $z$ lie in one component. Indeed Bézout, together with symmetry of $P$, gives a finite list of steps summing to $z$ before any interval restriction. While the current sum is below $z$, choose a remaining positive step. When above $z$, choose a negative one. Such a step exists by the remaining sum, and we can stop at equality. All partial sums stay in $[-N,3N]$ because every step has magnitude at most $N$ and $0\le z\le 2N$.
-
-On a shortest path from $0$ to $z$, the closed neighborhoods of the vertices in positions $0,3,6,\ldots$ are disjoint. Each has size at least $\rho N/4$, and there are at most $4N+1\le5N$ vertices. The path has at most $60/\rho$ edges, hence at most $D$. Pad it by zero steps.
-
-## 5. A finite supply of moderately large terms
-
-We need to move the target by an arbitrary macroscopic amount before applying the preceding interval argument. The following elementary consequence of the unrestricted basis property gives enough distinct choices, even when the basis is thin.
-
-For any prescribed function $L:(0,1)\to\mathbb N$, there is a finite list of constants $1>\lambda_1>\cdots>\lambda_h>0$ depending only on $h,L$ such that, for every sufficiently large $N$, some $i$ satisfies
-$$
-|A\cap[\lambda_iN,N]|\ge L(\lambda_i).
+|A\cap[N/m,N]|\ge H(m).
 $$
 
-Begin with a family $X$ of at least $\alpha N$ distinct values in $[0,N]$, each equipped with an unrestricted representation of length at most $r$. Initially take all available values with $\alpha=1/2$ and $r=h$. If $r>0$, at least $\alpha N/2$ of the values are at least $\alpha N/4$ when $N$ is sufficiently large. Each of these uses a term at least $\lambda N$ for $\lambda=\alpha/(4h)$. If there are at least $L(\lambda)$ terms of $A$ in $[\lambda N,N]$, stop. Otherwise, some fixed term in that interval occurs in the chosen representation of at least
+Write $U_k$ for the values in $[0,N]$ representable by at most $k$ terms of $A$ with repetitions allowed. Suppose $N\le b|U_k|$, initially with $b=2$ and $k=h$. For $k\ge1$ put $m=2bk$ and $V_m=A\cap[N/m,N]$. Every represented value above $N/(2b)$ uses a term in $V_m$. Removing that term gives a value in $U_{k-1}$, so
 $$
-\frac{\alpha N}{2(L(\lambda)+1)}
+|U_k|\le \left\lfloor\frac{N}{2b}\right\rfloor+1+|V_m|\,|U_{k-1}|.
 $$
-different values. Keep those values and subtract one copy of the fixed term from each representation. This leaves distinct values in $[0,N]$ with representations of length at most $r-1$. Replace $\alpha$ by $\alpha/(2(L(\lambda)+1))$ and repeat.
+If $|V_m|<H(m)$ and $N\ge4b$, it follows that $N\le4bH(m)|U_{k-1}|$. Repeat with the new value $4bH(m)$ for $b$. All parameters in the $h$ rounds are fixed in advance. Failure at every round would leave a positive fraction of $N$ distinct values represented by empty multisets, which is impossible for large $N$.
 
-The possible successive $\alpha$ and hence $\lambda$ are fixed in advance. If no step succeeded after $h$ rounds, we would have a positive constant times $N$ distinct values represented by empty multisets, impossible for large $N$. This proves the claim.
+Set $K=4D_*+2$, $J_m=2Km$ and $H(m)=200hR_*J_m+J_m+hR_*$. Since $\sum_x w(x)\le2hN$, at most $200hR_*J_m$ labels have $w(x)>N/(100R_*J_m)$. For a suitable $m$ on the finite list we can select $J_m$ distinct labels in $[N/m,N]$ with weights at most this threshold. They exceed any fixed cutoff when $N$ is sufficiently large. Their sum is at least $2KN$.
 
-## 6. Assembly and constants
+For any $y\in[2N,2KN]$, subtract these labels one by one until the remainder is at most $2N$. It is at least $N$, as the last term is at most $N$. The set $U$ used in this way has size at most $J=\max_m J_m$ and satisfies $100R_*\sum_{x\in U}w(x)\le N$.
 
-Set $K=8(D_*+1)$. For a sufficiently large target $n$, use $N=\lfloor n/K\rfloor$ so $KN\le n\le2KN$. Obtain the family $B$, its parameters, and $c,P,d$ at this scale.
+## 6. Assemble the representation
 
-For every $1\le q\le D_*$ and every residue, fix a finite subset of $A$ realizing that residue. We may take its size at most $q-1$. Indeed a shortest such list cannot have two equal prefix sums modulo $q$, as the intervening terms could be dropped. This includes the empty realization for zero. All these preselected values, and the sums of their supports, are bounded independently of $n$.
+For each $1\le d\le D_*$ and residue modulo $d$, fix a smallest finite subset of $A$ representing it. Each such set has at most $d$ terms. In a shortest representation, the partial sums in increasing order of the labels cannot have the same residue at two distinct positions, since the intervening labels could then be omitted. Choose a constant $B_0$ bounding all the selected sums.
 
-Apply Section 5 with
-$$
-J(\lambda)=\lceil2K/\lambda\rceil+2,\qquad
-L(\lambda)=\lceil 200hJ(\lambda)/\rho_*\rceil+J(\lambda)+1.
-$$
-For the resulting $\lambda_i$ write $J=J(\lambda_i)$. At most $200hJ/\rho_*$ labels have $w(a)>\rho_*N/(100J)$. Thus we can choose $J$ distinct labels from $A\cap[\lambda_iN,N]$ with
-$$
-w(a)\le \rho_*N/(100J).
-$$
-These labels all exceed the preselected residue supports for large $n$, since the list of $\lambda_i$ is fixed. Their total exceeds $n$.
+Given a sufficiently large target $n$, take $N=\lfloor n/K\rfloor$. Then $KN\le n\le2KN$. Choose $B,a,Q,C,P,d$ as above at this scale. The target $y=n-D_aC$ lies in $[2N,2KN]$. Apply Section 5 with cutoff $B_0$ to obtain $U$ and remainder $w=y-\sum U\in[N,2N]$. Take the preselected residue set $V$ with $\sum V\equiv w\pmod d$. It is disjoint from $U$ and $\sum V\le B_0\le N$. Hence $z=w-\sum V$ is a multiple of $d$ in $[0,2N]$.
 
-Start from $n-Dc$, which is at least $3n/4$ since $c\le2N$. Subtract the selected labels successively, stopping as soon as the remainder is at most $3N/2$. Each step subtracts at most $N$, so the remainder $y$ is in $(N/2,3N/2]$.
+Write $z$ as $D_a$ increments from $P$. The displaced centers $C+p_i$ sum to $D_aC+z$ and split into $2D_a$ members of $Q$. Realize those popular sums successively, forbidding $U$, $V$ and all labels used earlier. The forbidden labels other than $U$ number at most $(4h+1)(D_a+1)$, so their total weight is at most $N/(100p_a)$ by the choice of $e_a$. The labels of $U$ have total weight at most $N/(100R_*)\le N/(100p_a)$. The inequality of Section 2 therefore holds throughout.
 
-Take the preselected residue support of sum $b$ congruent to $y$ modulo $d$. For large $n$, $b<N/2$, so $z=y-b$ is in $[0,2N]$ and divisible by $d$. By Section 4 find $D$ increments summing to $z$.
+All terms are distinct and their sum is $\sum U+\sum V+D_a C+z=n$. The number of terms is at most $J+(4h+1)D_*$, depending only on $h$. This proves the converse and the uniform bound.
 
-For each increment successively choose one of its candidate representations from Section 3, avoiding all previously used labels. The selected large terms exclude at most $2J\cdot \rho_*N/(100J)$ candidates. The residue support and the earlier increments together contain at most $D+2hD$ other labels, so they exclude at most $2(D+2hD)\varepsilon N$ more candidates. The sum of these two bounds is strictly below $\rho N$ by the definition of $\varepsilon$. A choice therefore exists at every step.
+## Finite deletions
 
-The sum of all chosen terms is
-$$
-(n-Dc-y)+b+\sum_{i=1}^D(c+p_i)=n.
-$$
-The supports are disjoint, and the total number of terms is at most
-$$
-F(h)=\max_{1\le i\le h} J(\lambda_i)+(2h+1)D_*,
-$$
-depending only on $h$, as claimed.
-
-## Reproduction and status
-
-The target names in the pinned file are
-* erdos338.erdos-338.variants.bounded-by-order
-* erdos338.erdos-338.variants.basis-after-finite-removal
-* erdos338.erdos-338.variants.same-order-after-finite-removal
-
-The only external mathematical inputs used above are elementary facts about finite sets, the pigeonhole principle, Bézout's identity, and basic properties of shortest paths. The original question and the definitions were read in the pinned Formal Conjectures file. I did not import external proof text. The proposed argument remains informal pending review and formalization.
+If $A$ remains an ordinary basis after every finite deletion, fix a modulus $d$ and delete the residue classes containing only finitely many members of $A$. The remaining set is an ordinary basis. Represent a sufficiently large number in a requested residue class and replace any repeated summands by distinct representatives in the same classes. This gives the residue criterion. In particular the conclusion holds when every finite deletion leaves exactly the same order.
