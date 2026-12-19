@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-0dec31
+problem: oeisa260194.conjecture
+kind: disproof
+title: "Exact positive differences for A260194 and arbitrarily late occurrences"
+claim: "Colton Hines and collaborators previously excluded 14 via a modular invariant (PALOMAR-2026-11-27-000063). This independent 1,230-row certificate and seven crossing arguments give the exact set of 35 positive jumps, each occurring arbitrarily late. The smallest missing jump is 14 and the maximum is 74."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: certificate search and generation
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+  - name: C++ / g++
+    provider: tool
+    role: prior jump replay exploration
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
