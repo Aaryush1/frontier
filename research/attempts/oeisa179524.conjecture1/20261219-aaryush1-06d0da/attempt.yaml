@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-06d0da
+problem: oeisa179524.conjecture1
+kind: proof
+title: "A179524 for primes satisfying p = x² + 5y² with p ≡ 1 or 9 modulo 20"
+claim: "Prove Sun’s sum is congruent to 4x² − 2p modulo p² for p = x² + 5y² with p ≡ 1 or 9 modulo 20. The proof combines a finite Clausen identity with a degree-five endomorphism and a p-adic coefficient estimate. A prior Lean proof is credited at PALOMAR-2026-12-04-000032. Mira Leung’s public outline of the inert case informed the common reduction."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

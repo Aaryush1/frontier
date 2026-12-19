@@ -1,0 +1,2 @@
+'OpenProblemsAttempt.erdos949_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.erdos949_of_regular_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]

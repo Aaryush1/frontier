@@ -1,0 +1,2 @@
+'_private._stdin.0.OpenProblemsAttempt.singular949' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.singular_obstruction949' depends on axioms: [propext, Classical.choice, Quot.sound]
