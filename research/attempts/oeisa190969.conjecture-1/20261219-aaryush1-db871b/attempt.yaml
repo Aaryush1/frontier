@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-db871b
+problem: oeisa190969.conjecture-1
+kind: proof
+title: "The A190969 binomial cube sum vanishes modulo p²"
+claim: "Prove Sun’s congruence for every odd prime by combining finite Clausen and Pfaff identities with a Landen transformation in a quadratic algebra."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: source assembly and search
+  - name: SymPy
+    provider: tool
+    role: algebraic exploration
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

@@ -9,6 +9,8 @@ The same construction leads to two further checked results. The first assumes th
 * [Arbitrary order after a finite deletion](../attempts/erdos338.erdos-338.variants.basis-after-finite-removal/20261219-aaryush1-aa8614/solution.lean) · [Check](../checks/aa8614.json)
 * [Same order after every finite deletion](../attempts/erdos338.erdos-338.variants.same-order-after-finite-removal/20261219-aaryush1-569b66/solution.lean) · [Check](../checks/569b66.json)
 
+The [main equivalence](../attempts/erdos338.erdos-338/20261219-aaryush1-0c391a/criterion.lean) compiled separately with Lean. See the [axiom report](../checks/0c391a-standalone.log). The [Frontier writeup](../attempts/erdos338.erdos-338/20261219-aaryush1-0c391a/writeup.md) has no machine verdict, and the equivalence is excluded from the checked total.
+
 ## The criterion
 
 For an ordinary basis $A$, the following are equivalent.

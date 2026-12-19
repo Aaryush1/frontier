@@ -1,0 +1,34 @@
+schema: 1
+id: 20261219-aaryush1-0c391a
+problem: erdos338.erdos-338
+kind: writeup
+title: "A residue criterion for finite restricted order"
+claim: "For an ordinary basis, finite restricted order is equivalent to representing every residue modulo every positive integer by a finite sum of distinct elements. The explicit equivalence compiles separately in Lean. Frontier does not check this answer-required writeup or its attached Lean file."
+files:
+  - writeup.md
+  - criterion.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: scaffolding and validation
+  - name: Python
+    provider: tool
+    role: proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
