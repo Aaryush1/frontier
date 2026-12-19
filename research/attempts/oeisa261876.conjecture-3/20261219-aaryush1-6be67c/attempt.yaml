@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-6be67c
+problem: oeisa261876.conjecture-3
+kind: disproof
+title: "Infinitely many counterexamples for the coefficient triple (42,98,14)"
+claim: "The required four-square representation fails for (42,98,14) at 56271 and at every multiple of 56271 by a power of four."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: search, proof assembly and testing
+  - name: C++ / g++
+    provider: tool
+    role: counterexample search
+  - name: SymPy
+    provider: tool
+    role: arithmetic checks
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
