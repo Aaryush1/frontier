@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-d6323d
+problem: erdos282.erdos-282.variants.graham
+kind: disproof
+title: "Greedy unit fractions fail on scaled arithmetic progressions"
+claim: "For every positive D and positive even q with q mod 5 equal to zero or q mod 25 in {11,14}, and q mod 7 in {2,5}, the greedy remainders for 1/(D(3q−1)) on D modulo 3D are all positive despite the gcd condition. In particular take 1/89 on 1 modulo 3. A six-state residue certificate follows the phenomenon of Ilia Pauzner, https://github.com/ilpauzner/formal-conjectures/blob/9f462120f7a12b6ebd0286a53bdbde1d7b4e3781/FormalConjectures/ErdosProblems/282.lean, as identified in Marcus Buffett’s Open Math Agents port. This implementation independently derives the residue table and includes all scales."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-b6c479
+problem: erdos70.erdos-70.variants.omega-one
+kind: disproof
+title: "Peak-free sets in a well-order labeled by reals are countable"
+claim: "Disproves only the omega-one variant at n = 4, using the peak coloring of A. L. Jones, EJC 7 (2000), R24, Theorem 3. A rational crosses a consecutive gap at most once in each direction on a red set, yielding a direct countability injection. Earlier Lean proofs include github.com/lefttosolve2/open-math-agents/pull/5241. The original question for countable ordinals is separate."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
