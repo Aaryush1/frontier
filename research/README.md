@@ -197,6 +197,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Catch-Up, exploratory](calculations/catch-up/)**. Two small positions defeat an induction that treats an arbitrary union of consecutive pairs as an interval. The original game conjecture remains open.
 * **[Green 17(ii), conditional](calculations/green17/NOTE.md)**. A verified transfer lemma reduces the counting problem to a finite recurrence question for symmetric rank-one directions. The recurrence hypothesis is unresolved, so this is excluded from the Frontier count.
 * **[Fanelli–Moscardelli](notes/roommates.md)**. In every odd market of size 2m+1 with m ≥ 3, threshold m suffices. A double count of pairs outside two-step neighbourhoods gives a classification-free proof of the known disproof.
+* **[A245212, computational](calculations/a245212/)**. The integer search excludes counterexamples up to 2^80, with independent checks on smaller ranges. A bound on the divisor count of the odd part reduces the question to finitely many cases. The unrestricted statement remains open.
 
 ## Supporting calculations
 

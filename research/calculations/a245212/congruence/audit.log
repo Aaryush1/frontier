@@ -1,0 +1,3 @@
+Direct divisor-sieve cross-check through 100000 passed.
+12000 synthetic integer DFS tails passed.
+Unsigned-long bounds passed for 64-bit builds up to 120 bits.

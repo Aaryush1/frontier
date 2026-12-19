@@ -1,0 +1,12 @@
+r=4 sum=4..12 a=0..10 cap=2000000 maxe=12
+a=0 sec=0.01925 cum_patterns=168 nodes=600 last=7 candidates=0 hits=0 cuts=0
+a=1 sec=0.019963 cum_patterns=336 nodes=1831 last=341 candidates=3 hits=0 cuts=0
+a=2 sec=0.023482 cum_patterns=504 nodes=10970 last=7924 candidates=14 hits=0 cuts=0
+a=3 sec=0.026233 cum_patterns=672 nodes=17413 last=12386 candidates=50 hits=0 cuts=0
+a=4 sec=0.029616 cum_patterns=840 nodes=25452 last=18293 candidates=70 hits=0 cuts=0
+a=5 sec=0.046288 cum_patterns=1008 nodes=61970 last=51600 candidates=115 hits=0 cuts=0
+a=6 sec=0.06105 cum_patterns=1176 nodes=94728 last=80774 candidates=151 hits=0 cuts=0
+a=7 sec=0.122347 cum_patterns=1344 nodes=261530 last=243139 candidates=209 hits=0 cuts=0
+a=8 sec=0.134586 cum_patterns=1512 nodes=291667 last=269300 candidates=260 hits=0 cuts=0
+a=9 sec=0.184713 cum_patterns=1680 nodes=408194 last=379709 candidates=414 hits=0 cuts=0
+a=10 sec=0.1953 cum_patterns=1848 nodes=434373 last=401449 candidates=475 hits=0 cuts=0
