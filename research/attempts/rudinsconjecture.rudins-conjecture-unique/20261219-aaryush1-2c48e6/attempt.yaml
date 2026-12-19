@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-2c48e6
+problem: rudinsconjecture.rudins-conjecture-unique
+kind: disproof
+title: "Rudin uniqueness fails at length seven"
+claim: "At N = 7, the progression 8n + 1 contains four squares. Every admissible progression with step 24 has at most four by reduction of its roots modulo 12. A maximizer of step other than 24 must therefore exist. This only refutes the stated uniqueness variant."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: C++ (g++)
+    provider: tool
+    role: search
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

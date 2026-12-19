@@ -1,0 +1,30 @@
+schema: 1
+id: 20261219-aaryush1-717abf
+problem: refactorablenumber.zelinsky-refactorable-progression-conjecture
+kind: proof
+title: "Zelinsky’s progression conjecture via a fresh prime power"
+claim: "Given a refactorable n₀, choose a prime p larger than n₀ and congruent to 1 modulo m. Then n₀ times p^(p−1) is larger, has the same residue, and is refactorable because the divisor count gains exactly the factor p."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
