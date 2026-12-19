@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-e8c288
+problem: erdos70.erdos-70.variants.omega-times-two-four
+kind: proof
+title: "Two increasing rows in a triple coloring of the real line"
+claim: "Proves the ω·2 versus four variant of Erdős 70. This follows from A. Jones (2008), doi:10.1090/S0002-9939-07-09170-8. Our formalization follows the two-case strategy in Open Math Agents PRs 37098 and 167249, crediting @avivorly, @hafidh561, G1 and g5. It treats countably many exceptional pairs directly, iterates a countable sampling procedure, and uses the same interleaved selection for both pairs and triples. No claim is made for the full countable ordinal question."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
