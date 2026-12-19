@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-389b52
+problem: oeisa208425.conjecture-2
+kind: proof
+title: "A208425 for primes congruent to 1 modulo 3"
+claim: "Prove the stated congruence modulo p² via exact binomial summation, a reciprocal convolution and a polynomial symmetry in characteristic p."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: search and source assembly
+  - name: SymPy
+    provider: tool
+    role: verification
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
