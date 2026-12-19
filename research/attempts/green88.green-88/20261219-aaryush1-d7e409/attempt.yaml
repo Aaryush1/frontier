@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-d7e409
+problem: green88.green-88
+kind: proof
+title: "A power saving for pairwise two-comparable triples in Green 88"
+claim: "Proves the existence of a fixed positive power saving below N squared for pairwise two-comparable subsets of the N by N by N grid. This is an independent formalization following the qualitative bound and rectangular induction of Mira Leung (github.com/miraleung/formal-conjectures-proofs/tree/main/green-88). It uses three line labels per vertex for the triangle-removal step, averages over shared residues, bounds all long lines simultaneously and removes the leading constant by lexicographic products. No explicit numerical exponent or priority is claimed."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
