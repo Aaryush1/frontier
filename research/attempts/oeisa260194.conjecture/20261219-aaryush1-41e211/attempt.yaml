@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-41e211
+problem: oeisa260194.conjecture
+kind: writeup
+title: "A260194: bounded jumps force the exact jump 73 infinitely often"
+claim: "If the jumps are bounded, the consecutive jumps 73, 1, 2 occur infinitely often. This partial result uses a finite computation and does not establish universality."
+files:
+  - writeup.md
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: verification
+  - name: C++ (g++)
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

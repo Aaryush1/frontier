@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-adac15
+problem: witness.covering-design-13-7-4
+kind: witness
+title: "C(13,7,4) 30-block tie with a distinct intersection distribution"
+claim: "A valid 30-block tie obtained from tabu search seeded in part by the La Jolla fixture (D. M. Gordon, DOI 10.5281/zenodo.19735294, CC BY 4.0), with 232 pairs of blocks intersecting in four points versus 228 in the fixture."
+files:
+  - witness.json
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: C++ (g++)
+    provider: tool
+    role: search
+  - name: Python
+    provider: tool
+    role: construction and verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

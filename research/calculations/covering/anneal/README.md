@@ -1,0 +1,3 @@
+Run with g++ -O3 -march=native tabu.cpp -o tabu && ./tabu < ../blocks.txt | tee run.log
+
+The seeded search starts from random samples or 29 blocks from Gordon's La Jolla fixture, then selects a uniformly random missing four-set and evaluates all single-point changes that cover it. Minimize uncovered count with random tie breaks, short tabu tenure on removed blocks, and 2% random mutations. The run stops after at most 160 restarts of 50,000 steps, or once CPU time passes 25 seconds at a restart boundary. Run the unchanged Frontier diagnostic on closest.json before trusting it, as the score counts missing sets only. No proof of optimality.

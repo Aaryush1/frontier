@@ -1,0 +1,12 @@
+{
+  "checker": "witness",
+  "result": "rejected",
+  "summary": "Invalid: the 4-subset {3, 6, 7, 9} is not contained in any block (3 of 715 4-subsets uncovered)",
+  "witness": {
+    "valid": false,
+    "best_known": 30,
+    "beats_best_known": false,
+    "ties_best_known": false,
+    "reason": "the 4-subset {3, 6, 7, 9} is not contained in any block (3 of 715 4-subsets uncovered)"
+  }
+}

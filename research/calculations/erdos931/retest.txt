@@ -1,0 +1,2 @@
+smallest triple ratio for m>=6 37/31 at 1330
+target 100000000 final prime 100000007 gaps 5761455 max gap 220 with smooth triple 0 last such gap starts 0 with disjoint smooth triples 0 support checks 0 counterexamples 0

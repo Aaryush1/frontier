@@ -1,0 +1,5 @@
+{
+  "checker": "none",
+  "result": "unchecked",
+  "summary": "Writeups are not machine-checked. partial.lean, period.lean, force.lean are shown with the writeup but not compiled for a verdict."
+}

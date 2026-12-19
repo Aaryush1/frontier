@@ -1,0 +1,30 @@
+schema: 1
+id: 20261218-aaryush1-b03827
+problem: witness.covering-design-13-7-4
+kind: writeup
+title: "C(13,7,4): excluding improvements that retain 26 baseline blocks"
+claim: "A finite search excludes coverings of size at most 29 sharing at least 26 blocks with any relabeling of the cited 30-block fixture. This is a local exclusion and does not improve the record."
+files:
+  - writeup.md
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: analysis
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-18
+licence: CC-BY-4.0
+declarations:
+  rights: true
+  disclosure_complete: true

@@ -1,0 +1,4 @@
+First tail occurrences [(1, 30), (2, 32), (3, 28), (4, 29), (5, 31), (6, 122), (7, 54), (8, 56), (9, 358), (10, 359), (11, 244), (12, 3062), (13, 3063)]
+Incoming 1 steps 20 max sum 14
+Incoming 2 steps 25 max sum 9
+Incoming 3 steps 20 max sum 14

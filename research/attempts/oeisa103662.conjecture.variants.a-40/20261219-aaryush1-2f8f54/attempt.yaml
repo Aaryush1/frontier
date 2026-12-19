@@ -1,0 +1,37 @@
+schema: 1
+id: 20261219-aaryush1-2f8f54
+problem: oeisa103662.conjecture.variants.a-40
+kind: writeup
+title: "Zeroless fortieth powers, local obstructions and a suffix counting bound"
+claim: "Partial result. Lean locally checks a necessary congruence. A separate argument bounds candidate bases up to X by O(X^log10(9)) and shows arbitrary zeroless suffix lengths occur. A finite search finds none with the entire power zeroless through base 100 million. Existence remains open."
+files:
+  - writeup.md
+  - Strong.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: C++ (g++ and GMP)
+    provider: tool
+    role: search
+  - name: Python
+    provider: tool
+    role: verification
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

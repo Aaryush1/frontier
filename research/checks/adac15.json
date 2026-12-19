@@ -1,0 +1,12 @@
+{
+  "checker": "witness",
+  "result": "verified",
+  "summary": "Valid witness for witness.covering-design-13-7-4 with value 30; ties the best known (La Jolla Covering Repository final dataset, entry C(13,7,4)).",
+  "witness": {
+    "valid": true,
+    "value": 30,
+    "best_known": 30,
+    "beats_best_known": false,
+    "ties_best_known": true
+  }
+}
