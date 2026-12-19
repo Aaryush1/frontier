@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-9b09e3
+problem: oeisa108864.conjecture
+kind: disproof
+title: "Perfect deficiency six at an odd term beyond index 58"
+claim: "Independently verify the known witness 815634435 (A141548, Lxsoftroxs/formal-conjectures). Its proper divisors sum to the number minus six, and 59 distinct earlier positive integers qualify."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: arithmetic and candidate verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

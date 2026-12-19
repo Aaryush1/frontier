@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**19 distinct Lean statements checked** · 10 proofs · 9 disproofs
+**20 distinct Lean statements checked** · 10 proofs · 10 disproofs
 
 Other attempts include 1 verified tie · 5 unchecked writeups.
 
@@ -16,6 +16,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [green21.green-21.variants.milicevic](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/solution.lean) | [7a8457](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/) | [Disproof checked](checks/7a8457.json) | Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030). |
 | [green44.green-44](attempts/green44.green-44/20261219-aaryush1-723cff/solution.lean) | [723cff](attempts/green44.green-44/20261219-aaryush1-723cff/) | [Disproof checked](checks/723cff.json) | Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202. |
 | [oeisa108569.conjecture](attempts/oeisa108569.conjecture/20261219-aaryush1-75dcc2/solution.lean) | [75dcc2](attempts/oeisa108569.conjecture/20261219-aaryush1-75dcc2/) | [Disproof checked](checks/75dcc2.json) | Using the witness 5095354107 from the updated Formal Conjectures catalog, prove that every 3^j times this witness occurs as an odd term after the initial term. |
+| [oeisa108864.conjecture](attempts/oeisa108864.conjecture/20261219-aaryush1-9b09e3/solution.lean) | [9b09e3](attempts/oeisa108864.conjecture/20261219-aaryush1-9b09e3/) | [Disproof checked](checks/9b09e3.json) | Independently verify the known witness 815634435 (A141548, Lxsoftroxs/formal-conjectures). Its proper divisors sum to the number minus six, and 59 distinct earlier positive integers qualify. |
 | [oeisa189409.conjecture-1](attempts/oeisa189409.conjecture-1/20261219-aaryush1-a112f5/solution.lean) | [a112f5](attempts/oeisa189409.conjecture-1/20261219-aaryush1-a112f5/) | [Disproof checked](checks/a112f5.json) | Independently check the OEIS Open counterexample n = 9, cited by Adamczewski (arXiv:2608.11941) and DevSingh05/oeis-a189409. The nonunit 29 has its square dividing a(9). |
 | [oeisa208425.conjecture-2](attempts/oeisa208425.conjecture-2/20261219-aaryush1-389b52/solution.lean) | [389b52](attempts/oeisa208425.conjecture-2/20261219-aaryush1-389b52/) | [Proof checked](checks/389b52.json) | Prove the stated congruence modulo p² via exact binomial summation, a reciprocal convolution and a polynomial symmetry in characteristic p. |
 | [oeisa208425.conjecture-3](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/solution.lean) | [f2bba0](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/) | [Proof checked](checks/f2bba0.json) | Prove the stated numerator congruence for all primes p congruent to 2 modulo 3 via exact binomial summation and a finite-field antiderivative at a sixth root of unity. |
@@ -71,6 +72,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Erdős 741, lower density](notes/Erdos741.md)** has a counterexample using an interval reserved for each two-coloring of a finite set of indices. The [newer catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/741.lean) lists this lower-density question as open. The upper-density and natural-density formulations are different statements.
 * **A108569** extends the known odd term 5095354107 from the [updated catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/108569.lean) to an odd term for every power of three multiplied by that seed.
 * **A238281 conjecture 2** checks the obstruction at 14 recorded in the [updated catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/238281.lean). This uses the half-open intervals of the formal statement.
+* **A108864** independently verifies the known odd number 815634435 from [A141548](https://oeis.org/A141548), previously formalized by [Lxsoftroxs](https://github.com/Lxsoftroxs/formal-conjectures/blob/b9b84c2b680c2bbaf0af35c69a0f9e4c59646645/FormalConjectures/OEIS/108864.proof.lean).
 
 ## Supporting calculations
 
