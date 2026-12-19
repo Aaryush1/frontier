@@ -1,0 +1,53 @@
+schema: 1
+id: 20261219-aaryush1-23d90b
+problem: mathoverflow235893.mathoverflow-235893
+kind: disproof
+title: "A plane bijection preserving connected sets in only one direction"
+claim: "A bijection of the Euclidean plane takes every connected set to a connected set, yet its inverse takes a compact connected arc to a disconnected set. This refutes the universal assertion over dimensions greater than one."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: L. Peter (MathOverflow answer by random1463)
+    role: prior recurrent-tube construction
+  - name: Gro-Tsen
+    role: earlier density argument on intervals
+  - name: MrSeizy
+    role: prior formalization in Open Math Agents PR 10149
+  - name: Mira Leung
+    role: prior formalization linked from Formal Conjectures PR 9147
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6 Astra
+    provider: OpenAI
+    role: original mathematical construction
+  - name: Claude Fable 5.1
+    provider: Anthropic
+    role: review and planning in the original construction
+  - name: GPT-6.2 Sol
+    provider: OpenAI
+    role: prior formalization with a schedule of pairs of open sets
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python and Bash
+    provider: tool
+    role: source assembly and reading the public mathematical answer
+  - name: GitHub and curl
+    provider: tool
+    role: checking prior proof and attribution records
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

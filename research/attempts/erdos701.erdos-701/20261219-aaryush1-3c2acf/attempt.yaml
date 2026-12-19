@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-3c2acf
+problem: erdos701.erdos-701
+kind: proof
+title: "Chvátal’s star bound by a sign reflection on the Boolean cube"
+claim: "Proves Erdős 701 by the reflection argument of Fan Chang, Hong Liu and Miao Liu (arXiv 2609.19123). See also github.com/boonsuan/chvatal and @TheWaler’s Open Math Agents PR 5767. This fresh formalization works directly on the lower family. A sign completion using a single fixed coordinate and a count of pairs grouped by symmetric difference suffice for the star bound."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

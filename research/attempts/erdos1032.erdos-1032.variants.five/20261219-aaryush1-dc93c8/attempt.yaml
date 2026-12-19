@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-dc93c8
+problem: erdos1032.erdos-1032.variants.five
+kind: proof
+title: "A parity construction of dense 5-critical graphs"
+claim: "Proves the statement using explicit 5-critical graphs on 8t + 8 vertices with minimum degree at least t+1 for t ≥ 1. Each pair of vertices on different odd cycles has a unique common middle neighbor. Earlier work is credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: public mathematical metadata and source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

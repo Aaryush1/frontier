@@ -1,0 +1,48 @@
+schema: 1
+id: 20261219-aaryush1-71767e
+problem: meanvalueproblem.mean-value-problem
+kind: disproof
+title: "A cubic construction disproving Smale’s mean value conjecture for constant one"
+claim: "There exists a complex polynomial of degree at least two and a point a such that the absolute divided difference from a to each critical point exceeds the absolute derivative at a."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: Tom Adamczewski
+    role: original experiment and coauthor of the cubic construction
+  - name: Matthew J. Colbrook
+    role: coauthor of the cubic construction
+  - name: AkiRA-COM-FP
+    role: prior formalization of the cubic argument in Open Math Agents PR 6415
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6 Astra
+    provider: OpenAI
+    role: original published disproof
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Bash and sed
+    provider: tool
+    role: source editing and assembly
+  - name: pdftotext
+    provider: tool
+    role: reading the preprint
+  - name: GitHub and curl
+    provider: tool
+    role: checking prior mathematical and formal proof records
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

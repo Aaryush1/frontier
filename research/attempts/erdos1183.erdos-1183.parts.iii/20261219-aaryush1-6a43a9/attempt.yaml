@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-6a43a9
+problem: erdos1183.erdos-1183.parts.iii
+kind: proof
+title: "Superpolynomial and subexponential growth for union-closed families"
+claim: "Proves both assertions in part (iii). The lower bound uses a pigeonhole count for Hales-Jewett cubes and the upper bound uses a finite coloring count and Sauer-Shelah. Prior work is credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: public mathematical comments and source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

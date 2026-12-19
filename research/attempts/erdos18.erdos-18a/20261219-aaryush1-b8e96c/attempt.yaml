@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-b8e96c
+problem: erdos18.erdos-18a
+kind: proof
+title: "Many practical numbers with polylogarithmic divisor-sum complexity in their logarithm"
+claim: "For n ≥ 48 show h(n!) ≤ 901 (⌊log₂ n⌋+1)^5. This implies the required strict inequality with exponent 6 on large factorials. Independent Lean formalization after Howe, Huffman, Kohlmeyer and Kruer, and the fifth-power argument in Open Math Agents. We count switchable subsets by union and intersection at the highest bit, use a greedy interval cover, and factor through dyadically nested primorials."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

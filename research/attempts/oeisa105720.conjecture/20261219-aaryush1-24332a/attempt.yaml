@@ -1,0 +1,48 @@
+schema: 1
+id: 20261219-aaryush1-24332a
+problem: oeisa105720.conjecture
+kind: disproof
+title: "A fourth square in the sums of the nth through the 2nth primes"
+claim: "At n = 111008771, the sum of primes from rank n through rank 2n is 387024194082134596 = 622112686². This disproves the proposed list of three square terms."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: David-glitc
+    role: reported the numerical counterexample in Formal Conjectures issue 8311
+  - name: MakisChristou
+    role: prior weighted sieve formalization in Open Math Agents PR 3529
+  - name: Lede-dev
+    role: prior packed table refinement in Open Math Agents PR 191031
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6.2 Astra
+    provider: OpenAI
+    role: prior weighted sieve formalization
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: generating packed tables and checking arithmetic
+  - name: C++ / g++
+    provider: tool
+    role: independent sieve checks
+  - name: Bash
+    provider: tool
+    role: assembly and source editing
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
