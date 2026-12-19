@@ -1,6 +1,6 @@
 # A discrete proof of the Krenn–Gu obstruction
 
-**Work in progress.** Prior result and key ideas of alternating contractions, omission and the two-endpoint method from [rrajasek95](https://github.com/rrajasek95/krenn-conjecture/tree/56f495ae11cf4729e6173477cb25afff7342c8cf), FC #6627. See the [published mathematical outline](https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/proofs/krenn-gu-all-orders-two-replica-proof.md). The strategy below is a fresh reduction via one finite recurrence, intended for a new self-contained Lean implementation. It avoids formal power series, rotations, differentiation, polynomial invariant theory and polarization.
+Prior result and key ideas of alternating contractions, omission and the two-endpoint method from [rrajasek95](https://github.com/rrajasek95/krenn-conjecture/tree/56f495ae11cf4729e6173477cb25afff7342c8cf), FC #6627. See the [published mathematical outline](https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/proofs/krenn-gu-all-orders-two-replica-proof.md). The strategy below is a fresh reduction via one finite recurrence, used in this self-contained Lean implementation. It avoids formal power series, rotations, differentiation, polynomial invariant theory and polarization.
 
 ## Wick pairing
 
@@ -66,9 +66,19 @@ Set A(L,M)=d T(L,M)-[L=M=0]. Prove C=A=0. Otherwise choose largest |L|+|M| with 
 
 Expand each pure amplitude at p. The endpoint identity implies every nonzero edge contributes 1. Thus every color is a unique perfect matching. Two matchings cannot share an edge, and there cannot be a mixed perfect matching (its word would have a unique nonzero contribution). The Bogdanov lemma for three disjoint perfect matchings on more than four vertices gives a contradiction. See section 6 of the linked outline for the shortest-interior chord argument.
 
-## Lean progress
+## Lean checks
 
-These supporting modules were each compiled locally with Lean 4.33.1. The argument above describes the intended proof. Only the modules listed below are included at this stage. No completed Frontier verdict is claimed here.
+The general complex statement passed the unmodified local Frontier checker for
+Lean 4.33.1. See the [full self-contained file](../../attempts/monochromaticquantumgraph.eqsystem-no-solution-ge6-ge3/20261219-aaryush1-e033e6/solution.lean)
+and [checker result](../../checks/e033e6.json). The proof uses only
+`Classical.choice`, `Quot.sound`, and `propext`. The other graph statements
+in this archive use this same theorem, specialized to concrete dimensions
+or transferred from the reals to the complex numbers. The archive counts
+different formal statements. These are consequences of the same result.
+
+The files here are the intermediate Lean modules. The single-file version
+linked above also includes the translation from the pinned list-based
+definition of perfect matchings to the multiset computation.
 
 Run these commands from the Frontier `lean` directory after setting `KG` to the absolute path of this folder.
 
