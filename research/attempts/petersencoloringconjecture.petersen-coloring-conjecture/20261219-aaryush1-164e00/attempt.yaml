@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-164e00
+problem: petersencoloringconjecture.petersen-coloring-conjecture
+kind: disproof
+title: "Two graphs on 52 vertices refute the Petersen coloring conjecture"
+claim: "Both 52-vertex examples of Goedgebeur, Jooken, Máčajová, Mattiolo, Mazzuoccolo and Ulyanov (arXiv:2608.10028) have degree three, no bridges and no Petersen coloring. We check the same unordered-pair transition certificate for both twists with colors defined directly on the Kneser graph. Earlier Lean work includes Mira Leung (google-deepmind/formal-conjectures PR 9349) and Open Math Agents PRs 5994 and 91922. The independent proof uses their public descriptions and header names and the original paper. The additional search for smaller examples is separate."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI, curl and pdftotext
+    provider: tool
+    role: prior-work references
+  - name: C++ (g++) and nauty
+    provider: tool
+    role: companion graph search
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
