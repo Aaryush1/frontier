@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-8d7cf3
+problem: oeisa79727.conjecture2
+kind: proof
+title: "A079727 at p(p − 1) modulo p³"
+claim: "Prove that the sum of cubed central binomial coefficients through index p(p − 1) is congruent to p² modulo p³ for primes congruent to 3, 5 or 6 modulo 7. The proof uses the block congruence, a double summation identity, and Lucas reduction of the final terms."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: verification and source assembly
+  - name: SymPy
+    provider: tool
+    role: exploratory checks
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
