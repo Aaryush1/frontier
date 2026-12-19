@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-721f22
+problem: oeisa179524.conjecture3
+kind: proof
+title: "A179524 at the primes inert in the field of square root of minus five"
+claim: "Prove Sun’s sum vanishes modulo p² for primes 11, 13, 17 or 19 modulo 20. I use a finite Clausen square and a degree-five polynomial substitution to make the relevant coefficient vanish. Prior results include Formal Conjectures PRs 8762 and 8865 and PALOMAR-2026-12-03-000040. Mira Leung’s public outline informed this independent implementation."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
