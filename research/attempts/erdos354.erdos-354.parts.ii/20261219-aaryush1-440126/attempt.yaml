@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-440126
+problem: erdos354.erdos-354.parts.ii
+kind: proof
+title: "Completeness from golden ratio carries"
+claim: "For γ equal to the square root of the golden ratio, even the sequence of floors of a single positive multiple of γⁿ is complete. Disjoint Fibonacci carries on the even indices give intervals of sums, and bounded gaps from the odd indices finish the proof. This independent argument proves the existential statement about γ in part (ii)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
