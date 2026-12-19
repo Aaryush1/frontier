@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-83c88a
+problem: erdos1066.erdos-1066.variants.higher-dim
+kind: disproof
+title: "Antipodal contact graphs disprove the uniform dimension bound"
+claim: "For q = 2^(2k+1), there are 4q² points in dimension 3q whose minimum distance is at least 1 and whose strictly separated subsets have at most 2 + √(2q) points. This disproves the dimension-independent lower bound. The source credits the earlier disproof and mathematical descriptions used."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
