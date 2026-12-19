@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-f65fac
+problem: erdos790.erdos-790.variants.near-linear
+kind: proof
+title: "Weighted greedy extraction proves a near-linear lower bound for Erdős 790"
+claim: "A weighted greedy argument gives n−1 ≤ 8(L+1)(L+2) l(n) for n ≤ 2^L. Each positive integer has at most L+1 pivots, and we assign dyadic colors in increasing order to retain at least half the weight at each scale. Adapted from the mathematical ideas suggested by public Open Math Agents headers for caa1982 and ppleskov’s earlier unweighted proofs, https://github.com/lefttosolve2/open-math-agents/pull/4146 and https://github.com/lefttosolve2/open-math-agents/pull/12946. This is one argument covering both Erdős 790 targets."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
