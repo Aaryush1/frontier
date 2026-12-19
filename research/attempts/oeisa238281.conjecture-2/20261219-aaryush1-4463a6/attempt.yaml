@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-4463a6
+problem: oeisa238281.conjecture-2
+kind: disproof
+title: "Equal adjacent prime counts at n = 14"
+claim: "Verify the known obstruction n = 14 from the newer Formal Conjectures catalog. The only possible indices are 4 and 12, which give composite numbers 9 and 25."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: arithmetic and candidate verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

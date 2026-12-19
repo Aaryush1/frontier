@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-75dcc2
+problem: oeisa108569.conjecture
+kind: disproof
+title: "An unbounded family of odd totient coincidences"
+claim: "Using the witness 5095354107 from the updated Formal Conjectures catalog, prove that every 3^j times this witness occurs as an odd term after the initial term."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: arithmetic and candidate verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
