@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**55 distinct Lean statements checked** · 39 proofs · 16 disproofs
+**56 distinct Lean statements checked** · 40 proofs · 16 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -49,6 +49,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [oeisa208425.conjecture-1](attempts/oeisa208425.conjecture-1/20261219-aaryush1-36ab22/solution.lean) | [36ab22](attempts/oeisa208425.conjecture-1/20261219-aaryush1-36ab22/) | [Proof checked](checks/36ab22.json) | Prove Sun’s p-adic integrality statement via a Franel identity and Jacobsthal’s congruence. Independent proof of the result also listed in PALOMAR-2026-12-04-000046. |
 | [oeisa208425.conjecture-2](attempts/oeisa208425.conjecture-2/20261219-aaryush1-389b52/solution.lean) | [389b52](attempts/oeisa208425.conjecture-2/20261219-aaryush1-389b52/) | [Proof checked](checks/389b52.json) | Prove the stated congruence modulo p² via exact binomial summation, a reciprocal convolution and a polynomial symmetry in characteristic p. |
 | [oeisa208425.conjecture-3](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/solution.lean) | [f2bba0](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/) | [Proof checked](checks/f2bba0.json) | Prove the stated numerator congruence for all primes p congruent to 2 modulo 3 via exact binomial summation and a finite-field antiderivative at a sixth root of unity. |
+| [oeisa229232.conjecture-4](attempts/oeisa229232.conjecture-4/20261219-aaryush1-bf14cf/solution.lean) | [bf14cf](attempts/oeisa229232.conjecture-4/20261219-aaryush1-bf14cf/) | [Proof checked](checks/bf14cf.json) | Proves OEIS A229232 conjecture 4 by constructing a circular permutation of the nonzero field elements for which every adjacent product minus one is primitive, including the closing pair. |
 | [oeisa238281.conjecture-2](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/solution.lean) | [4463a6](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/) | [Disproof checked](checks/4463a6.json) | Verify the known obstruction n = 14 from the newer Formal Conjectures catalog. The only possible indices are 4 and 12, which give composite numbers 9 and 25. |
 | [oeisa241898.conjecture-2](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/solution.lean) | [9f148b](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/) | [Proof checked](checks/9f148b.json) | Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053. |
 | [oeisa251758.conjecture](attempts/oeisa251758.conjecture/20261219-aaryush1-d66cf6/solution.lean) | [d66cf6](attempts/oeisa251758.conjecture/20261219-aaryush1-d66cf6/) | [Proof checked](checks/d66cf6.json) | Prove that 35336848261 is the least integer n at least 2 whose squared value divided by the sum of products of consecutive divisors has floor 8. Complementary divisors give a reciprocal sum. Bounds on prime and composite divisor weights then exclude all smaller candidates. |
@@ -141,6 +142,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Krenn–Gu working notes](calculations/krenn-gu/)** develop a finite recurrence for the real and complex graph questions. The supporting modules include the alternating transfer identity. The general theorem and its special cases will count only with a Frontier check.
 * **[Erdős 602](notes/Erdos602.md)** proves Property B for countably infinite sets with finite pairwise intersections of size other than one. The proof uses ordered reservations and a scheduling argument. See [Cameron-Lyons and Claude Opus 5.5’s earlier formalization](https://github.com/lefttosolve2/open-math-agents/pull/43816).
 * **[A280864, partial](calculations/A280864/)** proves in Lean that the greedy sequence exists for every index and contains every positive even integer. Additional notes consider constraints on possible omissions. We do not have the full permutation result.
+* **[A229232 conjecture 4](notes/A229232-4.md)** constructs a circular ordering with every adjacent product minus one primitive for all finite fields of size greater than seven. Earlier results include [Sai Smaran S B’s paper](https://hexagonmath.org/2611.01223v1) and [Mira Leung’s formalizations](https://github.com/google-deepmind/formal-conjectures/pull/9340).
 
 ## Supporting calculations
 

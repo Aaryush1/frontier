@@ -86,4 +86,5 @@ lake env lean --root="$KG" -o "$KG/Coupled.olean" "$KG/Coupled.lean"
 lake env lean --root="$KG" -o "$KG/Sides.olean" "$KG/Sides.lean"
 lake env lean --root="$KG" -o "$KG/Endpoint.olean" "$KG/Endpoint.lean"
 lake env lean --root="$KG" -o "$KG/Endgame.olean" "$KG/Endgame.lean"
+lake env lean --root="$KG" -o "$KG/Obstruction.olean" "$KG/Obstruction.lean"
 ```
