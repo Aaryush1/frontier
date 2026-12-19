@@ -25,7 +25,7 @@ Work in the quadratic ring modulo $p^2$. The reduction gives
 $$
 \boxed{2A(t)=(1+(1-t)^p-t^p)Q(t)+2t^p Q(1-t).}
 $$
-Here $A(t)=\sum_j q_j(t(1-t))^j=X_m y(t)^2$ from inert/PLAN.md. This formula is an identity of polynomials modulo $p^2$, so only coefficient comparisons at zero are needed.
+Here $A(t)=\sum_j q_j(t(1-t))^j=X_m y(t)^2$ as above. This formula is an identity of polynomials modulo $p^2$, so only coefficient comparisons at zero are needed.
 
 ## Proof of the bridge
 
