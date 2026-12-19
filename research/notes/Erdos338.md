@@ -4,6 +4,11 @@ Let $A$ be a set of nonnegative integers. An ordinary basis of order at most $h$
 
 [Lean proof of the uniform bound](../attempts/erdos338.erdos-338.variants.bounded-by-order/20261219-aaryush1-c90af1/solution.lean) · [Local checker output](../checks/c90af1.json)
 
+The same construction leads to two further checked results. The first assumes that some ordinary order exists after each finite deletion. The second assumes the same ordinary order works after every finite deletion.
+
+* [Arbitrary order after a finite deletion](../attempts/erdos338.erdos-338.variants.basis-after-finite-removal/20261219-aaryush1-aa8614/solution.lean) · [Check](../checks/aa8614.json)
+* [Same order after every finite deletion](../attempts/erdos338.erdos-338.variants.same-order-after-finite-removal/20261219-aaryush1-569b66/solution.lean) · [Check](../checks/569b66.json)
+
 ## The criterion
 
 For an ordinary basis $A$, the following are equivalent.
