@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**10 distinct Lean statements checked** · 6 proofs · 4 disproofs
+**11 distinct Lean statements checked** · 7 proofs · 4 disproofs
 
 Other attempts include 1 verified tie · 5 unchecked writeups.
 
@@ -12,6 +12,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [erdos700.erdos-700.parts.ii](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/solution.lean) | [72fc93](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/) | [Proof checked](checks/72fc93.json) | Proves that infinitely many composite n satisfy f(n)^2 > n. This formalization uses Kummer’s theorem and a two-scale counting argument for a stricter version of A. Tresmontant’s prime-gap criterion. The affirmative answer is already known, as documented by Formal Conjectures. |
 | [green21.green-21.variants.milicevic](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/solution.lean) | [7a8457](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/) | [Disproof checked](checks/7a8457.json) | Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030). |
 | [green44.green-44](attempts/green44.green-44/20261219-aaryush1-723cff/solution.lean) | [723cff](attempts/green44.green-44/20261219-aaryush1-723cff/) | [Disproof checked](checks/723cff.json) | Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202. |
+| [oeisa208425.conjecture-3](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/solution.lean) | [f2bba0](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/) | [Proof checked](checks/f2bba0.json) | Prove the stated numerator congruence for all primes p congruent to 2 modulo 3 via exact binomial summation and a finite-field antiderivative at a sixth root of unity. |
 | [oeisa241898.conjecture-2](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/solution.lean) | [9f148b](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/) | [Proof checked](checks/9f148b.json) | Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053. |
 | [oeisa331631.conjecture](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/solution.lean) | [6cff96](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/) | [Proof checked](checks/6cff96.json) | Construct the required sequence using Euler’s theorem for decimal suffixes and least missing seeds. Consecutive blocks are finite, disjoint and cover every positive integer. |
 | [oeisa46969.conjecture1](attempts/oeisa46969.conjecture1/20261219-aaryush1-e5f461/solution.lean) | [e5f461](attempts/oeisa46969.conjecture1/20261219-aaryush1-e5f461/) | [Proof checked](checks/e5f461.json) | Prove the stronger identity a(p) = 12(2p − 1) for primes p greater than 3 with 2p − 1 prime, using von Staudt–Clausen and a power-sum congruence. |
@@ -51,6 +52,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **Erdős 700 part ii** builds on [A. Tresmontant’s proof](https://erdosproblemaday.com/submission/yzwb6a). The earlier affirmative answer by GPT 5.6 Sol Pro, prompted by L. Price, is referenced in the [newer catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/700.lean).
 * **TxGraffiti conjecture 3** uses [the anonymous 48-vertex candidate](https://github.com/ipitchford/txgraffiti-order48-successor) released under CC0. Our bit-parallel Lean calculation checks all 14,348,907 assignments on a 15-edge maximal matching.
 * **Green 21, Milićević variant** uses positive coefficients in a construction based on @bufoproover’s counterexample in Open Math Agents PR 185601. See also Palomar PALOMAR-2026-12-04-000030.
+* **A208425 conjecture 3** is the prime class 2 modulo 3 of Zhi-Wei Sun’s sum conjecture. It was still [listed as open](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/208425.lean) in the newer catalog. This proof uses a finite-field antiderivative evaluated at a sixth root of unity.
 
 ## Supporting calculations
 
