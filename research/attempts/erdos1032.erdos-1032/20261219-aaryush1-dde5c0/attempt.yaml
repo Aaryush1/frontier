@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-dde5c0
+problem: erdos1032.erdos-1032
+kind: disproof
+title: "A sparse obstruction to 3-colorability in dense graphs"
+claim: "Disproves the 4-critical statement. For minimum degree δ satisfying d δ > 6 n, a non-3-colorable graph on n vertices has an obstruction supported on at most 32^d n directed edges. The earlier disproof by EthanYang is credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: public mathematical comments and source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

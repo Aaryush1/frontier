@@ -1,0 +1,51 @@
+schema: 1
+id: 20261219-aaryush1-531c71
+problem: koethe.kotherconjecture.variants.le-kotherradical
+kind: disproof
+title: "A nil left ideal outside the Köthe radical"
+claim: "There exists a nil left ideal that is not contained in the sum of the nil two-sided ideals."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: Tom Adamczewski
+    role: original experiment and prior paper
+  - name: Bernhard Böhmler
+    role: prior paper on the matrix obstruction
+  - name: René Marczinzik
+    role: prior paper on the matrix obstruction
+  - name: B. Greenfeld
+    role: prior paper on point modules
+  - name: G. King
+    role: prior paper on point modules
+  - name: Leandro Vendramin
+    role: prior paper on point modules
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6 Astra
+    provider: OpenAI
+    role: original published counterexample
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python and Bash
+    provider: tool
+    role: assembly and source editing
+  - name: pdftotext
+    provider: tool
+    role: reading the two mathematical papers
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
