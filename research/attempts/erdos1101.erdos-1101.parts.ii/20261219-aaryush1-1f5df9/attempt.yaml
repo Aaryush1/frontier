@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-1f5df9
+problem: erdos1101.erdos-1101.parts.ii
+kind: proof
+title: "Good prime sequences under arbitrary superpolynomial bounds"
+claim: "Proves part (ii). For every bound T eventually dominating each fixed power, a good prime sequence can be chosen with subexponential growth and u(n) ≤ T(n) eventually. It also exceeds every fixed power eventually. The proof adapts the random prime pools method credited in the source. Part (i) remains separate."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

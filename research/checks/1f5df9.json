@@ -1,0 +1,15 @@
+{
+  "checker": "lean",
+  "result": "verified",
+  "summary": "proof checked: OpenProblemsAttempt.solution proves Erdos1101.erdos_1101.parts.ii (axioms: Classical.choice, Quot.sound, propext)",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "fc_commit": "7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc",
+    "target": "statement",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
