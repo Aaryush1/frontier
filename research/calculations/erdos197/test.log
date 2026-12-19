@@ -1,0 +1,6 @@
+'OpenProblemsAttempt.iffRanking197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.rigid197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.noBlock197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.anchor197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.eventualTwo197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenProblemsAttempt.necessary197' depends on axioms: [propext, Classical.choice, Quot.sound]
