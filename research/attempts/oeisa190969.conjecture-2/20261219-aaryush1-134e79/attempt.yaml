@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-134e79
+problem: oeisa190969.conjecture-2
+kind: proof
+title: "The A190969 binomial cube sum modulo p³ for split primes"
+claim: "Prove Sun’s congruence for all odd primes congruent to 1, 2 or 4 modulo 7 by deforming finite Clausen and Landen identities at three Pascal rows. This is an independent derivation. The newer Formal Conjectures snapshot credits a previous formal proof at PALOMAR-2026-12-04-000075."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: source assembly and exploratory checks
+  - name: SymPy
+    provider: tool
+    role: algebraic exploration
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
