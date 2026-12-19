@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-970523
+problem: oeisa179524.conjecture4
+kind: proof
+title: "A finite binomial transform for the A179524 divisibility"
+claim: "Prove the weighted sum is a multiple of n for every positive integer n. This independent Lean implementation uses the Laurent polynomial certificate from Callejas-bat’s AI-assisted paper (github.com/Callejas-bat/oeis-a179524-conjecture4, a1161ea), then a finite recurrence on the constant terms and an integral binomial transform. Earlier formal result PALOMAR-2026-12-04-000037."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
