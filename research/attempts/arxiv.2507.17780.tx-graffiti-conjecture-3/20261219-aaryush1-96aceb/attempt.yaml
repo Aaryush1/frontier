@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-96aceb
+problem: arxiv.2507.17780.tx-graffiti-conjecture-3
+kind: disproof
+title: "TxGraffiti 3 refuted by a kernel-checked 48-vertex cubic graph"
+claim: "I independently verify the anonymous CC0 order-48 candidate at https://github.com/ipitchford/txgraffiti-order48-successor (0.1.0-candidate). A maximal matching has 15 edges, and a bit-parallel census of all 3^15 endpoint assignments proves every independent dominating set has at least 16 vertices. This disproves the regular-graph inequality."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: generation and verification
+  - name: GitHub
+    provider: tool
+    role: source retrieval
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

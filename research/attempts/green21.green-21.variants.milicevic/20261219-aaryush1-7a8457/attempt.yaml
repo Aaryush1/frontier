@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-7a8457
+problem: green21.green-21.variants.milicevic
+kind: disproof
+title: "Three positive coefficients refute the Milićević variant of Green 21"
+claim: "Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

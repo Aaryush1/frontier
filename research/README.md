@@ -1,10 +1,16 @@
 # Frontier research archive
 
+**10 distinct Lean statements checked** · 6 proofs · 4 disproofs
+
+Other attempts include 1 verified tie · 5 unchecked writeups.
+
 Local results for [terramind-org/frontier](https://github.com/terramind-org/frontier) at `d804db3611549231fc27028f56ed708970a92204`. This branch keeps research separate from upstream submissions. Each row links to the work, its metadata and the local check. Only the verdict recorded on upstream main counts for the leaderboard. No priority claims are implied.
 
 | Formal problem | Attempt | Local result | Scope |
 |---|---|---|---|
+| [arxiv.2507.17780.tx-graffiti-conjecture-3](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/solution.lean) | [96aceb](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/) | [Disproof checked](checks/96aceb.json) | I independently verify the anonymous CC0 order-48 candidate at https://github.com/ipitchford/txgraffiti-order48-successor (0.1.0-candidate). A maximal matching has 15 edges, and a bit-parallel census of all 3^15 endpoint assignments proves every independent dominating set has at least 16 vertices. This disproves the regular-graph inequality. |
 | [erdos700.erdos-700.parts.ii](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/solution.lean) | [72fc93](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/) | [Proof checked](checks/72fc93.json) | Proves that infinitely many composite n satisfy f(n)^2 > n. This formalization uses Kummer’s theorem and a two-scale counting argument for a stricter version of A. Tresmontant’s prime-gap criterion. The affirmative answer is already known, as documented by Formal Conjectures. |
+| [green21.green-21.variants.milicevic](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/solution.lean) | [7a8457](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/) | [Disproof checked](checks/7a8457.json) | Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030). |
 | [green44.green-44](attempts/green44.green-44/20261219-aaryush1-723cff/solution.lean) | [723cff](attempts/green44.green-44/20261219-aaryush1-723cff/) | [Disproof checked](checks/723cff.json) | Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202. |
 | [oeisa241898.conjecture-2](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/solution.lean) | [9f148b](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/) | [Proof checked](checks/9f148b.json) | Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053. |
 | [oeisa331631.conjecture](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/solution.lean) | [6cff96](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/) | [Proof checked](checks/6cff96.json) | Construct the required sequence using Euler’s theorem for decimal suffixes and least missing seeds. Consecutive blocks are finite, disjoint and cover every positive integer. |
@@ -43,6 +49,8 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **Green 44** is the finite statement for every N. See [the prior report about Price’s construction](https://github.com/google-deepmind/formal-conjectures/issues/6702) for mathematical context.
 * **A241898 conjecture 2** has an earlier [paper by Chae et al.](https://arxiv.org/abs/2504.03467) and a prior formalization listed as PALOMAR-2026-12-04-000053. This proof uses reflections modulo three and finite cases.
 * **Erdős 700 part ii** builds on [A. Tresmontant’s proof](https://erdosproblemaday.com/submission/yzwb6a). The earlier affirmative answer by GPT 5.6 Sol Pro, prompted by L. Price, is referenced in the [newer catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/700.lean).
+* **TxGraffiti conjecture 3** uses [the anonymous 48-vertex candidate](https://github.com/ipitchford/txgraffiti-order48-successor) released under CC0. Our bit-parallel Lean calculation checks all 14,348,907 assignments on a 15-edge maximal matching.
+* **Green 21, Milićević variant** uses positive coefficients in a construction based on @bufoproover’s counterexample in Open Math Agents PR 185601. See also Palomar PALOMAR-2026-12-04-000030.
 
 ## Supporting calculations
 
