@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-5b90cf
+problem: erdos881.erdos-881
+kind: disproof
+title: "An asymptotic basis of order 2002 with private targets at order 2003"
+claim: "Disproves the statement by a basis containing zero that ceases to be a basis even of order 2003 after any infinite deletion. The construction uses symmetric sum-free sets modulo powers of two and sparse random lifts. The earlier disproof at order 17 is credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

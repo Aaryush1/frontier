@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-bf2d1f
+problem: oeisa157237.conjecture
+kind: disproof
+title: "One Fermat base suffices for Sun’s A157237 counterexample"
+claim: "The value a(333811606269876) is zero although this index lies outside the proposed list of exceptions."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: TheWaler
+    github: TheWaler
+    role: prior published counterexample
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Claude Fable 5.2
+    provider: Anthropic
+    role: prior published counterexample
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: independent numerical evaluation of Fermat congruences
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
