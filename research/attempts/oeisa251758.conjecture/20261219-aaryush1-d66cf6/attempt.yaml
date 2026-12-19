@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-d66cf6
+problem: oeisa251758.conjecture
+kind: proof
+title: "The first occurrence of 8 in A251758"
+claim: "Prove that 35336848261 is the least integer n at least 2 whose squared value divided by the sum of products of consecutive divisors has floor 8. Complementary divisors give a reciprocal sum. Bounds on prime and composite divisor weights then exclude all smaller candidates."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: source assembly and exploratory checks
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
