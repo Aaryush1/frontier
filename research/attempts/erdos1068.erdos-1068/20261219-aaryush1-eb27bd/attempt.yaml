@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-eb27bd
+problem: erdos1068.erdos-1068
+kind: disproof
+title: "An uncountably chromatic graph without infinitely connected induced subgraphs"
+claim: "Disproves the statement by a graph of chromatic cardinal aleph one with no infinitely connected induced subgraph of any cardinality. The graph uses a tree of words and finite separators. Earlier proofs by JenW1N and Mira Leung are credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: public mathematical metadata and source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

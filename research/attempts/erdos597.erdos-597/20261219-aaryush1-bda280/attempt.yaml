@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-bda280
+problem: erdos597.erdos-597
+kind: disproof
+title: "A nested-interval coloring and a tree obstruction to ordinal Ramsey relations"
+claim: "Disproves Erdős 597 by the approach of Howe, Huffman, Kohlmeyer and Kruer (2026). For any infinite initial ordinal α, a coloring on α² bounds all red clique order types by α and omits a blue copy of the full tree of finite α-sequences. The proof uses bounded squares of size less than |α| and needs no regularity hypothesis. Earlier Lean work on 597 appears in github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos597.erdos_597.lean. The graph target here is infinite, so the finite variant is separate."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
