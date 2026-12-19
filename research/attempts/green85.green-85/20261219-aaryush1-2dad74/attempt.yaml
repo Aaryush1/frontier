@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-2dad74
+problem: green85.green-85
+kind: disproof
+title: "A recursive finite-field disproof of the rectangle bound in Green 85"
+claim: "Refutes the pinned area bound for open subsets of the unit square. Adapting Kovač’s incidence construction (hexagon:2611.01444v1, Section 3), I use an odd prime p and add one vacant coset per quadratic extension. The resulting grids force every rectangle area to be at most 4/p times the squared measure. This is another proof of a known disproof (Palomar 2026-12-10-000001)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+  - name: curl and pdftotext
+    provider: tool
+    role: source paper access
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
