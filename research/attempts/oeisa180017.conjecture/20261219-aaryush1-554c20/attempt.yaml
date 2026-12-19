@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-554c20
+problem: oeisa180017.conjecture
+kind: proof
+title: "A counting bound for differences of ternary and binary digit sums"
+claim: "Following Mira Leung’s infinitude result, choose the shifts directly and show uniformly for k ≥ 2^28 and |z| ≤ √k that at least 3^(k−2700(⌊√k⌋+1))/4 integers below 4^k have digit sum difference z. This implies the required infinitude."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

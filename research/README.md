@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**82 distinct Lean statements checked** · 58 proofs · 24 disproofs
+**83 distinct Lean statements checked** · 59 proofs · 24 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -64,6 +64,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [oeisa179537.conjecture2](attempts/oeisa179537.conjecture2/20261219-aaryush1-669074/solution.lean) | [669074](attempts/oeisa179537.conjecture2/20261219-aaryush1-669074/) | [Proof checked](checks/669074.json) | Prove vanishing modulo p² when (p/7) is −1. The even-column recurrence converts the sum to a sum of cubed central binomial coefficients. An earlier formalization was reported in google-deepmind/formal-conjectures PR 8673. |
 | [oeisa179537.conjecture3](attempts/oeisa179537.conjecture3/20261219-aaryush1-a21fd4/solution.lean) | [a21fd4](attempts/oeisa179537.conjecture3/20261219-aaryush1-a21fd4/) | [Proof checked](checks/a21fd4.json) | Prove n divides the weighted sum for every positive n, using an exact factorization of the boundary term in a two-step recurrence. The updated catalog credits the prior PALOMAR-2026-12-04-000039. This proof was independently derived. |
 | [oeisa179537.conjecture4](attempts/oeisa179537.conjecture4/20261219-aaryush1-f1f670/solution.lean) | [f1f670](attempts/oeisa179537.conjecture4/20261219-aaryush1-f1f670/) | [Proof checked](checks/f1f670.json) | Prove Sun’s weighted congruence for every prime other than 7. An even and odd column recurrence reduces it to an exact weighted cube sum and a quadratic character. Independently derived, with an earlier report by wiseguy325 in google-deepmind/formal-conjectures PR 8673. |
+| [oeisa180017.conjecture](attempts/oeisa180017.conjecture/20261219-aaryush1-554c20/solution.lean) | [554c20](attempts/oeisa180017.conjecture/20261219-aaryush1-554c20/) | [Proof checked](checks/554c20.json) | Following Mira Leung’s infinitude result, choose the shifts directly and show uniformly for k ≥ 2^28 and &#124;z&#124; ≤ √k that at least 3^(k−2700(⌊√k⌋+1))/4 integers below 4^k have digit sum difference z. This implies the required infinitude. |
 | [oeisa189409.conjecture-1](attempts/oeisa189409.conjecture-1/20261219-aaryush1-a112f5/solution.lean) | [a112f5](attempts/oeisa189409.conjecture-1/20261219-aaryush1-a112f5/) | [Disproof checked](checks/a112f5.json) | Independently check the OEIS Open counterexample n = 9, cited by Adamczewski (arXiv:2608.11941) and DevSingh05/oeis-a189409. The nonunit 29 has its square dividing a(9). |
 | [oeisa190969.conjecture-1](attempts/oeisa190969.conjecture-1/20261219-aaryush1-db871b/solution.lean) | [db871b](attempts/oeisa190969.conjecture-1/20261219-aaryush1-db871b/) | [Proof checked](checks/db871b.json) | Prove Sun’s congruence for every odd prime by combining finite Clausen and Pfaff identities with a Landen transformation in a quadratic algebra. |
 | [oeisa190969.conjecture-2](attempts/oeisa190969.conjecture-2/20261219-aaryush1-134e79/solution.lean) | [134e79](attempts/oeisa190969.conjecture-2/20261219-aaryush1-134e79/) | [Proof checked](checks/134e79.json) | Prove Sun’s congruence for all odd primes congruent to 1, 2 or 4 modulo 7 by deforming finite Clausen and Landen identities at three Pascal rows. This is an independent derivation. The newer Formal Conjectures snapshot credits a previous formal proof at PALOMAR-2026-12-04-000075. |
@@ -184,6 +185,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[A234360(4)](notes/a234360-4.md)**. Dev Pratap Singh’s example at 3998 is certified by an independent Lean evaluator. It checks all 3,995 prime candidates and both boundary cases. The source includes the MIT notice for the numerical data.
 * **[A110566](notes/a110566.md)**. Following Mira Leung’s disproof at 81, the Lean proof rules out every multiple of 81 and checks that the sequence attains 27 at index 66.
 * **[A114137(2)](notes/a114137.md)**. Rotating samuelburbulla’s cover reduces the initial missing odd gap from 41 digits to 38. The proof rules out an infinite arithmetic progression. The [rotation script](calculations/a114137/cover.py) regenerates the packed data.
+* **[A180017, quantitative](calculations/a180017/)**. For each large k and every integer of magnitude at most √k, there are at least 3^(k − 2700(⌊√k⌋+1))/4 solutions below 4^k. The proof builds on Mira Leung’s infinitude result.
 
 ## Supporting calculations
 
