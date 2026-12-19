@@ -137,6 +137,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[A179524 conjecture 2](notes/A179524-split.md)** proves the case $2p=x^2+5y^2$ by using degree-two and degree-three maps between two quartics. Together the five checked files cover every A179524 conjecture in the pinned catalog. The note links the earlier formal proof of both split cases.
 * **[Green 84, ultraflat modular sets](notes/Green84.md)** proves the $2\sqrt p$ bound for sets of $p$ residues modulo $p^3-1$ when $p$ is a power of two. The proof uses a quadratic tower. See Katz’s estimate and [@cybergenesis621’s previous formalization](https://github.com/lefttosolve2/open-math-agents/pull/5158). The Littlewood polynomial variant is separate.
 * **[Written on the Wall II 72](notes/WOWII72.md)** uses a 25-vertex graph. An induced tree can contain at most five vertices and the conjectured bound is six. The note links earlier examples, including one with only 17 vertices.
+* **[Krenn–Gu working notes](calculations/krenn-gu/)** develop a finite recurrence for the real and complex graph questions. The supporting modules include the alternating transfer identity. The general theorem and its special cases will count only with a Frontier check.
 
 ## Supporting calculations
 
