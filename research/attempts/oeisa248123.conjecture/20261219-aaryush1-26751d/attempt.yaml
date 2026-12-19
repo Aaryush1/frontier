@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-26751d
+problem: oeisa248123.conjecture
+kind: proof
+title: "Coprime multiples dividing a Catalan number via clustered primes"
+claim: "Every positive integer n admits a positive integer m coprime to n such that mn divides the Catalan number at m+n."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly and testing
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

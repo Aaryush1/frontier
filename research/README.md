@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**67 distinct Lean statements checked** · 49 proofs · 18 disproofs
+**68 distinct Lean statements checked** · 50 proofs · 18 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -63,6 +63,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [oeisa229232.conjecture-5](attempts/oeisa229232.conjecture-5/20261219-aaryush1-cb9586/solution.lean) | [cb9586](attempts/oeisa229232.conjecture-5/20261219-aaryush1-cb9586/) | [Proof checked](checks/cb9586.json) | Proves OEIS A229232 conjecture 5 by constructing a circular permutation of the nonzero field elements for which every adjacent product plus one is primitive, including the closing pair. |
 | [oeisa238281.conjecture-2](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/solution.lean) | [4463a6](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/) | [Disproof checked](checks/4463a6.json) | Verify the known obstruction n = 14 from the newer Formal Conjectures catalog. The only possible indices are 4 and 12, which give composite numbers 9 and 25. |
 | [oeisa241898.conjecture-2](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/solution.lean) | [9f148b](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/) | [Proof checked](checks/9f148b.json) | Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053. |
+| [oeisa248123.conjecture](attempts/oeisa248123.conjecture/20261219-aaryush1-26751d/solution.lean) | [26751d](attempts/oeisa248123.conjecture/20261219-aaryush1-26751d/) | [Proof checked](checks/26751d.json) | Every positive integer n admits a positive integer m coprime to n such that mn divides the Catalan number at m+n. |
 | [oeisa251758.conjecture](attempts/oeisa251758.conjecture/20261219-aaryush1-d66cf6/solution.lean) | [d66cf6](attempts/oeisa251758.conjecture/20261219-aaryush1-d66cf6/) | [Proof checked](checks/d66cf6.json) | Prove that 35336848261 is the least integer n at least 2 whose squared value divided by the sum of products of consecutive divisors has floor 8. Complementary divisors give a reciprocal sum. Bounds on prime and composite divisor weights then exclude all smaller candidates. |
 | [oeisa260194.conjecture](attempts/oeisa260194.conjecture/20261219-aaryush1-0dec31/solution.lean) | [0dec31](attempts/oeisa260194.conjecture/20261219-aaryush1-0dec31/) | [Disproof checked](checks/0dec31.json) | Colton Hines and collaborators previously excluded 14 via a modular invariant (PALOMAR-2026-11-27-000063). This independent 1,230-row certificate and seven crossing arguments give the exact set of 35 positive jumps, each occurring arbitrarily late. The smallest missing jump is 14 and the maximum is 74. |
 | [oeisa331631.conjecture](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/solution.lean) | [6cff96](attempts/oeisa331631.conjecture/20261219-aaryush1-6cff96/) | [Proof checked](checks/6cff96.json) | Construct the required sequence using Euler’s theorem for decimal suffixes and least missing seeds. Consecutive blocks are finite, disjoint and cover every positive integer. |
@@ -160,6 +161,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Bugeaud Problem 10.6](notes/Bugeaud10-6.md)**. The consecutive ratios of an explicit sequence exceed or equal $1+1/\log n$ eventually, while every irrational dilate is dense modulo one. See Boshernitzan (1983) for earlier existence results.
 * **[Erdős 197, partial](calculations/erdos197/Erdos197.md)**. Both colors must recur on every fixed arithmetic progression in each sufficiently late interval of indices $[u,2u-M]$ for every fixed $M$. The direct Lean check covers this necessary condition. The existence question remains open.
 * **[Equation 677 and Equation 255](calculations/magma147/)**. The finite implication fails on [David Renshaw’s 147-element example](https://eq677.icarm.cloud/magma/0513cfc482ba4aac875d7b83e39e3536) from the ICARM database (NSF DMS 2425401). Independent decoding of the Lean witness yields 128 failures.
+* **[A248123](notes/A248123.md)**. For every positive integer $n$, some positive $m$ coprime to $n$ gives $mn$ dividing the Catalan number at $m+n$. Two clusters of primes force carries in every required base. This proof uses the divergence of a weighted sum over primes in a residue class. Earlier work by Zedan Soorya and [laughingbear](https://github.com/google-deepmind/formal-conjectures/pull/8212) used a prime distribution estimate.
 
 ## Supporting calculations
 
