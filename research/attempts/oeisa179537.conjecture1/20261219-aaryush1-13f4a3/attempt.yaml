@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-13f4a3
+problem: oeisa179537.conjecture1
+kind: proof
+title: "A179537 at split primes via complex multiplication"
+claim: "Prove Sun’s alternating congruence modulo p² for primes represented by x² + 7y². A finite Clausen identity reduces it to a Legendre polynomial. The proof then constructs the required multiplication series on a Jacobi quartic and controls its degree, reciprocal symmetry and p-adic coefficients. This is an independent derivation. A newer Formal Conjectures snapshot credits a prior formal proof at PALOMAR-2026-12-04-000038."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: source assembly and exploratory checks
+  - name: SymPy
+    provider: tool
+    role: complex multiplication formulas
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
