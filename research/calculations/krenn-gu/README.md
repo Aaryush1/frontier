@@ -77,4 +77,6 @@ export LEAN_PATH="$KG:${LEAN_PATH:-}"
 lake env lean --root="$KG" -o "$KG/Core.olean" "$KG/Core.lean"
 lake env lean --root="$KG" -o "$KG/Alternating.olean" "$KG/Alternating.lean"
 lake env lean --root="$KG" -o "$KG/Network.olean" "$KG/Network.lean"
+lake env lean --root="$KG" -o "$KG/Response.olean" "$KG/Response.lean"
+lake env lean --root="$KG" -o "$KG/Vanish.olean" "$KG/Vanish.lean"
 ```

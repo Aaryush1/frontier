@@ -1,0 +1,5 @@
+'Coffee.exists_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coffee.occurs_of_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coffee.new_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coffee.after_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coffee.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]

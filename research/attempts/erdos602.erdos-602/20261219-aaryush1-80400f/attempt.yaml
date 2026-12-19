@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-80400f
+problem: erdos602.erdos-602
+kind: proof
+title: "A two-coloring for almost disjoint families without singleton intersections"
+claim: "Proves Property B for the stated families. The argument assigns vertices while reserving other points at finitely many levels, then uses a countable schedule and maximality. A previous proof by Cameron-Lyons and Claude Opus 5.5 is credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
