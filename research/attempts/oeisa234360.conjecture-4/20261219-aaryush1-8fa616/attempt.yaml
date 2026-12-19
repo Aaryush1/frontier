@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-8fa616
+problem: oeisa234360.conjecture-4
+kind: disproof
+title: "Compositeness certificates for Sun’s conjecture at n=3998"
+claim: "For n=3998, no positive k less than n and no prime p satisfy the proposed square identity."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: Dev Pratap Singh
+    github: DevSingh05
+    role: prior published counterexample and MIT-licensed numerical witnesses
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Claude
+    provider: Anthropic
+    role: assisted the prior published numerical certificates
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: assembly, arithmetic checks and packing certificate data
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

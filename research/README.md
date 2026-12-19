@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**79 distinct Lean statements checked** · 58 proofs · 21 disproofs
+**80 distinct Lean statements checked** · 58 proofs · 22 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -70,6 +70,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [oeisa208425.conjecture-3](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/solution.lean) | [f2bba0](attempts/oeisa208425.conjecture-3/20261219-aaryush1-f2bba0/) | [Proof checked](checks/f2bba0.json) | Prove the stated numerator congruence for all primes p congruent to 2 modulo 3 via exact binomial summation and a finite-field antiderivative at a sixth root of unity. |
 | [oeisa229232.conjecture-4](attempts/oeisa229232.conjecture-4/20261219-aaryush1-bf14cf/solution.lean) | [bf14cf](attempts/oeisa229232.conjecture-4/20261219-aaryush1-bf14cf/) | [Proof checked](checks/bf14cf.json) | Proves OEIS A229232 conjecture 4 by constructing a circular permutation of the nonzero field elements for which every adjacent product minus one is primitive, including the closing pair. |
 | [oeisa229232.conjecture-5](attempts/oeisa229232.conjecture-5/20261219-aaryush1-cb9586/solution.lean) | [cb9586](attempts/oeisa229232.conjecture-5/20261219-aaryush1-cb9586/) | [Proof checked](checks/cb9586.json) | Proves OEIS A229232 conjecture 5 by constructing a circular permutation of the nonzero field elements for which every adjacent product plus one is primitive, including the closing pair. |
+| [oeisa234360.conjecture-4](attempts/oeisa234360.conjecture-4/20261219-aaryush1-8fa616/solution.lean) | [8fa616](attempts/oeisa234360.conjecture-4/20261219-aaryush1-8fa616/) | [Disproof checked](checks/8fa616.json) | For n=3998, no positive k less than n and no prime p satisfy the proposed square identity. |
 | [oeisa238281.conjecture-2](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/solution.lean) | [4463a6](attempts/oeisa238281.conjecture-2/20261219-aaryush1-4463a6/) | [Disproof checked](checks/4463a6.json) | Verify the known obstruction n = 14 from the newer Formal Conjectures catalog. The only possible indices are 4 and 12, which give composite numbers 9 and 25. |
 | [oeisa241898.conjecture-2](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/solution.lean) | [9f148b](attempts/oeisa241898.conjecture-2/20261219-aaryush1-9f148b/) | [Proof checked](checks/9f148b.json) | Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053. |
 | [oeisa248123.conjecture](attempts/oeisa248123.conjecture/20261219-aaryush1-26751d/solution.lean) | [26751d](attempts/oeisa248123.conjecture/20261219-aaryush1-26751d/) | [Proof checked](checks/26751d.json) | Every positive integer n admits a positive integer m coprime to n such that mn divides the Catalan number at m+n. |
@@ -178,6 +179,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Consecutive refactorable integers](notes/Colton.md)**. We verify an upper bound and a family of lower bounds matching the square-root exponent. For each positive $P$ and all sufficiently large $Y$, at least $Y^P$ pairs start below $Y^{2(P+2)}$. The argument uses the elementary sieve strategy from [hhmm-umr’s infinitude proof](https://github.com/google-deepmind/formal-conjectures/pull/9289).
 * **[Green 21 over the integers](notes/green21-integer.md)**. Twelve variables suffice to refute Rado’s boundedness conjecture. For every prescribed bound there is a twelve-variable equation failing Rado’s condition that needs more colors to avoid solutions. The construction builds on [Lynn Hughes’ 32-variable argument](https://github.com/LynnAnalytics/Green21-Palomar).
 * **[Erdős 1199, partial](calculations/erdos1199/)**. Lean verifies an ultrafilter criterion and necessary recurrence conditions on a counterexample. The proof for binary automatic colorings is informal. The general question is still open.
+* **[A234360(4)](notes/a234360-4.md)**. Dev Pratap Singh’s example at 3998 is certified by an independent Lean evaluator. It checks all 3,995 prime candidates and both boundary cases. The source includes the MIT notice for the numerical data.
 
 ## Supporting calculations
 
