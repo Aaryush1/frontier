@@ -85,6 +85,13 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **Green 85** uses [Kovač’s construction, section 3](https://hexagonmath.org/2611.01444v1) with a recursion on unoccupied cosets. See also PALOMAR-2026-12-10-000001.
 * **A079727 conjecture 4** is Peter Bala’s question about products of primes congruent to 3, 5 or 6 modulo 7. The proof works locally for any odd multiple of each eligible prime. The [newer catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/79727.lean) lists this statement as open.
 
+## Research in progress
+
+These drafts have no Frontier verdict and are excluded from the counts above.
+
+* [Erdős 785](notes/Erdos785.md) gives a proposed growth bound for additive complements.
+* [A079727 conjecture 3](notes/A079727/Reduction.md) combines a rectangular sum with a [weighted derivative argument](notes/A079727/Htotal.md). Run `python3 research/notes/A079727/verify.py 191` to reproduce the finite tests for 22 primes. These tests check the congruence and intermediate identities.
+
 ## Supporting calculations
 
 * [A260194](calculations/jumps/) includes the finite replay and independent check.
