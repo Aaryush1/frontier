@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-c5143f
+problem: oeisa179524.conjecture5
+kind: proof
+title: "The weighted A179524 sum modulo each odd prime squared"
+claim: "Prove Sun’s congruence for every odd prime by exact binomial moments and a finite telescoping pair. Shifting to (p−1)/2 leaves two boundary terms with sum 7p, plus the moment correction 10p times the Legendre symbol of −1. Prior result PALOMAR-2026-12-04-000074, also reported in Formal Conjectures PR 8789 by wiseguy325."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-9803bb
+problem: erdos876.erdos-876.parts.i
+kind: disproof
+title: "No quadratic growth for infinite subset-sum-free sets"
+claim: "Disproves eventual gaps below the index. In fact no infinite positive subset-sum-free set has an increasing enumeration bounded by a quadratic. This independent proof combines the sparse portion of our Erdős 344 argument and an aperiodic residue estimate. The newer Formal Conjectures catalogue credits PALOMAR-2026-12-08-000003 v1 for the negative resolution of the original question."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
