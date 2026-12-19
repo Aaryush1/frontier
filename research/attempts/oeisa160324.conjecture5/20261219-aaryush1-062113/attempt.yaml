@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-062113
+problem: oeisa160324.conjecture5
+kind: disproof
+title: "An unbounded family of gaps for polygonal orders 34, 35 and 36"
+claim: "At m=33 there are arbitrarily large natural numbers outside the three-term sum of the specified polygonal numbers."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: cjchaffin
+    github: cjchaffin
+    role: publisher of earlier proof using inert prime obstruction
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6.2 Astra (Codex)
+    provider: OpenAI
+    role: prior counterexample and norm obstruction
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python and SymPy
+    provider: tool
+    role: search for an integral reference vector and period calculations
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
