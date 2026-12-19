@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-ec65ec
+problem: oeisa114137.conjecture2
+kind: disproof
+title: "An arithmetic progression of odd gaps missing from A114137"
+claim: "Infinitely many odd numbers are omitted, starting with the explicit witness 91117164601349817002092584182291208241."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: generating and checking the period table
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
