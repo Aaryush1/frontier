@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-4f8615
+problem: green76.green-76
+kind: proof
+title: "Piercing rectangles containing 1000 points in Green 76"
+claim: "At most half as many points as in the given finite planar set A suffice to meet all closed axis-parallel rectangles containing at least 1000 points of A. This follows from an integer weak-net bound with constant 480. The hitting points may lie outside A. The proof uses a multiscale packing argument with one stopping scale per rectangle and integer multicover rounding. It builds on Shira Zerbib (hexagon:2612.01301v2) and W. Rao, T. Eom and M. Kim (arXiv:2610.16703). This is an independent proof of a known result. The earlier Open Math Agents PRs 266922 and 267013 by @yizhizhangxiu report a stronger weak-net constant of 80."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+  - name: curl and pdftotext
+    provider: tool
+    role: source paper access
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
