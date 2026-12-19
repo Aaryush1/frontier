@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-9f148b
+problem: oeisa241898.conjecture-2
+kind: proof
+title: "Four squares avoiding 7 by reflections modulo 3"
+claim: "Give an independent Lean proof that every natural number is a sum of four squares avoiding 7. The result is already known from Chae et al. (arXiv:2504.03467) and a formal proof is listed as PALOMAR-2026-12-04-000053."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: search
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

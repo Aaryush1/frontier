@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-72fc93
+problem: erdos700.erdos-700.parts.ii
+kind: proof
+title: "Large binomial gcds from triples of nearby primes"
+claim: "Proves that infinitely many composite n satisfy f(n)^2 > n. This formalization uses Kummer’s theorem and a two-scale counting argument for a stricter version of A. Tresmontant’s prime-gap criterion. The affirmative answer is already known, as documented by Formal Conjectures."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploratory arithmetic
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
