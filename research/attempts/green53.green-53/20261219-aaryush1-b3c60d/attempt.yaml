@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-b3c60d
+problem: green53.green-53
+kind: disproof
+title: "A five-colour counterexample to Green 53"
+claim: "For every d, some binary vector space admits a five-colouring in which no colour class A has A+A containing an affine subspace of codimension at most d. This sharpens our eight-colour proof d57260 and builds on @bdilouya’s 258-colour construction (Open Math Agents PR 297587, github.com/lefttosolve2/open-math-agents/pull/297587). Sampling suffixes from shared data bits makes three scores sufficient. Different sign flips for the three outer classes reduce their assignment to two comparisons and a central test. A parity lift supplies two central colours. See also the related integer Katznelson work submitted by Ryan Alweiss (hexagon:2612.01885v1). No optimality is claimed."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: PySAT / CaDiCaL
+    provider: tool
+    role: exploratory search for three outer classes
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
