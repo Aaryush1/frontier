@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-cb9586
+problem: oeisa229232.conjecture-5
+kind: proof
+title: "Primitive adjacent products plus one in every finite field of order greater than seven"
+claim: "Proves OEIS A229232 conjecture 5 by constructing a circular permutation of the nonzero field elements for which every adjacent product plus one is primitive, including the closing pair."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
