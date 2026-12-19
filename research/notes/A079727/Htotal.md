@@ -1,6 +1,6 @@
 # Weighted sum for A079727, part 3
 
-This is a mathematical derivation for formalization. No Frontier verdict yet.
+**The complete proof passed Frontier’s checker.** This informal note describes an earlier version of the argument. See the [Lean source](../../attempts/oeisa79727.conjecture3/20261219-aaryush1-83ff9b/solution.lean) and [verdict](../../checks/83ff9b.json). The final proof uses reflection at a negative block instead of computing the harmonic sum in the boundary term.
 
 Let $p>3$ with $p\equiv3,5,6\pmod7$, $m=(p-1)/2$, $N=(p^2-1)/2=pm+m$. Use the free quadratic algebra with generator $x$ satisfying $x^2=3x-4$, over $\mathbb Z/p^a\mathbb Z$ for the needed $a$. Write $\lambda=x^2$, $\mu=1-\lambda=(3-x)^2$. We have $\lambda\mu=16$, $(1-x)^2=x-3$, $x^p=3-x$ and $\lambda^p=\mu$ mod $p$ by nonsplitting. All expressions with a division below have invertible denominators in the indicated algebra. The special case $p=3$ can be checked by the kernel.
 

@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**30 distinct Lean statements checked** · 19 proofs · 11 disproofs
+**31 distinct Lean statements checked** · 20 proofs · 11 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -34,6 +34,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [oeisa46969.conjecture1](attempts/oeisa46969.conjecture1/20261219-aaryush1-e5f461/solution.lean) | [e5f461](attempts/oeisa46969.conjecture1/20261219-aaryush1-e5f461/) | [Proof checked](checks/e5f461.json) | Prove the stronger identity a(p) = 12(2p − 1) for primes p greater than 3 with 2p − 1 prime, using von Staudt–Clausen and a power-sum congruence. |
 | [oeisa79727.conjecture1](attempts/oeisa79727.conjecture1/20261219-aaryush1-719f00/solution.lean) | [719f00](attempts/oeisa79727.conjecture1/20261219-aaryush1-719f00/) | [Proof checked](checks/719f00.json) | Prove that the sum of cubed central binomial coefficients through index p² is congruent to 8 + p² modulo p³ for primes congruent to 3, 5 or 6 modulo 7. The proof uses the block congruence, a double summation identity, and a separate endpoint congruence. |
 | [oeisa79727.conjecture2](attempts/oeisa79727.conjecture2/20261219-aaryush1-8d7cf3/solution.lean) | [8d7cf3](attempts/oeisa79727.conjecture2/20261219-aaryush1-8d7cf3/) | [Proof checked](checks/8d7cf3.json) | Prove that the sum of cubed central binomial coefficients through index p(p − 1) is congruent to p² modulo p³ for primes congruent to 3, 5 or 6 modulo 7. The proof uses the block congruence, a double summation identity, and Lucas reduction of the final terms. |
+| [oeisa79727.conjecture3](attempts/oeisa79727.conjecture3/20261219-aaryush1-83ff9b/solution.lean) | [83ff9b](attempts/oeisa79727.conjecture3/20261219-aaryush1-83ff9b/) | [Proof checked](checks/83ff9b.json) | For every eligible prime p, prove a((p²−1)/2) ≡ p² modulo p⁴ by a rectangular summation identity and a differentiated Landen transformation. This independent proof addresses Peter Bala’s third conjecture. An earlier proof was reported as PALOMAR-2026-12-04-000044. |
 | [oeisa79727.conjecture4](attempts/oeisa79727.conjecture4/20261219-aaryush1-5fcae8/solution.lean) | [5fcae8](attempts/oeisa79727.conjecture4/20261219-aaryush1-5fcae8/) | [Proof checked](checks/5fcae8.json) | Prove Peter Bala’s conjecture 4 for every finite set of eligible primes. A finite Clausen identity, a Landen transformation and two normalized blocks give divisibility by p² at half of any odd multiple of p, rounded down. |
 | [oeisa92243.conjecture1](attempts/oeisa92243.conjecture1/20261218-aaryush1-c05d70/solution.lean) | [c05d70](attempts/oeisa92243.conjecture1/20261218-aaryush1-c05d70/) | [Proof checked](checks/c05d70.json) | This proof attempt establishes a(261150) = 1 via a bitwise sieve and a count of adjacent gap comparisons. It addresses only the existence claim. |
 | [refactorablenumber.zelinsky-refactorable-progression-conjecture](attempts/refactorablenumber.zelinsky-refactorable-progression-conjecture/20261219-aaryush1-717abf/solution.lean) | [717abf](attempts/refactorablenumber.zelinsky-refactorable-progression-conjecture/20261219-aaryush1-717abf/) | [Proof checked](checks/717abf.json) | Given a refactorable n₀, choose a prime p larger than n₀ and congruent to 1 modulo m. Then n₀ times p^(p−1) is larger, has the same residue, and is refactorable because the divisor count gains exactly the factor p. |
@@ -92,11 +93,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 
 * **Erdős 785, Chen’s conjecture** establishes the sharp threshold 3/2. See the [independently developed argument](notes/Erdos785.md) with trigonometric sums. Zihan Zhang gave a [previous proof](https://arxiv.org/abs/2610.29963), formalized by [miraleung](https://github.com/google-deepmind/formal-conjectures/pull/9335). The sharpness example is due to Chen and Fang (2011).
 
-## Research in progress
-
-These drafts have no Frontier verdict and are excluded from the counts above.
-
-* [A079727 conjecture 3](notes/A079727/Reduction.md) combines a rectangular sum with a [weighted derivative argument](notes/A079727/Htotal.md). Run `python3 research/notes/A079727/verify.py 191` to reproduce the finite tests for 22 primes. These tests check the congruence and intermediate identities. The [intermediate lemmas](notes/A079727/Partial.lean) compile with `lake env lean ../research/notes/A079727/Partial.lean` in the configured `lean/` directory. They include a rectangular summation identity and a conditional reduction for the weighted sum. See also [wiseguy325’s report of an earlier Palomar proof of conjecture 3](https://github.com/google-deepmind/formal-conjectures/pull/9255).
+* **[A079727 conjecture 3](notes/A079727/Reduction.md)** uses a rectangular sum and a [weighted derivative argument](notes/A079727/Htotal.md). See also [wiseguy325’s report of an earlier Palomar proof](https://github.com/google-deepmind/formal-conjectures/pull/9255). Run `python3 research/notes/A079727/verify.py 191` for independent sample calculations. The [early Lean lemmas](notes/A079727/Partial.lean) document the intermediate reduction. Use the [complete proof](attempts/oeisa79727.conjecture3/20261219-aaryush1-83ff9b/solution.lean) to reproduce the verdict.
 
 ## Supporting calculations
 

@@ -1,6 +1,6 @@
 # The fourth power modulus in A079727 conjecture 3
 
-**Working proof for review.** The derivation below is being formalized. It has no Frontier verdict. It uses the verified A079727 conjecture 4 and the finite bilinear identity being formalized for conjectures 1 and 2.
+**The complete proof passed Frontier’s checker.** This informal note describes an earlier version of the argument. See the [Lean source](../../attempts/oeisa79727.conjecture3/20261219-aaryush1-83ff9b/solution.lean) and [verdict](../../checks/83ff9b.json). The final proof uses reflection at a negative block instead of computing the harmonic sum in the boundary term.
 
 Write $p>3$ for a prime congruent to $3,5,6$ modulo $7$, $m=(p-1)/2$, $N=(p^2-1)/2=mp+m$. The case $p=3$ is a direct calculation. Set $C_i=\binom{2i}{i}$ and $A_i=C_i^3$. Denote the partial sums of $A_i,iA_i,i^2A_i$ through index $b$ by $G_b,H_b,K_b$.
 
