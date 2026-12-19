@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-e4f701
+problem: green21.green-21
+kind: disproof
+title: "Twelve variables suffice to disprove Rado’s boundedness conjecture"
+claim: "For every M an integer row with twelve entries has no nonempty zero subsum and has minColours greater than M. This sharpens the 32-variable counterexample of Lynn Hughes (github.com/LynnAnalytics/Green21-Palomar). Write H = a^a and c = (H^H)!. Two copies of each pair (j − c, −j), for j equal to 1 + c², ca or cH, suffice. The first coefficient combines rational and archimedean control. A one-sided spectral estimate accepts either translate within each pair. This independent Lean proof shares methods with our modular Fox–Kleitman disproof."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
