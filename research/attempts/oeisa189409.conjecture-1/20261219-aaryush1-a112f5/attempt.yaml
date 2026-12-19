@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-a112f5
+problem: oeisa189409.conjecture-1
+kind: disproof
+title: "A square divisor at the ninth primorial"
+claim: "Independently check the OEIS Open counterexample n = 9, cited by Adamczewski (arXiv:2608.11941) and DevSingh05/oeis-a189409. The nonunit 29 has its square dividing a(9)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: arithmetic and candidate verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

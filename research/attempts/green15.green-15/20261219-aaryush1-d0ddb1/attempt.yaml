@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-d0ddb1
+problem: green15.green-15
+kind: proof
+title: "A 158-state backwards certificate for the Lipschitz graph in Green 15"
+claim: "Constructs a 4000-Lipschitz function from the naturals to the integers with no graph progression of length three. The proof uses the substitution of Kohlmeyer and Kruer, as recorded by AkiRA-COM-FP in Open Math Agents PR 6014, with a backwards induction on 158 forbidden states. This is a new verification of a known construction (Palomar 2026-12-08-000070)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: finite automaton generation
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
