@@ -1,0 +1,54 @@
+schema: 1
+id: 20261219-aaryush1-9102b1
+problem: oeisa100800.conjecture
+kind: proof
+title: "Decimal carries return the digit-sum orbit to a multiple"
+claim: "For every positive starting integer n, some positive iterate of adding its decimal digit sum is divisible by n. Consequently a(n) is nonzero."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: waspflannel
+    github: waspflannel
+    role: publisher of prior proof
+  - name: colorcatalyst
+    github: colorcatalyst
+    role: prior public revision
+  - name: Cameron-Lyons
+    github: Cameron-Lyons
+    role: prior public revision
+  - name: kernl
+    github: kernl
+    role: prior public revision
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6.2 Astra
+    provider: OpenAI
+    role: previously published prefix argument
+  - name: Claude Opus 5.5
+    provider: Anthropic
+    role: prior public revisions
+  - name: Gemini 4 Neon
+    provider: Google
+    role: prior public revision
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: source editing
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-daa9da
+problem: erdos740.erdos-740
+kind: disproof
+title: "A graph of partial maps with countably colorable triangle-free subgraphs"
+claim: "Disproves the statement at r = 3. A graph on partial maps has uncountable chromatic cardinal while all its triangle-free subgraphs are countably colorable. The earlier result of Johan Land and related tree argument are credited in the source."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub
+    provider: tool
+    role: public mathematical comments and source attribution
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

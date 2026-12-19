@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-4f542e
+problem: erdos1175.erdos-1175.variants.aleph-one
+kind: disproof
+title: "Infinite cliques in high-chromatic subgraphs of Land’s construction"
+claim: "Disproves the aleph-one variant using Johan Land’s tree of injective sequences. Earlier Lean work on the triangle case includes github.com/lefttosolve2/open-math-agents/pull/304368. For every infinite cardinal k, this proof constructs a graph of chromatic cardinal k⁺ whose subgraphs of chromatic cardinal greater than k contain countably infinite cliques. The main formulation allowing an arbitrary larger threshold is separate."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
