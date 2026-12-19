@@ -1,0 +1,45 @@
+schema: 1
+id: 20261219-aaryush1-e0e708
+problem: weaktiling.problem-4-2
+kind: disproof
+title: "A local obstruction to proper tiling by 60 open intervals"
+claim: "The 60-interval set of Bogani and Codex weakly tiles its complement and admits no proper tiling. Local incompatibility certificates force an impossible integer period of 1800."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+  - name: Pietro Bogani
+    github: pietrobogani
+    role: initiator and publisher of the original counterexample
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: GPT-6.2 Astra (Codex)
+    provider: OpenAI
+    role: previously published counterexample and fractional covering
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: finite incompatibility search and packing certificates
+  - name: SymPy
+    provider: tool
+    role: derivation of modular obstruction
+  - name: SciPy (HiGHS) / NumPy
+    provider: tool
+    role: exploratory search for smaller examples
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
