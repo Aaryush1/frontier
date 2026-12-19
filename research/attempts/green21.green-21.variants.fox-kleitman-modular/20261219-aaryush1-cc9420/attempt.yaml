@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-cc9420
+problem: green21.green-21.variants.fox-kleitman-modular
+kind: disproof
+title: "Eight variables suffice for unbounded modular Fox–Kleitman colourings"
+claim: "For every r there is a prime p and a row of eight integers with no nonempty vanishing subsum modulo p, forcing a monochromatic zero of the linear form under every r-colouring of the nonzero residues. Two copies of each of (a − 1, −a) and (b − 1, −b) suffice. The proof adapts the ideas of Lynn Hughes (github.com/LynnAnalytics/Green21-Palomar) for the 32-variable integer problem, with one-sided spectral detection and a two-parameter compression argument in prime fields. The eight-variable conclusion here is modular."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
