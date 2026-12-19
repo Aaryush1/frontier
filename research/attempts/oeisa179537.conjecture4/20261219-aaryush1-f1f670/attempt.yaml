@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-f1f670
+problem: oeisa179537.conjecture4
+kind: proof
+title: "A two-step alternating recurrence and the weighted A179537 congruence"
+claim: "Prove Sun’s weighted congruence for every prime other than 7. An even and odd column recurrence reduces it to an exact weighted cube sum and a quadratic character. Independently derived, with an earlier report by wiseguy325 in google-deepmind/formal-conjectures PR 8673."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
