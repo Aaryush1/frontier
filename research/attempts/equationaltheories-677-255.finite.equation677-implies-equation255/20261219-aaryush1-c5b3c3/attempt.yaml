@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-c5b3c3
+problem: equationaltheories-677-255.finite.equation677-implies-equation255
+kind: disproof
+title: "Check the 147-element counterexample to the finite implication 677 to 255"
+claim: "Disproves the implication using David Renshaw’s order-147 example from ICARM's Equation 677 Database, https://eq677.icarm.cloud/magma/0513cfc482ba4aac875d7b83e39e3536 (commentary credited to GPT-6 Codex). Lean verifies all 21,609 ordered pairs for Equation 677 and a failure of Equation 255 at 18. Earlier examples include lukasimons (377) and vlad902’s verification (197)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI and curl
+    provider: tool
+    role: references and witness data
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
