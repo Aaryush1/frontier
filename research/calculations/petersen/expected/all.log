@@ -1,0 +1,28 @@
+aut 120
+orbits 6379
+g 50000 distinct 16188
+g 100000 distinct 28817
+g 150000 distinct 39067
+g 200000 distinct 52103
+g 250000 distinct 65124
+g 300000 distinct 83186
+g 350000 distinct 97941
+g 400000 distinct 113654
+g 450000 distinct 131424
+g 500000 distinct 147959
+g 550000 distinct 163392
+g 600000 distinct 183022
+g 650000 distinct 210227
+g 700000 distinct 235791
+g 750000 distinct 259865
+graphs 799038 empty 2086 distinct 284855 nodes 46158970550 assignments 279285763
+orbits before closing 106
+orbits 106
+through n=3 forms 1 masks 15
+through n=5 forms 3 masks 57
+through n=7 forms 6 masks 162
+through n=9 forms 15 masks 627
+through n=11 forms 36 masks 2202
+through n=13 forms 95 masks 7842
+through n=15 forms 262 masks 24954
+through n=17 forms 523 masks 52859 inspected 284855
