@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-5d9489
+problem: erdos741.erdos-741.variants.lower
+kind: disproof
+title: "A lower-density counterexample for monochromatic sumsets"
+claim: "Constructs a set A of natural numbers with lower density of A + A at least 1/512 such that no partition of A into two parts gives both monochromatic sumsets positive lower density. A finite stage encodes all colorings of a square of indices in distinct digit positions."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: digit and carry tests
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
