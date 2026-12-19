@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-669074
+problem: oeisa179537.conjecture2
+kind: proof
+title: "An alternating column recurrence at nonsplit primes"
+claim: "Prove vanishing modulo p² when (p/7) is −1. The even-column recurrence converts the sum to a sum of cubed central binomial coefficients. An earlier formalization was reported in google-deepmind/formal-conjectures PR 8673."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
