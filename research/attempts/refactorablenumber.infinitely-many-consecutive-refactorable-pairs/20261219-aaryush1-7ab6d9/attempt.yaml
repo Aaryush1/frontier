@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-7ab6d9
+problem: refactorablenumber.infinitely-many-consecutive-refactorable-pairs
+kind: proof
+title: "Counting consecutive refactorable pairs up to the square-root exponent"
+claim: "Proves infinitely many consecutive refactorable pairs. For every positive P and all sufficiently large Y, at least Y^P pairs start below Y^(2(P+2)). At most 2(floor(sqrt(X))+1) pairs start below X. The construction follows the squarefree sieve approach of hhmm-umr (PALOMAR-2026-12-05-000017)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
