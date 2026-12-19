@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-c60bed
+problem: erdos307.erdos-307.variants.coprime-one-notmem
+kind: proof
+title: "A residue certificate for the coprime variant of Erdős 307"
+claim: "Proves existence of two finite sets of pairwise coprime integers greater than one whose reciprocal sums multiply to one. This independently written verifier uses the public numerical certificate of Doug Phillips and Claude, PALOMAR-2026-11-26-000045 v1. It does not establish the prime-only case."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python
+    provider: tool
+    role: certificate verification and formatting
+  - name: curl / GitHub
+    provider: tool
+    role: public certificate retrieval
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

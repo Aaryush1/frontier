@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**11 distinct Lean statements checked** · 7 proofs · 4 disproofs
+**12 distinct Lean statements checked** · 8 proofs · 4 disproofs
 
 Other attempts include 1 verified tie · 5 unchecked writeups.
 
@@ -9,6 +9,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | Formal problem | Attempt | Local result | Scope |
 |---|---|---|---|
 | [arxiv.2507.17780.tx-graffiti-conjecture-3](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/solution.lean) | [96aceb](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/) | [Disproof checked](checks/96aceb.json) | I independently verify the anonymous CC0 order-48 candidate at https://github.com/ipitchford/txgraffiti-order48-successor (0.1.0-candidate). A maximal matching has 15 edges, and a bit-parallel census of all 3^15 endpoint assignments proves every independent dominating set has at least 16 vertices. This disproves the regular-graph inequality. |
+| [erdos307.erdos-307.variants.coprime-one-notmem](attempts/erdos307.erdos-307.variants.coprime-one-notmem/20261219-aaryush1-c60bed/solution.lean) | [c60bed](attempts/erdos307.erdos-307.variants.coprime-one-notmem/20261219-aaryush1-c60bed/) | [Proof checked](checks/c60bed.json) | Proves existence of two finite sets of pairwise coprime integers greater than one whose reciprocal sums multiply to one. This independently written verifier uses the public numerical certificate of Doug Phillips and Claude, PALOMAR-2026-11-26-000045 v1. It does not establish the prime-only case. |
 | [erdos700.erdos-700.parts.ii](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/solution.lean) | [72fc93](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/) | [Proof checked](checks/72fc93.json) | Proves that infinitely many composite n satisfy f(n)^2 > n. This formalization uses Kummer’s theorem and a two-scale counting argument for a stricter version of A. Tresmontant’s prime-gap criterion. The affirmative answer is already known, as documented by Formal Conjectures. |
 | [green21.green-21.variants.milicevic](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/solution.lean) | [7a8457](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/) | [Disproof checked](checks/7a8457.json) | Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030). |
 | [green44.green-44](attempts/green44.green-44/20261219-aaryush1-723cff/solution.lean) | [723cff](attempts/green44.green-44/20261219-aaryush1-723cff/) | [Disproof checked](checks/723cff.json) | Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202. |
@@ -53,6 +54,11 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **TxGraffiti conjecture 3** uses [the anonymous 48-vertex candidate](https://github.com/ipitchford/txgraffiti-order48-successor) released under CC0. Our bit-parallel Lean calculation checks all 14,348,907 assignments on a 15-edge maximal matching.
 * **Green 21, Milićević variant** uses positive coefficients in a construction based on @bufoproover’s counterexample in Open Math Agents PR 185601. See also Palomar PALOMAR-2026-12-04-000030.
 * **A208425 conjecture 3** is the prime class 2 modulo 3 of Zhi-Wei Sun’s sum conjecture. It was still [listed as open](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/208425.lean) in the newer catalog. This proof uses a finite-field antiderivative evaluated at a sixth root of unity.
+
+## Working notes
+
+* [Erdős 338](notes/Erdos338.md) is an informal argument for three variants under review. It is excluded from the checked totals.
+* **Erdős 307, coprime variant** independently verifies the [numerical certificate](https://github.com/duggiephresh/unit-fraction-solutions/blob/main/erdos307-coprime/certificate.txt) published by Doug Phillips and Anthropic Claude, PALOMAR-2026-11-26-000045 v1. The prime-only case is a separate question.
 
 ## Supporting calculations
 
