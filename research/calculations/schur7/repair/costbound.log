@@ -1,0 +1,14 @@
+E 161 58 15 54 0 113 2 366
+E 188 95 83 89 52 145 0 339
+E 349 75 55 64 38 94 0 179
+E 376 35 11 36 0 73 1 152
+E 537 67 63 59 50 81 80 2
+E 706 39 32 34 23 41 11 1
+E 1074 38 28 32 13 37 5 1
+E 1243 92 90 82 67 114 130 1
+unrestricted t=27 var 8639 clauses 1789795 SAT False conf 250 time 10.9
+unrestricted t=30 var 9266 clauses 2349575 SAT False conf 319 time 13.62
+unrestricted t=33 var 9586 clauses 2699707 SAT False conf 471 time 13.63
+unrestricted t=36 var 9828 clauses 3008818 SAT False conf 1964 time 23.45
+unrestricted t=39 var 9982 clauses 3159106 SAT False conf 2382 time 18.18
+unrestricted t=42 var 10136 clauses 3344316 SAT None conf 14001 time 35.87

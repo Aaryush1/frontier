@@ -1,0 +1,13 @@
+{
+  "problem": "witness.schur-7",
+  "verifier": "schur",
+  "valid": true,
+  "value": 1778,
+  "objective": "maximize",
+  "best_known": 1696,
+  "beats_best_known": true,
+  "ties_best_known": false,
+  "violations": [],
+  "omitted": 0,
+  "truncated": false
+}

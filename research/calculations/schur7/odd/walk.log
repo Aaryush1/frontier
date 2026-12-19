@@ -1,0 +1,69 @@
+record 97 base 0 restart 0 iteration 0 time 0.019094
+record 95 base 0 restart 0 iteration 1 time 0.019808
+record 94 base 0 restart 0 iteration 2 time 0.020357
+record 92 base 0 restart 0 iteration 3 time 0.020865
+record 91 base 1 restart 0 iteration 6 time 0.021446
+record 89 base 1 restart 0 iteration 7 time 0.021937
+record 88 base 1 restart 0 iteration 8 time 0.022394
+record 87 base 1 restart 0 iteration 41 time 0.023349
+record 86 base 86 restart 0 iteration 5771 time 0.099536
+record 85 base 85 restart 0 iteration 5772 time 0.100955
+record 84 base 84 restart 0 iteration 5794 time 0.101573
+record 83 base 83 restart 0 iteration 5798 time 0.102061
+record 82 base 82 restart 0 iteration 5799 time 0.102413
+record 81 base 81 restart 0 iteration 5800 time 0.102823
+record 80 base 79 restart 4 iteration 5130 time 0.306428
+record 79 base 79 restart 4 iteration 5138 time 0.30693
+record 78 base 78 restart 4 iteration 5139 time 0.307305
+record 76 base 76 restart 4 iteration 5140 time 0.307693
+record 75 base 75 restart 4 iteration 5153 time 0.308115
+record 74 base 74 restart 4 iteration 5161 time 0.308642
+record 72 base 72 restart 4 iteration 5163 time 0.309064
+record 71 base 71 restart 4 iteration 5164 time 0.309421
+record 70 base 70 restart 4 iteration 5165 time 0.3098
+record 68 base 68 restart 4 iteration 5166 time 0.310154
+record 67 base 67 restart 4 iteration 5170 time 0.310542
+record 65 base 65 restart 4 iteration 5171 time 0.310888
+record 63 base 63 restart 4 iteration 5202 time 0.311373
+record 62 base 62 restart 4 iteration 5203 time 0.311728
+record 61 base 61 restart 4 iteration 5237 time 0.312259
+record 60 base 60 restart 4 iteration 5658 time 0.31478
+record 58 base 58 restart 4 iteration 5664 time 0.31519
+record 57 base 57 restart 4 iteration 5665 time 0.315587
+record 51 base 51 restart 4 iteration 5668 time 0.31596
+record 48 base 48 restart 4 iteration 5691 time 0.316457
+record 47 base 47 restart 4 iteration 5692 time 0.316835
+record 45 base 45 restart 4 iteration 5745 time 0.31743
+record 44 base 44 restart 4 iteration 5749 time 0.317805
+record 43 base 43 restart 4 iteration 5753 time 0.318317
+record 42 base 42 restart 4 iteration 5754 time 0.31873
+record 39 base 39 restart 4 iteration 5755 time 0.319082
+record 38 base 38 restart 4 iteration 5756 time 0.319457
+record 37 base 37 restart 4 iteration 5832 time 0.320086
+record 36 base 36 restart 4 iteration 5834 time 0.320472
+record 35 base 35 restart 4 iteration 5855 time 0.320921
+record 34 base 34 restart 4 iteration 5856 time 0.321275
+record 33 base 33 restart 4 iteration 5858 time 0.321651
+record 32 base 32 restart 4 iteration 5864 time 0.322116
+record 31 base 31 restart 4 iteration 5865 time 0.322499
+record 30 base 30 restart 13 iteration 9 time 0.70762
+record 29 base 29 restart 13 iteration 13 time 0.708107
+record 28 base 28 restart 13 iteration 40 time 0.708621
+record 27 base 27 restart 13 iteration 539 time 0.710704
+record 26 base 26 restart 14 iteration 1657 time 0.743112
+record 25 base 25 restart 14 iteration 2451 time 0.748031
+record 24 base 24 restart 14 iteration 2943 time 0.75206
+record 23 base 23 restart 14 iteration 3149 time 0.754573
+record 22 base 22 restart 33 iteration 2230 time 1.42692
+record 21 base 21 restart 37 iteration 20 time 1.63028
+record 20 base 20 restart 40 iteration 380 time 1.72175
+record 19 base 19 restart 40 iteration 2770 time 1.73291
+progress 100 time 3.97693
+progress 200 time 7.65739
+progress 300 time 11.2332
+progress 400 time 14.6447
+progress 500 time 18.3065
+progress 600 time 22.0797
+progress 700 time 28.3084
+progress 800 time 34.3342
+progress 900 time 40.6706

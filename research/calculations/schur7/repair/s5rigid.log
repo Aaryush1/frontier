@@ -1,0 +1,163 @@
+try m=537 p=1780 u=2 v=1 best=78 t=0.023155
+try m=537 p=1780 u=2 v=2 best=28 t=0.038873
+try m=537 p=1780 u=2 v=22 best=14 t=0.330076
+try m=537 p=1780 u=2 v=39 best=2 t=0.594074
+done m=537 p=1780 n=66 best=2 t=1.10576
+try m=537 p=1782 u=2 v=1 best=84 t=1.12047
+try m=537 p=1782 u=2 v=2 best=28 t=1.13338
+try m=537 p=1782 u=2 v=22 best=16 t=1.43029
+try m=537 p=1782 u=2 v=39 best=2 t=1.64964
+done m=537 p=1782 n=66 best=2 t=2.14046
+try m=537 p=1785 u=2 v=1 best=78 t=2.15478
+try m=537 p=1785 u=2 v=2 best=28 t=2.16886
+try m=537 p=1785 u=2 v=19 best=22 t=2.39474
+try m=537 p=1785 u=2 v=22 best=18 t=2.42525
+try m=537 p=1785 u=2 v=39 best=2 t=2.64173
+done m=537 p=1785 n=66 best=2 t=3.18976
+try m=537 p=1783 u=2 v=1 best=84 t=3.20747
+try m=537 p=1783 u=2 v=2 best=28 t=3.21794
+try m=537 p=1783 u=2 v=8 best=26 t=3.30417
+try m=537 p=1783 u=2 v=22 best=16 t=3.4841
+try m=537 p=1783 u=2 v=39 best=2 t=3.7008
+done m=537 p=1783 n=66 best=2 t=4.19476
+try m=541 p=1780 u=2 v=1 best=30 t=4.21655
+try m=541 p=1780 u=2 v=5 best=26 t=4.27336
+done m=541 p=1780 n=66 best=26 t=5.1855
+try m=541 p=1782 u=2 v=1 best=30 t=5.20125
+try m=541 p=1782 u=2 v=5 best=20 t=5.26987
+done m=541 p=1782 n=66 best=20 t=6.22641
+try m=541 p=1785 u=2 v=1 best=28 t=6.24146
+try m=541 p=1785 u=2 v=5 best=20 t=6.29891
+done m=541 p=1785 n=66 best=20 t=7.25746
+try m=541 p=1783 u=2 v=1 best=28 t=7.2718
+try m=541 p=1783 u=2 v=5 best=22 t=7.33502
+done m=541 p=1783 n=66 best=22 t=8.27889
+try m=535 p=1780 u=2 v=1 best=28 t=8.29416
+try m=535 p=1780 u=2 v=2 best=14 t=8.30987
+try m=535 p=1780 u=2 v=60 best=8 t=9.03325
+done m=535 p=1780 n=66 best=8 t=9.26373
+try m=535 p=1782 u=2 v=1 best=28 t=9.27978
+try m=535 p=1782 u=2 v=2 best=14 t=9.29511
+try m=535 p=1782 u=2 v=60 best=8 t=10.0314
+done m=535 p=1782 n=66 best=8 t=10.27
+try m=535 p=1785 u=2 v=1 best=26 t=10.2852
+try m=535 p=1785 u=2 v=2 best=14 t=10.2992
+try m=535 p=1785 u=2 v=60 best=10 t=11.055
+done m=535 p=1785 n=66 best=10 t=11.3012
+try m=535 p=1783 u=2 v=1 best=30 t=11.3162
+try m=535 p=1783 u=2 v=2 best=20 t=11.3305
+try m=535 p=1783 u=2 v=9 best=16 t=11.4194
+try m=535 p=1783 u=2 v=50 best=12 t=11.9688
+try m=535 p=1783 u=2 v=60 best=8 t=12.1037
+done m=535 p=1783 n=66 best=8 t=12.3614
+try m=539 p=1780 u=2 v=1 best=54 t=12.3791
+try m=539 p=1780 u=2 v=2 best=44 t=12.3926
+try m=539 p=1780 u=2 v=3 best=30 t=12.407
+try m=539 p=1780 u=2 v=6 best=26 t=12.4517
+try m=539 p=1780 u=2 v=22 best=18 t=12.6529
+done m=539 p=1780 n=66 best=18 t=13.3925
+try m=539 p=1782 u=2 v=1 best=60 t=13.4168
+try m=539 p=1782 u=2 v=2 best=46 t=13.435
+try m=539 p=1782 u=2 v=3 best=26 t=13.4494
+try m=539 p=1782 u=2 v=22 best=20 t=13.6961
+done m=539 p=1782 n=66 best=20 t=14.4158
+try m=539 p=1785 u=2 v=1 best=62 t=14.4312
+try m=539 p=1785 u=2 v=2 best=54 t=14.4457
+try m=539 p=1785 u=2 v=3 best=22 t=14.4613
+try m=539 p=1785 u=2 v=22 best=18 t=14.7164
+try m=539 p=1785 u=2 v=72 best=14 t=15.3212
+done m=539 p=1785 n=66 best=14 t=15.4493
+try m=539 p=1783 u=2 v=1 best=60 t=15.4703
+try m=539 p=1783 u=2 v=2 best=46 t=15.4853
+try m=539 p=1783 u=2 v=3 best=22 t=15.4995
+try m=539 p=1783 u=2 v=22 best=18 t=15.7398
+try m=539 p=1783 u=2 v=40 best=16 t=15.9717
+done m=539 p=1783 n=66 best=16 t=16.4495
+try m=543 p=1780 u=2 v=1 best=26 t=16.4637
+done m=543 p=1780 n=66 best=26 t=17.4517
+try m=543 p=1782 u=2 v=1 best=26 t=17.4635
+try m=543 p=1782 u=2 v=29 best=20 t=17.8261
+done m=543 p=1782 n=66 best=20 t=18.4696
+try m=543 p=1785 u=2 v=1 best=26 t=18.4842
+try m=543 p=1785 u=2 v=29 best=22 t=18.8492
+done m=543 p=1785 n=66 best=22 t=19.5443
+try m=543 p=1783 u=2 v=1 best=36 t=19.5583
+try m=543 p=1783 u=2 v=19 best=32 t=19.8171
+try m=543 p=1783 u=2 v=29 best=22 t=19.9214
+done m=543 p=1783 n=66 best=22 t=20.5804
+try m=533 p=1780 u=2 v=1 best=70 t=20.5944
+try m=533 p=1780 u=2 v=2 best=14 t=20.6088
+done m=533 p=1780 n=66 best=14 t=21.6153
+try m=533 p=1782 u=2 v=1 best=66 t=21.6334
+try m=533 p=1782 u=2 v=2 best=14 t=21.6477
+done m=533 p=1782 n=66 best=14 t=22.6641
+try m=533 p=1785 u=2 v=1 best=68 t=22.6801
+try m=533 p=1785 u=2 v=2 best=14 t=22.6953
+done m=533 p=1785 n=66 best=14 t=23.7024
+try m=533 p=1783 u=2 v=1 best=68 t=23.7165
+try m=533 p=1783 u=2 v=2 best=14 t=23.731
+done m=533 p=1783 n=66 best=14 t=24.7538
+try m=545 p=1780 u=2 v=1 best=106 t=24.7709
+try m=545 p=1780 u=2 v=2 best=32 t=24.7848
+try m=545 p=1780 u=2 v=4 best=30 t=24.8157
+try m=545 p=1780 u=2 v=5 best=12 t=24.8308
+done m=545 p=1780 n=66 best=12 t=25.8251
+try m=545 p=1782 u=2 v=1 best=104 t=25.8418
+try m=545 p=1782 u=2 v=2 best=32 t=25.8565
+try m=545 p=1782 u=2 v=5 best=22 t=25.9021
+try m=545 p=1782 u=2 v=80 best=18 t=26.8981
+done m=545 p=1782 n=66 best=18 t=26.8982
+try m=545 p=1785 u=2 v=1 best=82 t=26.9133
+try m=545 p=1785 u=2 v=2 best=26 t=26.9275
+try m=545 p=1785 u=2 v=5 best=20 t=26.9704
+done m=545 p=1785 n=66 best=20 t=27.9966
+try m=545 p=1783 u=2 v=1 best=92 t=28.0127
+try m=545 p=1783 u=2 v=2 best=34 t=28.027
+try m=545 p=1783 u=2 v=5 best=14 t=28.069
+done m=545 p=1783 n=66 best=14 t=29.0172
+try m=531 p=1780 u=2 v=1 best=60 t=29.0324
+try m=531 p=1780 u=2 v=2 best=58 t=29.0449
+try m=531 p=1780 u=2 v=3 best=22 t=29.0615
+try m=531 p=1780 u=2 v=5 best=14 t=29.0944
+try m=531 p=1780 u=2 v=29 best=4 t=29.3897
+done m=531 p=1780 n=66 best=4 t=29.7689
+try m=531 p=1782 u=2 v=1 best=60 t=29.7796
+try m=531 p=1782 u=2 v=2 best=56 t=29.7874
+try m=531 p=1782 u=2 v=3 best=28 t=29.7958
+try m=531 p=1782 u=2 v=5 best=12 t=29.8148
+try m=531 p=1782 u=2 v=29 best=4 t=29.9896
+done m=531 p=1782 n=66 best=4 t=30.4353
+try m=531 p=1785 u=2 v=1 best=60 t=30.443
+try m=531 p=1785 u=2 v=2 best=54 t=30.4527
+try m=531 p=1785 u=2 v=3 best=22 t=30.4624
+try m=531 p=1785 u=2 v=5 best=14 t=30.4807
+try m=531 p=1785 u=2 v=29 best=4 t=30.655
+done m=531 p=1785 n=66 best=4 t=31.225
+try m=531 p=1783 u=2 v=1 best=60 t=31.2417
+try m=531 p=1783 u=2 v=2 best=56 t=31.258
+try m=531 p=1783 u=2 v=3 best=22 t=31.2722
+try m=531 p=1783 u=2 v=5 best=16 t=31.3018
+try m=531 p=1783 u=2 v=29 best=4 t=31.5364
+done m=531 p=1783 n=66 best=4 t=32.0522
+try m=529 p=1780 u=2 v=1 best=64 t=32.0663
+try m=529 p=1780 u=2 v=2 best=20 t=32.0827
+try m=529 p=1780 u=2 v=15 best=14 t=32.2524
+try m=529 p=1780 u=2 v=50 best=8 t=32.6923
+done m=529 p=1780 n=66 best=8 t=33.0748
+try m=529 p=1782 u=2 v=1 best=56 t=33.0907
+try m=529 p=1782 u=2 v=2 best=20 t=33.1009
+try m=529 p=1782 u=2 v=15 best=14 t=33.2446
+try m=529 p=1782 u=2 v=22 best=12 t=33.3431
+try m=529 p=1782 u=2 v=50 best=8 t=33.7141
+done m=529 p=1782 n=66 best=8 t=34.1052
+try m=529 p=1785 u=2 v=1 best=68 t=34.1201
+try m=529 p=1785 u=2 v=2 best=20 t=34.1345
+try m=529 p=1785 u=2 v=15 best=14 t=34.315
+try m=529 p=1785 u=2 v=50 best=8 t=35.0181
+done m=529 p=1785 n=66 best=8 t=35.4673
+try m=529 p=1783 u=2 v=1 best=68 t=35.4837
+try m=529 p=1783 u=2 v=2 best=20 t=35.4981
+try m=529 p=1783 u=2 v=15 best=14 t=35.6248
+try m=529 p=1783 u=2 v=22 best=12 t=35.6858
+try m=529 p=1783 u=2 v=50 best=8 t=35.8857
+done m=529 p=1783 n=66 best=8 t=36.1178

@@ -1,0 +1,16 @@
+modulus 1779 cyclic unordered pairs 1581531 cyclic conflicts 0
+units 1184 gap positions 2106336 trials 14744352
+min-distance best-bad k p t
+0 46 1 615 0
+1 46 1 615 0
+2 46 1 615 0
+4 46 1 615 0
+8 46 1 615 0
+16 46 1 615 0
+32 46 1 615 0
+64 46 1 615 0
+128 46 1 615 0
+256 46 1 615 0
+512 46 1 615 0
+888 71 1 889 4
+best histogram: 46x2 47x2 48x5 49x5 50x2 51x6 52x10 53x11 54x9 55x9 

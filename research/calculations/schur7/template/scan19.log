@@ -1,0 +1,31 @@
+0 48 Counter({'prop': 48}) 0.09
+0 96 Counter({'prop': 96}) 0.18
+0 144 Counter({'prop': 144}) 0.27
+0 192 Counter({'prop': 192}) 0.37
+0 240 Counter({'prop': 240}) 0.46
+0 288 Counter({'prop': 288}) 0.55
+0 336 Counter({'prop': 336}) 0.77
+0 384 Counter({'prop': 384}) 0.86
+0 432 Counter({'prop': 432}) 0.99
+0 480 Counter({'prop': 480}) 1.18
+0 528 Counter({'prop': 528}) 1.37
+0 576 Counter({'prop': 576}) 1.61
+0 done Counter({'prop': 591}) 1.68
+1 48 Counter({'prop': 605, 'unsat': 33, 'timeout': 1}) 4.75
+1 96 Counter({'prop': 627, 'unsat': 59, 'timeout': 1}) 6.37
+1 144 Counter({'prop': 648, 'unsat': 86, 'timeout': 1}) 8.07
+1 192 Counter({'prop': 664, 'unsat': 118, 'timeout': 1}) 9.25
+1 240 Counter({'prop': 686, 'unsat': 144, 'timeout': 1}) 10.08
+1 288 Counter({'prop': 721, 'unsat': 157, 'timeout': 1}) 10.68
+1 336 Counter({'prop': 738, 'unsat': 188, 'timeout': 1}) 11.79
+1 384 Counter({'prop': 757, 'unsat': 217, 'timeout': 1}) 12.61
+1 432 Counter({'prop': 778, 'unsat': 244, 'timeout': 1}) 13.38
+1 480 Counter({'prop': 802, 'unsat': 268, 'timeout': 1}) 14.15
+1 528 Counter({'prop': 827, 'unsat': 291, 'timeout': 1}) 14.87
+1 576 Counter({'prop': 854, 'unsat': 312, 'timeout': 1}) 15.57
+1 done Counter({'prop': 861, 'unsat': 319, 'timeout': 2}) 15.96
+2 48 Counter({'prop': 861, 'unsat': 365, 'timeout': 4}) 19.4
+2 96 Counter({'prop': 861, 'unsat': 394, 'timeout': 23}) 29.64
+2 144 Counter({'prop': 864, 'unsat': 429, 'timeout': 33}) 37.76
+2 192 Counter({'prop': 867, 'unsat': 473, 'timeout': 34}) 44.41
+2 240 Counter({'prop': 868, 'unsat': 516, 'timeout': 38}) 51.06

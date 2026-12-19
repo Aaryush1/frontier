@@ -1,0 +1,8 @@
+1780 Counter({'unsat': 11, 'prop': 5}) 2.84
+1781 Counter({'unsat': 22, 'prop': 10}) 4.8
+1782 Counter({'unsat': 33, 'prop': 15}) 6.78
+1783 Counter({'unsat': 44, 'prop': 20}) 8.82
+1784 Counter({'unsat': 55, 'prop': 25}) 11.15
+1785 Counter({'unsat': 66, 'prop': 30}) 13.81
+1786 Counter({'unsat': 77, 'prop': 35}) 16.71
+1787 Counter({'unsat': 88, 'prop': 40}) 19.22

@@ -1,0 +1,12 @@
+1780 Counter({'prop': 14, 'unsat': 2}) 0.08
+1781 Counter({'prop': 27, 'unsat': 5}) 0.18
+1782 Counter({'prop': 41, 'unsat': 7}) 0.26
+1783 Counter({'prop': 54, 'unsat': 10}) 0.39
+1784 Counter({'prop': 67, 'unsat': 13}) 0.49
+1785 Counter({'prop': 80, 'unsat': 16}) 0.59
+1786 Counter({'prop': 94, 'unsat': 18}) 0.67
+1787 Counter({'prop': 107, 'unsat': 21}) 0.79
+1788 Counter({'prop': 121, 'unsat': 23}) 0.87
+1789 Counter({'prop': 134, 'unsat': 26}) 0.98
+1790 Counter({'prop': 148, 'unsat': 28}) 1.06
+1791 Counter({'prop': 163, 'unsat': 29}) 1.11

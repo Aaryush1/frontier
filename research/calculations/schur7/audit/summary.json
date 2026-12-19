@@ -1,0 +1,39 @@
+{
+  "pal": [
+    {
+      "radius": 48,
+      "cases": 4225,
+      "cutoffs": 0
+    },
+    {
+      "radius": 56,
+      "cases": 4225,
+      "cutoffs": 0
+    }
+  ],
+  "insert": [
+    {
+      "radius": 48,
+      "units": 1184,
+      "slots": 2106336,
+      "tail": 27232,
+      "matching": 2029492,
+      "pending": 49612,
+      "surviving_k": 1184,
+      "cutoffs": 0,
+      "nodes": 78273
+    },
+    {
+      "radius": 64,
+      "units": 1184,
+      "slots": 2106336,
+      "tail": 8288,
+      "matching": 2003853,
+      "complementary": 92794,
+      "pending": 1401,
+      "surviving_k": 2,
+      "cutoffs": 0,
+      "nodes": 1516441
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem": "witness.schur-7",
+  "verifier": "schur",
+  "valid": false,
+  "value": 1779,
+  "objective": "maximize",
+  "best_known": 1696,
+  "beats_best_known": false,
+  "ties_best_known": false,
+  "violations": [
+    "3 + 892 = 895 all have colour 6"
+  ],
+  "omitted": 0,
+  "truncated": false
+}

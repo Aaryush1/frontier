@@ -1,0 +1,16 @@
+{
+  "problem": "witness.schur-7",
+  "verifier": "schur",
+  "valid": false,
+  "value": 1779,
+  "objective": "maximize",
+  "best_known": 1696,
+  "beats_best_known": false,
+  "ties_best_known": false,
+  "violations": [
+    "537 + 537 = 1074 all have colour 6",
+    "537 + 706 = 1243 all have colour 6"
+  ],
+  "omitted": 0,
+  "truncated": false
+}

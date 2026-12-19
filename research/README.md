@@ -1,6 +1,6 @@
 # Frontier research archive
 
-**27 distinct Lean statements checked** · 16 proofs · 11 disproofs
+**28 distinct Lean statements checked** · 17 proofs · 11 disproofs
 
 Other attempts include 1 verified tie · 6 unchecked writeups.
 
@@ -15,6 +15,7 @@ Local results for [terramind-org/frontier](https://github.com/terramind-org/fron
 | [erdos338.erdos-338.variants.same-order-after-finite-removal](attempts/erdos338.erdos-338.variants.same-order-after-finite-removal/20261219-aaryush1-569b66/solution.lean) | [569b66](attempts/erdos338.erdos-338.variants.same-order-after-finite-removal/20261219-aaryush1-569b66/) | [Proof checked](checks/569b66.json) | Proves finite restricted order when all finite deletions have the same exact ordinary basis order. This follows from the stronger finite-deletion criterion proved in this file. |
 | [erdos700.erdos-700.parts.ii](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/solution.lean) | [72fc93](attempts/erdos700.erdos-700.parts.ii/20261219-aaryush1-72fc93/) | [Proof checked](checks/72fc93.json) | Proves that infinitely many composite n satisfy f(n)^2 > n. This formalization uses Kummer’s theorem and a two-scale counting argument for a stricter version of A. Tresmontant’s prime-gap criterion. The affirmative answer is already known, as documented by Formal Conjectures. |
 | [erdos741.erdos-741.variants.lower](attempts/erdos741.erdos-741.variants.lower/20261219-aaryush1-5d9489/solution.lean) | [5d9489](attempts/erdos741.erdos-741.variants.lower/20261219-aaryush1-5d9489/) | [Disproof checked](checks/5d9489.json) | Constructs a set A of natural numbers with lower density of A + A at least 1/512 such that no partition of A into two parts gives both monochromatic sumsets positive lower density. A finite stage encodes all colorings of a square of indices in distinct digit positions. |
+| [erdos785.erdos-785.variants.chen-conjecture](attempts/erdos785.erdos-785.variants.chen-conjecture/20261219-aaryush1-915410/solution.lean) | [915410](attempts/erdos785.erdos-785.variants.chen-conjecture/20261219-aaryush1-915410/) | [Proof checked](checks/915410.json) | Proves Chen’s conjecture that if the limsup of A(x)B(x)/x is below 3/2, then A(x)B(x) − x tends to infinity. The argument tests near-complete covers by both sums and reflected sums with truncated sine functions. |
 | [green15.green-15](attempts/green15.green-15/20261219-aaryush1-d0ddb1/solution.lean) | [d0ddb1](attempts/green15.green-15/20261219-aaryush1-d0ddb1/) | [Proof checked](checks/d0ddb1.json) | Constructs a 4000-Lipschitz function from the naturals to the integers with no graph progression of length three. The proof uses the substitution of Kohlmeyer and Kruer, as recorded by AkiRA-COM-FP in Open Math Agents PR 6014, with a backwards induction on 158 forbidden states. This is a new verification of a known construction (Palomar 2026-12-08-000070). |
 | [green21.green-21.variants.milicevic](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/solution.lean) | [7a8457](attempts/green21.green-21.variants.milicevic/20261219-aaryush1-7a8457/) | [Disproof checked](checks/7a8457.json) | Refutes the pinned 2-adic colouring claim with coefficients (1, 1, q-1) modulo q squared, for q a power of two. The Ramsey pattern follows bufoproover (Open Math Agents PR 185601). This is another proof of a known refutation (Palomar 2026-12-04-000030). |
 | [green44.green-44](attempts/green44.green-44/20261219-aaryush1-723cff/solution.lean) | [723cff](attempts/green44.green-44/20261219-aaryush1-723cff/) | [Disproof checked](checks/723cff.json) | Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202. |
@@ -85,14 +86,17 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **Green 85** uses [Kovač’s construction, section 3](https://hexagonmath.org/2611.01444v1) with a recursion on unoccupied cosets. See also PALOMAR-2026-12-10-000001.
 * **A079727 conjecture 4** is Peter Bala’s question about products of primes congruent to 3, 5 or 6 modulo 7. The proof works locally for any odd multiple of each eligible prime. The [newer catalog](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/79727.lean) lists this statement as open.
 
+* **Erdős 785, Chen’s conjecture** establishes the sharp threshold 3/2. See the [independently developed argument](notes/Erdos785.md) with trigonometric sums. Zihan Zhang gave a [previous proof](https://arxiv.org/abs/2610.29963), formalized by [miraleung](https://github.com/google-deepmind/formal-conjectures/pull/9335). The sharpness example is due to Chen and Fang (2011).
+
 ## Research in progress
 
 These drafts have no Frontier verdict and are excluded from the counts above.
 
-* [Erdős 785](notes/Erdos785.md) gives a proposed growth bound for additive complements.
-* [A079727 conjecture 3](notes/A079727/Reduction.md) combines a rectangular sum with a [weighted derivative argument](notes/A079727/Htotal.md). Run `python3 research/notes/A079727/verify.py 191` to reproduce the finite tests for 22 primes. These tests check the congruence and intermediate identities.
+* [A079727 conjecture 3](notes/A079727/Reduction.md) combines a rectangular sum with a [weighted derivative argument](notes/A079727/Htotal.md). Run `python3 research/notes/A079727/verify.py 191` to reproduce the finite tests for 22 primes. These tests check the congruence and intermediate identities. The [intermediate lemmas](notes/A079727/Partial.lean) compile with `lake env lean ../research/notes/A079727/Partial.lean` in the configured `lean/` directory. They include a rectangular summation identity and a conditional reduction for the weighted sum.
 
 ## Supporting calculations
+
+* [Schur 7](calculations/schur7/) includes exact local searches for a 1,779-term colouring. One candidate fails on just 3 + 892 = 895. The [current 1,778 construction](https://github.com/terramind-org/frontier/pull/225) is due to Luca Amaru. Our alternative at 1,778 ties that value. No upper bound follows from excluding the search neighbourhoods.
 
 * [A260194](calculations/jumps/) includes the finite replay and independent check.
 * [A103662](calculations/zeroless/) includes the C++/GMP search, digit bounds and suffix tests.

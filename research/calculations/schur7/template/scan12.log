@@ -1,0 +1,45 @@
+1780 529 1 0 1 160 63 prop 0.03
+1780 529 1 0 1 80 63 prop 0.04
+unknown ('fr', 1780, 529, 1, 0, 1, 0, 63) 987680 {'restarts': 2, 'conflicts': 6006, 'decisions': 13537, 'propagations': 2828422}
+1780 529 1 0 1 0 63 timeout 1.48
+1780 529 2 0 1 160 63 prop 1.48
+1780 529 2 0 1 80 63 prop 1.49
+unknown ('fr', 1780, 529, 2, 0, 1, 0, 63) 1016721 {'restarts': 25, 'conflicts': 6002, 'decisions': 14202, 'propagations': 2886712}
+1780 529 2 0 1 0 63 timeout 2.04
+1780 529 3 0 1 160 63 prop 2.04
+1780 529 3 0 1 80 63 prop 2.05
+unknown ('fr', 1780, 529, 3, 0, 1, 0, 63) 976177 {'restarts': 8, 'conflicts': 6001, 'decisions': 13576, 'propagations': 2972863}
+1780 529 3 0 1 0 63 timeout 2.64
+1780 539 1 0 1 160 63 prop 2.64
+1780 539 1 0 1 80 63 prop 2.65
+unknown ('fr', 1780, 539, 1, 0, 1, 0, 63) 889943 {'restarts': 11, 'conflicts': 6000, 'decisions': 10104, 'propagations': 2807540}
+1780 539 1 0 1 0 63 timeout 3.18
+1780 539 2 0 1 160 63 prop 3.18
+1780 539 2 0 1 80 63 prop 3.18
+unknown ('fr', 1780, 539, 2, 0, 1, 0, 63) 894259 {'restarts': 14, 'conflicts': 6001, 'decisions': 13335, 'propagations': 2928031}
+1780 539 2 0 1 0 63 timeout 3.71
+1780 539 3 0 1 160 63 prop 3.71
+1780 539 3 0 1 80 63 prop 3.71
+unknown ('fr', 1780, 539, 3, 0, 1, 0, 63) 887318 {'restarts': 12, 'conflicts': 6001, 'decisions': 13268, 'propagations': 2983377}
+1780 539 3 0 1 0 63 timeout 4.3
+1780 529 1 0 0 160 63 prop 0.0
+1780 529 1 0 0 80 63 prop 0.01
+unknown ('fr', 1780, 529, 1, 0, 0, 0, 63) 892755 {'restarts': 14, 'conflicts': 6000, 'decisions': 13231, 'propagations': 3070875}
+1780 529 1 0 0 0 63 timeout 0.62
+1780 529 2 0 0 160 63 prop 0.62
+1780 529 2 0 0 80 63 prop 0.62
+1780 529 2 0 0 0 63 prop 0.62
+1780 529 3 0 0 160 63 prop 0.62
+1780 529 3 0 0 80 63 prop 0.62
+1780 529 3 0 0 0 63 prop 0.62
+1780 539 1 0 0 160 63 prop 0.63
+1780 539 1 0 0 80 63 prop 0.63
+unknown ('fr', 1780, 539, 1, 0, 0, 0, 63) 822155 {'restarts': 6, 'conflicts': 6003, 'decisions': 14033, 'propagations': 2379710}
+1780 539 1 0 0 0 63 timeout 1.04
+1780 539 2 0 0 160 63 prop 1.04
+1780 539 2 0 0 80 63 prop 1.04
+1780 539 2 0 0 0 63 prop 1.05
+1780 539 3 0 0 160 63 prop 1.05
+1780 539 3 0 0 80 63 prop 1.05
+unknown ('fr', 1780, 539, 3, 0, 0, 0, 63) 816186 {'restarts': 9, 'conflicts': 6003, 'decisions': 13218, 'propagations': 2957909}
+1780 539 3 0 0 0 63 timeout 1.55

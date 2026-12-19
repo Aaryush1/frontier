@@ -1,0 +1,21 @@
+record 97 base 0 restart 0 iteration 0 time 0.017146
+record 95 base 0 restart 0 iteration 1 time 0.017932
+record 94 base 0 restart 0 iteration 2 time 0.018814
+record 92 base 0 restart 0 iteration 3 time 0.019402
+record 91 base 0 restart 0 iteration 4 time 0.020034
+record 90 base 0 restart 0 iteration 9 time 0.020705
+record 89 base 0 restart 0 iteration 25 time 0.021375
+record 86 base 0 restart 1 iteration 0 time 0.084237
+record 85 base 0 restart 2 iteration 6 time 0.112988
+record 84 base 0 restart 2 iteration 7 time 0.113937
+record 83 base 0 restart 2 iteration 13 time 0.114398
+record 82 base 0 restart 14 iteration 13 time 0.549994
+record 81 base 0 restart 40 iteration 582 time 1.51936
+record 80 base 0 restart 40 iteration 626 time 1.5203
+progress 100 time 3.99343
+record 78 base 0 restart 110 iteration 3 time 4.38801
+record 77 base 0 restart 110 iteration 4 time 4.38867
+record 76 base 0 restart 110 iteration 5 time 4.38935
+record 75 base 0 restart 110 iteration 6 time 4.38986
+record 74 base 0 restart 110 iteration 7 time 4.39048
+record 73 base 0 restart 110 iteration 8 time 4.39114

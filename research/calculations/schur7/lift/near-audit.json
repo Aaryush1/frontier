@@ -1,0 +1,75 @@
+{
+  "n": 1779,
+  "valid": false,
+  "pairs": 791210,
+  "doublings": 889,
+  "by_color": [
+    196,
+    190,
+    169,
+    144,
+    248,
+    307,
+    525
+  ],
+  "conflicts": 1,
+  "conflicts_by_color": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "examples_xyzc": [
+    [
+      3,
+      892,
+      895,
+      6
+    ]
+  ],
+  "highest_incidence": [
+    [
+      3,
+      1
+    ],
+    [
+      892,
+      1
+    ],
+    [
+      895,
+      1
+    ]
+  ],
+  "direct_extension_conflicts": [
+    11,
+    13,
+    0,
+    4,
+    32,
+    16,
+    0
+  ],
+  "min_old_recolors_for_one_more": 0,
+  "mismatched_inverse_pairs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "sha256": "c30632b105fb5f9b8c027c4bbf0c80309a1b0bd19d5426fa315635f387a273b8"
+}

@@ -1,0 +1,2 @@
+m22 42 12451 3320159
+m22 42 SAT False {'restarts': 70, 'conflicts': 20205, 'decisions': 30675, 'propagations': 3591400}

@@ -1,0 +1,7 @@
+period=1780 min_conflicts=2 total=352 cutoffs=0 radius=56 limit=15000 nodes=245204 minimum_bound=57 k=1
+period=1781 min_conflicts=1 total=816 cutoffs=0 radius=56 limit=15000 nodes=2731616 minimum_bound=57 k=1
+period=1782 min_conflicts=2 total=540 cutoffs=149 radius=56 limit=15000 nodes=5256283 minimum_bound=57 k=5
+period=1783 min_conflicts=1 total=891 cutoffs=0 radius=56 limit=15000 nodes=1297708 minimum_bound=57 k=1
+period=1784 min_conflicts=3 total=444 cutoffs=238 radius=56 limit=15000 nodes=5603001 minimum_bound=57 k=1
+period=1785 min_conflicts=1 total=768 cutoffs=0 radius=56 limit=15000 nodes=2910025 minimum_bound=57 k=1
+period=1786 min_conflicts=1 total=414 cutoffs=0 radius=56 limit=15000 nodes=593718 minimum_bound=57 k=1

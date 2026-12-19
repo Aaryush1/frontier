@@ -1,6 +1,6 @@
 # A sharp growth bound for additive complements
 
-**Working proof under review.** This draft has no Frontier verdict.
+**Companion to a verified Lean proof.** [Frontier checked](../checks/915410.json) the [formal statement](../attempts/erdos785.erdos-785.variants.chen-conjecture/20261219-aaryush1-915410/solution.lean). This informal exposition is included as a guide. Zihan Zhang gave an [earlier proof](https://arxiv.org/abs/2610.29963), with a [Lean formalization by miraleung](https://github.com/google-deepmind/formal-conjectures/pull/9335).
 
 Let $A,B$ be infinite sets of positive integers and write $A(x),B(x)$ for
 their counting functions. Assume that $A+B$ contains all sufficiently large

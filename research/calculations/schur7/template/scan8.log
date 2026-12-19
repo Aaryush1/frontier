@@ -1,0 +1,12 @@
+n= 1780 s Counter({'prop': 1320, 'unsat': 199}) time 9.08
+n= 1780 m Counter({'prop': 2838, 'unsat': 200}) time 11.07
+n= 1780 a Counter({'prop': 4325, 'unsat': 232}) time 13.51
+n= 1780 e Counter({'prop': 5844, 'unsat': 232}) time 15.36
+n= 1781 s Counter({'prop': 7159, 'unsat': 436}) time 24.75
+n= 1781 m Counter({'prop': 8678, 'unsat': 436}) time 26.1
+n= 1781 a Counter({'prop': 10163, 'unsat': 470}) time 28.0
+n= 1781 e Counter({'prop': 11682, 'unsat': 470}) time 30.18
+n= 1783 s Counter({'prop': 12989, 'unsat': 682}) time 38.91
+n= 1783 m Counter({'prop': 14508, 'unsat': 682}) time 41.03
+n= 1783 a Counter({'prop': 15985, 'unsat': 724}) time 43.47
+n= 1783 e Counter({'prop': 17504, 'unsat': 724}) time 45.19

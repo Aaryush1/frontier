@@ -1,0 +1,41 @@
+{
+  "n": 1778,
+  "valid": true,
+  "pairs": 790321,
+  "doublings": 889,
+  "by_color": [
+    197,
+    186,
+    174,
+    142,
+    248,
+    298,
+    533
+  ],
+  "conflicts": 0,
+  "conflicts_by_color": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "examples_xyzc": [],
+  "highest_incidence": [],
+  "direct_extension_conflicts": [
+    98,
+    93,
+    87,
+    71,
+    124,
+    149,
+    266
+  ],
+  "min_old_recolors_for_one_more": 71,
+  "mismatched_inverse_pairs": [
+    593
+  ],
+  "sha256": "687722c073367b55354b6628ea1ad92128b56ff210646d01362d1b36f73487c8"
+}

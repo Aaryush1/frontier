@@ -1,0 +1,3 @@
+1 Counter({'unsat': 21, 'prop': 7}) 2.33
+5011 Counter({'unsat': 32, 'prop': 24}) 2.72
+1617 Counter({'prop': 47, 'unsat': 37}) 2.95
