@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-df1451
+problem: writtenonthewallii.graphconjecture72.conjecture72
+kind: disproof
+title: "A 25-vertex counterexample to Written on the Wall II 72"
+claim: "Construct a 25-vertex layered graph in every universe. Its average eccentricity is at least 92/25 and the maximum local independence number is at least four. True twins and a four-cycle obstruction bound induced trees by five. See earlier counterexamples by J. J. Gebendorfer (Formal Conjectures issue 7662) and C. Rolando (DOI 10.5281/zenodo.24662163)."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python / SymPy
+    provider: tool
+    role: exploration and proof assembly
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

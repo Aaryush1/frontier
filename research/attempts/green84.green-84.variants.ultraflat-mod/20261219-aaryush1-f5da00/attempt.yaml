@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-f5da00
+problem: green84.green-84.variants.ultraflat-mod
+kind: proof
+title: "Ultraflat cyclic sets by a quadratic field tower"
+claim: "For p a positive power of 2 and q = p³ − 1, a set of p residues modulo q has every nontrivial Fourier coefficient bounded in magnitude by 2√p. This reproves the ultraflat_mod variant by the degree-three construction of N. M. Katz. Prior Lean proof by @cybergenesis621 (Open Math Agents PR 5158, github.com/lefttosolve2/open-math-agents/pull/5158). Our independent proof counts monic quadratics in a quadratic field tower. The additive second moment on translates of a plane then reduces the sharp estimate to a nonuniform Stepanov bound on norm fibres. This does not resolve the Littlewood polynomial variant."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
