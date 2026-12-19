@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-56d178
+problem: erdos766.erdos-766.parts.ii
+kind: proof
+title: "An explicit gap for Erdős 766(ii) on the full range of subgraph sizes"
+claim: "For every n ≥ k and l ≤ r ≤ binom(k,2)+1, the varying-subgraph forcing number increases by at least r−l. This proves the requested strict monotonicity, including its eventual quantifier. The argument adds one missing edge and bounds its preimage under the vertex injection. Part (ii) has a prior formal result at https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos766.erdos_766.parts.ii.lean. This independent quantitative proof concerns f₁ only."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

@@ -1,0 +1,39 @@
+schema: 1
+id: 20261219-aaryush1-49e7cf
+problem: writtenonthewallii.graphconjecture84.conjecture84
+kind: proof
+title: "Induced combs and the cut-vertex bound for WOW II 84"
+claim: "Proves the stated bound on the largest induced tree and the stronger bound of twice the radius for connected graphs with a cut vertex. The stronger theorem and minimal-counterexample strategy are due to Jonas J. Gebendorfer (2026), github.com/google-deepmind/formal-conjectures/issues/7663. Yixing Zhang previously formalized this result (PALOMAR-2026-11-03-000005). This separate Lean proof matches centers with non-cut vertices and constructs an induced comb to avoid a block decomposition."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: formalization and kernel verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: attempt setup and checks
+  - name: Python 3
+    provider: tool
+    role: assembly and editing
+  - name: PySAT / CaDiCaL
+    provider: tool
+    role: exploratory search on graphs with a leaf
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
