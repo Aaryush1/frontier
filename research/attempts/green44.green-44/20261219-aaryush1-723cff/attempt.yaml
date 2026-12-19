@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-723cff
+problem: green44.green-44
+kind: disproof
+title: "Green 44 disproved by a common surviving initial segment"
+claim: "Take N = 198000 and the first 1000 primes in [40000,56384). Removing the largest floor(p/2) residues for each p leaves all of [1,19900], more than N/10. This certifies the finite counterexample for the stated quantifiers. See also Price’s related result for Erdős 1202."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: GitHub
+    provider: tool
+    role: prior work lookup
+  - name: Python
+    provider: tool
+    role: search
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

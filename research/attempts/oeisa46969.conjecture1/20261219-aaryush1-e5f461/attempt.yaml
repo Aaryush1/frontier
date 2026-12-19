@@ -1,0 +1,33 @@
+schema: 1
+id: 20261219-aaryush1-e5f461
+problem: oeisa46969.conjecture1
+kind: proof
+title: "An exact denominator for the Bernoulli coefficients in Stirling’s series"
+claim: "Prove the stronger identity a(p) = 12(2p − 1) for primes p greater than 3 with 2p − 1 prime, using von Staudt–Clausen and a power-sum congruence."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Python
+    provider: tool
+    role: source generation
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
