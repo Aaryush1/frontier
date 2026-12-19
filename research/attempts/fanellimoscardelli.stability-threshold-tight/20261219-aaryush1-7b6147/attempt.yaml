@@ -1,0 +1,36 @@
+schema: 1
+id: 20261219-aaryush1-7b6147
+problem: fanellimoscardelli.stability-threshold-tight
+kind: disproof
+title: "An odd-market disproof by counting outside two-step neighborhoods"
+claim: "Prove K(2m+1) ≤ m for all m ≥ 3, contradicting eventual equality. Following Y. Chen and s66lem’s disproof, a double count over ordered pairs outside two-step neighborhoods forces all nonisolated agents into disjoint edges without a component classification."
+files:
+  - solution.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier (Bun)
+    provider: tool
+    role: verification
+  - name: Python 3 and shell
+    provider: tool
+    role: proof assembly
+  - name: GitHub CLI and connector
+    provider: tool
+    role: prior-work references
+mode: ai_only
+created: 2026-12-19
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
