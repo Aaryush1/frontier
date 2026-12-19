@@ -193,6 +193,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **[Erdős 1066, higher dimensions](notes/erdos1066.md)**. Using an antipodal version of the earlier construction, we get 4q² points in dimension 3q with at most 2 + √(2q) strictly separated points, for q = 2^(2k+1). The planar question is separate.
 * **[A069004](notes/a069004.md)**. For every positive B there are arbitrarily large n such that the number of primes n²+s² with 1 ≤ s < n is less than π(n)/B. This strengthens the counterexample needed for B = 5. The antecedent is wiseguy325’s disproof.
 * **[Erdős 1101(ii)](notes/erdos1101.md)**. One can use only primes and keep the sequence eventually below any prescribed superpolynomial ceiling while still eventually exceeding every fixed polynomial. Part (i) is separate.
+* **[Catch-Up, exploratory](calculations/catch-up/)**. Two small positions defeat an induction that treats an arbitrary union of consecutive pairs as an interval. The original game conjecture remains open.
 
 ## Supporting calculations
 
