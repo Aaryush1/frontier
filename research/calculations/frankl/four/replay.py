@@ -13,6 +13,7 @@ if (project/"lean-toolchain").read_text().strip() != "leanprover/lean4:v4.33.1":
     raise RuntimeError("Use the pinned Frontier toolchain")
 for script in ["price_check.py","cell_check.py"]:
     subprocess.run([sys.executable, str(here/"proofs"/script)], check=True)
+subprocess.run([sys.executable,str(here/'study/audit_prices.py')],check=True)
 driver = [os.environ["LEAN_JOB"]] if os.environ.get("LEAN_JOB") else []
 allowed = {"propext","Classical.choice","Quot.sound"}
 modules = (here/"modules.txt").read_text().splitlines()

@@ -2,14 +2,20 @@
 
 Consider a finite union-closed family $A$ containing a nonempty set. Suppose a collection $G$ of its members generates every nonempty member by unions, and every generator has at most four points. We seek a point in at least half of $A$. There is no restriction on how the generators intersect, the number of generators, the number of sets or the size of their union.
 
-**Verification status.** [The reduction in Lean](QuarticReduction.lean) proves that two finite inequalities suffice. We have also checked both inequalities by exact integer arithmetic in Python. At this stage the Lean theorem has both inequalities as hypotheses. This is a bounded-generator argument for Frankl's conjecture. It has no Frontier verdict for the unrestricted conjecture.
+**Lean has verified the half-frequency conclusion.** [Four.lean](Four.lean) proves `FranklFour.four_generator_half` by discharging both local inequalities in [the reduction](QuarticReduction.lean). Neither certificate is an assumption. See [the axiom reports](audit.txt). This settles a special case, leaving the unrestricted Frontier problem open.
 
-## Finite evidence
+## Finite certificates
+
+The [price proof](study/ConcretePrices.lean) handles nine patterns directly and verifies [ten integer tables](study/PRICES.md) for the other six by kernel reduction. The [trace inequality](fiber/FiberScore.lean) uses [aggregate counts and a row estimate](fiber/README.md). Both hold for the arbitrary ambient type of the final theorem. No search program or external solver is part of the Lean proof.
+
+The independent cross-checks below use a separate price table for each of the nine patterns handled directly in Lean.
 
 | Calculation | Scope | Result |
 | --- | --- | --- |
 | [Price tables](proofs/price_check.py) | 15 support patterns, 19 tables, 218 possible sets of marked coordinates | [413,952 inequalities passed](proofs/prices.txt) |
 | [Four-point traces](proofs/cell_check.py) | All 32,768 families containing the full four-set, 4,542 of them union closed | [4,772 valid cases, 51 equalities, zero violations](proofs/cells.txt) |
+
+An additional [independent check](study/audit_prices.py) parses the ten tables used in the formal proof and checks 228 input requirements and 28,208 output inequalities.
 
 The scripts use only the Python standard library. The search for prices used integer and linear programming with SciPy. The saved [price table](proofs/prices.json) contains integers and can be audited without a solver.
 
@@ -93,6 +99,6 @@ In the [pinned Frontier checkout](https://github.com/terramind-org/frontier/comm
 python3 research/calculations/frankl/four/replay.py
 ```
 
-The script checks both integer certificates, builds four shared modules and then the [local sources](modules.txt) in a fresh directory. The [individual Lean reports](audit.txt) check transitive dependencies against the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The local estimates use no external theorem purporting to solve Frankl.
+The script runs all three cross-checks, builds four shared modules and then the [local sources](modules.txt) in a fresh directory. The [individual Lean reports](audit.txt) check transitive dependencies against the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The local estimates use no external theorem purporting to solve Frankl.
 
 OpenAI GPT-6 and subagents developed the argument and formalization using Lean, Mathlib, Formal Conjectures, Frontier, Python, SciPy, NumPy and shell tools. No claim of priority is intended.
