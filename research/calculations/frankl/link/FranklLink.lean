@@ -5,8 +5,8 @@ import FormalConjectures.Wikipedia.UnionClosed
 
 Author: OpenAI GPT-6, December 2026.
 
-The results FranklLink.half, FranklLink.star_half and
-FranklLink.bip_half impose no bound on the
+The results FranklLink.half, FranklLink.star_half, FranklLink.bip_half
+and FranklLink.forest_half impose no bound on the
 support size, row count, sizes of the rows or number of pairs.
 FranklLink.Complete.realize does not require disjoint pairs.
 -/
@@ -1317,3 +1317,987 @@ theorem bip_half (uc : IsUnionClosed F) (h : BreadthThree F)
 
 end FranklLink
 #print axioms FranklLink.bip_half
+
+/-
+# Disjoint unions of stars
+
+A row through x misses at most two stars. For every missed star we may
+choose independently between its center and its leaves, adding precisely
+this union of choices to the row.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+def starEdges (H : Finset α) (L : α → Finset α) : Finset (Finset α) :=
+  H.biUnion fun i => (L i).image fun d => {i,d}
+
+structure Forest (F : Finset (Finset α)) (x : α) (H : Finset α)
+    (L : α → Finset α) : Prop where
+  ne : H.Nonempty
+  leaf : ∀ i ∈ H, (L i).Nonempty
+  apart : ∀ i ∈ H, Disjoint H (L i)
+  sep : ∀ i ∈ H, ∀ j ∈ H, i ≠ j → Disjoint (L i) (L j)
+  hit : ∀ i ∈ H, ∀ d ∈ L i, Covers F x {i,d}
+  complete : Complete F x (starEdges H L)
+
+def holes (H : Finset α) (L : α → Finset α) (U : Finset α) :=
+  H.filter fun i => i ∉ U ∧ ¬ L i ⊆ U
+
+def fillStars (H : Finset α) (L : α → Finset α) (U T : Finset α) :=
+  (holes H L U \ T) ∪ T.biUnion L
+
+namespace Forest
+
+variable (s : Forest F x H L)
+include s
+
+lemma centers {D : Finset α} (hd : D ⊆ H) : Disjoint H (D.biUnion L) := by
+  apply disjoint_left.mpr
+  intro t ht htd
+  obtain ⟨u,hu,htu⟩ := mem_biUnion.mp htd
+  exact disjoint_left.mp (s.apart _ (hd hu)) ht htu
+
+lemma choose (h : BreadthThree F) (hu : U ∈ F) (hx : x ∈ U)
+    (ht : T ⊆ holes H L U) :
+    ∃ X ∈ F, x ∉ X ∧ X ⊆ U ∪ fillStars H L U T ∧ fillStars H L U T ⊆ U ∪ X := by
+  have hit (e) (he : e ∈ starEdges H L) (hd : Disjoint e U) :
+      (e ∩ fillStars H L U T).Nonempty := by
+    obtain ⟨k,hk,he'⟩ := mem_biUnion.mp he
+    obtain ⟨d,hd',rfl⟩ := mem_image.mp he'
+    have hkn := disjoint_left.mp hd (mem_insert_self _ _)
+    have hdn := disjoint_left.mp hd (mem_insert_of_mem (mem_singleton_self d))
+    have hkh : k ∈ holes H L U :=
+      mem_filter.mpr ⟨hk,hkn,fun h => hdn (h hd')⟩
+    by_cases hkt : k ∈ T
+    · exact ⟨d,mem_inter.mpr ⟨by simp,mem_union_right _ (mem_biUnion.mpr ⟨k,hkt,hd'⟩)⟩⟩
+    exact ⟨k,mem_inter.mpr ⟨by simp,mem_union_left _ (mem_sdiff.mpr ⟨hkh,hkt⟩)⟩⟩
+  obtain ⟨X,hX,hne,hxn,hs⟩ := s.complete.realize h hu hx hit
+  refine ⟨X,hX,hxn,hs,?_⟩
+  intro d hd
+  rcases mem_union.mp hd with h' | h'
+  · obtain ⟨hh,hn⟩ := mem_sdiff.mp h'
+    obtain ⟨hdh,_,hl⟩ := mem_filter.mp hh
+    obtain ⟨t,ht',htn⟩ := not_subset.mp hl
+    have hn' : t ∉ X := by
+      intro htx
+      rcases mem_union.mp ((mem_union.mp (hs htx)).resolve_left htn) with ha | ha
+      · exact disjoint_left.mp (s.apart d hdh)
+          (mem_filter.mp (mem_sdiff.mp ha).1).1 ht'
+      obtain ⟨i,hi,hti⟩ := mem_biUnion.mp ha
+      exact disjoint_left.mp (s.sep d hdh i (mem_filter.mp (ht hi)).1
+        (fun he => hn (he.symm ▸ hi))) ht' hti
+    obtain ⟨j,hj⟩ := s.hit d hdh t ht' _ hX hne hxn
+    grind
+  obtain ⟨i,hi,hdi⟩ := mem_biUnion.mp h'
+  obtain ⟨hih,hin,_⟩ := mem_filter.mp (ht hi)
+  have hn : i ∉ X := by
+    intro hit'
+    rcases mem_union.mp ((mem_union.mp (hs hit')).resolve_left hin) with ha | ha
+    · exact (mem_sdiff.mp ha).2 hi
+    exact disjoint_left.mp (s.centers (ht.trans (filter_subset _ _))) hih ha
+  obtain ⟨j,hj⟩ := s.hit i hih d hdi _ hX hne hxn
+  grind
+
+lemma extend (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ F) (hx : x ∈ U) (ht : T ⊆ holes H L U) :
+    U ∪ fillStars H L U T ∈ F := by
+  obtain ⟨X,hX,_,hs,hv⟩ := s.choose h hu hx ht
+  have he : U ∪ fillStars H L U T = U ∪ X :=
+    Subset.antisymm (union_subset subset_union_left hv) (union_subset subset_union_left hs)
+  rw [he]
+  exact uc _ hu _ hX
+
+lemma extendCenters (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ F) (hx : x ∈ U) : U ∪ holes H L U ∈ F := by
+  simpa [fillStars] using
+    s.extend h uc hu hx (empty_subset _)
+
+lemma limit (h : BreadthThree F) (hu : U ∈ F) (hx : x ∈ U) : #(holes H L U) ≤ 2 := by
+  have hd : Disjoint (holes H L U) U :=
+    disjoint_left.mpr fun _ hi => (mem_filter.mp hi).2.1
+  apply h.bound hu hx hd
+  intro i hi
+  have hs : (holes H L U).erase i ⊆ holes H L U := erase_subset _ _
+  obtain ⟨X,hX,hxn,h₁,h₂⟩ := s.choose h hu hx hs
+  have he : i ∈ fillStars H L U ((holes H L U).erase i) :=
+    mem_union_left _ (mem_sdiff.mpr ⟨hi,notMem_erase _ _⟩)
+  have hix := (mem_union.mp (h₂ he)).resolve_left (disjoint_left.mp hd hi)
+  refine ⟨X,hX,hxn,Subset.antisymm ?_
+    (singleton_subset_iff.mpr (mem_inter.mpr ⟨hix,hi⟩))⟩
+  intro j hj
+  obtain ⟨hjx,hjh⟩ := mem_inter.mp hj
+  rcases mem_union.mp ((mem_union.mp (h₁ hjx)).resolve_left
+      (disjoint_left.mp hd hjh)) with ha | ha
+  · exact mem_singleton.mpr (by_contra fun hn =>
+      (mem_sdiff.mp ha).2 (mem_erase.mpr ⟨hn,hjh⟩))
+  exact (disjoint_left.mp (s.centers (hs.trans (filter_subset _ _)))
+    (mem_filter.mp hjh).1 ha).elim
+
+end Forest
+end FranklLink
+#print axioms FranklLink.Forest.limit
+
+/-
+# Assigning two leaves per center
+
+A star with a missing center is called a hole if some leaf is missing.
+A hole is heavy when both assigned leaves are absent. The trace on this
+star is then determined. Filling all holes adds each missing center, and
+adds all leaves only for the heavy holes.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+structure Paint (F : Finset (Finset α)) (x : α) (H : Finset α)
+    (L : α → Finset α) where
+  base : Forest F x H L
+  small : BreadthThree F
+  uc : IsUnionClosed F
+  left : α → α
+  right : α → α
+  ha : ∀ i ∈ H, left i ∈ L i
+  hb : ∀ i ∈ H, right i ∈ L i
+  unif : ∀ i ∈ H, Uniform ((F.filter (x ∈ ·)).filter (i ∉ ·)) (L i) (left i) (right i)
+
+lemma Forest.paint (s : Forest F x H L) (h : BreadthThree F) (uc : IsUnionClosed F) :
+    Nonempty (Paint F x H L) := by
+  classical
+  let : Nonempty α := ⟨x⟩
+  let A := fun i => (F.filter (x ∈ ·)).filter (i ∉ ·)
+  have step (i) (hi : i ∈ H) :
+      ∃ a ∈ L i, ∃ b ∈ L i, Uniform (A i) (L i) a b := by
+    apply h.uniform (s.leaf _ hi) ((filter_subset _ _).trans (filter_subset _ _))
+      (fun _ hu => (mem_filter.mp hu).2)
+    intro U hu d hd hdn
+    obtain ⟨hu',hin⟩ := mem_filter.mp hu
+    obtain ⟨hU,hx⟩ := mem_filter.mp hu'
+    have hh : i ∈ holes H L U :=
+      mem_filter.mpr ⟨hi,hin,fun he => hdn (he hd)⟩
+    refine ⟨U ∪ holes H L U,s.extendCenters h uc hU hx,mem_union_right _ hh,?_⟩
+    intro j hj
+    obtain ⟨hj',hjd⟩ := mem_inter.mp hj
+    exact (mem_union.mp hj').resolve_right fun ht =>
+      disjoint_left.mp (s.apart _ hi) (mem_filter.mp ht).1 hjd
+  choose! a ha b hb hp using step
+  exact ⟨⟨s,h,uc,a,b,ha,hb,hp⟩⟩
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+def tagged (i : α) (U : Finset α) := p.left i ∈ U ∨ p.right i ∈ U
+instance (i : α) (U : Finset α) : Decidable (p.tagged i U) := by
+  unfold tagged
+  infer_instance
+
+def heavy (U : Finset α) := (holes H L U).filter fun i => ¬ p.tagged i U
+def light (U : Finset α) := (holes H L U).filter fun i => p.tagged i U
+
+-- Full and partial credits on a completed star.
+def strong (H : Finset α) (L : α → Finset α) (U : Finset α) :=
+  H.filter fun i => i ∈ U ∧ L i ⊆ U
+def weak (U : Finset α) :=
+  H.filter fun i => i ∈ U ∧ ¬ L i ⊆ U ∧ p.tagged i U
+
+def close (U : Finset α) :=
+  (U ∪ holes H L U) ∪ (p.heavy U).biUnion L
+
+lemma tagged_of_full (hi : i ∈ H) (hs : L i ⊆ U) : p.tagged i U :=
+  Or.inl (hs (p.ha _ hi))
+
+lemma split (U : Finset α) : holes H L U = p.heavy U ∪ p.light U := by
+  ext i
+  simp only [heavy,light,mem_union,mem_filter]
+  by_cases h : p.tagged i U <;> simp [h]
+
+lemma part (U : Finset α) : Disjoint (p.heavy U) (p.light U) := by
+  apply disjoint_left.mpr
+  exact fun _ ha hb => (mem_filter.mp ha).2 (mem_filter.mp hb).2
+
+lemma hs (U : Finset α) : p.heavy U ⊆ H := (filter_subset _ _).trans (filter_subset _ _)
+
+lemma close_mem (hu : U ∈ F.filter (x ∈ ·)) : p.close U ∈ F.filter (x ∈ ·) := by
+  obtain ⟨hU,hx⟩ := mem_filter.mp hu
+  have hc := p.base.extendCenters p.small p.uc hU hx
+  have hf := p.base.extend p.small p.uc hU hx (show p.heavy U ⊆ holes H L U from filter_subset _ _)
+  have he : p.close U = (U ∪ holes H L U) ∪ (U ∪ fillStars H L U (p.heavy U)) := by
+    ext d
+    simp only [close,fillStars,mem_union,mem_sdiff]
+    tauto
+  rw [he]
+  exact mem_filter.mpr ⟨p.uc _ hc _ hf,mem_union_left _ (mem_union_left _ hx)⟩
+
+lemma sub (U : Finset α) : U ⊆ p.close U := subset_union_left.trans subset_union_left
+
+lemma centers (hi : i ∈ H) :
+    i ∈ p.close U ↔ i ∈ U ∨ i ∈ holes H L U := by
+  apply Iff.trans _ mem_union
+  exact ⟨fun hm => (mem_union.mp hm).resolve_right
+    (disjoint_left.mp (p.base.centers (p.hs U)) hi),mem_union_left _⟩
+
+lemma unchanged (hi : i ∈ H) (hn : i ∉ p.heavy U) (hd : a ∈ L i)
+    (hm : a ∈ p.close U) : a ∈ U := by
+  rcases mem_union.mp hm with hm | hm
+  · exact (mem_union.mp hm).resolve_right fun hh =>
+      disjoint_left.mp (p.base.apart _ hi) (mem_filter.mp hh).1 hd
+  obtain ⟨j,hj,hdj⟩ := mem_biUnion.mp hm
+  have ne : i ≠ j := fun he => hn (he.symm ▸ hj)
+  exact (disjoint_left.mp (p.base.sep _ hi _ (p.hs _ hj) ne) hd hdj).elim
+
+lemma all_leaves (hi : i ∈ H) :
+    L i ⊆ p.close U ↔ L i ⊆ U ∨ i ∈ p.heavy U := by
+  constructor
+  · intro h
+    by_cases hm : i ∈ p.heavy U
+    · exact Or.inr hm
+    exact Or.inl (fun _ hd => p.unchanged hi hm hd (h hd))
+  rintro (hs | hm)
+  · exact hs.trans (p.sub U)
+  exact fun _ hd => mem_union_right _ (mem_biUnion.mpr ⟨i,hm,hd⟩)
+
+lemma no_holes (U : Finset α) : holes H L (p.close U) = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro i hi
+  obtain ⟨hih,hin,hln⟩ := mem_filter.mp hi
+  have hm : i ∈ holes H L U := mem_filter.mpr
+    ⟨hih,fun hu => hin (p.sub _ hu),fun hs => hln (hs.trans (p.sub U))⟩
+  exact hin ((p.centers hih).mpr (Or.inr hm))
+
+lemma fixed (he : holes H L U = ∅) : p.close U = U := by simp [close,heavy,he]
+
+end Paint
+end FranklLink
+#print axioms FranklLink.Forest.paint
+#print axioms FranklLink.Paint.close_mem
+
+/-
+# Recovery and the effect of completing holes
+
+Within a class of rows with the same completion, knowing the two sets of
+holes recovers the row. The only possible ambiguity is a trace on the
+leaves of a heavy hole. The choice of leaves removed that ambiguity.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+lemma strong_close (U : Finset α) :
+    strong H L (p.close U) = strong H L U ∪ p.heavy U := by
+  ext i
+  by_cases hi : i ∈ H
+  · have ht : i ∈ p.heavy U → i ∈ holes H L U := fun hm => (mem_filter.mp hm).1
+    have hm : i ∈ holes H L U → ¬ L i ⊆ U := fun hm => (mem_filter.mp hm).2.2
+    simp only [strong,mem_filter,mem_union,hi,true_and,p.centers hi,p.all_leaves hi]
+    tauto
+  · have hn : i ∉ p.heavy U := fun hm => hi (p.hs U hm)
+    simp [strong,hi,hn]
+
+lemma weak_close (U : Finset α) : p.weak (p.close U) = p.weak U ∪ p.light U := by
+  ext i
+  by_cases hi : i ∈ H
+  · have hp : p.tagged i U → p.tagged i (p.close U) := fun ht =>
+      Or.imp (fun ha => p.sub _ ha) (fun hb => p.sub _ hb) ht
+    have hn : i ∉ p.heavy U → p.tagged i (p.close U) → p.tagged i U := fun hm ht =>
+      Or.imp (p.unchanged hi hm (p.ha _ hi)) (p.unchanged hi hm (p.hb _ hi)) ht
+    have ht : i ∈ p.heavy U → ¬ p.tagged i U := fun hm => (mem_filter.mp hm).2
+    have hh : i ∈ holes H L U → ¬ L i ⊆ U := fun hm => (mem_filter.mp hm).2.2
+    simp only [weak,light,mem_filter,mem_union,hi,true_and,p.centers hi,p.all_leaves hi]
+    by_cases hc : i ∈ p.heavy U <;> tauto
+  simp [weak,light,holes,hi]
+
+lemma traces (hu : U ∈ F.filter (x ∈ ·)) (hv : V ∈ F.filter (x ∈ ·))
+    (hu' : i ∈ p.heavy U) (hv' : i ∈ p.heavy V) : U ∩ L i ⊆ V := by
+  have step (W) (hw : W ∈ F.filter (x ∈ ·)) (hw' : i ∈ p.heavy W) :
+      W ∈ avoid2 ((F.filter (x ∈ ·)).filter (i ∉ ·)) (p.left i) (p.right i) := by
+    obtain ⟨hm,ht⟩ := mem_filter.mp hw'
+    have hn := (mem_filter.mp hm).2.1
+    exact mem_filter.mpr ⟨mem_filter.mpr ⟨hw,hn⟩,
+      fun ha => ht (Or.inl ha),fun hb => ht (Or.inr hb)⟩
+  exact p.unif _ (p.hs _ hu') _ (step _ hu hu') _ (step _ hv hv')
+
+lemma orig_sub (hu : U ∈ F.filter (x ∈ ·)) (hv : V ∈ F.filter (x ∈ ·))
+    (hc : p.close U = p.close V) (hh : p.heavy U = p.heavy V)
+    (hl : p.light U = p.light V) : U ⊆ V := by
+  have he : holes H L U = holes H L V := by rw [p.split U,p.split V,hh,hl]
+  intro d hd
+  have hm : d ∈ p.close V := hc ▸ p.sub U hd
+  rcases mem_union.mp hm with h₁ | h₂
+  · exact (mem_union.mp h₁).resolve_right fun h =>
+      (mem_filter.mp (show d ∈ holes H L U by rw [he]; exact h)).2.1 hd
+  obtain ⟨i,hi,hdi⟩ := mem_biUnion.mp h₂
+  exact p.traces hu hv (hh.symm ▸ hi) hi (mem_inter.mpr ⟨hd,hdi⟩)
+
+lemma orig_eq (hu : U ∈ F.filter (x ∈ ·)) (hv : V ∈ F.filter (x ∈ ·))
+    (hc : p.close U = p.close V) (hh : p.heavy U = p.heavy V)
+    (hl : p.light U = p.light V) : U = V :=
+  Subset.antisymm (p.orig_sub hu hv hc hh hl) (p.orig_sub hv hu hc.symm hh.symm hl.symm)
+
+lemma countH (U : Finset α) :
+    #(strong H L (p.close U)) = #(strong H L U) + #(p.heavy U) := by
+  rw [p.strong_close,card_union_of_disjoint]
+  apply disjoint_left.mpr
+  intro i hi hm
+  exact (mem_filter.mp (mem_filter.mp hm).1).2.1 (mem_filter.mp hi).2.1
+
+lemma countL (U : Finset α) :
+    #(p.weak (p.close U)) = #(p.weak U) + #(p.light U) := by
+  rw [p.weak_close,card_union_of_disjoint]
+  apply disjoint_left.mpr
+  intro i hi hm
+  exact (mem_filter.mp (mem_filter.mp hm).1).2.1 (mem_filter.mp hi).2.1
+
+lemma countBoth (hu : U ∈ F.filter (x ∈ ·)) : #(p.heavy U) + #(p.light U) ≤ 2 := by
+  rw [← card_union_of_disjoint (p.part U),← p.split]
+  exact p.base.limit p.small (mem_filter.mp hu).1 (mem_filter.mp hu).2
+
+end Paint
+end FranklLink
+#print axioms FranklLink.Paint.orig_eq
+
+/-
+# An arithmetic bound for two kinds of missing coordinates
+
+A completed row of weight 2k+l can pay for every loss from reversing up
+to two occupied coordinates. There is one exception. Reversing both
+coordinates when k=l=1 leaves one unit for a separate argument.
+-/
+
+namespace FranklLink.StarCount
+open Finset
+
+def price (k l i j : ℕ) : ℕ :=
+  if 2 < i + j then 0 else
+  if k = 1 ∧ l = 1 ∧ i = 1 ∧ j = 1 then 2 else
+  (4*i + 2*j) - (2*k + l)
+
+lemma arithmetic (k l : ℕ) :
+    ∑ i ∈ range 3, ∑ j ∈ range 3,
+      k.choose i * l.choose j * price k l i j ≤ 2*k + l := by
+  by_cases h : 8 ≤ 2*k + l
+  · have hp (i j : ℕ) : price k l i j = 0 := by
+      unfold price
+      split_ifs <;> omega
+    simp [hp]
+  have hk : k ≤ 3 := by omega
+  have hl : l ≤ 7 := by omega
+  simp only [sum_range_succ,sum_range_zero]
+  interval_cases k <;> interval_cases l <;> decide
+
+variable {α β : Type*}
+variable (A : Finset β) (S T : Finset α) (f g : β → Finset α)
+
+lemma capacity (hf : ∀ U ∈ A, f U ⊆ S) (hg : ∀ U ∈ A, g U ⊆ T)
+    (hs : ∀ U ∈ A, #(f U) + #(g U) ≤ 2)
+    (hinj : ∀ U ∈ A, ∀ V ∈ A, f U = f V → g U = g V → U = V) :
+    (∑ U ∈ A, price #S #T #(f U) #(g U)) ≤ 2 * #S + #T := by
+  have hm : ∀ U ∈ A, #(f U) ∈ range 3 := by
+    intro U hu
+    exact mem_range.mpr (by have := hs U hu; omega)
+  rw [← sum_fiberwise_of_maps_to hm]
+  apply le_trans _ (arithmetic #S #T)
+  apply sum_le_sum
+  intro i _
+  have hn : ∀ U ∈ A.filter (fun U => #(f U) = i), #(g U) ∈ range 3 := by
+    intro U hu
+    exact mem_range.mpr (by have := hs U (mem_filter.mp hu).1; omega)
+  rw [← sum_fiberwise_of_maps_to hn]
+  apply sum_le_sum
+  intro j _
+  let B := (A.filter (fun U => #(f U) = i)).filter (fun U => #(g U) = j)
+  have hc : #B ≤ (#S).choose i * (#T).choose j := by
+    rw [← card_powersetCard,← card_powersetCard,← card_product]
+    apply card_le_card_of_injOn (fun U => (f U,g U))
+    · intro U hu
+      obtain ⟨hu',hj⟩ := mem_filter.mp hu
+      obtain ⟨hu'',hi⟩ := mem_filter.mp hu'
+      exact mem_product.mpr ⟨mem_powersetCard.mpr ⟨hf _ hu'',hi⟩,
+        mem_powersetCard.mpr ⟨hg _ hu'',hj⟩⟩
+    intro U hu V hv he
+    exact hinj _ (mem_filter.mp (mem_filter.mp hu).1).1 _
+      (mem_filter.mp (mem_filter.mp hv).1).1
+      (congrArg Prod.fst he) (congrArg Prod.snd he)
+  have he : (∑ U ∈ B, price #S #T #(f U) #(g U)) = ∑ _ ∈ B, price #S #T i j := by
+    apply sum_congr rfl
+    intro U hu
+    rw [(mem_filter.mp (mem_filter.mp hu).1).2,(mem_filter.mp hu).2]
+  rw [he,sum_const,smul_eq_mul]
+  exact Nat.mul_le_mul_right _ hc
+
+lemma compensate (w : β → ℤ) (hne : ∀ U ∈ A, -1 ≤ w U)
+    (f : β → β) (hp : ∀ U ∈ A, w U < 0 → f U ∈ A ∧ 1 ≤ w (f U))
+    (hi : ∀ U ∈ A, w U < 0 → ∀ V ∈ A, w V < 0 → f U = f V → U = V) :
+    0 ≤ ∑ U ∈ A, w U := by
+  have hc : #{U ∈ A | w U < 0} ≤ #{U ∈ A | 1 ≤ w U} := by
+    apply card_le_card_of_injOn f
+    · intro U hu
+      exact mem_filter.mpr (hp U (mem_filter.mp hu).1 (mem_filter.mp hu).2)
+    intro U hu V hv
+    exact hi U (mem_filter.mp hu).1 (mem_filter.mp hu).2 V
+      (mem_filter.mp hv).1 (mem_filter.mp hv).2
+  calc
+    _ ≤ (∑ U ∈ A, if 1 ≤ w U then (1 : ℤ) else 0) -
+        (∑ U ∈ A, if w U < 0 then (1 : ℤ) else 0) := by
+      simp only [← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+      omega
+    _ ≤ _ := by
+      rw [← sum_sub_distrib]
+      apply sum_le_sum
+      intro U hu
+      have := hne U hu
+      split_ifs <;> omega
+
+end FranklLink.StarCount
+#print axioms FranklLink.StarCount.capacity
+
+/-
+# Moving losses to completions
+
+The row calculation below leaves exactly one possible kind of negative
+balance. In that case there is one hole of each kind, and no credits on
+the rest of the row.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+def raw (U : Finset α) : ℤ :=
+  2 * (#(strong H L U) : ℤ) + #(p.weak U) - 2 * #(p.heavy U) - #(p.light U)
+
+def demand (U : Finset α) : ℤ :=
+  StarCount.price #(strong H L (p.close U)) #(p.weak (p.close U)) #(p.heavy U) #(p.light U)
+
+def fee (V : Finset α) : ℤ :=
+  ∑ U ∈ (F.filter (x ∈ ·)).filter (p.close · = V), p.demand U
+
+def balance (U : Finset α) : ℤ := p.raw U + p.demand U - p.fee U
+
+lemma accounting :
+    (∑ U ∈ F.filter (x ∈ ·), p.balance U) = ∑ U ∈ F.filter (x ∈ ·), p.raw U := by
+  simp only [balance,sum_sub_distrib,sum_add_distrib]
+  have hm : ∀ U ∈ F.filter (x ∈ ·), p.close U ∈ F.filter (x ∈ ·) :=
+    fun _ hu => p.close_mem hu
+  simp only [fee,sum_fiberwise_of_maps_to hm,add_sub_cancel_right]
+
+lemma fee_le (V : Finset α) :
+    p.fee V ≤ 2 * (#(strong H L V) : ℤ) + #(p.weak V) := by
+  let A := (F.filter (x ∈ ·)).filter (p.close · = V)
+  have hh (U) (hu : U ∈ A) : p.heavy U ⊆ strong H L V := by
+    rw [← (mem_filter.mp hu).2,p.strong_close]
+    exact subset_union_right
+  have hl (U) (hu : U ∈ A) : p.light U ⊆ p.weak V := by
+    rw [← (mem_filter.mp hu).2,p.weak_close]
+    exact subset_union_right
+  have hc := StarCount.capacity A (strong H L V) (p.weak V) p.heavy p.light hh hl
+    (fun _ hu => p.countBoth (mem_filter.mp hu).1) (by
+      intro U hu W hw
+      exact p.orig_eq (mem_filter.mp hu).1 (mem_filter.mp hw).1
+        ((mem_filter.mp hu).2.trans (mem_filter.mp hw).2.symm))
+  have he : p.fee V = ∑ U ∈ A, (StarCount.price #(strong H L V) #(p.weak V)
+      #(p.heavy U) #(p.light U) : ℤ) := by
+    apply sum_congr rfl
+    intro U hu
+    rw [demand,(mem_filter.mp hu).2]
+  rw [he]
+  exact_mod_cast hc
+
+lemma fee_zero (he : holes H L V ≠ ∅) : p.fee V = 0 := by
+  apply sum_eq_zero
+  intro U hu
+  have hh := p.no_holes U
+  rw [(mem_filter.mp hu).2] at hh
+  exact (he hh).elim
+
+lemma demand_zero (he : holes H L V = ∅) : p.demand V = 0 := by
+  simp [demand,heavy,light,he,StarCount.price]
+
+lemma paid (he : holes H L V = ∅) : 0 ≤ p.balance V := by
+  have ht := p.fee_le V
+  simp only [balance,raw,p.demand_zero he,heavy,light,he,filter_empty,card_empty]
+  omega
+
+def Mixed (U : Finset α) : Prop :=
+  #(p.heavy U) = 1 ∧ #(p.light U) = 1 ∧ #(strong H L U) = 0 ∧ #(p.weak U) = 0
+
+lemma lower (hu : U ∈ F.filter (x ∈ ·)) :
+    -1 ≤ p.balance U ∧ (p.balance U < 0 → p.Mixed U) := by
+  by_cases he : holes H L U = ∅
+  · have hp := p.paid he
+    exact ⟨by omega,fun h => ((not_lt_of_ge hp) h).elim⟩
+  have ht := p.countBoth hu
+  simp only [balance,raw,demand,p.fee_zero he,p.countH,p.countL,Mixed,
+    StarCount.price,if_neg (not_lt.mpr ht)]
+  split <;> omega
+
+lemma unused (ho : holes H L V = ∅)
+    (hs : strong H L V = ∅) (hw : p.weak V = {j}) (hn : V.erase j ∉ F.filter (x ∈ ·)) :
+    1 ≤ p.balance V := by
+  have hf : p.fee V = 0 := by
+    apply sum_eq_zero
+    intro U hu
+    obtain ⟨hu',he⟩ := mem_filter.mp hu
+    have hh : p.heavy U = ∅ := by
+      rw [← he,p.strong_close] at hs
+      exact (union_eq_empty.mp hs).2
+    have hl : p.light U ⊆ ({j} : Finset α) := by
+      rw [← he,p.weak_close] at hw
+      rw [← hw]
+      exact subset_union_right
+    by_cases hm : j ∈ p.light U
+    · have h₁ : p.light U = {j} := Subset.antisymm hl (singleton_subset_iff.mpr hm)
+      have h₂ : j ∉ U := (mem_filter.mp (mem_filter.mp hm).1).2.1
+      have h₃ : p.close U = insert j U := by
+        simp [close,p.split U,hh,h₁]
+      apply (hn _).elim
+      rw [← he,h₃,erase_insert h₂]
+      exact hu'
+    have hn' : p.light U = ∅ :=
+      eq_empty_of_forall_notMem fun _ hi => hm ((mem_singleton.mp (hl hi)) ▸ hi)
+    exact p.demand_zero (by rw [p.split,hh,hn',union_empty])
+  simp [balance,raw,p.demand_zero ho,hf,heavy,light,ho,hs,hw]
+
+end Paint
+end FranklLink
+#print axioms FranklLink.Paint.lower
+
+/-
+# The mixed case
+
+A row U with one heavy hole i and one light hole j may need one extra
+unit of credit. Its full completion has just two occupied stars. Erasing
+the light center j from that completion, when possible, gives another
+row with an unused unit.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+lemma erased (ho : holes H L V = ∅) (hw : j ∈ p.weak V) :
+    p.heavy (V.erase j) = ∅ ∧ p.light (V.erase j) = {j} ∧ p.close (V.erase j) = V := by
+  obtain ⟨hj,hjv,hjn,hjt⟩ := mem_filter.mp hw
+  have ha (k) (hk : k ∈ H) (d) (hd : d ∈ L k) (hdv : d ∈ V) : d ∈ V.erase j :=
+    mem_erase.mpr ⟨fun he => disjoint_left.mp (p.base.apart k hk) hj (he ▸ hd),hdv⟩
+  have ht : p.tagged j (V.erase j) :=
+    Or.imp (ha _ hj _ (p.ha _ hj)) (ha _ hj _ (p.hb _ hj)) hjt
+  have hh : holes H L (V.erase j) = {j} := by
+    apply Subset.antisymm
+    · intro k hk
+      obtain ⟨hkh,hkn,hkl⟩ := mem_filter.mp hk
+      apply mem_singleton.mpr
+      by_contra hn
+      have he : k ∈ holes H L V := mem_filter.mpr
+        ⟨hkh,fun hkv => hkn (mem_erase.mpr ⟨hn,hkv⟩),fun hf =>
+          hkl (fun d hd => ha k hkh d hd (hf hd))⟩
+      simp [ho] at he
+    exact singleton_subset_iff.mpr
+      (mem_filter.mpr ⟨hj,notMem_erase _ _,fun hs => hjn (hs.trans (erase_subset _ _))⟩)
+  simp [heavy,light,close,hh,ht,hjv]
+
+structure Duo (U : Finset α) (i j : α) : Prop where
+  row : U ∈ F.filter (x ∈ ·)
+  heavy_eq : p.heavy U = {i}
+  light_eq : p.light U = {j}
+  no_strong : strong H L U = ∅
+  no_weak : p.weak U = ∅
+
+lemma duo_of_mixed (hu : U ∈ F.filter (x ∈ ·)) (hm : p.Mixed U) :
+    ∃ i j, p.Duo U i j := by
+  obtain ⟨i,hi⟩ := card_eq_one.mp hm.1
+  obtain ⟨j,hj⟩ := card_eq_one.mp hm.2.1
+  exact ⟨i,j,hu,hi,hj,card_eq_zero.mp hm.2.2.1,card_eq_zero.mp hm.2.2.2⟩
+
+namespace Duo
+variable {p} (d : p.Duo U i j)
+include d
+
+lemma heavy_mem : i ∈ p.heavy U := d.heavy_eq.symm ▸ mem_singleton_self i
+lemma light_mem : j ∈ p.light U := d.light_eq.symm ▸ mem_singleton_self j
+lemma hi : i ∈ H := p.hs _ d.heavy_mem
+lemma hj : j ∈ H := (mem_filter.mp (mem_filter.mp d.light_mem).1).1
+lemma ni : i ∉ U := (mem_filter.mp (mem_filter.mp d.heavy_mem).1).2.1
+lemma nj : j ∉ U := (mem_filter.mp (mem_filter.mp d.light_mem).1).2.1
+lemma ne : i ≠ j := fun he => disjoint_left.mp (p.part U) d.heavy_mem (he.symm ▸ d.light_mem)
+
+lemma holes_eq : holes H L U = {i,j} := by rw [p.split,d.heavy_eq,d.light_eq]; simp
+lemma hc : p.close U = insert j (insert i (U ∪ L i)) := by
+  simp only [close,d.holes_eq,d.heavy_eq,singleton_biUnion]
+  ext
+  grind
+
+lemma strong_eq : strong H L (p.close U) = {i} := by
+  rw [p.strong_close,d.heavy_eq,d.no_strong,empty_union]
+
+lemma weak_eq : p.weak (p.close U) = {j} := by
+  rw [p.weak_close,d.light_eq,d.no_weak,empty_union]
+
+lemma reserve :
+    strong H L ((p.close U).erase j) = {i} ∧ p.light ((p.close U).erase j) = {j} ∧
+      1 ≤ p.balance ((p.close U).erase j) := by
+  have hw : j ∈ p.weak (p.close U) := d.weak_eq.symm ▸ mem_singleton_self j
+  obtain ⟨hh,hl,hc'⟩ := p.erased (p.no_holes U) hw
+  let R := (p.close U).erase j
+  change p.heavy R = ∅ at hh
+  change p.light R = {j} at hl
+  change p.close R = p.close U at hc'
+  have hs : strong H L R = {i} := by
+    have he := p.strong_close R
+    rw [hc',hh,union_empty,d.strong_eq] at he
+    exact he.symm
+  have he : p.weak R = ∅ := by
+    have he := p.countL R
+    rw [hc',hl,d.weak_eq,card_singleton] at he
+    exact card_eq_zero.mp (by omega)
+  have hn : holes H L R ≠ ∅ := by rw [p.split,hh,hl]; simp
+  refine ⟨hs,hl,?_⟩
+  change 1 ≤ p.balance R
+  simp [balance,raw,p.fee_zero hn,demand,hc',d.strong_eq,d.weak_eq,hh,hl,hs,he,StarCount.price]
+
+lemma side (hs : U ⊆ V) (hx : V ⊆ p.close U) (hjv : j ∈ V)
+    (hfill : i ∈ V ∨ L i ⊆ V) (hblock : ¬ (i ∈ V ∧ p.tagged i V)) :
+    holes H L V = ∅ ∧ strong H L V = ∅ ∧ p.weak V = {j} := by
+  have h₁ : holes H L V = ∅ := by
+    apply eq_empty_of_forall_notMem
+    intro k hk
+    obtain ⟨hkh,hkn,hkl⟩ := mem_filter.mp hk
+    have hm : k ∈ holes H L U :=
+      mem_filter.mpr ⟨hkh,fun ht => hkn (hs ht),fun hf => hkl (hf.trans hs)⟩
+    rw [d.holes_eq] at hm
+    grind
+  have h₂ : strong H L V = ∅ := by
+    apply eq_empty_of_forall_notMem
+    intro k hk
+    obtain ⟨hkh,hkv,hkl⟩ := mem_filter.mp hk
+    have hm : k ∈ strong H L (p.close U) :=
+      mem_filter.mpr ⟨hkh,hx hkv,hkl.trans hx⟩
+    rw [d.strong_eq] at hm
+    obtain rfl := mem_singleton.mp hm
+    exact hblock ⟨hkv,p.tagged_of_full hkh hkl⟩
+  refine ⟨h₁,h₂,Subset.antisymm ?_ (singleton_subset_iff.mpr ?_)⟩
+  · intro k hk
+    obtain ⟨hkh,hkv,_,hkt⟩ := mem_filter.mp hk
+    have hn : ¬ L k ⊆ p.close U := by
+      intro hf
+      have hm : k ∈ strong H L (p.close U) := mem_filter.mpr ⟨hkh,hx hkv,hf⟩
+      rw [d.strong_eq] at hm
+      obtain rfl := mem_singleton.mp hm
+      exact hblock ⟨hkv,hkt⟩
+    have hm : k ∈ p.weak (p.close U) :=
+      mem_filter.mpr ⟨hkh,hx hkv,hn,Or.imp (fun h => hx h) (fun h => hx h) hkt⟩
+    rw [d.weak_eq] at hm
+    exact hm
+  have hm : j ∈ p.weak (p.close U) := d.weak_eq.symm ▸ mem_singleton_self j
+  have hn := (mem_filter.mp hm).2.2.1
+  exact mem_filter.mpr ⟨d.hj,hjv,fun hf => hn (hf.trans hx),
+    Or.imp (fun h => hs h) (fun h => hs h) (mem_filter.mp d.light_mem).2⟩
+
+end Duo
+end Paint
+end FranklLink
+#print axioms FranklLink.Paint.Duo.reserve
+
+/-
+# The two intermediate rows
+
+If the full completion with j erased is absent, at least one of the
+two one-sided completions must also be absent after erasing j, by
+union closure. Its unit of credit is therefore unclaimed.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+def Helps (U V : Finset α) (i j : α) : Prop :=
+  p.Duo U i j ∧ V ∈ F.filter (x ∈ ·) ∧ 1 ≤ p.balance V ∧
+  U ⊆ V.erase j ∧ V ⊆ p.close U ∧
+  ((strong H L V = {i} ∧ p.light V = {j}) ∨
+    (strong H L V = ∅ ∧ p.weak V = {j} ∧ V.erase j ∉ F.filter (x ∈ ·)))
+
+namespace Duo
+variable {p} (d : p.Duo U i j)
+include d
+
+lemma sides (hv : V ∈ F.filter (x ∈ ·)) (hs : U ⊆ V) (hx : V ⊆ p.close U)
+    (hjv : j ∈ V) (hfill : i ∈ V ∨ L i ⊆ V) (hblock : ¬ (i ∈ V ∧ p.tagged i V))
+    (hn : V.erase j ∉ F.filter (x ∈ ·)) : p.Helps U V i j := by
+  obtain ⟨ho,ht,hw⟩ := d.side hs hx hjv hfill hblock
+  exact ⟨d,hv,p.unused ho ht hw hn,
+    fun _ hh => mem_erase.mpr ⟨fun he => d.nj (he ▸ hh),hs hh⟩,hx,Or.inr ⟨ht,hw,hn⟩⟩
+
+lemma left_side (hn : insert i U ∉ F.filter (x ∈ ·)) :
+    p.Helps U (insert j (insert i U)) i j := by
+  obtain ⟨hu,hx⟩ := mem_filter.mp d.row
+  have he := p.base.extendCenters p.small p.uc hu hx
+  rw [d.holes_eq] at he
+  have hr : insert j (insert i U) ∈ F.filter (x ∈ ·) := by
+    refine mem_filter.mpr ⟨?_,by simp [hx]⟩
+    rwa [show insert j (insert i U) = U ∪ {i,j} by ext; grind]
+  apply d.sides hr (by grind) (by rw [d.hc]; grind) (by simp) (Or.inl (by simp))
+  · rintro ⟨_,ht⟩
+    have exclude (a) (ha : a ∈ L i) (hm : a ∈ insert j (insert i U)) : a ∈ U := by
+      have h₁ : a ≠ i := fun he => disjoint_left.mp (p.base.apart _ d.hi) d.hi (he ▸ ha)
+      have h₂ : a ≠ j := fun he => disjoint_left.mp (p.base.apart _ d.hi) d.hj (he ▸ ha)
+      grind
+    exact (mem_filter.mp d.heavy_mem).2
+      (Or.imp (exclude _ (p.ha _ d.hi)) (exclude _ (p.hb _ d.hi)) ht)
+  rwa [erase_insert (show j ∉ insert i U by simp [Ne.symm d.ne,d.nj])]
+
+lemma right_side (hn : U ∪ L i ∉ F.filter (x ∈ ·)) :
+    p.Helps U (insert j (U ∪ L i)) i j := by
+  obtain ⟨hu,hx⟩ := mem_filter.mp d.row
+  have ht : ({i} : Finset α) ⊆ holes H L U := by rw [d.holes_eq]; simp
+  have he := p.base.extend p.small p.uc hu hx ht
+  have hr : insert j (U ∪ L i) ∈ F.filter (x ∈ ·) := by
+    refine mem_filter.mpr ⟨?_,by simp [hx]⟩
+    have hh : ({i,j} : Finset α) \ {i} = {j} := by have hij := d.ne; ext; grind
+    rw [fillStars,d.holes_eq,hh,singleton_biUnion] at he
+    rwa [show insert j (U ∪ L i) = U ∪ ({j} ∪ L i) by ext; grind]
+  apply d.sides hr (by grind) (by rw [d.hc]; grind) (by simp) (Or.inr (by grind))
+  · have hi : i ∉ L i := disjoint_left.mp (p.base.apart _ d.hi) d.hi
+    simp [d.ne,d.ni,hi]
+  have hj : j ∉ L i := disjoint_left.mp (p.base.apart _ d.hi) d.hj
+  rwa [erase_insert (show j ∉ U ∪ L i by simp [hj,d.nj])]
+
+lemma provides : ∃ V, p.Helps U V i j := by
+  by_cases ha : insert i U ∈ F.filter (x ∈ ·)
+  · by_cases hb : U ∪ L i ∈ F.filter (x ∈ ·)
+    · have hj : j ∉ L i := disjoint_left.mp (p.base.apart _ d.hi) d.hj
+      have hr : (p.close U).erase j ∈ F.filter (x ∈ ·) := by
+        rw [d.hc,erase_insert (show j ∉ insert i (U ∪ L i) by simp [Ne.symm d.ne,d.nj,hj])]
+        rw [show insert i (U ∪ L i) = insert i U ∪ (U ∪ L i) by ext; grind]
+        exact mem_filter.mpr ⟨p.uc _ (mem_filter.mp ha).1 _ (mem_filter.mp hb).1,
+          mem_union_left _ (mem_filter.mp ha).2⟩
+      obtain ⟨ht,hl,hp⟩ := d.reserve
+      refine ⟨_,d,hr,hp,?_,erase_subset _ _,Or.inl ⟨ht,hl⟩⟩
+      intro k hk
+      have hne : k ≠ j := fun he => d.nj (he ▸ hk)
+      exact mem_erase.mpr ⟨hne,mem_erase.mpr ⟨hne,p.sub U hk⟩⟩
+    exact ⟨_,d.right_side hb⟩
+  exact ⟨_,d.left_side ha⟩
+
+end Duo
+end Paint
+end FranklLink
+#print axioms FranklLink.Paint.Duo.provides
+
+/-
+# No credit is used twice
+
+Any other request on the same intermediate completion would have the
+same light center. If the heavy centers differed, the two original rows
+would have union equal to the absent row, a contradiction.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+namespace Helps
+variable {p} {W : Finset α} {k r : α}
+variable (h : p.Helps U V i j) (h' : p.Helps W V k r)
+
+lemma back (h : p.Helps U V i j) : p.close U = insert j (insert i (V ∪ L i)) := by
+  obtain ⟨d,_,_,hs,ht,_⟩ := h
+  have hu := hs.trans (erase_subset _ _)
+  have he := d.hc
+  rw [he] at ht ⊢
+  ext
+  grind
+
+lemma same (h : p.Helps U V i j) (h' : p.Helps W V k j)
+    (hn : V.erase j ∉ F.filter (x ∈ ·)) : i = k := by
+  obtain ⟨d,_,_,hs,ht,_⟩ := h
+  obtain ⟨e,_,_,hs',ht',_⟩ := h'
+  by_contra hik
+  have he : V.erase j = U ∪ W := by
+    apply Subset.antisymm _ (union_subset hs hs')
+    intro t hm
+    obtain ⟨htj,htv⟩ := mem_erase.mp hm
+    have hi := ht htv
+    have hk := ht' htv
+    rw [d.hc] at hi
+    rw [e.hc] at hk
+    have hi' : k ∉ L i := disjoint_left.mp (p.base.apart _ d.hi) e.hi
+    have hk' : i ∉ L k := disjoint_left.mp (p.base.apart _ e.hi) d.hi
+    have hd := p.base.sep _ d.hi _ e.hi hik
+    have him : t ∈ L i → t ∉ L k := fun ha => disjoint_left.mp hd ha
+    grind
+  apply hn
+  rw [he]
+  exact mem_filter.mpr ⟨p.uc _ (mem_filter.mp d.row).1 _ (mem_filter.mp e.row).1,
+    mem_union_left _ (mem_filter.mp d.row).2⟩
+
+include h h' in
+lemma unique : U = W := by
+  have he : i = k ∧ j = r := by
+    rcases h.2.2.2.2.2 with ⟨hs,hl⟩ | ⟨hs,hw,hn⟩ <;>
+      rcases h'.2.2.2.2.2 with ⟨hs',hl'⟩ | ⟨hs',hw',hn'⟩
+    · exact ⟨singleton_inj.mp (hs.symm.trans hs'),singleton_inj.mp (hl.symm.trans hl')⟩
+    · simp [hs] at hs'
+    · simp [hs] at hs'
+    have hj := singleton_inj.mp (hw.symm.trans hw')
+    subst r
+    exact ⟨same h h' hn,rfl⟩
+  obtain ⟨rfl,rfl⟩ := he
+  exact p.orig_eq h.1.row h'.1.row ((back h).trans (back h').symm)
+    (h.1.heavy_eq.trans h'.1.heavy_eq.symm) (h.1.light_eq.trans h'.1.light_eq.symm)
+
+end Helps
+
+lemma conditional : 0 ≤ ∑ U ∈ F.filter (x ∈ ·), p.raw U := by
+  classical
+  let A := F.filter (x ∈ ·)
+  have step (U) (hu : U ∈ A) (hn : p.balance U < 0) :
+      ∃ V i j, p.Helps U V i j := by
+    obtain ⟨i,j,d⟩ := p.duo_of_mixed hu ((p.lower hu).2 hn)
+    obtain ⟨V,hv⟩ := d.provides
+    exact ⟨V,i,j,hv⟩
+  let : Nonempty α := ⟨x⟩
+  choose! f i j hf using step
+  rw [← p.accounting]
+  apply StarCount.compensate A p.balance (fun _ hu => (p.lower hu).1) f
+  · intro U hu hn
+    exact ⟨(hf U hu hn).2.1,(hf U hu hn).2.2.1⟩
+  intro U hu hn V hv hm he
+  have hh := hf U hu hn
+  rw [he] at hh
+  exact hh.unique (hf V hv hm)
+
+end Paint
+end FranklLink
+#print axioms FranklLink.Paint.conditional
+
+/-
+# The disjoint star criterion
+
+The two prizes selected at each center dominate the preceding lower
+estimate row by row. On the x-free side, each edge pays even for a
+possible empty row. Thus at least one element is abundant.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x i j a b : α}
+variable {H T U V : Finset α} {L : α → Finset α}
+
+namespace Paint
+
+variable (p : Paint F x H L)
+
+def value (i : α) (U : Finset α) : ℤ :=
+  (if i ∈ U ∧ L i ⊆ U then 2 else 0) +
+  (if i ∈ U ∧ ¬ L i ⊆ U ∧ p.tagged i U then 1 else 0) -
+  (if (i ∉ U ∧ ¬ L i ⊆ U) ∧ ¬ p.tagged i U then 2 else 0) -
+  (if (i ∉ U ∧ ¬ L i ⊆ U) ∧ p.tagged i U then 1 else 0)
+
+lemma raw_sum (U : Finset α) : p.raw U = ∑ i ∈ H, p.value i U := by
+  simp only [raw,value,strong,weak,heavy,light,holes,filter_filter,
+    sum_sub_distrib,sum_add_distrib,← sum_filter,sum_const,nsmul_eq_mul,one_mul,mul_comm]
+
+lemma value_le (hi : i ∈ H) (U : Finset α) :
+    p.value i U ≤ prize {i,p.left i} U + prize {i,p.right i} U := by
+  rw [prize_pair,prize_pair]
+  by_cases hs : L i ⊆ U
+  · have ha := hs (p.ha _ hi)
+    have hb := hs (p.hb _ hi)
+    by_cases hc : i ∈ U <;> simp [value,ha,hb,hc,hs]
+  by_cases hc : i ∈ U <;> by_cases ha : p.left i ∈ U <;> by_cases hb : p.right i ∈ U <;>
+    norm_num [value,tagged,hc,ha,hb,hs]
+
+include p in
+lemma other (hi : i ∈ H) (ha : a ∈ L i) :
+    0 ≤ ∑ U ∈ F.filter (x ∉ ·), prize {i,a} U := by
+  have he : {i,a} ∈ starEdges H L :=
+    mem_biUnion.mpr ⟨i,hi,mem_image_of_mem _ ha⟩
+  apply p.base.complete.other _ p.uc he (p.base.hit i hi _ ha)
+  intro e he'
+  obtain ⟨j,hj,h⟩ := mem_biUnion.mp he'
+  obtain ⟨k,hk,rfl⟩ := mem_image.mp h
+  have hn : j ≠ k := fun heq => disjoint_left.mp (p.base.apart _ hj) hj (heq.symm ▸ hk)
+  simp [hn]
+
+lemma total : 0 ≤ ∑ i ∈ H, ∑ U ∈ F, (prize {i,p.left i} U + prize {i,p.right i} U) := by
+  have h₁ : 0 ≤ ∑ U ∈ F.filter (x ∈ ·), ∑ i ∈ H,
+      (prize {i,p.left i} U + prize {i,p.right i} U) := by
+    apply le_trans p.conditional
+    apply sum_le_sum
+    intro U _
+    rw [p.raw_sum]
+    exact sum_le_sum (fun _ hi => p.value_le hi U)
+  rw [sum_comm] at h₁
+  have h₂ : 0 ≤ ∑ i ∈ H, ∑ U ∈ F.filter (x ∉ ·),
+      (prize {i,p.left i} U + prize {i,p.right i} U) := by
+    apply sum_nonneg
+    intro i hi
+    rw [sum_add_distrib]
+    exact add_nonneg (p.other hi (p.ha _ hi)) (p.other hi (p.hb _ hi))
+  have ht := add_nonneg h₁ h₂
+  rw [← sum_add_distrib] at ht
+  simpa only [sum_filter_add_sum_filter_not] using ht
+
+end Paint
+
+/-- Frankl's half bound holds for a union-closed family of breadth at most
+three if the transversals of size at most two for the nonempty rows
+missing x form a nonempty disjoint union of stars. Both the number of
+stars and their degrees are unrestricted. -/
+theorem forest_half (uc : IsUnionClosed F) (h : BreadthThree F) (s : Forest F x H L) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  by_contra! hr
+  have rare (i : α) : 2 * #{U ∈ F | i ∈ U} < #F := by
+    have hi : (2 : ℚ) * #{U ∈ F | i ∈ U} < #F := by linarith only [hr i]
+    exact_mod_cast hi
+  obtain ⟨p⟩ := s.paint h uc
+  apply p.total.not_gt
+  apply sum_neg _ s.ne
+  intro i _
+  simp only [prize_pair,sum_sub_distrib,sum_add_distrib,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+  have hi := rare i
+  have ha := rare (p.left i)
+  have hb := rare (p.right i)
+  omega
+
+end FranklLink
+#print axioms FranklLink.Paint.total
+#print axioms FranklLink.forest_half

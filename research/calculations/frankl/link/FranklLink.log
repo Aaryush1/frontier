@@ -18,4 +18,15 @@
 'FranklLink.adjusted.within' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.Bip.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.bip_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-Accepted 20 axiom reports.
+'FranklLink.Forest.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Forest.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.close_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.orig_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.StarCount.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.Duo.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.Duo.provides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Paint.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.forest_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 31 axiom reports.
