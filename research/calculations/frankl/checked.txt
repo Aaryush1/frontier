@@ -1,0 +1,34 @@
+Transversal
+'FranklQuant.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.floorlog_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBoxes.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.amplified_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.central_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.separating_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.large_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuant.abundant_in_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklCompression
+'FranklRise.Rise.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.exists_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.frankl_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.frankl_vc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.small_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.frankl_polynomial_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.frankl_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklRise.example_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklQuotient
+'FranklQuotient.from_frankl_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklQuotient.Core.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary
+'FranklQuotient.Residual.five_forces_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklDensity
+'FranklTrace.weighted_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_many_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.counterexample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_of_many_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK

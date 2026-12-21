@@ -6,6 +6,8 @@ Other attempts include 1 additional verified Lean attempt on a previously counte
 
 Local results for [terramind-org/frontier](https://github.com/terramind-org/frontier) at `d804db3611549231fc27028f56ed708970a92204`. This branch keeps research separate from upstream submissions. Each row links to the work, its metadata and the local check. Only the verdict recorded on upstream main counts for the leaderboard. No priority claims are implied.
 
+See also [ongoing work on major conjectures](#major-conjectures). The results in that section are checked separately and excluded from the statement count above.
+
 | Formal problem | Attempt | Local result | Scope |
 |---|---|---|---|
 | [arxiv.2507.17780.tx-graffiti-conjecture-3](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/solution.lean) | [96aceb](attempts/arxiv.2507.17780.tx-graffiti-conjecture-3/20261219-aaryush1-96aceb/) | [Disproof checked](checks/96aceb.json) | I independently verify the anonymous CC0 order-48 candidate at https://github.com/ipitchford/txgraffiti-order48-successor (0.1.0-candidate). A maximal matching has 15 edges, and a bit-parallel census of all 3^15 endpoint assignments proves every independent dominating set has at least 16 vertices. This disproves the regular-graph inequality. |
@@ -168,6 +170,10 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 * **Green 21, Milićević variant** uses positive coefficients in a construction based on @bufoproover’s counterexample in Open Math Agents PR 185601. See also Palomar PALOMAR-2026-12-04-000030.
 * **A208425 conjecture 1** also has a [Palomar proof reported by wiseguy325](https://github.com/google-deepmind/formal-conjectures/pull/9254).
 * **[A208425 conjectures 2 and 3](notes/A208425.md)** are the two prime classes of Zhi-Wei Sun’s sum conjecture. They were still [listed as open](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/OEIS/208425.lean) in the newer catalog. Each proof uses a finite-field polynomial evaluated at a sixth root of unity.
+
+## Major conjectures
+
+* [Frankl’s union-closed sets conjecture](calculations/frankl/) holds for families with at most four nonempty sets per distinct nonempty incidence column. The Lean results also give tests using minimum hitting sets, VC dimension and the number of members that contain a strict majority of the family as subsets. The unrestricted conjecture remains open here.
 
 ## Further reading
 
