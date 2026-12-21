@@ -1,0 +1,1029 @@
+import FormalConjectures.Wikipedia.UnionClosed
+
+/-!
+# A balanced covering pair and Frankl's conjecture at small breadth
+
+Author: OpenAI GPT-6, December 2026.
+
+FranklBalance.Best.balance controls the singleton cells of a maximizing
+two-point cover at breadth at most two. FranklBalance.Thin.two_thirds
+bounds the largest degree among nonempty rows. FranklBalance.one_triple
+gives the exact half bound at breadth at most three in the presence of
+one nonempty row of size at most three.
+-/
+
+/-
+# A pair with a large common column in a family of breadth two
+
+A pair covering the nonempty rows, chosen to maximize its double cell,
+has at least as many rows in the double cell as in either singleton cell.
+Here we work on a family B already stripped of the empty row.
+-/
+
+namespace FranklBalance
+open Finset UnionClosed
+
+variable {α : Type*} [DecidableEq α]
+variable {B E L H : Finset (Finset α)} {x y z : α}
+
+/-- No three rows have three private points. -/
+def Thin (B : Finset (Finset α)) : Prop :=
+  ∀ (x y z : α) (U V W : Finset α), U ∈ B → V ∈ B → W ∈ B →
+    x ∈ U → y ∉ U → z ∉ U → y ∈ V → z ∉ V → x ∉ V →
+    z ∈ W → x ∉ W → y ∉ W → False
+
+def Common (B : Finset (Finset α)) (x : α) := ∀ U ∈ B, x ∈ U
+
+def Covers (B : Finset (Finset α)) (x y : α) := ∀ U ∈ B, x ∈ U ∨ y ∈ U
+
+def single (B : Finset (Finset α)) (x y : α) := B.filter fun U => x ∈ U ∧ y ∉ U
+
+def both (B : Finset (Finset α)) (x y : α) := B.filter fun U => x ∈ U ∧ y ∈ U
+
+structure Best (B : Finset (Finset α)) (x y : α) : Prop where
+  cover : Covers B x y
+  no : ∀ z, ¬ Common B z
+  max : ∀ a b, Covers B a b → #(both B a b) ≤ #(both B x y)
+
+lemma both_comm (B : Finset (Finset α)) (x y : α) : both B x y = both B y x := by
+  ext
+  simp [both,and_comm]
+
+lemma Best.swap (h : Best B x y) : Best B y x :=
+  ⟨fun U hu => (h.cover U hu).symm,h.no,fun a b hc => by rw [both_comm B y]; exact h.max a b hc⟩
+
+lemma Best.different (h : Best B x y) : x ≠ y := by
+  rintro rfl
+  exact h.no x (fun U hU => or_self_iff.mp (h.cover U hU))
+
+lemma Best.witness (h : Best B x y) : (single B x y).Nonempty := by
+  have hy := h.no y
+  unfold Common at hy
+  push Not at hy
+  obtain ⟨U,hU,hn⟩ := hy
+  exact ⟨U,mem_filter.mpr ⟨hU,(h.cover _ hU).resolve_right hn,hn⟩⟩
+
+lemma Best.active (h : Best B x y) : x ∈ B.biUnion id := by
+  obtain ⟨U,hU⟩ := h.witness
+  have hi := mem_filter.mp hU
+  exact mem_biUnion.mpr ⟨U,hi.1,hi.2.1⟩
+
+lemma Thin.cover (thin : Thin B) (hne : ∀ U ∈ B, U.Nonempty) (hB : B.Nonempty)
+    (hn : ∀ z, ¬ Common B z) :
+    ∃ x ∈ B.biUnion id, ∃ y ∈ B.biUnion id, Covers B x y := by
+  classical
+  let S := B.biUnion id
+  let wins (D : Finset α) := ∀ U ∈ B, ∃ a ∈ D, a ∈ U
+  let C := S.powerset.filter wins
+  have hs : S ∈ C := by
+    refine mem_filter.mpr ⟨mem_powerset.mpr Subset.rfl,?_⟩
+    intro U hU
+    obtain ⟨a,ha⟩ := hne U hU
+    exact ⟨a,mem_biUnion.mpr ⟨U,hU,ha⟩,ha⟩
+  obtain ⟨D,hD,hmin⟩ := exists_min_image C card ⟨S,hs⟩
+  obtain ⟨hd,hc⟩ := mem_filter.mp hD
+  have hu := mem_powerset.mp hd
+  have priv (i : α) (hi : i ∈ D) : ∃ U ∈ B, i ∈ U ∧ ∀ j ∈ D, j ∈ U → j = i := by
+    have h' : ¬ ∀ U ∈ B, ∃ j ∈ D.erase i, j ∈ U := by
+      intro hh
+      have hsnd := (erase_subset i D).trans hu
+      exact (card_erase_lt_of_mem hi).not_ge
+        (hmin _ (mem_filter.mpr ⟨mem_powerset.mpr hsnd,hh⟩))
+    push Not at h'
+    obtain ⟨U,hU,hi'⟩ := h'
+    have only (j : α) (hj : j ∈ D) (hh : j ∈ U) : j = i := by
+      by_contra he
+      exact hi' j (mem_erase.mpr ⟨he,hj⟩) hh
+    obtain ⟨j,hj,hju⟩ := hc U hU
+    exact ⟨U,hU,only j hj hju ▸ hju,only⟩
+  have hle : #D ≤ 2 := by
+    by_contra! hh
+    obtain ⟨T,ht,ht'⟩ := exists_subset_card_eq (show 3 ≤ #D by omega)
+    obtain ⟨x,y,z,hxy,hxz,hyz,rfl⟩ := card_eq_three.mp ht'
+    have hx := ht (show x ∈ ({x,y,z} : Finset α) by simp)
+    have hy := ht (show y ∈ ({x,y,z} : Finset α) by simp)
+    have hz := ht (show z ∈ ({x,y,z} : Finset α) by simp)
+    obtain ⟨U,hU,hxU,pU⟩ := priv x hx
+    obtain ⟨V,hV,hyV,pV⟩ := priv y hy
+    obtain ⟨W,hW,hzW,pW⟩ := priv z hz
+    exact thin x y z U V W hU hV hW hxU (fun h => hxy (pU _ hy h).symm)
+      (fun h => hxz (pU _ hz h).symm) hyV (fun h => hyz (pV _ hz h).symm)
+      (fun h => hxy (pV _ hx h)) hzW (fun h => hxz (pW _ hx h)) (fun h => hyz (pW _ hy h))
+  have h₂ : #D = 2 := by
+    obtain ⟨U,hU⟩ := hB
+    obtain ⟨x,hx,_⟩ := hc U hU
+    have hpos := card_pos.mpr (show D.Nonempty from ⟨x,hx⟩)
+    by_contra he
+    obtain ⟨z,hz⟩ := card_eq_one.mp (show #D = 1 by omega)
+    apply hn z
+    intro V hV
+    obtain ⟨i,hi,hiv⟩ := hc V hV
+    exact mem_singleton.mp (hz ▸ hi : i ∈ ({z} : Finset α)) ▸ hiv
+  obtain ⟨x,y,_,he⟩ := card_eq_two.mp h₂
+  refine ⟨x,hu (by simp [he]),y,hu (by simp [he]),?_⟩
+  intro U hU
+  obtain ⟨i,hi,hU'⟩ := hc U hU
+  rw [he,mem_insert,mem_singleton] at hi
+  rcases hi with rfl | rfl <;> tauto
+
+lemma Thin.best (thin : Thin B) (hne : ∀ U ∈ B, U.Nonempty) (hB : B.Nonempty)
+    (hn : ∀ z, ¬ Common B z) : ∃ x y, Best B x y := by
+  classical
+  let S := B.biUnion id
+  let C := (S ×ˢ S).filter fun xy => Covers B xy.1 xy.2
+  obtain ⟨x,hx,y,hy,hxy⟩ := thin.cover hne hB hn
+  have hc : C.Nonempty :=
+    ⟨(x,y),mem_filter.mpr ⟨mem_product.mpr ⟨hx,hy⟩,hxy⟩⟩
+  obtain ⟨⟨a,b⟩,hm,hmax⟩ := exists_max_image C (fun p => #(both B p.1 p.2)) hc
+  refine ⟨a,b,(mem_filter.mp hm).2,hn,?_⟩
+  intro i j h
+  have act (k : α) (hk : ∀ U ∈ B, k ∈ U ∨ j ∈ U) : k ∈ S := by
+    have hj' := hn j
+    unfold Common at hj'
+    push Not at hj'
+    obtain ⟨U,hU,hj⟩ := hj'
+    exact mem_biUnion.mpr ⟨U,hU,(hk U hU).resolve_right hj⟩
+  have hi' := hn i
+  unfold Common at hi'
+  push Not at hi'
+  obtain ⟨U,hU,hi⟩ := hi'
+  have hj : j ∈ S := mem_biUnion.mpr ⟨U,hU,(h U hU).resolve_left hi⟩
+  exact hmax (i,j) (mem_filter.mpr ⟨mem_product.mpr ⟨act i h,hj⟩,h⟩)
+
+end FranklBalance
+#print axioms FranklBalance.Thin.best
+
+/-
+# Charging the rows that see a point forced on the opposite side
+
+An exchange of one covering point bounds each individual charge. For
+two incomparable columns on one side, the available rows in the double
+cell are disjoint, by the absence of three private points.
+-/
+
+namespace FranklBalance
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {B : Finset (Finset α)} {x y z w : α}
+
+def col (E : Finset (Finset α)) (z : α) := E.filter (z ∈ ·)
+
+def gap (H : Finset (Finset α)) (z : α) := H.filter (z ∉ ·)
+
+def sees (E : Finset (Finset α)) (C : Finset α) := E.filter fun U => ∃ z ∈ C, z ∈ U
+
+def lacks (H : Finset (Finset α)) (C : Finset α) := H.filter fun U => ∃ z ∈ C, z ∉ U
+
+lemma Best.price (h : Best B x y) (hz : Common (single B x y) z) :
+    #(col (single B y x) z) ≤ #(gap (both B x y) z) := by
+  have ht : Covers B z y := by
+    intro U hU
+    by_cases he : y ∈ U
+    · exact Or.inr he
+    exact Or.inl (hz U (mem_filter.mpr ⟨hU,(h.cover U hU).resolve_right he,he⟩))
+  have hu : col (single B y x) z ∪ col (both B x y) z ⊆ both B z y := by
+    intro U hU
+    simp only [mem_union,col,single,both,mem_filter] at hU ⊢
+    tauto
+  have hd : Disjoint (col (single B y x) z) (col (both B x y) z) := by
+    apply disjoint_left.mpr
+    intro U hu hv
+    exact (mem_filter.mp (mem_filter.mp hu).1).2.2 (mem_filter.mp (mem_filter.mp hv).1).2.1
+  have hp := (card_le_card hu).trans (h.max z y ht)
+  rw [card_union_of_disjoint hd] at hp
+  have he : #(col (both B x y) z) + #(gap (both B x y) z) = #(both B x y) :=
+    card_filter_add_card_filter_not _
+  omega
+
+lemma exclusive {E : Finset (Finset α)} (h : ¬ col E z ⊆ col E w) :
+    ∃ U ∈ E, z ∈ U ∧ w ∉ U := by
+  obtain ⟨U,hu,hv⟩ := not_subset.mp h
+  exact ⟨U,(mem_filter.mp hu).1,(mem_filter.mp hu).2,fun hw =>
+    hv (mem_filter.mpr ⟨(mem_filter.mp hu).1,hw⟩)⟩
+
+lemma Thin.separate (thin : Thin B)
+    (hzw : ¬ col (single B y x) z ⊆ col (single B y x) w)
+    (hwz : ¬ col (single B y x) w ⊆ col (single B y x) z) :
+    Disjoint (gap (both B x y) z) (gap (both B x y) w) := by
+  obtain ⟨U,hU,hzU,hwU⟩ := exclusive hzw
+  obtain ⟨V,hV,hwV,hzV⟩ := exclusive hwz
+  obtain ⟨hu,_,hxU⟩ := mem_filter.mp hU
+  obtain ⟨hv,_,hxV⟩ := mem_filter.mp hV
+  apply disjoint_left.mpr
+  intro W hz hw
+  obtain ⟨hW,hzW⟩ := mem_filter.mp hz
+  obtain ⟨hw',hxW,_⟩ := mem_filter.mp hW
+  exact thin z w x U V W hu hv hw' hzU hwU hxU hwV hxV hzV hxW hzW (mem_filter.mp hw).2
+
+lemma Best.pay (h : Best B x y) (thin : Thin B) (C : Finset α)
+    (hc : ∀ z ∈ C, Common (single B x y) z) :
+    #(sees (single B y x) C) ≤ #(lacks (both B x y) C) := by
+  induction C using Finset.strongInductionOn with
+  | _ C ih =>
+    rcases C.eq_empty_or_nonempty with rfl | hn
+    · simp [sees]
+    let E := single B y x
+    let H := both B x y
+    obtain ⟨z,hz,hmax⟩ := exists_max_image C (fun w => #(col E w)) hn
+    let D := C.filter (fun w => ¬ col E w ⊆ col E z)
+    have hs : D ⊆ C := filter_subset _ _
+    have hd : D ⊂ C := (ssubset_iff_of_subset hs).mpr
+      ⟨z,hz,fun h' => (mem_filter.mp h').2 Subset.rfl⟩
+    have he : sees E C ⊆ col E z ∪ sees E D := by
+      intro U hU
+      obtain ⟨hu,w,hw,hwU⟩ := mem_filter.mp hU
+      by_cases h' : col E w ⊆ col E z
+      · exact mem_union_left _ (h' (mem_filter.mpr ⟨hu,hwU⟩))
+      · exact mem_union_right _ (mem_filter.mpr ⟨hu,w,mem_filter.mpr ⟨hw,h'⟩,hwU⟩)
+    have hh : gap H z ∪ lacks H D ⊆ lacks H C := by
+      intro U hU
+      rcases mem_union.mp hU with hu | hu
+      · exact mem_filter.mpr ⟨(mem_filter.mp hu).1,z,hz,(mem_filter.mp hu).2⟩
+      · obtain ⟨hv,w,hw,hwU⟩ := mem_filter.mp hu
+        exact mem_filter.mpr ⟨hv,w,hs hw,hwU⟩
+    have hj : Disjoint (gap H z) (lacks H D) := by
+      apply disjoint_left.mpr
+      intro U hu hv
+      obtain ⟨hU,w,hw,hwU⟩ := mem_filter.mp hv
+      obtain ⟨hwc,hwn⟩ := mem_filter.mp hw
+      have h' : ¬ col E z ⊆ col E w := by
+        intro hl
+        exact hwn (eq_of_subset_of_card_le hl (hmax w hwc)).symm.subset
+      exact disjoint_left.mp (thin.separate h' hwn) hu (mem_filter.mpr ⟨hU,hwU⟩)
+    calc
+      _ ≤ #(col E z ∪ sees E D) := card_le_card he
+      _ ≤ #(col E z) + #(sees E D) := card_union_le _ _
+      _ ≤ #(gap H z) + #(lacks H D) :=
+        Nat.add_le_add (h.price (hc z hz)) (ih _ hd fun w hw => hc w (hs hw))
+      _ = #(gap H z ∪ lacks H D) := (card_union_of_disjoint hj).symm
+      _ ≤ _ := card_le_card hh
+
+end FranklBalance
+#print axioms FranklBalance.Best.pay
+
+/-
+# Injecting the remaining singleton rows into the double cell
+
+After omitting all rows seeing a point common on the opposite side,
+two incomparable extensions of the same row would give three private
+points. For a row that has a strict extension, avoid one new point of
+a minimal extension. Adjoining a row on the opposite side that misses
+this point then uniquely encodes the original row.
+-/
+
+namespace FranklBalance
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {B : Finset (Finset α)} {x y z : α} {U V W : Finset α}
+
+def roots (B : Finset (Finset α)) (x y : α) :=
+  ((single B y x).biUnion id).filter fun z => ∀ U ∈ single B x y, z ∈ U
+
+def free (B : Finset (Finset α)) (x y : α) :=
+  single B y x \ sees (single B y x) (roots B x y)
+
+lemma root_common (hz : z ∈ roots B x y) : Common (single B x y) z :=
+  (mem_filter.mp hz).2
+
+lemma free_single (h : U ∈ free B x y) : U ∈ single B y x := (mem_sdiff.mp h).1
+
+lemma opposite (h : U ∈ free B x y) (hz : z ∈ U) :
+    ∃ V ∈ single B x y, z ∉ V := by
+  by_contra! hc
+  have hr : z ∈ roots B x y :=
+    mem_filter.mpr ⟨mem_biUnion.mpr ⟨U,free_single h,hz⟩,hc⟩
+  exact (mem_sdiff.mp h).2 (mem_filter.mpr ⟨free_single h,z,hr,hz⟩)
+
+lemma free_union (uc : IsUnionClosed B) (hU : U ∈ free B x y) (hV : V ∈ free B x y) :
+    U ∪ V ∈ free B x y := by
+  obtain ⟨hu,hyu,hxu⟩ := mem_filter.mp (free_single hU)
+  obtain ⟨hv,_,hxv⟩ := mem_filter.mp (free_single hV)
+  refine mem_sdiff.mpr ⟨mem_filter.mpr
+    ⟨uc U hu V hv,mem_union_left _ hyu,by simp [hxu,hxv]⟩,?_⟩
+  intro hs
+  obtain ⟨_,z,hz,h⟩ := mem_filter.mp hs
+  rcases mem_union.mp h with he | he
+  · exact (mem_sdiff.mp hU).2 (mem_filter.mpr ⟨free_single hU,z,hz,he⟩)
+  · exact (mem_sdiff.mp hV).2 (mem_filter.mpr ⟨free_single hV,z,hz,he⟩)
+
+lemma Thin.linear (thin : Thin B) (hU : U ∈ free B x y) (hV : V ∈ free B x y)
+    (hW : W ∈ free B x y) (huv : U ⊆ V) (huw : U ⊆ W) : V ⊆ W ∨ W ⊆ V := by
+  by_contra! hh
+  obtain ⟨z,hzv,hzw⟩ := not_subset.mp hh.1
+  obtain ⟨w,hww,hwv⟩ := not_subset.mp hh.2
+  obtain ⟨A,hA,hza⟩ := opposite hV hzv
+  obtain ⟨D,hD,hwd⟩ := opposite hW hww
+  obtain ⟨ha,hxa,hya⟩ := mem_filter.mp hA
+  obtain ⟨hd,hxd,hyd⟩ := mem_filter.mp hD
+  obtain ⟨hu,hyu,_⟩ := mem_filter.mp (free_single hU)
+  obtain ⟨hv,_,hxv⟩ := mem_filter.mp (free_single hV)
+  obtain ⟨hw,_,hxw⟩ := mem_filter.mp (free_single hW)
+  have hit (X : Finset α) (hx : X ∈ B) (hxx : x ∈ X) : z ∈ X ∨ w ∈ X := by
+    by_contra! ho
+    exact thin z w x V W X hv hw hx hzv hwv hxv hww hxw hzw hxx ho.1 ho.2
+  exact thin y w z U A D hu ha hd hyu (fun he => hwv (huv he)) (fun he => hzw (huw he))
+    ((hit _ ha hxa).resolve_left hza) hza hya ((hit _ hd hxd).resolve_right hwd) hyd hwd
+
+lemma Best.encode (h : Best B x y) (uc : IsUnionClosed B) (thin : Thin B)
+    (hU : U ∈ free B x y) :
+    ∃ A ∈ single B x y, ∀ W ∈ free B x y, W ⊆ U ∪ A → W ⊆ U := by
+  let T := (free B x y).filter (U ⊂ ·)
+  rcases T.eq_empty_or_nonempty with he | hn
+  · obtain ⟨A,hA⟩ := h.witness
+    refine ⟨A,hA,fun W hW _ => ?_⟩
+    by_contra hs
+    have ht : U ∪ W ∈ T := mem_filter.mpr
+      ⟨free_union uc hU hW,subset_union_left,fun h' => hs (subset_union_right.trans h')⟩
+    exact notMem_empty _ (he ▸ ht)
+  obtain ⟨V,hV,hm⟩ := exists_min_image T card hn
+  obtain ⟨hv,huv⟩ := mem_filter.mp hV
+  obtain ⟨z,hzv,hzu⟩ := (ssubset_iff_of_subset huv.1).mp huv
+  obtain ⟨A,hA,hza⟩ := opposite hv hzv
+  refine ⟨A,hA,fun W hW hs => ?_⟩
+  by_contra hwu
+  have hw := free_union uc hU hW
+  have ht : U ∪ W ∈ T := mem_filter.mpr
+    ⟨hw,subset_union_left,fun h' => hwu (subset_union_right.trans h')⟩
+  have hsub : V ⊆ U ∪ W := by
+    rcases thin.linear hU hv hw huv.1 subset_union_left with hl | hl
+    · exact hl
+    · exact (eq_of_subset_of_card_le hl (hm _ ht)).symm.subset
+  exact (mem_union.mp ((union_subset subset_union_left hs) (hsub hzv))).elim hzu hza
+
+lemma Best.inject (h : Best B x y) (uc : IsUnionClosed B) (thin : Thin B) :
+    #(free B x y) ≤ #(both B x y \ lacks (both B x y) (roots B x y)) := by
+  choose! A ha hp using fun U (hU : U ∈ free B x y) => h.encode uc thin hU
+  apply card_le_card_of_injOn (fun U => U ∪ A U)
+  · intro U hU
+    obtain ⟨hu,hy,_⟩ := mem_filter.mp (free_single hU)
+    obtain ⟨hv,hx,_⟩ := mem_filter.mp (ha U hU)
+    refine mem_sdiff.mpr ⟨mem_filter.mpr
+      ⟨uc _ hu _ hv,mem_union_right _ hx,mem_union_left _ hy⟩,?_⟩
+    intro hl
+    obtain ⟨_,z,hz,hne⟩ := mem_filter.mp hl
+    exact hne (mem_union_right U (root_common hz _ (ha U hU)))
+  · intro U hU V hV he
+    change U ∪ A U = V ∪ A V at he
+    exact Subset.antisymm (hp V hV U hU (he ▸ subset_union_left))
+      (hp U hU V hV (he.symm ▸ subset_union_left))
+
+/-- In any maximizing pair, neither singleton cell is larger than
+the common cell. Apply to the swapped pair for the other side. -/
+theorem Best.balance (h : Best B x y) (uc : IsUnionClosed B) (thin : Thin B) :
+    #(single B y x) ≤ #(both B x y) := by
+  have ha := h.pay thin (roots B x y) (fun _ => root_common)
+  have hb := h.inject uc thin
+  have hs : sees (single B y x) (roots B x y) ⊆ single B y x := filter_subset _ _
+  have ht : lacks (both B x y) (roots B x y) ⊆ both B x y := filter_subset _ _
+  have hc := card_le_card hs
+  have hd := card_le_card ht
+  rw [free,card_sdiff_of_subset hs,card_sdiff_of_subset ht] at hb
+  omega
+
+end FranklBalance
+#print axioms FranklBalance.Best.balance
+
+/- A two-thirds point among the nonempty rows at breadth two. -/
+
+namespace FranklBalance
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α] {B : Finset (Finset α)} {x y : α}
+
+lemma Best.whole (h : Best B x y) :
+    #B = #(single B x y) + #(single B y x) + #(both B x y) := by
+  have eq : B = single B x y ∪ single B y x ∪ both B x y := by
+    ext U
+    have := h.cover U
+    simp only [single,both,mem_union,mem_filter]
+    tauto
+  have hd : Disjoint (single B x y) (single B y x) := by
+    simp only [disjoint_left,single,mem_filter]
+    tauto
+  have hd' : Disjoint (single B x y ∪ single B y x) (both B x y) := by
+    simp only [disjoint_left,single,both,mem_union,mem_filter]
+    tauto
+  exact (congrArg card eq).trans (by rw [card_union_of_disjoint hd',card_union_of_disjoint hd])
+
+lemma column (B : Finset (Finset α)) (x y : α) :
+    #(col B x) = #(single B x y) + #(both B x y) := by
+  have eq : col B x = single B x y ∪ both B x y := by
+    ext U
+    simp only [col,single,both,mem_union,mem_filter]
+    tauto
+  have hd : Disjoint (single B x y) (both B x y) := by
+    simp only [disjoint_left,single,both,mem_filter]
+    tauto
+  exact (congrArg card eq).trans (card_union_of_disjoint hd)
+
+theorem Best.third (h : Best B x y) (uc : IsUnionClosed B) (thin : Thin B) :
+    #B ≤ 3 * #(both B x y) := by
+  have hl := h.swap.balance uc thin
+  rw [both_comm B y] at hl
+  have hr := h.balance uc thin
+  have := h.whole
+  omega
+
+theorem Thin.two_thirds (thin : Thin B) (uc : IsUnionClosed B) (hB : B.Nonempty)
+    (hne : ∀ U ∈ B, U.Nonempty) : ∃ x, 2 * #B ≤ 3 * #(B.filter (x ∈ ·)) := by
+  by_cases h : ∃ z, Common B z
+  · obtain ⟨z,hz⟩ := h
+    refine ⟨z,?_⟩
+    rw [filter_true_of_mem hz]
+    omega
+  push Not at h
+  obtain ⟨x,y,hxy⟩ := thin.best hne hB h
+  have ht := hxy.third uc thin
+  have hw := hxy.whole
+  have hx := column B x y
+  have hy := column B y x
+  rw [both_comm B y] at hy
+  by_cases he : 2 * #B ≤ 3 * #(col B x)
+  · exact ⟨x,he⟩
+  exact ⟨y,show 2 * #B ≤ 3 * #(col B y) by omega⟩
+
+def credit (x y : α) (U : Finset α) : ℤ := 6 * (if x ∈ U ∧ y ∈ U then 1 else 0) - 2
+
+lemma Best.credit_nonneg (h : Best B x y) (uc : IsUnionClosed B) (thin : Thin B) :
+    0 ≤ ∑ U ∈ B, credit x y U := by
+  have ht := h.third uc thin
+  simp only [credit,sum_sub_distrib,← mul_sum,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+  unfold both at ht
+  omega
+
+end FranklBalance
+#print axioms FranklBalance.Thin.two_thirds
+#print axioms FranklBalance.Best.third
+
+/-
+# Local certificates for two disjoint transversals
+
+The family on a fixed outside trace is union closed and contains
+the whole selected row. A small set of integer linear inequalities
+will control every such local family.
+-/
+namespace FranklBalanceFiber
+open Finset UnionClosed
+
+variable {α : Type*} [DecidableEq α] {F A : Finset (Finset α)} {R X Y Z : Finset α}
+
+structure Local (A : Finset (Finset α)) (R : Finset α) : Prop where
+  closed : IsUnionClosed A
+  small : ∀ s ∈ A, s ⊆ R
+  top : R ∈ A
+
+def Meet (A : Finset (Finset α)) (P : Finset α) : Prop :=
+  ∀ s ∈ A, ∃ x ∈ s, x ∈ P
+
+def value (A : Finset (Finset α)) (X : Finset α) : ℤ :=
+  if X ∈ A then 1 else 0
+
+def gain (A : Finset (Finset α)) (n c d : ℤ) : ℤ :=
+  ∑ X ∈ A, (c * (2 * (#X : ℤ) - n) + d)
+
+lemma Local.expand (h : Local A R) (n c d : ℤ) :
+    gain A n c d = ∑ X ∈ R.powerset, (c * (2 * (#X : ℤ) - n) + d) * value A X := by
+  have he : R.powerset.filter (· ∈ A) = A := by
+    ext X
+    rw [mem_filter,mem_powerset]
+    exact ⟨And.right,fun hx => ⟨h.small X hx,hx⟩⟩
+  unfold gain value
+  simp only [mul_ite,mul_one,mul_zero,← sum_filter,he]
+
+lemma local_top (h : Local A R) : value A R = 1 := by simp [value,h.top]
+
+lemma zero_of_miss (h : Meet A R) (X : Finset α) (hx : ∀ x ∈ X, x ∉ R) :
+    value A X = 0 := by
+  have hn : X ∉ A := by
+    intro hX
+    obtain ⟨x,hx',hxr⟩ := h X hX
+    exact hx x hx' hxr
+  simp [value,hn]
+
+lemma vnn (A : Finset (Finset α)) (X : Finset α) : 0 ≤ value A X := by
+  unfold value
+  split <;> decide
+
+lemma vle (A : Finset (Finset α)) (X : Finset α) : value A X ≤ 1 := by
+  unfold value
+  split <;> decide
+
+lemma vor (A : Finset (Finset α)) (X : Finset α) : value A X = 0 ∨ value A X = 1 := by
+  unfold value
+  split <;> simp
+
+lemma vunion (uc : IsUnionClosed A) (X Y Z : Finset α) (he : X ∪ Y = Z) :
+    value A X + value A Y ≤ value A Z + 1 := by
+  by_cases hx : X ∈ A
+  · by_cases hy : Y ∈ A
+    · have hz : Z ∈ A := he ▸ uc _ hx _ hy
+      simp [value,hx,hy,hz]
+    have hu := vnn A Z
+    simp only [value,if_pos hx,if_neg hy] at *
+    omega
+  have hu := vnn A Z
+  have hv := vle A Y
+  simp only [value,if_neg hx] at *
+  omega
+
+end FranklBalanceFiber
+#print axioms FranklBalanceFiber.Local.expand
+#print axioms FranklBalanceFiber.vunion
+
+/-
+# Lifting a local score to Frankl's bound
+
+Split the rows by their trace outside a selected minimal row R.
+Every nonempty outside trace must pass the corresponding certificate.
+The empty outside trace costs at most twice the external weight.
+-/
+namespace FranklBalanceFiber
+open Finset UnionClosed
+
+variable {α : Type*} [DecidableEq α] {F A : Finset (Finset α)}
+  {R S P Y : Finset α}
+
+def Rare (F : Finset (Finset α)) := ∀ i : α, 2 * #{X ∈ F | i ∈ X} < #F
+
+def Hits (F : Finset (Finset α)) (P : Finset α) :=
+  ∀ X ∈ F, X.Nonempty → ∃ i ∈ X, i ∈ P
+
+structure Atom (F : Finset (Finset α)) (R : Finset α) : Prop where
+  mem : R ∈ F
+  ne : R.Nonempty
+  minimal : ∀ X ∈ F, X.Nonempty → X ⊆ R → X = R
+
+def weight (S X : Finset α) : ℤ := 2 * (#(X ∩ S) : ℤ) - #S
+
+lemma weight_bound (hr : Rare F) (S : Finset α) :
+    (∑ X ∈ F, weight S X) ≤ -(#S : ℤ) := by
+  have he (X : Finset α) :
+      weight S X = ∑ i ∈ S, (2 * (if i ∈ X then (1:ℤ) else 0) - 1) := by
+    simp [weight,sum_sub_distrib,inter_comm,mul_comm]
+  simp_rw [he]
+  rw [sum_comm]
+  calc
+    _ ≤ ∑ _i ∈ S, (-1:ℤ) := by
+      apply sum_le_sum
+      intro i _
+      have hi := hr i
+      simp only [sum_sub_distrib,← mul_sum,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+      omega
+    _ = _ := by simp
+
+def cuts (F : Finset (Finset α)) (R : Finset α) := F.image (· \ R)
+def slot (F : Finset (Finset α)) (R Y : Finset α) := F.filter (fun X => X \ R = Y)
+def pieces (F : Finset (Finset α)) (R Y : Finset α) :=
+  (slot F R Y).image (· ∩ R)
+
+lemma pieces_local (uc : IsUnionClosed F) (h : Atom F R) (hy : Y ∈ cuts F R) :
+    Local (pieces F R Y) R := by
+  constructor
+  · intro s hs t ht
+    obtain ⟨X,hX,rfl⟩ := mem_image.mp hs
+    obtain ⟨Z,hZ,rfl⟩ := mem_image.mp ht
+    obtain ⟨hX,hx⟩ := mem_filter.mp hX
+    obtain ⟨hZ,hz⟩ := mem_filter.mp hZ
+    refine mem_image.mpr ⟨X ∪ Z,mem_filter.mpr ⟨uc X hX Z hZ,?_⟩,union_inter_distrib_right _ _ _⟩
+    rw [union_sdiff_distrib,hx,hz,union_idempotent]
+  · intro s hs
+    obtain ⟨_,_,rfl⟩ := mem_image.mp hs
+    exact inter_subset_right
+  obtain ⟨X,hX,rfl⟩ := mem_image.mp hy
+  refine mem_image.mpr ⟨X ∪ R,mem_filter.mpr ⟨uc X hX R h.mem,union_sdiff_right _ _⟩,?_⟩
+  exact inter_eq_right.mpr subset_union_right
+
+lemma pieces_meet (hh : Hits F P) (hn : Y.Nonempty) (hs : ∀ i ∈ P, i ∉ Y)
+    {T : Finset α} (ht : ∀ i ∈ P, i ∈ R → i ∈ T) : Meet (pieces F R Y) T := by
+  intro s h
+  obtain ⟨X,hX,rfl⟩ := mem_image.mp h
+  obtain ⟨hf,rfl⟩ := mem_filter.mp hX
+  obtain ⟨j,hj⟩ := hn
+  obtain ⟨i,hi,hp⟩ := hh X hf ⟨j,(mem_sdiff.mp hj).1⟩
+  have hr : i ∈ R := by
+    by_contra he
+    exact hs i hp (mem_sdiff.mpr ⟨hi,he⟩)
+  exact ⟨i,mem_inter.mpr ⟨hi,hr⟩,ht i hp hr⟩
+
+lemma cuts_disjoint (hy : Y ∈ cuts F R) : Disjoint R Y := by
+  obtain ⟨X,_,rfl⟩ := mem_image.mp hy
+  exact disjoint_sdiff_self_right
+
+lemma transfer (F : Finset (Finset α)) (hd : Disjoint R S) (c d : ℤ) :
+    ∑ X ∈ F, (c * weight R X + d * weight S X) =
+      ∑ Y ∈ cuts F R, gain (pieces F R Y) (#R : ℤ) c (d * weight S Y) := by
+  have hm (X : Finset α) (hx : X ∈ F) : X \ R ∈ cuts F R := mem_image_of_mem _ hx
+  rw [← sum_fiberwise_of_maps_to hm]
+  apply sum_congr rfl
+  intro Y _
+  rw [gain,pieces,sum_image]
+  · apply sum_congr rfl
+    intro X hx
+    have he : X ∩ S = Y ∩ S := by
+      have hy := (mem_filter.mp hx).2
+      rw [← hy]
+      ext i
+      simp only [mem_inter,mem_sdiff]
+      exact ⟨fun h => ⟨⟨h.1,fun hr => disjoint_left.mp hd hr h.2⟩,h.2⟩,
+        fun h => ⟨h.1.1,h.2⟩⟩
+    simp only [weight,he]
+  intro X hx Z hz he
+  have hX := (mem_filter.mp hx).2
+  change X ∩ R = Z ∩ R at he
+  have hZ := (mem_filter.mp hz).2
+  calc
+    X = X \ R ∪ X ∩ R := (sdiff_union_inter _ _).symm
+    _ = Z \ R ∪ Z ∩ R := by rw [hX,hZ,he]
+    _ = Z := sdiff_union_inter _ _
+
+lemma empty_slot (h : Atom F R) :
+    pieces F R ∅ = {R} ∨ pieces F R ∅ = {∅,R} := by
+  have ht : R ∈ pieces F R ∅ := mem_image.mpr
+    ⟨R,mem_filter.mpr ⟨h.mem,by simp⟩,inter_self _⟩
+  have he (s : Finset α) (hs : s ∈ pieces F R ∅) : s = ∅ ∨ s = R := by
+    obtain ⟨X,hX,rfl⟩ := mem_image.mp hs
+    obtain ⟨hX,hx⟩ := mem_filter.mp hX
+    have hu := sdiff_eq_empty_iff_subset.mp hx
+    rw [inter_eq_left.mpr hu]
+    exact or_iff_not_imp_left.mpr fun hn => h.minimal X hX (nonempty_iff_ne_empty.mpr hn) hu
+  by_cases hn : ∅ ∈ pieces F R ∅
+  · right
+    ext s
+    rw [mem_insert,mem_singleton]
+    exact ⟨he s,fun e => e.elim (fun e => e.symm ▸ hn) (fun e => e.symm ▸ ht)⟩
+  left
+  ext s
+  rw [mem_singleton]
+  exact ⟨fun hs => (he s hs).resolve_left (fun e => hn (e ▸ hs)),fun e => e.symm ▸ ht⟩
+
+lemma empty_lower (h : Atom F R) (S : Finset α) {c d : ℤ} (hc : 0 ≤ c) (hd : 0 ≤ d) :
+    -(2*d*#S) ≤ gain (pieces F R ∅) (#R : ℤ) c (d * weight S ∅) := by
+  have he : (∅ : Finset α) ≠ R := h.ne.ne_empty.symm
+  rcases empty_slot h with hs | hs
+  · rw [hs,gain,sum_singleton]
+    simp only [weight,empty_inter,card_empty,Nat.cast_zero]
+    nlinarith [mul_nonneg hc (Int.natCast_nonneg #R),mul_nonneg hd (Int.natCast_nonneg #S)]
+  rw [hs,gain,sum_insert (show ∅ ∉ ({R} : Finset (Finset α)) by simp [he]),sum_singleton]
+  simp only [weight,empty_inter,card_empty,Nat.cast_zero]
+  exact le_of_eq (by ring)
+
+theorem via_fibers (h : Atom F R) (hr : Rare F) (hd : Disjoint R S)
+    {c d : ℤ} (hc : 0 ≤ c) (hd' : 0 ≤ d) (hgt : d * #S < c * #R)
+    (hl : ∀ Y ∈ cuts F R, Y.Nonempty →
+      0 ≤ gain (pieces F R Y) (#R : ℤ) c (d * weight S Y)) : False := by
+  have ht : ∅ ∈ cuts F R := mem_image.mpr ⟨R,h.mem,by simp⟩
+  have hu := transfer F hd c d
+  rw [sum_add_distrib,← mul_sum,← mul_sum] at hu
+  have h₁ := mul_le_mul_of_nonneg_left (weight_bound hr R) hc
+  have h₂ := mul_le_mul_of_nonneg_left (weight_bound hr S) hd'
+  have hw : 0 ≤ ∑ Y ∈ (cuts F R).erase ∅, gain (pieces F R Y) (#R : ℤ) c (d * weight S Y) :=
+    sum_nonneg fun Y hy => hl Y (mem_erase.mp hy).2 (nonempty_iff_ne_empty.mpr (mem_erase.mp hy).1)
+  have hb := empty_lower h S hc hd'
+  rw [← add_sum_erase _ _ ht] at hu
+  linarith
+
+end FranklBalanceFiber
+#print axioms FranklBalanceFiber.transfer
+#print axioms FranklBalanceFiber.via_fibers
+
+namespace FranklBalanceFiber
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α] {F : Finset (Finset α)} {R S : Finset α}
+
+lemma no_external (h : Atom F R) (hr : Rare F)
+    (hl : ∀ Y ∈ cuts F R, Y.Nonempty → 0 ≤ gain (pieces F R Y) (#R : ℤ) 1 0) :
+    False := by
+  have hpos : (0:ℤ) < #R := by exact_mod_cast card_pos.mpr h.ne
+  refine via_fibers (S:=∅) (c:=1) (d:=0) h hr (by simp) (by decide) (by decide)
+    (by simpa using hpos) ?_
+  intro Y hy hn
+  simpa using hl Y hy hn
+
+lemma short (h : Atom F R) (uc : IsUnionClosed F) (hr : Rare F) (hk : #R ≤ 2) :
+    False := by
+  apply no_external h hr
+  intro Y hy _
+  have hh := pieces_local uc h hy
+  have hpos := card_pos.mpr h.ne
+  by_cases he : #R = 1
+  · obtain ⟨a,rfl⟩ := card_eq_one.mp he
+    rw [hh.expand]
+    have hs (f : Finset α → ℤ) : (∑ t ∈ ({a} : Finset α).powerset, f t) = f ∅ + f {a} := by
+      simpa using sum_powerset_insert (notMem_empty a) f
+    rw [hs]
+    norm_num [local_top hh]
+    linarith only [vle (pieces F {a} Y) ∅]
+  obtain ⟨a,b,hab,rfl⟩ := card_eq_two.mp (show #R = 2 by omega)
+  rw [hh.expand]
+  have ha : a ∉ ({b} : Finset α) := by simp [hab]
+  have hs (f : Finset α → ℤ) : (∑ t ∈ ({b} : Finset α).powerset, f t) = f ∅ + f {b} := by
+    simpa using sum_powerset_insert (notMem_empty b) f
+  simp only [sum_powerset_insert ha,hs,insert_empty_eq]
+  norm_num [hab,local_top hh]
+  linarith only [vle (pieces F {a,b} Y) ∅]
+
+lemma atom_exists (h : S ∈ F) (hn : S.Nonempty) :
+    ∃ R ⊆ S, Atom F R := by
+  let A := F.filter (fun X => X.Nonempty ∧ X ⊆ S)
+  obtain ⟨R,hr,hm⟩ := exists_min_image A card
+    ⟨S,mem_filter.mpr ⟨h,hn,Subset.rfl⟩⟩
+  obtain ⟨hf,hr,hs⟩ := mem_filter.mp hr
+  refine ⟨R,hs,hf,hr,?_⟩
+  intro X hx hn hu
+  exact eq_of_subset_of_card_le hu (hm X
+    (mem_filter.mpr ⟨hx,hn,hu.trans hs⟩))
+
+end FranklBalanceFiber
+
+/- Scores for families of traces on a three-element row. -/
+
+namespace FranklBalanceFiber
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α] {A : Finset (Finset α)} {R : Finset α}
+
+def OneSingleton (A : Finset (Finset α)) := ∀ i j, {i} ∈ A → {j} ∈ A → i = j
+
+lemma OneSingleton.two (h : OneSingleton A) {a b : α} (hab : a ≠ b) :
+    value A {a} + value A {b} ≤ 1 := by
+  by_cases ha : {a} ∈ A
+  · have hb : {b} ∉ A := fun hb => hab (h a b ha hb)
+    simp [value,ha,hb]
+  simpa [value,ha] using vle A {b}
+
+structure TripleScores (A : Finset (Finset α)) : Prop where
+  one : -2 ≤ gain A 3 2 0
+  two : 4 ≤ gain A 3 2 2
+  clear : ∅ ∉ A → 0 ≤ gain A 3 2 0
+  misses : ∅ ∉ A → OneSingleton A → 0 ≤ gain A 3 2 (-2)
+  plus : 0 ≤ gain A 3 3 1
+  minus : ∅ ∉ A → 0 ≤ gain A 3 3 (-1)
+
+set_option maxHeartbeats 1000000 in
+lemma triple_scores (h : Local A R) (hr : #R = 3) : TripleScores A := by
+  obtain ⟨a,b,c,hab,hac,hbc,rfl⟩ := card_eq_three.mp hr
+  have ma : a ∉ ({b,c} : Finset α) := by simp [hab,hac]
+  have mb : b ∉ ({c} : Finset α) := by simp [hbc]
+  have sone (f : Finset α → ℤ) : (∑ t ∈ ({c} : Finset α).powerset, f t) = f ∅ + f {c} := by
+    simpa using sum_powerset_insert (notMem_empty c) f
+  have c3 : #({a,b} : Finset α) = 2 := by simp [hab]
+  have c5 : #({a,c} : Finset α) = 2 := by simp [hac]
+  have c6 : #({b,c} : Finset α) = 2 := by simp [hbc]
+  have c7 : #({a,b,c} : Finset α) = 3 := by simp [hab,hac,hbc]
+  have va := vunion h.closed {a} {b} {a,b} (by ext; grind)
+  have vb := vunion h.closed {a} {c} {a,c} (by ext; grind)
+  have vc := vunion h.closed {b} {c} {b,c} (by ext; grind)
+  have v₁ := vnn A {a,b}
+  have v₂ := vnn A {a,c}
+  have v₃ := vnn A {b,c}
+  have v₄ := vle A ∅
+  have h₀ (he : ∅ ∉ A) : value A ∅ = 0 := by simp [value,he]
+  have h₁ : value A {a} + value A {b} + value A {c} ≤
+      1 + value A {a,b} + value A {a,c} + value A {b,c} := by
+    rcases vor A {a} with hx | hx <;> omega
+  constructor <;>
+    rw [h.expand] <;>
+    simp only [sum_powerset_insert ma,sum_powerset_insert mb,sone,insert_empty_eq] <;>
+    norm_num only [c3,c5,c6,c7,card_empty,card_singleton,local_top h]
+  · omega
+  · omega
+  · intro he
+    specialize h₀ he
+    omega
+  · intro he ho
+    specialize h₀ he
+    have := ho.two hab
+    have : value A {a} + value A {c} ≤ 1 := ho.two hac
+    have := ho.two hbc
+    omega
+  · omega
+  · intro he
+    specialize h₀ he
+    omega
+
+end FranklBalanceFiber
+#print axioms FranklBalanceFiber.triple_scores
+
+/- Restrictions imposed by a fixed row in a family of breadth three. -/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R Y : Finset α} {x y : α}
+
+def BreadthThree (F : Finset (Finset α)) : Prop :=
+  ∀ T : Finset α, #T = 4 → ¬ ∀ i ∈ T, ∃ X ∈ F, X ∩ T = {i}
+
+lemma BreadthThree.clash (b : BreadthThree F) (x y z w : α) (A B C D : Finset α)
+    (hA : A ∈ F) (hB : B ∈ F) (hC : C ∈ F) (hD : D ∈ F)
+    (ax : x ∈ A) (ay : y ∉ A) (az : z ∉ A) (aw : w ∉ A)
+    (bx : x ∉ B) (by' : y ∈ B) (bz : z ∉ B) (bw : w ∉ B)
+    (cx : x ∉ C) (cy : y ∉ C) (cz : z ∈ C) (cw : w ∉ C)
+    (dx : x ∉ D) (dy : y ∉ D) (dz : z ∉ D) (dw : w ∈ D) : False := by
+  have hxy : x ≠ y := fun he => ay (he ▸ ax)
+  have hxz : x ≠ z := fun he => az (he ▸ ax)
+  have hxw : x ≠ w := fun he => aw (he ▸ ax)
+  have hyz : y ≠ z := fun he => bz (he ▸ by')
+  have hyw : y ≠ w := fun he => bw (he ▸ by')
+  have hzw : z ≠ w := fun he => cw (he ▸ cz)
+  have hc : #({x,y,z,w} : Finset α) = 4 := by simp [hxy,hxz,hxw,hyz,hyw,hzw]
+  apply b _ hc
+  intro i hi
+  simp only [mem_insert,mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl | rfl
+  · exact ⟨A,hA,by ext; grind⟩
+  · exact ⟨B,hB,by ext; grind⟩
+  · exact ⟨C,hC,by ext; grind⟩
+  · exact ⟨D,hD,by ext; grind⟩
+
+/-- The family of nonempty rows disjoint from R. -/
+def apart (F : Finset (Finset α)) (R : Finset α) :=
+  F.filter fun X => X.Nonempty ∧ Disjoint X R
+
+lemma apart_ne (X : Finset α) (hx : X ∈ apart F R) : X.Nonempty := (mem_filter.mp hx).2.1
+
+lemma apart_uc (uc : IsUnionClosed F) (R : Finset α) : IsUnionClosed (apart F R) := by
+  intro U hU V hV
+  obtain ⟨hu,hn,hd⟩ := mem_filter.mp hU
+  obtain ⟨hv,_,he⟩ := mem_filter.mp hV
+  exact mem_filter.mpr ⟨uc U hu V hv,hn.mono subset_union_left,disjoint_union_left.mpr ⟨hd,he⟩⟩
+
+lemma BreadthThree.thin (b : BreadthThree F) (hr : R ∈ F) (hn : R.Nonempty) :
+    Thin (apart F R) := by
+  intro x y z A B C hA hB hC ax ay az by' bz bx cz cx cy
+  obtain ⟨w,hw⟩ := hn
+  obtain ⟨ha,_,da⟩ := mem_filter.mp hA
+  obtain ⟨hb,_,db⟩ := mem_filter.mp hB
+  obtain ⟨hc,_,dc⟩ := mem_filter.mp hC
+  exact b.clash x y z w A B C R ha hb hc hr ax ay az (disjoint_right.mp da hw)
+    bx by' bz (disjoint_right.mp db hw) cx cy cz (disjoint_right.mp dc hw)
+    (disjoint_left.mp da ax) (disjoint_left.mp db by') (disjoint_left.mp dc cz) hw
+
+lemma apart_sub : apart F R ⊆ (cuts F R).erase ∅ := by
+  intro U hu
+  obtain ⟨hU,hn,hd⟩ := mem_filter.mp hu
+  exact mem_erase.mpr ⟨hn.ne_empty,mem_image.mpr ⟨U,hU,sdiff_eq_self_of_disjoint hd⟩⟩
+
+lemma apart_outside (h : x ∈ (apart F R).biUnion id) : x ∉ R := by
+  obtain ⟨U,hu,hx⟩ := mem_biUnion.mp h
+  exact disjoint_left.mp (mem_filter.mp hu).2.2 hx
+
+lemma no_zero (hn : Y.Nonempty) (hy : Y ∉ apart F R) : ∅ ∉ pieces F R Y := by
+  intro h
+  obtain ⟨X,hX,he⟩ := mem_image.mp h
+  obtain ⟨hx,rfl⟩ := mem_filter.mp hX
+  have hd := disjoint_iff_inter_eq_empty.mpr he
+  apply hy
+  rw [sdiff_eq_self_of_disjoint hd]
+  exact mem_filter.mpr ⟨hx,hn.mono sdiff_subset,hd⟩
+
+lemma Best.one_singleton (h : Best (apart F R) x y) (b : BreadthThree F)
+    (hx : x ∉ Y) (hy : y ∉ Y) : OneSingleton (pieces F R Y) := by
+  obtain ⟨A,hA⟩ := h.witness
+  obtain ⟨B,hB⟩ := h.swap.witness
+  obtain ⟨ha,ax,ay⟩ := mem_filter.mp hA
+  obtain ⟨hb,by',bx⟩ := mem_filter.mp hB
+  obtain ⟨ha',_,da⟩ := mem_filter.mp ha
+  obtain ⟨hb',_,db⟩ := mem_filter.mp hb
+  intro z w hz hw
+  by_contra hzw
+  obtain ⟨C,hC,hcz⟩ := mem_image.mp hz
+  obtain ⟨D,hD,hdw⟩ := mem_image.mp hw
+  obtain ⟨hc,hec⟩ := mem_filter.mp hC
+  obtain ⟨hd,hed⟩ := mem_filter.mp hD
+  have hz' := mem_inter.mp (show z ∈ C ∩ R by simp [hcz])
+  have hw' := mem_inter.mp (show w ∈ D ∩ R by simp [hdw])
+  have hzD : z ∉ D := fun he => hzw (mem_singleton.mp
+    (hdw ▸ mem_inter.mpr ⟨he,hz'.2⟩ : z ∈ ({w} : Finset α)))
+  have hwC : w ∉ C := fun he => hzw (mem_singleton.mp
+    (hcz ▸ mem_inter.mpr ⟨he,hw'.2⟩ : w ∈ ({z} : Finset α))).symm
+  exact b.clash x y z w A B C D ha' hb' hc hd ax ay
+    (disjoint_right.mp da hz'.2) (disjoint_right.mp da hw'.2) bx by'
+    (disjoint_right.mp db hz'.2) (disjoint_right.mp db hw'.2)
+    (fun he => hx (hec ▸ mem_sdiff.mpr ⟨he,disjoint_left.mp da ax⟩))
+    (fun he => hy (hec ▸ mem_sdiff.mpr ⟨he,disjoint_left.mp db by'⟩)) hz'.1 hwC
+    (fun he => hx (hed ▸ mem_sdiff.mpr ⟨he,disjoint_left.mp da ax⟩))
+    (fun he => hy (hed ▸ mem_sdiff.mpr ⟨he,disjoint_left.mp db by'⟩)) hzD hw'.1
+
+end FranklBalance
+#print axioms FranklBalance.BreadthThree.thin
+#print axioms FranklBalance.Best.one_singleton
+
+/- Combining the pair bound on the disjoint family with the local scores. -/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R S Y : Finset α} {x y : α}
+
+lemma poor_empty (uc : IsUnionClosed F) (hr : Rare F) (h : Atom F R) (hk : #R = 3)
+    (hB : apart F R = ∅) : False := by
+  refine via_fibers (S := ∅) (c := 2) (d := 0) h hr (by simp) (by decide) (by decide)
+    (by norm_num [hk]) ?_
+  intro Y hY hn
+  have hs := triple_scores (pieces_local uc h hY) hk
+  simpa [hk] using hs.clear (no_zero hn (by simp [hB]))
+
+lemma poor_single (uc : IsUnionClosed F) (hr : Rare F) (h : Atom F R) (hk : #R = 3)
+    (hB : (apart F R).Nonempty) (hx : Common (apart F R) x) : False := by
+  obtain ⟨U,hU⟩ := hB
+  have hx' : x ∉ R := disjoint_left.mp (mem_filter.mp hU).2.2 (hx _ hU)
+  refine via_fibers (S := {x}) (c := 3) (d := 1) h hr (by simp [hx']) (by decide)
+    (by decide) (by norm_num [hk]) ?_
+  intro Y hY hn
+  have hs := triple_scores (pieces_local uc h hY) hk
+  by_cases he : x ∈ Y
+  · simpa [hk,weight,inter_singleton_of_mem he] using hs.plus
+  have hy : Y ∉ apart F R := fun hv => he (hx _ hv)
+  simpa [hk,weight,inter_singleton_of_notMem he] using hs.minus (no_zero hn hy)
+
+lemma Best.local_score (p : Best (apart F R) x y)
+    (uc : IsUnionClosed F) (b : BreadthThree F) (h : Atom F R) (hk : #R = 3)
+    (hY : Y ∈ cuts F R) (hn : Y.Nonempty) :
+    (if Y ∈ apart F R then credit x y Y else 0) ≤
+      gain (pieces F R Y) (#R : ℤ) 2 (1 * weight {x,y} Y) := by
+  have s := triple_scores (pieces_local uc h hY) hk
+  have hxy := p.different
+  rw [one_mul,hk,Nat.cast_ofNat]
+  by_cases hx : x ∈ Y
+  · by_cases hy : y ∈ Y
+    · have he : weight {x,y} Y = 2 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_mem hy,hxy]
+      rw [he]
+      apply le_trans _ s.two
+      unfold credit
+      split <;> simp [hx,hy]
+    · have he : weight {x,y} Y = 0 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_notMem hy,hxy]
+      rw [he]
+      split
+      · simpa [credit,hy] using s.one
+      · next ht => exact s.clear (no_zero hn ht)
+  · by_cases hy : y ∈ Y
+    · have he : weight {x,y} Y = 0 := by
+        simp [weight,inter_insert_of_notMem hx,inter_singleton_of_mem hy,hxy]
+      rw [he]
+      split
+      · simpa [credit,hx] using s.one
+      · next ht => exact s.clear (no_zero hn ht)
+    · have ht : Y ∉ apart F R := fun hv => (p.cover Y hv).elim hx hy
+      have he : weight {x,y} Y = -2 := by
+        simp [weight,inter_insert_of_notMem hx,inter_singleton_of_notMem hy,hxy]
+      rw [he,if_neg ht]
+      exact s.misses (no_zero hn ht) (p.one_singleton b hx hy)
+
+lemma Best.poor_pair (p : Best (apart F R) x y) (uc : IsUnionClosed F)
+    (b : BreadthThree F) (hr : Rare F) (h : Atom F R) (hk : #R = 3) : False := by
+  let T := (cuts F R).erase ∅
+  let g := fun Y => gain (pieces F R Y) (#R : ℤ) 2 (1 * weight {x,y} Y)
+  have he : T.filter (· ∈ apart F R) = apart F R := by
+    ext Y
+    rw [mem_filter]
+    exact ⟨And.right,fun hy => ⟨apart_sub hy,hy⟩⟩
+  have hg : 0 ≤ ∑ Y ∈ T, g Y := by
+    calc
+      _ ≤ ∑ Y ∈ apart F R, credit x y Y :=
+        p.credit_nonneg (apart_uc uc _) (b.thin h.mem h.ne)
+      _ = ∑ Y ∈ T, if Y ∈ apart F R then credit x y Y else 0 := by
+        rw [← sum_filter,he]
+      _ ≤ _ := sum_le_sum fun _ hy => p.local_score uc b h hk
+          (mem_erase.mp hy).2 (nonempty_iff_ne_empty.mpr (mem_erase.mp hy).1)
+  have hd : Disjoint R {x,y} := by
+    simp [apart_outside p.active,apart_outside p.swap.active]
+  have ht : ∅ ∈ cuts F R := mem_image.mpr ⟨R,h.mem,by simp⟩
+  have hu := transfer F hd 2 1
+  rw [sum_add_distrib,← mul_sum,← mul_sum,← add_sum_erase _ _ ht] at hu
+  have h₁ := weight_bound hr R
+  have h₂ := weight_bound hr {x,y}
+  have hb := empty_lower h {x,y} (c := 2) (d := 1) (by decide) (by decide)
+  have hc : #({x,y} : Finset α) = 2 := by simp [p.different]
+  unfold T g at hg
+  rw [hc] at h₂ hb
+  rw [hk] at h₁
+  omega
+
+lemma small_atom (uc : IsUnionClosed F) (b : BreadthThree F) (hr : Rare F)
+    (h : Atom F R) (hk : #R ≤ 3) : False := by
+  by_cases hc : #R ≤ 2
+  · exact short h uc hr hc
+  have h₃ : #R = 3 := by omega
+  rcases (apart F R).eq_empty_or_nonempty with he | hn
+  · exact poor_empty uc hr h h₃ he
+  by_cases hs : ∃ x, Common (apart F R) x
+  · obtain ⟨x,hx⟩ := hs
+    exact poor_single uc hr h h₃ hn hx
+  push Not at hs
+  obtain ⟨x,y,p⟩ := (b.thin h.mem h.ne).best apart_ne hn hs
+  exact p.poor_pair uc b hr h h₃
+
+/-- One nonempty row of size at most three suffices at join breadth at most three. -/
+theorem one_triple (uc : IsUnionClosed F) (b : BreadthThree F) (hS : S ∈ F)
+    (hn : S.Nonempty) (hs : #S ≤ 3) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  obtain ⟨R,hR,ha⟩ := atom_exists hS hn
+  by_contra! hr
+  refine small_atom uc b ?_ ha ((card_le_card hR).trans hs)
+  intro i
+  have hi : (2 : ℚ) * #{X ∈ F | i ∈ X} < #F := by linarith only [hr i]
+  exact_mod_cast hi
+
+end FranklBalance
+#print axioms FranklBalance.one_triple

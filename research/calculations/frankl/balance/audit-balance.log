@@ -1,0 +1,6 @@
+points families breadth2 maximizing_pairs breadth3_min_le3 breadth3_min_eq3
+1 1 1 0 1 0
+2 4 4 1 4 0
+3 45 44 33 45 1
+4 2271 1699 1860 2269 15
+5 1373701 247394 302890 1330467 4913
