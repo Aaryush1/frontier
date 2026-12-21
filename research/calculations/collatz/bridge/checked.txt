@@ -1,0 +1,55 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+TwinWalk  0389b51d2f186d4d15fe027db425bd6c4061fbec027c530438407560a7c71d58
+TwinMoments  01f2bb01ddb3bc3c3dde863d169b28f87562418a8bf92ddebf64d9697ce7325a
+TwinLower  56741b90a2f25c0ec960e6a9b9acb5d6a8333128b164d010c170f02bdc41c3d3
+TwinHold  81a8a7d3cc12b02df3886a71dfd15b7ee2280ad0f57eb9a7bc6179d234a5d70c
+TwinDelay  cf6587faa2e0904ad1760a35fe5c2c5a6aedbe0a702d7941229af4ab342c9bd9
+TwinOffset  554d0418e6b74bd9e8f8be5ec65500a036ca13104c4750817a93040a662dc909
+TwinCharge  090db1644e7dd3f875814064c5d668b12679cc2a07750f05341743dcf3162e17
+TwinAbsorb  0f30a5aba406d1e00b34134661f730e0bba0a660db246a57c14618d3df55122b
+TwinBond  f52260c03430a61a4653550a589391f6d4949e55dec2b824ec280e304225ecdd
+TwinCapital  92ef23c2d25c58816a047aeddd3921f04238ae3593400f42c546999d685ba0b8
+TwinTail  1101b99b85b4c55a037a1291db4705f5087e534880122a0b59ba20e2d7337f8e
+TwinUpper  eb8ca432fafa4c5d0b15567e035aff9c4dbc6ff408900465067367c105a0d0b8
+TwinMove  b7197eb62030d0c5259277d766e8ba090f71e7338658913333365d4ed8f0d4af
+TwinBlocks  86a97dd1083811d18427523f4cbb6af3a9b0681ea652572236ce998e2826998f
+TwinClocks  aee7fe97dfedf25eebb6865955bca97bf116df3b881db06b8eef0ba1259e434e
+TwinDensity  4e1897b3733fe3978379d310c44081f8614f0c51f3c973ca3e6593442d48f9ef
+ScaleVariance  139624fba5d674ac99555bec3a9a053340a2875c5f402f83e0a73b28271f4def
+ScaleLink  fa0cf3dc60aec4e26140e8d57a448eaccf8837576fc8468d59b77f458df52443
+ScaleMismatch  49ff191c329fffb2bec20ed99586365a0cd79e05d81dc30ae02f6a254756696b
+MeanCost  51ebeb2c971e086f2deac920db8eb35431ab85db562f0c74449826a7de7a8e84
+'CollatzVisits.Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Events  6ad9ce9c76f6000349d93de29df7551f23871d2b093e16ee0730ca16df216a8c
+BlockMean  7a75e772fe47204d641b95df196104d1397a570cdc0a2243fe79fd6d0dcd61ec
+PrefixScale  4896c1ceac5c06949e99f675c2509bf974ca87bfe654a627d30f3f991c506e44
+'CollatzVisits.Transfer.Test.prefix_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallRatio  1b8547549e3511ebc6d7474c96991679473b95f86f9aa731c29252e204494ed6
+Grid  da57d79626f3945afc9fb98ddbaf325444129f8c5893770a1189fa6f4a872c5f
+RoundScale  332eb38b5144f8be22437e4c8c136794828a76aea21f4d9c32cd49794b26fade
+WindowRate  496aeacf04da438284ea8238f768fffb7e45cf9dffdf8868655c21cf8043473c
+UniformWindow  52091eba7cf1952b5f67954d972d5c8b393ed46f6799e2ccf360656677d47968
+'CollatzVisits.Transfer.uniform_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditBridge  3ff70040212b705b8b0601d2f4f5c7b687eec99c953d39fcedd5d2022f1a4890
+'CollatzVisits.Transfer.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.deviation_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.compare_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.cost_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.cost_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.longer_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.sum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.compare_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.prefix_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.small_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.rate_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.grid_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.rate_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.with_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 31 modules and 22 axiom reports.

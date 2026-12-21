@@ -28,6 +28,7 @@ The [spectrum bound](threshold/README.md) constrains a possible counterexample. 
 
 ## The half-frequency threshold
 
+* **No shattered triple above any nonempty member.** For each nonempty member, restrict to its supersets in the family. Suppose that on every triple of points at most seven of the eight membership patterns occur in each such restriction. The [two-column theorem](anchor/README.md) gives two distinct active points with combined frequency at least the family size whenever two points are active. In particular one occurs in at least half. The condition permits the full family to shatter a triple.
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
 * **Up to nine distinct nonempty columns** in the membership table, with no bound on the number of sets. See the [proof](Nine.md) of `FranklTrace.union_closed_nine`. It implies the result for at most nine ground points.
 * **Up to eight distinct maximal columns.** The [proof for eight](eight/README.md) extends the [seven-column entropy proof](seven/README.md) with signed quadratic forms and three integer certificates. It allows any number of subordinate columns. More generally, if one can designate eight points such that every active point always occurs with at least one fixed point on the list, a point occurs in at least half the sets.

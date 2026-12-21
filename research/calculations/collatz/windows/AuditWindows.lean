@@ -1,0 +1,42 @@
+import WindowDensity
+/-! # Dependency audit for complete-interval estimates -/
+open CollatzVisits.Windows
+#print axioms record_step
+#print axioms sum_long
+#print axioms area_mean
+#print axioms card_control
+#print axioms area_decay
+#print axioms gap_sum
+#print axioms price_gap
+#print axioms chain
+#print axioms chain_price
+#print axioms tariff_step
+#print axioms charge_after
+#print axioms population_upper
+#print axioms failure_upper
+#print axioms wide.next
+#print axioms window.propagate
+#print axioms survive
+#print axioms onset
+#print axioms CollatzVisits.Twins.early
+#print axioms early
+#print axioms central
+#print axioms coin_sum
+#print axioms coin_at
+#print axioms credit_le
+#print axioms wide.select
+#print axioms population_choose
+#print axioms population_lower
+#print axioms actual_le
+#print axioms le_actual
+#print axioms full_blocks
+#print axioms sample_upper
+#print axioms sample_lower
+#print axioms actual_upper
+#print axioms actual_lower
+#print axioms actual_onset
+#print axioms break_iff
+#print axioms stretch
+#print axioms shortfall
+#print axioms both
+#print axioms growing
