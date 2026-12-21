@@ -1,0 +1,24 @@
+Sparse
+Summability
+LogLaw
+BenfordLaw
+MergeBarrier
+UnitBarrier
+Audit
+'CollatzVisits.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.visits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.OnPath.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.summability_subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Dynamics.finite_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Dynamics.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Dynamics.weyl_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Dynamics.uniform_benford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.benford_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.benford_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.merge_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.no_ordinary_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.hard_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.unit_merge_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.no_unit_ordinary_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.hard_unit_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK

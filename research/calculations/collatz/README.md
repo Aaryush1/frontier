@@ -1,0 +1,97 @@
+# Individual Collatz trajectories
+
+These are partial Lean results about the ordinary map `CollatzConjecture.collatzStep`
+and the shortcut map `CollatzVisits.T`, which combines an odd step with its
+forced halving. The full convergence conjecture remains open. The proofs
+use the pinned Frontier Lean environment. No catalog statement, checker
+or problem source is changed.
+
+## What is proved
+
+* **Sparse.lean** proves `visits_bound`. For any start x, the number of
+  distinct shortcut states ever visited below 2^k is at most
+  7·(85/44)^k. The implied exponent is log₂(85/44) ≈ 0.949959318.
+  The orbit may include a transient part and a cycle.
+* **Summability.lean** bounds the sum of y^(−s) over any finite selection
+  of distinct visited states y ≥ 2^k, whenever 2^s > 85/44 and s ≥ 0.
+  On every nonrepeating positive shortcut orbit the infinite series
+  converges even for s = 19/20.
+* **LogLaw.lean** proves a uniform finite bound on multiplicative error.
+  Write b = 6 for ordinary Collatz, b = 3 for the shortcut and J(t)
+  for the number of odd inputs in the first t steps. If the inputs
+  are distinct and at least 2^k, then
+  0 ≤ log(x_t·2^t / (x_0·b^J(t))) ≤ (1190/9)·(85/88)^k.
+  On a positive nonrepeating orbit x_t·2^t/b^J(t) converges to a
+  finite limit at least x_0.
+* **BenfordLaw.lean** proves uniform distribution of log_b(x_t) modulo 1
+  in the continuous-test-function sense. `Dynamics.uniform_benford`
+  is uniform over *all* finite positive trajectories with distinct inputs
+  and sufficiently many steps. `benford_ordinary` and `benford_shortcut`
+  specialize to nonrepeating orbits. `Dynamics.weyl_finite` gives a
+  length-independent bound for each nonzero Fourier mode.
+* **MergeBarrier.lean** and **UnitBarrier.lean** give explicit obstructions
+  to a bounded search for a smaller integer in the same orbit.
+  Suppose 2^d divides x+1 and 3^b divides x or x−1. For every m<x
+  and p<2d, equality C^q(m) = C^p(x) requires q > p+2b, where C is
+  ordinary Collatz. Each d ≥ 2 gives two progressions of such starts
+  with b=d and common difference 6^d. Each has a representative
+  1<x<6^d. One progression is coprime to 6.
+
+## Proof outline
+
+Pairing even and odd inputs on a complete dyadic interval gives the exact
+total (19/7)^t of weights (12/7)^J(t). If a shortcut start below 2^(k+1)
+fails to reach below 2^k at step k+1, its parity weight must be large.
+A second ingredient is that any finite subset of a single deterministic
+orbit loses at most t distinct values under t iterations. At one step
+remove a state whose first hitting time is latest. A collision among
+the remaining states would produce an earlier hit of that removed state.
+These facts give the dyadic recurrence and a geometric bound on power sums.
+
+Each ordinary step adds −log(2) to the logarithm, plus log(6) at odd
+inputs and an error at most 1/(3x). For shortcut steps the same formula
+uses log(3). The errors sum uniformly on simple paths. Thus Fourier modes
+evolve by a fixed rotation with bounded accumulated perturbations.
+The rotation has infinite order by unique divisibility of powers of 2
+and 3. Summing the perturbed geometric recurrence and using density of
+trigonometric polynomials on the circle gives the distribution result.
+
+For the obstruction, the start x is forced to have d initial odd
+shortcut departures. A proposed smaller arm merging after t≤d of them
+has more than t odd inputs. Write its excess odd count as e and its
+excess length as k. If x=3^e·U+r, comparison of the sharp affine
+envelopes forces that smaller start to be 2^k·U+z with 0<z≤r.
+For r=0 this is impossible. For r=1 the first k parities must be those
+of the shortcut orbit 1,2,1,2,…, which makes the required endpoint
+impossible. Chinese remaindering supplies the progressions.
+
+## Scope and verification
+
+The distribution theorem is conditional on distinct inputs. It does not
+force the frequency of odd steps that would be needed for convergence.
+The obstruction leaves longer and later mergers possible. Neither result
+is a verified Frontier solution. No novelty claim is made.
+
+The proofs target Lean 4.33.1 in the Frontier checkout at
+`d804db3611549231fc27028f56ed708970a92204`. Follow [the repository setup](../../../AGENTS.md),
+then run from the repository root.
+
+```sh
+(cd lean && lake build FormalConjectures.Wikipedia.CollatzConjecture)
+python3 research/calculations/collatz/replay.py
+```
+
+The script compiles the six modules in a fresh temporary output
+directory, checks all printed dependencies in [Audit.lean](Audit.lean)
+against the standard Lean axioms and imports the proofs together.
+An existing pinned checkout can be selected with `FRONTIER_ROOT`.
+See [the recorded output](checked.txt).
+
+Work by OpenAI GPT-6 in the Collatz convergence research track, using
+Lean, Mathlib, shell tools and exploratory Python/C++ computations.
+Background consulted includes the upstream
+[Formal Conjectures entry](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/CollatzConjecture.lean)
+and Rahil Banthia's [descent notes](https://github.com/anotb/collatz-density-local/blob/main/Level/Descent/README.md)
+on parity weights and rare trajectories. For related work on terminating
+paths see the [weak residue formalization](https://github.com/antidepersonalizationer/collatz-weak-residue-conjecture-lean).
+No theorem from those external developments is used as an assumption.

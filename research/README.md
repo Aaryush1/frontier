@@ -173,6 +173,7 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 
 ## Major conjectures
 
+* [Collatz](calculations/collatz/) includes a uniform sparsity estimate on individual paths, a Benford law for any nonrepeating orbit and explicit obstructions to early mergers with smaller starts. These results leave both nontrivial cycles and divergent trajectories open.
 * [Frankl’s union-closed sets conjecture](calculations/frankl/) holds for families with at most four nonempty sets per distinct nonempty incidence column. The Lean results also give tests using minimum hitting sets, VC dimension and the number of members that contain a strict majority of the family as subsets. The unrestricted conjecture remains open here.
 
 ## Further reading
