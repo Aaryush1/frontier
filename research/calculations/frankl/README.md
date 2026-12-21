@@ -28,6 +28,7 @@ The [spectrum bound](threshold/README.md) constrains a possible counterexample. 
 
 ## The half-frequency threshold
 
+* **Two small transversals.** Suppose two groups of at most three points each meet every nonempty member. If their union contains a nonempty member, [Lean proves the half-frequency bound](covers/README.md). The groups may overlap. At join breadth at most three, any counterexample with a nonempty member must admit three pairwise disjoint transversals of size three.
 * **No shattered triple above any nonempty member.** For each nonempty member, restrict to its supersets in the family. Suppose that on every triple of points at most seven of the eight membership patterns occur in each such restriction. The [two-column theorem](anchor/README.md) gives two distinct active points with combined frequency at least the family size whenever two points are active. In particular one occurs in at least half. The condition permits the full family to shatter a triple.
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
 * **Up to nine distinct nonempty columns** in the membership table, with no bound on the number of sets. See the [proof](Nine.md) of `FranklTrace.union_closed_nine`. It implies the result for at most nine ground points.

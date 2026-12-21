@@ -1,0 +1,12 @@
+case         neg tests min
+threeAll      4    16   0
+threeMeet     3     8   2
+fourMeet      3     8   0
+fourAll       5    32   1
+fourOne       2     4   0
+fourBoth      4    16   1
+fiveOne      12  4096   0
+fiveBoth      6    64   2
+fiveOverlap   9   512   0
+sixBoth       9   512   0
+total 5268
