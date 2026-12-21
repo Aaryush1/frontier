@@ -1,0 +1,61 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FranklGraph  a437a10ec69c4d35f5e2a3ef91b95280c93b1f0eff0c07052fb65069b3c9a599
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphLinear  94135f0a92758b286b17f559b95d39c09f38c2f023c7a2779ca62a2171edff1e
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphResidual  c91a5e671ac211440165ae7a992627b136f640f1c7aec97db1d73978dec01838
+'FranklResidual.half_overlap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklResidual.thin_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphWeights  fb4674561c11ccaaa5cdb619582e6938537790274d475bf6c8c1ce88bb5c51a5
+'FranklWeights.weighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklWeights.codegree_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphTransversal  5776abf790990d6a018f21cb6d1eb9ca4e1ad2c8e823545abb6b3e9e998bcd28
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphTriples  fab8447599a830e7e34ff3ed7e97f342c974600eb7890ea2861e7c57f6c4c12b
+'FranklTransversal.three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Allowance  02c6bf4766e15eed1c56e06bca7c13839e1f709c23e913ff24c64818bddedc1d
+Credit  ddbbc1e463a06315e9befa362240e020b5a35f06fe0cd188aea6b1324d8fba4f
+LocalCharge  f2dc24843bbe5efd15baaa9a4a1c7393163a39bfe9a015f88efaf5c6247a3357
+TwoSteps  f405321aa4b46a06df54da6acca6748861dbb9dc33fe7f8b12044a8ac037db90
+'FranklOverlap.Plan.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+BalanceThree  3ac614f22c0712dbdcfe62edbea4c44a6fd2ed05030b86851b9eac9e35a3168e
+'FranklOverlap.weighted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Opposite  6acf022410accb83bf1be0e4a7b7b11886951c0730bfdbcd8d0061d1eff9b056
+Pricing  2c6119faf885dafb7948f070a9710349d8a53f683913fbfe06af9bff80eca68d
+Proportion  6724589216f988c5c3d6e793d6454bdd5ac9008a86acad817570ebba962fea45
+'FranklOverlap.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Outside  1a6fd2d622637cb9f058f6f6993864ed7ad8455f7110acda7217cba48fe0cd6b
+LightPoint  41223a4cd523e0c9c6aa3e6c2551cb9cc7fe9b622dc81699046f69ec8f521f5a
+'FranklOverlap.light_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trim  f080980cec423237b8709cfab9bbe4edf30af89a2cc25686805d4681b59ed970
+'FranklOverlap.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Identify  ef854bcc71a157bb6b78529ceaad0429736d27511fac388827f7e0bb9e0830fa
+Canonical  d92d3dc7ee1f19fb81f920aca5299c5598fbc7cefe91463be759e3cf6606d624
+'FranklOverlap.image_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklOverlap.distinct_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBalance  4f73791c1d325c2f3afa71dd5ee87e6b0903a39450bb81fd281222289d445a78
+'FranklTwin.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTwin.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCore  09abf4b901848be292da30ce5891a2947e57011d51a02cdf3f9f52ff9693b5cf
+PairCosts  42a1cecb5d6b9a2a9c31fd4ef283302c5b9569b64daf03ccc886f19fa4a8748e
+PairDeep  e89c23470abc65227ea5ce0b8a9dcf7029901ea35d0a13649118f6b62620dafd
+PairNegative  bae7b8adcdbebcc29c6fef3a7982438ff73eb13948847df514156b060f7f3233
+PairCells  4a779d1c188c02074ef99932c188e98e2e5506e898e98d0fd34357613c0e9ce6
+PairSum  56cd268c7393be394267fd17826cb0ea065b26008a1908c09cbaa6dad6e664ed
+'FranklTwin.Pair.sum_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInequality  7951c37e15ed9178198d98775fdfe4869cd3b1428d06cdfead232616ec8230e3
+'FranklTwin.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairScore  e04a44a213693532d1b55b8b6169b82145e310c9400687a00b3ccb76d7447455
+'FranklTwin.Pair.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTwin.Pair.value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPartner  3946f12bc5c11c38adc113dc053b0fed4aab204fe849352393042ae6ad081e4a
+'FranklTwin.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTwin.closeTo.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMatch  01283c6262cf21b8a0f78ff1b5d44d6b8869611ca06b03059f11ad971502402b
+'FranklTwin.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCriterion  83da016c9e71e4c84c4bc11fa6397c6dbe6025bdf886c4f205719d1e68376b0c
+'FranklTwin.covers_of_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTwin.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTwin.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 31 modules and 28 axiom reports.

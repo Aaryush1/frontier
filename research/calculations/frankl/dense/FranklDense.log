@@ -1,0 +1,11 @@
+'FranklLink.Complete.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Complete.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.Conditions.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.Conditions.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.Pairs.dense_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Dense.Pairs.split_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 10 axiom reports.
