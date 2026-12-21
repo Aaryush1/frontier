@@ -7,7 +7,7 @@ here=Path(__file__).resolve().parent
 log=Path(sys.argv[1] if len(sys.argv)>1 else here/'FranklBalance.log').read_text()
 src=(here/'FranklBalance.lean').read_text()
 names=re.findall(r'^#print axioms (\S+)$',src,re.M)
-assert len(names)==len(set(names)) and 'FranklBalance.one_triple' in names
+assert len(names)==len(set(names)) and 'FranklBalance.four_or_less' in names
 dep={name: {x.strip() for x in deps.split(',')} for name,deps in
      re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log)}
 if set(dep)!=set(names):

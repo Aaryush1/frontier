@@ -9,7 +9,9 @@ FranklBalance.Best.balance controls the singleton cells of a maximizing
 two-point cover at breadth at most two. FranklBalance.Thin.two_thirds
 bounds the largest degree among nonempty rows. FranklBalance.one_triple
 gives the exact half bound at breadth at most three in the presence of
-one nonempty row of size at most three.
+one nonempty row of size at most three. FranklBalance.gamma_le gives
+a projection estimate for any minimal row. FranklBalance.four_or_less
+uses it to reach one nonempty row of size at most four.
 -/
 
 /-
@@ -1027,3 +1029,529 @@ theorem one_triple (uc : IsUnionClosed F) (b : BreadthThree F) (hS : S ∈ F)
 
 end FranklBalance
 #print axioms FranklBalance.one_triple
+
+/-
+# Projection after deleting one column
+
+For a nonempty row R and i in R, project the rows missing i onto
+their parts outside R, then discard the empty projection. If F has
+join breadth at most three, this projected family has breadth at most
+two. We organize the resulting estimates by the fibers outside R.
+-/
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {F A : Finset (Finset α)}
+variable {R Y : Finset α} {i x y : α}
+
+def gamma (A : Finset (Finset α)) (i : α) : ℤ :=
+  if ∃ U ∈ A, i ∉ U then 2 else -3 * (#A : ℤ)
+
+def away (F : Finset (Finset α)) (R : Finset α) (i : α) :=
+  ((cuts F R).erase ∅).filter fun Y => ∃ U ∈ pieces F R Y, i ∉ U
+
+lemma away_sub : away F R i ⊆ (cuts F R).erase ∅ := filter_subset _ _
+
+lemma away_ne (Y : Finset α) (hy : Y ∈ away F R i) : Y.Nonempty :=
+  nonempty_iff_ne_empty.mpr (mem_erase.mp (away_sub hy)).1
+
+lemma away_iff (hi : i ∈ R) :
+    Y ∈ away F R i ↔ Y.Nonempty ∧ ∃ X ∈ F, i ∉ X ∧ X \ R = Y := by
+  constructor
+  · intro h
+    refine ⟨away_ne _ h,?_⟩
+    obtain ⟨_,U,hU,hui⟩ := mem_filter.mp h
+    obtain ⟨X,hX,rfl⟩ := mem_image.mp hU
+    obtain ⟨hx,he⟩ := mem_filter.mp hX
+    exact ⟨X,hx,fun hix => hui (mem_inter.mpr ⟨hix,hi⟩),he⟩
+  · rintro ⟨hn,X,hX,hiX,rfl⟩
+    refine mem_filter.mpr ⟨mem_erase.mpr ⟨hn.ne_empty,mem_image_of_mem _ hX⟩,X ∩ R,?_,?_⟩
+    · exact mem_image.mpr ⟨X,mem_filter.mpr ⟨hX,rfl⟩,rfl⟩
+    · exact fun he => hiX (mem_inter.mp he).1
+
+lemma away_uc (uc : IsUnionClosed F) (hi : i ∈ R) : IsUnionClosed (away F R i) := by
+  intro X hx Y hy
+  obtain ⟨hn,U,hu,hui,rfl⟩ := (away_iff hi).mp hx
+  obtain ⟨_,V,hv,hvi,rfl⟩ := (away_iff hi).mp hy
+  exact (away_iff hi).mpr ⟨hn.mono subset_union_left,U ∪ V,uc _ hu _ hv,by simp [hui,hvi],
+    union_sdiff_distrib _ _ _⟩
+
+lemma away_outside (hx : x ∈ (away F R i).biUnion id) : x ∉ R := by
+  obtain ⟨Y,hy,hx'⟩ := mem_biUnion.mp hx
+  exact disjoint_right.mp (cuts_disjoint (mem_erase.mp (away_sub hy)).2) hx'
+
+lemma BreadthThree.away_thin (b : BreadthThree F) (hr : R ∈ F) (hi : i ∈ R) :
+    Thin (away F R i) := by
+  intro x y z A B C hA hB hC ax ay az by' bz bx cz cx cy
+  obtain ⟨_,U,hu,hui,rfl⟩ := (away_iff hi).mp hA
+  obtain ⟨_,V,hv,hvi,rfl⟩ := (away_iff hi).mp hB
+  obtain ⟨_,W,hw,hwi,rfl⟩ := (away_iff hi).mp hC
+  obtain ⟨ux,hx⟩ := mem_sdiff.mp ax
+  obtain ⟨vy,hy⟩ := mem_sdiff.mp by'
+  obtain ⟨wz,hz⟩ := mem_sdiff.mp cz
+  exact b.clash x y z i U V W R hu hv hw hr
+    ux (fun he => ay (mem_sdiff.mpr ⟨he,hy⟩)) (fun he => az (mem_sdiff.mpr ⟨he,hz⟩)) hui
+    (fun he => bx (mem_sdiff.mpr ⟨he,hx⟩)) vy (fun he => bz (mem_sdiff.mpr ⟨he,hz⟩)) hvi
+    (fun he => cx (mem_sdiff.mpr ⟨he,hx⟩)) (fun he => cy (mem_sdiff.mpr ⟨he,hy⟩)) wz hwi
+    hx hy hz hi
+
+lemma away_copies (uc : IsUnionClosed F) (h : Atom F R) (hi : i ∈ R)
+    (hy : Y ∈ away F R i) : 2 ≤ #(pieces F R Y) := by
+  obtain ⟨hc,U,hu,hui⟩ := mem_filter.mp hy
+  have hl := pieces_local uc h (mem_erase.mp hc).2
+  have he : U ≠ R := fun e => hui (e.symm ▸ hi)
+  exact one_lt_card.mpr ⟨U,hu,R,hl.top,he⟩
+
+lemma gamma_present (hy : Y ∈ away F R i) : gamma (pieces F R Y) i = 2 :=
+  if_pos (mem_filter.mp hy).2
+
+lemma gamma_absent (hc : Y ∈ (cuts F R).erase ∅) (hy : Y ∉ away F R i) :
+    gamma (pieces F R Y) i = -3 * (#(pieces F R Y) : ℤ) :=
+  if_neg fun hm => hy (mem_filter.mpr ⟨hc,hm⟩)
+
+end FranklBalance
+#print axioms FranklBalance.BreadthThree.away_thin
+#print axioms FranklBalance.away_copies
+
+/- A per-coordinate inequality for every minimal nonempty row, regardless of size. -/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {F : Finset (Finset α)}
+variable {R S Y : Finset α} {i x y : α}
+
+def exterior (F : Finset (Finset α)) (R S Y : Finset α) : ℤ :=
+  weight S Y * (#(pieces F R Y) : ℤ)
+
+lemma exterior_bound (h : Atom F R) (hr : Rare F) (hd : Disjoint R S) :
+    (∑ Y ∈ (cuts F R).erase ∅, exterior F R S Y) ≤ (#S : ℤ) := by
+  have ht : ∅ ∈ cuts F R := mem_image.mpr ⟨R,h.mem,by simp⟩
+  have hu := transfer F hd 0 1
+  have hb := empty_lower h S (c := 0) (d := 1) (by decide) (by decide)
+  have hs := weight_bound hr S
+  rw [← add_sum_erase _ _ ht] at hu
+  have he (Y : Finset α) :
+      gain (pieces F R Y) (#R : ℤ) 0 (1 * weight S Y) = exterior F R S Y := by
+    simp [gain,exterior,mul_comm]
+  simp only [he] at hu hb
+  simp only [zero_mul,zero_add,one_mul] at hu hb
+  omega
+
+lemma point_deficit (hc : Y ∈ (cuts F R).erase ∅) (hy : Y ∉ away F R i) (hs : #S ≤ 2) :
+    2 * gamma (pieces F R Y) i ≤ 3 * exterior F R S Y := by
+  have hw : (-2 : ℤ) ≤ weight S Y := by unfold weight; omega
+  have ht := mul_le_mul_of_nonneg_right hw (Int.natCast_nonneg #(pieces F R Y))
+  rw [gamma_absent hc hy,exterior]
+  linarith only [ht]
+
+lemma Best.point_credit (p : Best (away F R i) x y) (uc : IsUnionClosed F)
+    (h : Atom F R) (hi : i ∈ R) (hY : Y ∈ away F R i) :
+    2 * credit x y Y + 2 * gamma (pieces F R Y) i ≤ 3 * exterior F R {x,y} Y := by
+  have hn := away_copies uc h hi hY
+  have hxy := p.different
+  rw [gamma_present hY,exterior]
+  by_cases hx : x ∈ Y
+  · by_cases hy : y ∈ Y
+    · have hw : weight {x,y} Y = 2 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_mem hy,hxy]
+      rw [hw]
+      simp only [credit,hx,hy,and_self,if_true]
+      omega
+    · have hw : weight {x,y} Y = 0 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_notMem hy,hxy]
+      simp [hw,credit,hy]
+  · have hy := (p.cover Y hY).resolve_left hx
+    have hw : weight {x,y} Y = 0 := by
+      simp [weight,inter_insert_of_notMem hx,inter_singleton_of_mem hy,hxy]
+    simp [hw,credit,hx]
+
+lemma Best.gamma_le (p : Best (away F R i) x y) (uc : IsUnionClosed F)
+    (b : BreadthThree F) (hr : Rare F) (h : Atom F R) (hi : i ∈ R) :
+    (∑ Y ∈ (cuts F R).erase ∅, gamma (pieces F R Y) i) ≤ 3 := by
+  let T := (cuts F R).erase ∅
+  have hs : #({x,y} : Finset α) = 2 := by simp [p.different]
+  have hd : Disjoint R {x,y} := by simp [away_outside p.active,away_outside p.swap.active]
+  have hu := exterior_bound h hr hd
+  rw [hs] at hu
+  have hc := p.credit_nonneg (away_uc uc hi) (b.away_thin h.mem hi)
+  have he : T.filter (· ∈ away F R i) = away F R i := by
+    ext Y
+    rw [mem_filter]
+    exact ⟨And.right,fun hy => ⟨away_sub hy,hy⟩⟩
+  have ht : 2 * (∑ Y ∈ away F R i, credit x y Y) +
+      2 * (∑ Y ∈ T, gamma (pieces F R Y) i) ≤ 3 * (∑ Y ∈ T, exterior F R {x,y} Y) := by
+    have he' : (∑ Y ∈ away F R i, credit x y Y) =
+        ∑ Y ∈ T, if Y ∈ away F R i then credit x y Y else 0 := by rw [← sum_filter,he]
+    rw [he',mul_sum,mul_sum,mul_sum,← sum_add_distrib]
+    apply sum_le_sum
+    intro Y hy
+    by_cases hw : Y ∈ away F R i
+    · rw [if_pos hw]
+      exact p.point_credit uc h hi hw
+    rw [if_neg hw,mul_zero,zero_add]
+    exact point_deficit hy hw hs.le
+  unfold T at ht
+  omega
+
+lemma common_gamma (hx : Common (away F R i) x) (hn : (away F R i).Nonempty)
+    (uc : IsUnionClosed F) (hr : Rare F) (h : Atom F R) (hi : i ∈ R) :
+    (∑ Y ∈ (cuts F R).erase ∅, gamma (pieces F R Y) i) ≤ 3 := by
+  obtain ⟨U,hU⟩ := hn
+  have he := away_outside (mem_biUnion.mpr ⟨U,hU,hx _ hU⟩ : x ∈ (away F R i).biUnion id)
+  have hu := exterior_bound h hr (show Disjoint R {x} by simp [he])
+  have ht : 2 * (∑ Y ∈ (cuts F R).erase ∅, gamma (pieces F R Y) i) ≤
+      3 * (∑ Y ∈ (cuts F R).erase ∅, exterior F R {x} Y) := by
+    rw [mul_sum,mul_sum]
+    apply sum_le_sum
+    intro Y hy
+    by_cases hw : Y ∈ away F R i
+    · have hn := away_copies uc h hi hw
+      have hw' : weight {x} Y = 1 := by simp [weight,inter_singleton_of_mem (hx _ hw)]
+      rw [gamma_present hw,exterior,hw']
+      omega
+    exact point_deficit hy hw (by simp)
+  rw [card_singleton] at hu
+  omega
+
+/-- Let c(Y) count the rows with outside part Y. On nonempty outside parts,
+give two units if some such row omits i, and debit three times c(Y)
+otherwise. Under strict rarity the resulting sum is at most three. -/
+theorem gamma_le (uc : IsUnionClosed F) (b : BreadthThree F) (hr : Rare F)
+    (h : Atom F R) (hi : i ∈ R) :
+    (∑ Y ∈ (cuts F R).erase ∅, gamma (pieces F R Y) i) ≤ 3 := by
+  rcases (away F R i).eq_empty_or_nonempty with he | hn
+  · apply le_trans _ (show (0 : ℤ) ≤ 3 by decide)
+    apply sum_nonpos
+    intro Y hy
+    rw [gamma_absent (i := i) hy (by simp [he])]
+    omega
+  by_cases hc : ∃ z, Common (away F R i) z
+  · obtain ⟨z,hz⟩ := hc
+    exact common_gamma hz hn uc hr h hi
+  push Not at hc
+  obtain ⟨x,y,p⟩ := (b.away_thin h.mem hi).best away_ne hn hc
+  exact p.gamma_le uc b hr h hi
+
+end FranklBalance
+#print axioms FranklBalance.gamma_le
+
+/- Scores assigned to the incidences of an individual point in a local family. -/
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {A F : Finset (Finset α)}
+variable {R : Finset α} {i : α}
+
+def signed (i : α) (X : Finset α) : ℤ := if i ∈ X then 1 else -1
+
+def score (A : Finset (Finset α)) (i : α) : ℤ := ∑ U ∈ A, signed i U
+
+lemma gamma_cases (A : Finset (Finset α)) (i : α) :
+    gamma A i = 2 ∨ (gamma A i = -3 * (#A : ℤ) ∧ score A i = (#A : ℤ)) := by
+  unfold gamma
+  split
+  · exact Or.inl rfl
+  next he =>
+    push Not at he
+    refine Or.inr ⟨rfl,?_⟩
+    unfold score
+    exact (sum_congr rfl (fun X hX => show signed i X = 1 from if_pos (he X hX))).trans
+      (by simp)
+
+lemma score_bound (h : Atom F R) (hr : Rare F) (hi : i ∈ R) :
+    (∑ Y ∈ (cuts F R).erase ∅, score (pieces F R Y) i) ≤ -1 := by
+  have ht : ∅ ∈ cuts F R := mem_image.mpr ⟨R,h.mem,by simp⟩
+  have he : (∑ X ∈ F, signed i X) = ∑ Y ∈ cuts F R, score (pieces F R Y) i := by
+    have hm (X : Finset α) (hx : X ∈ F) : X \ R ∈ cuts F R := mem_image_of_mem _ hx
+    rw [← sum_fiberwise_of_maps_to hm]
+    apply sum_congr rfl
+    intro Y _
+    rw [score,pieces,sum_image]
+    · exact sum_congr rfl fun X _ => by simp [signed,hi]
+    intro X hx Z hz he
+    have hX := (mem_filter.mp hx).2
+    change X ∩ R = Z ∩ R at he
+    have hZ := (mem_filter.mp hz).2
+    calc
+      X = X \ R ∪ X ∩ R := (sdiff_union_inter _ _).symm
+      _ = Z \ R ∪ Z ∩ R := by rw [hX,hZ,he]
+      _ = Z := sdiff_union_inter _ _
+  have hp : 0 ≤ score (pieces F R ∅) i := by
+    rcases empty_slot h with hs | hs
+    · simp [score,hs,signed,hi]
+    · rw [hs,score,sum_insert (show ∅ ∉ ({R} : Finset (Finset α)) by simp [h.ne.ne_empty.symm])]
+      simp [signed,hi]
+  have hw : (∑ X ∈ F, signed i X) ≤ -1 := by
+    have hs (X : Finset α) : signed i X = 2 * (if i ∈ X then 1 else 0) - 1 := by
+      by_cases hx : i ∈ X <;> simp [signed,hx]
+    have hh := hr i
+    simp only [hs,sum_sub_distrib,← mul_sum,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+    omega
+  rw [← add_sum_erase _ _ ht] at he
+  omega
+
+lemma powers (h : Local A R) (f : Finset α → ℤ) :
+    ∑ U ∈ A, f U = ∑ U ∈ R.powerset, f U * value A U := by
+  have he : R.powerset.filter (· ∈ A) = A := by
+    ext X
+    rw [mem_filter,mem_powerset]
+    exact ⟨And.right,fun hx => ⟨h.small X hx,hx⟩⟩
+  unfold value
+  simp only [mul_ite,mul_one,mul_zero,← sum_filter,he]
+
+end FranklBalance
+#print axioms FranklBalance.score_bound
+
+/- Exact arithmetic for the four-coordinate scores. -/
+namespace FranklBalance
+
+set_option maxHeartbeats 6000000 in
+lemma arithmetic
+    (x0 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 n v ga gb gc gd : ℤ)
+    (b0 : 0 ≤ x0 ∧ x0 ≤ 1)
+    (b2 : 0 ≤ x2 ∧ x2 ≤ 1)
+    (b3 : 0 ≤ x3 ∧ x3 ≤ 1)
+    (b4 : 0 ≤ x4 ∧ x4 ≤ 1)
+    (b5 : 0 ≤ x5 ∧ x5 ≤ 1)
+    (b6 : 0 ≤ x6 ∧ x6 ≤ 1)
+    (b7 : 0 ≤ x7 ∧ x7 ≤ 1)
+    (b8 : 0 ≤ x8 ∧ x8 ≤ 1)
+    (b9 : 0 ≤ x9 ∧ x9 ≤ 1)
+    (b10 : 0 ≤ x10 ∧ x10 ≤ 1)
+    (b11 : 0 ≤ x11 ∧ x11 ≤ 1)
+    (b12 : 0 ≤ x12 ∧ x12 ≤ 1)
+    (b13 : 0 ≤ x13 ∧ x13 ≤ 1)
+    (b14 : 0 ≤ x14 ∧ x14 ≤ 1)
+    (u2_4 : x2 + x4 ≤ x6 + 1)
+    (u2_8 : x2 + x8 ≤ x10 + 1)
+    (u4_8 : x4 + x8 ≤ x12 + 1)
+    (u3_5 : x3 + x5 ≤ x7 + 1)
+    (u3_9 : x3 + x9 ≤ x11 + 1)
+    (u5_9 : x5 + x9 ≤ x13 + 1)
+    (u2_5 : x2 + x5 ≤ x7 + 1)
+    (u2_9 : x2 + x9 ≤ x11 + 1)
+    (u4_3 : x4 + x3 ≤ x7 + 1)
+    (u4_9 : x4 + x9 ≤ x13 + 1)
+    (u8_3 : x8 + x3 ≤ x11 + 1)
+    (u8_5 : x8 + x5 ≤ x13 + 1)
+    (hn : n = x0 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + 1)
+    (hv : v = -10 * x0 + -4 * x2 + -2 * x3 + -4 * x4 + -2 * x5 +
+      2 * x6 + 4 * x7 + -4 * x8 + -2 * x9 + 2 * x10 +
+      4 * x11 + 2 * x12 + 4 * x13 + 8 * x14 + 10)
+    (ha : ga = 2 ∨ (ga = -3 * n ∧ x0 + x2 + x4 + x6 + x8 + x10 + x12 + x14 = 0))
+    (hb : gb = 2 ∨ (gb = -3 * n ∧ x0 + x4 + x5 + x8 + x9 + x12 + x13 = 0))
+    (hc : gc = 2 ∨ (gc = -3 * n ∧ x0 + x2 + x3 + x8 + x9 + x10 + x11 = 0))
+    (hd : gd = 2 ∨ (gd = -3 * n ∧ x0 + x2 + x3 + x4 + x5 + x6 + x7 = 0))
+    : 0 ≤ 4 * v + 3 * (ga + gb + gc + gd) := by
+  have h₁ : x3 + x5 + x9 ≤ 1 + x7 + x11 + x13 := by
+    rcases (show x3 = 0 ∨ x3 = 1 by omega) with hu | hu
+    · linarith only [hu,u5_9,b7.1,b11.1]
+    · linarith only [hu,u3_5,u3_9,b13.1]
+  have h₂ : 2 * (x2 + x4 + x8) ≤ 3 + x6 + x10 + x12 := by
+    linarith only [u2_4,u2_8,u4_8]
+  have h₃ : 2 ≤ x2 + x4 + x8 → 1 ≤ x3 + x5 + x9 → 1 ≤ x7 + x11 + x13 := by
+    intro ha' hb'
+    rcases (show x3 = 1 ∨ x5 = 1 ∨ x9 = 1 by omega) with hu | hu | hu
+    · linarith only [hu,ha',u4_3,u8_3,b2.2,b13.1]
+    · linarith only [hu,ha',u2_5,u8_5,b4.2,b11.1]
+    · linarith only [hu,ha',u2_9,u4_9,b8.2,b7.1]
+  have h₄ : 2 * (x2 + x4 + x8) + x3 + x5 + x9 ≤
+      3 + x6 + x10 + x12 + 2 * (x7 + x11 + x13) := by
+    by_cases h : 2 ≤ x2 + x4 + x8
+    · by_cases h' : 1 ≤ x3 + x5 + x9
+      · linarith only [h₁,h₂,h₃ h h']
+      · have : x3 + x5 + x9 ≤ 0 := by omega
+        linarith only [this,h₂,b7.1,b11.1,b13.1]
+    · have : x2 + x4 + x8 ≤ 1 := by omega
+      linarith only [this,h₁,b6.1,b10.1,b12.1,b7.1,b11.1,b13.1]
+  rcases ha with ha | ⟨ha,za⟩ <;>
+    rcases hb with hb | ⟨hb,zb⟩ <;>
+    rcases hc with hc | ⟨hc,zc⟩ <;>
+    rcases hd with hd | ⟨hd,zd⟩
+  · linarith only [ha, hb, hc, hd, hv, h₄, b0.2, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zd, b0.1, b2.1, b3.1,
+      b4.1, b5.1, b6.1, b7.1, b8.2, b9.2, b10.2, b11.1, b12.2, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zc, b0.1, b2.1, b3.1,
+      b4.2, b5.2, b6.2, b7.1, b8.1, b9.1, b10.1, b11.1, b12.2, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zc, zd, b0.1, b2.1,
+      b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.1, b11.1, b12.2, b13.2, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zb, b0.1, b2.2, b3.2,
+      b4.1, b5.1, b6.2, b7.1, b8.1, b9.1, b10.2, b11.1, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zb, zd, b0.1, b2.1,
+      b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.2, b11.2, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zb, zc, b0.1, b2.1,
+      b3.1, b4.1, b5.1, b6.2, b7.2, b8.1, b9.1, b10.1, b11.1, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, zb, zc, zd, b0.1,
+      b2.1, b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.1, b11.1, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, h₁, b0.1, b2.1,
+      b3.2, b4.1, b5.2, b6.1, b7.1, b8.1, b9.2, b10.1, b11.1, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zd, b0.1, b2.1,
+      b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.2, b10.1, b11.2, b12.1, b13.2, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zc, b0.1, b2.1,
+      b3.1, b4.1, b5.2, b6.1, b7.2, b8.1, b9.1, b10.1, b11.1, b12.1, b13.2, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zc, zd, b0.1,
+      b2.1, b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.1, b11.1, b12.1, b13.2, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zb, b0.1, b2.1,
+      b3.2, b4.1, b5.1, b6.1, b7.2, b8.1, b9.1, b10.1, b11.2, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zb, zd, b0.1,
+      b2.1, b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.1, b11.2, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zb, zc, b0.1,
+      b2.1, b3.1, b4.1, b5.1, b6.1, b7.2, b8.1, b9.1, b10.1, b11.1, b12.1, b13.1, b14.1]
+  · linarith only [ha, hb, hc, hd, hv, hn, za, zb, zc, zd,
+      b0.1, b2.1, b3.1, b4.1, b5.1, b6.1, b7.1, b8.1, b9.1, b10.1, b11.1, b12.1, b13.1, b14.1]
+
+end FranklBalance
+#print axioms FranklBalance.arithmetic
+
+/- The local inequality for a four-element row with one forbidden singleton. -/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {A : Finset (Finset α)}
+variable {a b c d : α}
+
+set_option maxHeartbeats 3500000 in
+lemma four_score (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (h : Local A {a,b,c,d}) (ha : {a} ∉ A) :
+    0 ≤ 4 * (score A a + 3 * (score A b + score A c + score A d)) +
+      3 * (gamma A a + gamma A b + gamma A c + gamma A d) := by
+  have ma : a ∉ ({b,c,d} : Finset α) := by simp [hab,hac,had]
+  have mb : b ∉ ({c,d} : Finset α) := by simp [hbc,hbd]
+  have mc : c ∉ ({d} : Finset α) := by simp [hcd]
+  have last (f : Finset α → ℤ) :
+      (∑ t ∈ ({d} : Finset α).powerset, f t) = f ∅ + f {d} := by
+    simpa using sum_powerset_insert (notMem_empty d) f
+  have va : value A {a} = 0 := by simp [value,ha]
+  have expand (f : Finset α → ℤ) : (∑ U ∈ A, f U) =
+      f ∅ * value A ∅ + f {b} * value A {b} + f {a,b} * value A {a,b} +
+      f {c} * value A {c} + f {a,c} * value A {a,c} + f {b,c} * value A {b,c} +
+      f {a,b,c} * value A {a,b,c} + f {d} * value A {d} + f {a,d} * value A {a,d} +
+      f {b,d} * value A {b,d} + f {a,b,d} * value A {a,b,d} + f {c,d} * value A {c,d} +
+      f {a,c,d} * value A {a,c,d} + f {b,c,d} * value A {b,c,d} +
+      f {a,b,c,d} := by
+    rw [powers h]
+    simp only [sum_powerset_insert ma,sum_powerset_insert mb,sum_powerset_insert mc,
+      last,insert_empty_eq,local_top h,va]
+    ring
+  have hn := expand (fun _ => 1)
+  simp only [sum_const,nsmul_eq_mul,mul_one,one_mul] at hn
+  have hs (i : α) := expand (signed i)
+  have sa := hs a
+  simp [signed,hab,hac,had] at sa
+  have sb := hs b
+  simp [signed,Ne.symm hab,hbc,hbd] at sb
+  have sc := hs c
+  simp [signed,Ne.symm hac,Ne.symm hbc,hcd] at sc
+  have sd := hs d
+  simp [signed,Ne.symm had,Ne.symm hbd,Ne.symm hcd] at sd
+  unfold score signed
+  refine arithmetic
+    (value A ∅) (value A {b}) (value A {a,b}) (value A {c}) (value A {a,c})
+    (value A {b,c}) (value A {a,b,c}) (value A {d}) (value A {a,d}) (value A {b,d})
+    (value A {a,b,d}) (value A {c,d}) (value A {a,c,d}) (value A {b,c,d})
+    (#A : ℤ) _ _ _ _ _
+    ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩
+    ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩
+    ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩
+    ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩
+    ⟨vnn A _,vle A _⟩ ⟨vnn A _,vle A _⟩
+    (vunion h.closed {b} {c} {b,c} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {b} {d} {b,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {c} {d} {c,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {a,b} {a,c} {a,b,c} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {a,b} {a,d} {a,b,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {a,c} {a,d} {a,c,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {b} {a,c} {a,b,c} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {b} {a,d} {a,b,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {c} {a,b} {a,b,c} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {c} {a,d} {a,c,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {d} {a,b} {a,b,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    (vunion h.closed {d} {a,c} {a,c,d} (by clear expand hs sa sb sc sd hn; ext; grind))
+    hn ?_ ?_ ?_ ?_ ?_
+  · rw [sa,sb,sc,sd]
+    ring
+  · rcases gamma_cases A a with hh | ⟨hg,he⟩
+    · exact Or.inl hh
+    refine Or.inr ⟨hg,?_⟩
+    unfold score signed at he
+    linarith only [sa,hn,he]
+  · rcases gamma_cases A b with hh | ⟨hg,he⟩
+    · exact Or.inl hh
+    refine Or.inr ⟨hg,?_⟩
+    unfold score signed at he
+    linarith only [sb,hn,he]
+  · rcases gamma_cases A c with hh | ⟨hg,he⟩
+    · exact Or.inl hh
+    refine Or.inr ⟨hg,?_⟩
+    unfold score signed at he
+    linarith only [sc,hn,he]
+  · rcases gamma_cases A d with hh | ⟨hg,he⟩
+    · exact Or.inl hh
+    refine Or.inr ⟨hg,?_⟩
+    unfold score signed at he
+    linarith only [sd,hn,he]
+
+end FranklBalance
+#print axioms FranklBalance.four_score
+
+/- The half bound from one row of size at most four at breadth three. -/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {F : Finset (Finset α)} {R S : Finset α}
+
+lemma four_atom (uc : IsUnionClosed F) (hb : BreadthThree F) (hr : Rare F)
+    (h : Atom F R) (hk : #R = 4) : False := by
+  have ht := hb R hk
+  push Not at ht
+  obtain ⟨a,ha,hno⟩ := ht
+  obtain ⟨b,c,d,hbc,hbd,hcd,he⟩ := card_eq_three.mp (show #(R.erase a) = 3 by
+    rw [card_erase_of_mem ha,hk])
+  have hbr : b ∈ R.erase a := by simp [he]
+  have hcr : c ∈ R.erase a := by simp [he]
+  have hdr : d ∈ R.erase a := by simp [he]
+  obtain ⟨hba,hb'⟩ := mem_erase.mp hbr
+  obtain ⟨hca,hc'⟩ := mem_erase.mp hcr
+  obtain ⟨hda,hd'⟩ := mem_erase.mp hdr
+  have hw : R = {a,b,c,d} := by rw [← he,insert_erase ha]
+  have hp : 0 ≤ ∑ Y ∈ (cuts F R).erase ∅,
+      (4 * (score (pieces F R Y) a + 3 * (score (pieces F R Y) b +
+        score (pieces F R Y) c + score (pieces F R Y) d)) +
+        3 * (gamma (pieces F R Y) a + gamma (pieces F R Y) b +
+          gamma (pieces F R Y) c + gamma (pieces F R Y) d)) := by
+    apply sum_nonneg
+    intro Y hy
+    have hl : Local (pieces F R Y) {a,b,c,d} := by
+      rw [← hw]
+      exact pieces_local uc h (mem_erase.mp hy).2
+    apply four_score hba.symm hca.symm hda.symm hbc hbd hcd hl
+    intro hm
+    obtain ⟨X,hX,hx⟩ := mem_image.mp hm
+    exact hno X (mem_filter.mp hX).1 hx
+  simp only [sum_add_distrib,← mul_sum] at hp
+  have sa := score_bound h hr ha
+  have sb := score_bound h hr hb'
+  have sc := score_bound h hr hc'
+  have sd := score_bound h hr hd'
+  have ga := gamma_le uc hb hr h ha
+  have gb := gamma_le uc hb hr h hb'
+  have gc := gamma_le uc hb hr h hc'
+  have gd := gamma_le uc hb hr h hd'
+  omega
+
+/-- At join breadth at most three it suffices that one nonempty
+row has size at most four. -/
+theorem four_or_less (uc : IsUnionClosed F) (hb : BreadthThree F) (hS : S ∈ F)
+    (hn : S.Nonempty) (hs : #S ≤ 4) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  obtain ⟨R,hR,ha⟩ := atom_exists hS hn
+  have hle := (card_le_card hR).trans hs
+  by_cases he : #R ≤ 3
+  · exact one_triple uc hb ha.mem ha.ne he
+  by_contra! hr
+  refine four_atom uc hb ?_ ha (by omega)
+  intro i
+  have hi : (2 : ℚ) * #{X ∈ F | i ∈ X} < #F := by linarith only [hr i]
+  exact_mod_cast hi
+
+end FranklBalance
+#print axioms FranklBalance.four_or_less

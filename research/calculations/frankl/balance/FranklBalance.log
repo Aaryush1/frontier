@@ -11,4 +11,11 @@
 'FranklBalance.BreadthThree.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklBalance.Best.one_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklBalance.one_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
-Accepted 13 axiom reports.
+'FranklBalance.BreadthThree.away_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.away_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.four_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBalance.four_or_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 20 axiom reports.

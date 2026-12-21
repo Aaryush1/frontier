@@ -5,8 +5,8 @@ if it has no k + 1 rows each with a private point missing from all the
 others. Equivalently, no k + 1 points realize every singleton as a trace.
 
 **If F has join breadth at most three and contains a nonempty row of
-size at most three, a point occurs in at least half of F.** The theorem
-is `FranklBalance.one_triple` in [FranklBalance.lean](FranklBalance.lean).
+size at most four, a point occurs in at least half of F.** The theorem
+is `FranklBalance.four_or_less` in [FranklBalance.lean](FranklBalance.lean).
 The support and the number of rows are unbounded. The case with no
 small nonempty row, and Frankl's general conjecture, remain open here.
 
@@ -49,7 +49,7 @@ all of L that occur somewhere in E.
   When V does not exist any A in L works. This injects E₀ into the H
   rows containing C, completing the count (`Best.inject`).
 
-## Using the pair at breadth three
+## Three-element rows
 
 Choose a minimal nonempty row R of size at most three. Sizes one and
 two follow from adjoining R inside each fiber. Suppose |R| = 3. Let B
@@ -78,6 +78,45 @@ When B has a common point, the proof uses a single exterior marker
 with coefficient one and gives each point of R coefficient three.
 When B is empty no exterior marker is needed.
 
+## Four-element rows
+
+For a minimal four-element row R, use the following estimate, which
+also holds at arbitrary row size. Assume every point of F has degree
+strictly below half. In a fiber indexed by a nonempty outside part Y,
+write A(Y) for the family of inside traces and c(Y) for its size.
+For each i in R define γᵢ(Y) to be 2 if any member of A(Y) omits i,
+and −3c(Y) otherwise. Then
+
+    ∑ over nonempty Y of γᵢ(Y) ≤ 3.
+
+To see this, consider the nonempty outside parts coming from rows
+omitting i. This projected family is union closed and has breadth
+at most two, since the original row R can supply the fourth private
+point i. Every one of these outside parts has at least two copies in F,
+one omitting i and one obtained by adjoining R.
+
+When there is no common point use the maximizing pair on the projected
+family. At least a third of its members contain both markers. In the
+original family the number through both markers is at least twice this
+many. It is strictly less than the number missing both by the degree
+assumption. At most two of the latter rows have empty outside part, by
+minimality of R. Every other one comes from a fiber where all rows
+contain i. These counts give the estimate. A common point supplies
+an even stronger estimate by itself. If the projected family is empty
+the claim follows directly. This is `FranklBalance.gamma_le`.
+
+On the four points of R some singleton {a} is absent as a trace.
+Name the other points b,c,d. In each fiber let sᵢ denote the number of
+rows containing i minus the number omitting i. The local inequality is
+
+    4(sₐ + 3sᵦ + 3s꜀ + 3s𝒹) + 3(γₐ + γᵦ + γ꜀ + γ𝒹) ≥ 0.
+
+The proof uses four-point incidence variables, union inequalities and
+a split by the set of common coordinates in the fiber. Summing over
+nonempty outside parts, the first term is at most −40 by the degree
+assumption, since the empty outside part has nonnegative signed score
+at each point. The second term is at most 36, a contradiction.
+
 ## Verification and context
 
 V. V. Joshi and B. N. Waphare,
@@ -99,12 +138,13 @@ and Formal Conjectures compiled. In this folder run
 ```sh
 sha256sum -c SHA256SUMS
 FRONTIER_LEAN=/absolute/path/to/frontier/lean ./replay.sh
+python3 audit-four.py | diff -u audit-four.log -
 g++ -std=c++20 -O2 -Wall -Wextra -pedantic audit-balance.cpp -o /tmp/audit-balance
 /tmp/audit-balance | diff -u audit-balance.log -
 ```
 
 The replay uses Lean 4.33.1 with automatic implicit variables disabled
-and warnings treated as errors. It checks all 13 listed axiom reports
+and warnings treated as errors. It checks all 20 listed axiom reports
 against `propext`, `Classical.choice` and `Quot.sound`.
 
 The supplemental C++20 audit enumerates exactly the union-closed
@@ -112,5 +152,9 @@ families with the empty row and all points active on each ground set
 of size one through five. It discards the empty row for the two-thirds
 test, and tests every maximizing pair when no point is common. At five
 points it checks 302,890 maximizing pairs and 1,330,467 families with
-breadth at most three and a small nonempty row. No audit output is
-used in the formal proof.
+breadth at most three and a nonempty row of size at most three.
+
+The separate standard-library Python audit verifies the four-point
+inequality on all 3,192 union-closed trace families containing the full
+row and omitting the designated singleton. No audit output is used in
+the formal proof.
