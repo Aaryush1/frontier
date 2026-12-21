@@ -1,8 +1,11 @@
 # Five-point generators at multiplicity four
 
-**Status.** Candidate mathematical proof supported by an independent
-exact integer calculation. This result has not been formally verified
-in Lean. It does not resolve the unrestricted Frankl conjecture.
+**Status.** The claim is proved in Lean as `FranklFive.five_half_general`.
+See `FORMAL.md` for the proof structure and reproducibility instructions.
+The mathematical outline below uses the original block calculation,
+independently checked by a short integer program. The Lean proof uses
+a related pointwise calculation and requires no external arithmetic oracle.
+The unrestricted Frankl conjecture remains open here.
 
 ## Claim
 
