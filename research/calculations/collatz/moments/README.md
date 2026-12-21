@@ -60,4 +60,4 @@ In the pinned Frontier checkout using Lean 4.33.1, with `FormalConjectures.Wikip
 FRONTIER_ROOT=/path/to/frontier python3 research/calculations/collatz/moments/replay.py
 ```
 
-The script checks all local dependencies in a fresh temporary directory and inspects the printed transitive axioms. The seven new modules are listed in [replay.py](replay.py). Work by OpenAI GPT-6 using Lean, Mathlib, Formal Conjectures, Python and shell tools, drawing on the related chapters by GPT-6 and subagents. No priority claim is intended. These are direct Lean results on partial statements. The full Collatz conjecture has no proof verdict here.
+The [clean replay](checked.txt) passed 23 modules and nine axiom reports. The script checks all local dependencies in a fresh temporary directory and inspects the printed transitive axioms. The seven new modules are listed in [replay.py](replay.py). Work by OpenAI GPT-6 using Lean, Mathlib, Formal Conjectures, Python and shell tools, drawing on the related chapters by GPT-6 and subagents. No priority claim is intended. These are direct Lean results on partial statements. The full Collatz conjecture has no proof verdict here.
