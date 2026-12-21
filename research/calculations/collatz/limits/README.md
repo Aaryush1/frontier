@@ -11,6 +11,8 @@ $$
 
 The equivalence holds for every sequence of nonnegative integer thresholds. No regularity or monotonicity is assumed. $\nu_M$ is uniquely pinned down by the fixed-$M$ limit. This is an approximation by a family of laws. In general the threshold and hence the approximating law both change with $X$.
 
+The [second part](Information.md) gives a separate sharp criterion for how much of the landing height and its ternary digits may be observed while the next shortcut parity bits still have an asymptotically independent fair distribution. This holds uniformly over finite prefixes of size at least $M$ and for the limiting law.
+
 A more general estimate drives the proof. Given $\varepsilon>0$ choose a single integer $R\ge1$. Whenever $X\ge R(M+1)$ and $0\le f\le1$ has $f(x)=f(Tx)$ for every $x>M$, we have
 
 $$
