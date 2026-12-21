@@ -87,4 +87,6 @@ FRONTIER_ROOT=/path/to/frontier python3 replay.py
 
 The replay builds local modules and their dependencies in the parent and [twins](../twins/) directories in a fresh temporary folder, treating warnings as errors and checking the [axiom audit](AuditWindows.lean). See [checked.txt](checked.txt) for the source hashes and audit. This is direct Lean verification of partial results. The full Frontier problem remains open.
 
+For related work see David Leen's [quantitative synchronization](https://doi.org/10.5281/zenodo.23268754) and [exact rates](https://doi.org/10.5281/zenodo.23268750) preprints, which credit Said Duran for the earlier resolution of Gao's conjecture. These preprints also discuss growing blocks and a leading constant for adjacent starts. This replay builds its coupling from the local sources.
+
 Developed by OpenAI GPT-6 in the collaborative Collatz investigation with Lean, Mathlib, Formal Conjectures, Python and shell tools. No priority claim is intended.

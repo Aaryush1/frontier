@@ -73,4 +73,6 @@ FRONTIER_ROOT=/path/to/frontier python3 replay.py
 
 The replay uses [Sparse.lean](../Sparse.lean), [MergeBarrier.lean](../MergeBarrier.lean) and the local modules. It builds in a fresh directory with warnings treated as errors and checks the [axiom audit](AuditTwins.lean). The [recorded checks](checked.txt) include source hashes. This is direct Lean verification of partial results. There is no Frontier verdict here on the full Collatz conjecture.
 
+For related work see David Leen's [quantitative synchronization](https://doi.org/10.5281/zenodo.23268754) and [exact rates](https://doi.org/10.5281/zenodo.23268750) preprints, which credit Said Duran for the earlier resolution of Gao's conjecture. These preprints also discuss growing blocks and a leading constant for adjacent starts. This replay builds its coupling from the local sources.
+
 Developed by OpenAI GPT-6 in the collaborative Collatz investigation with Lean, Mathlib, Formal Conjectures, Python and shell tools. The affine pair setup is related to the coordinator's finite search for collisions subject to a rising-prefix constraint. No priority claim is intended.

@@ -1,0 +1,1793 @@
+--- a/TaoCollatz/Fourier/Parseval.lean
++++ b/TaoCollatz/Fourier/Parseval.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -63 +64 @@
+-    rw [← Finset.mul_sum, hortho (l - j), ite_eq_right (fun h => hl (sub_eq_zero.mp h)), mul_zero]
++    rw [← Finset.mul_sum, hortho (l - j), if_neg (fun h => hl (sub_eq_zero.mp h)), mul_zero]
+--- a/TaoCollatz/Basic/Collatz.lean
++++ b/TaoCollatz/Basic/Collatz.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -43 +44 @@
+-  rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 2 N
++  exact pow_padicValNat_dvd
+@@ -61,2 +62 @@
+-    apply pow_succ_multiplicity_not_dvd (p := 2) hN.ne'
+-    rw [← Nat.padicValNat_def]
++    apply pow_succ_padicValNat_not_dvd (p := 2) hN.ne'
+@@ -88,2 +88 @@
+-  rw [Nat.padicValNat_def]
+-  exact multiplicity_eq_zero_of_not_dvd (by rw [Nat.dvd_iff_mod_eq_zero]; omega)
++  exact padicValNat.eq_zero_of_not_dvd (by rw [Nat.dvd_iff_mod_eq_zero]; omega)
+@@ -99,3 +98 @@
+-  have h22 : padicValNat 2 2 = 1 := by rw [Nat.padicValNat_def]; exact Nat.Prime.multiplicity_self
+-  simp only [Nat.padicValNat_def] at h22 ⊢
+-  rw [Nat.multiplicity_mul (by norm_num) ha.ne', h22]; omega
++  rw [padicValNat.mul (by norm_num) ha.ne', padicValNat_self,add_comm]
+@@ -142 +139 @@
+-      have hcol : col a = a / 2 := by unfold col; rw [ite_eq_right hodd]
++      have hcol : col a = a / 2 := by unfold col; rw [if_neg hodd]
+@@ -165 +162 @@
+-            show col M = 3 * M + 1 from by unfold col; rw [ite_eq_left hModd],
++            show col M = 3 * M + 1 from by unfold col; rw [if_pos hModd],
+@@ -187 +184 @@
+-              rw [show col x = 3 * x + 1 from by unfold col; rw [ite_eq_left hodd]]
++              rw [show col x = 3 * x + 1 from by unfold col; rw [if_pos hodd]]
+@@ -197 +194 @@
+-      rw [show col x = x / 2 from by unfold col; rw [ite_eq_right hodd], hop, hj]
++      rw [show col x = x / 2 from by unfold col; rw [if_neg hodd], hop, hj]
+--- a/TaoCollatz/Basic/Valuation.lean
++++ b/TaoCollatz/Basic/Valuation.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -58 +59 @@
+-  rw [dite_eq_left (lt_of_lt_of_le hi hmn)]
++  rw [dif_pos (lt_of_lt_of_le hi hmn)]
+@@ -138,2 +139 @@
+-        gcongr
+-        exact valSum_mono N hm.le
++        exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (valSum_mono N hm.le))
+@@ -171 +171 @@
+-  rw [dite_eq_left (lt_trans hin (Nat.lt_succ_self n)), dite_eq_left hin]
++  rw [dif_pos (lt_trans hin (Nat.lt_succ_self n)), dif_pos hin]
+@@ -179,6 +179,6 @@
+-  rw [dite_eq_left hn]
+-  congr 1
+-  apply Finset.sum_congr rfl
+-  intro i hi
+-  rw [Finset.mem_range] at hi
+-  rw [dite_eq_left (lt_trans hi hn), dite_eq_left hi]
++  rw [dif_pos hn]
++  congr 1
++  apply Finset.sum_congr rfl
++  intro i hi
++  rw [Finset.mem_range] at hi
++  rw [dif_pos (lt_trans hi hn), dif_pos hi]
+@@ -219 +219 @@
+-            rw [dite_eq_left hi]
++            rw [dif_pos hi]
+@@ -221 +221 @@
+-      rw [ite_eq_right (by omega), Nat.add_mod, Nat.mul_mod, ih (initVec a) hb]
++      rw [if_neg (by omega), Nat.add_mod, Nat.mul_mod, ih (initVec a) hb]
+@@ -225 +225 @@
+-      · rw [ite_eq_right hn]
++      · rw [if_neg hn]
+@@ -235,19 +235,2 @@
+-  have hx : x ≠ 0 := by
+-    intro hx0
+-    have hq0 : q ≠ 0 := by omega
+-    exact (Nat.mul_ne_zero (pow_ne_zero _ (by omega)) hq0) (h.trans hx0)
+-  rw [Nat.padicValNat_def]
+-  apply le_antisymm
+-  · by_contra hn
+-    have hk : k + 1 ≤ multiplicity 2 x := by omega
+-    have hd := (Nat.pow_dvd_iff_le_multiplicity (p := 2) (k := k + 1) (n := x)
+-      (by omega) hx).2 hk
+-    obtain ⟨c, hc⟩ := hd
+-    have heq : 2 ^ k * q = 2 ^ (k + 1) * c := h.trans hc
+-    have hc' : 2 * c = q := by
+-      have hp : 0 < 2 ^ k := by positivity
+-      simp only [pow_succ] at heq
+-      nlinarith
+-    omega
+-  · exact (Nat.pow_dvd_iff_le_multiplicity (p := 2) (k := k) (n := x)
+-      (by omega) hx).1 ⟨q, h.symm⟩
++  rw [←h,padicValNat.mul (by positivity) (by omega),padicValNat_two_of_odd hq,add_zero,
++    padicValNat.prime_pow]
+@@ -346 +329 @@
+-  rw [dite_eq_left hij, dite_eq_left hijp]
++  rw [dif_pos hij, dif_pos hijp]
+@@ -361 +344 @@
+-  rw [dite_eq_left hip, dite_eq_left hjip]
++  rw [dif_pos hip, dif_pos hjip]
+@@ -408 +391 @@
+-    rw [dite_eq_left (Nat.succ_pos n), Fin.zero_eta]
++    rw [dif_pos (Nat.succ_pos n), Fin.zero_eta]
+@@ -415 +398 @@
+-  rw [dite_eq_left (by omega : i + 1 < n + 1), dite_eq_left hin]
++  rw [dif_pos (by omega : i + 1 < n + 1), dif_pos hin]
+@@ -464 +447 @@
+-          rw [ite_eq_right (show n ≠ 0 by omega)] at hh
++          rw [if_neg (show n ≠ 0 by omega)] at hh
+--- a/TaoCollatz/Prob/Basic.lean
++++ b/TaoCollatz/Prob/Basic.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -7 +8 @@
+-import Mathlib.Basic.Complex.Basic
++import Mathlib.Data.Complex.Basic
+@@ -39 +40 @@
+-    _ = ∑' a, ∑' b, p a * f a b * g b := tsum_comm
++    _ = ∑' a, ∑' b, p a * f a b * g b := ENNReal.tsum_comm
+@@ -98 +99 @@
+-        tsum_le_tsum fun x =>
++        ENNReal.tsum_le_tsum fun x =>
+@@ -132 +133 @@
+-  calc p a = if f a = f a then p a else 0 := by rw [ite_eq_left rfl]
++  calc p a = if f a = f a then p a else 0 := by rw [if_pos rfl]
+@@ -134 +135 @@
+-      le_tsum (fun a' => if f a = f a' then p a' else 0) a
++      ENNReal.le_tsum (f := fun a' => if f a = f a' then p a' else 0) a
+@@ -220 +221 @@
+-        · rw [ite_eq_left (Fin.cons_self_tail v).symm, ih, Fin.prod_univ_succ]
++        · rw [if_pos (Fin.cons_self_tail v).symm, ih, Fin.prod_univ_succ]
+@@ -223 +224 @@
+-          rw [ite_eq_right]
++          rw [if_neg]
+@@ -232 +233 @@
+-        apply tsum_eq_zero_iff.mpr
++        apply ENNReal.tsum_eq_zero.mpr
+@@ -234 +235 @@
+-        rw [ite_eq_right]
++        rw [if_neg]
+--- a/TaoCollatz/Prob/Geometric.lean
++++ b/TaoCollatz/Prob/Geometric.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -37 +38 @@
+-  rw [tsum_eq_zero_add' CompleteLattice.summable]; simp
++  rw [tsum_eq_zero_add' ENNReal.summable]; simp
+@@ -46 +47 @@
+-    rw [← h]; exact CompleteLattice.summable.hasSum⟩
++    rw [← h]; exact ENNReal.summable.hasSum⟩
+@@ -61 +62 @@
+-    rw [← h]; exact CompleteLattice.summable.hasSum⟩
++    rw [← h]; exact ENNReal.summable.hasSum⟩
+@@ -92 +93 @@
+-    rw [ite_eq_right hlt]
++    rw [if_neg hlt]
+@@ -98,2 +99,2 @@
+-    rw [ite_eq_left (by omega : t < t + 1 + i), geomQuarter_toReal,
+-      ite_eq_right (by omega : ¬ t + 1 + i = 0),
++    rw [if_pos (by omega : t < t + 1 + i), geomQuarter_toReal,
++      if_neg (by omega : ¬ t + 1 + i = 0),
+@@ -140 +141 @@
+-      simp only [ite_eq_right h2, ite_eq_right h0, add_zero]
++      simp only [if_neg h2, if_neg h0, add_zero]
+@@ -156,2 +157,2 @@
+-      · rw [ite_eq_left hb, ite_eq_left hb, NNReal.coe_zero]
+-      · rw [ite_eq_right hb, ite_eq_right hb, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_inv,
++      · rw [if_pos hb, if_pos hb, NNReal.coe_zero]
++      · rw [if_neg hb, if_neg hb, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_inv,
+@@ -168,2 +169,2 @@
+-    · rw [ite_eq_left hb, ite_eq_left hb, ENNReal.coe_zero]
+-    · rw [ite_eq_right hb, ite_eq_right hb, ENNReal.coe_mul, ENNReal.coe_pow,
++    · rw [if_pos hb, if_pos hb, ENNReal.coe_zero]
++    · rw [if_neg hb, if_neg hb, ENNReal.coe_mul, ENNReal.coe_pow,
+@@ -186 +187 @@
+-    have h := tsum_eq_add_tsum_ite (f := f) 3
++    have h := ENNReal.tsum_eq_add_tsum_ite (f := f) 3
+@@ -191 +192 @@
+-    rw [ite_eq_right (by omega), show ((3 - 1 : ℕ) : ℝ≥0∞) = 2 by norm_num, pow_succ',
++    rw [if_neg (by omega), show ((3 - 1 : ℕ) : ℝ≥0∞) = 2 by norm_num, pow_succ',
+@@ -220 +221 @@
+-  exact CompleteLattice.summable.hasSum
++  exact ENNReal.summable.hasSum
+@@ -307,2 +308,2 @@
+-      tsum_eq_single L (fun a ha => by rw [ite_eq_right (Ne.symm ha), mul_zero]),
+-      ite_eq_left rfl, mul_one, geomHalf_apply, ite_eq_right (by omega), Nat.choose_zero_right,
++      tsum_eq_single L (fun a ha => by rw [if_neg (Ne.symm ha), mul_zero]),
++      if_pos rfl, mul_one, geomHalf_apply, if_neg (by omega), Nat.choose_zero_right,
+@@ -319,2 +320,2 @@
+-      · rw [geomHalf_apply, ite_eq_left rfl, zero_mul,
+-          ite_eq_right (by rw [Finset.mem_Ico]; omega)]
++      · rw [geomHalf_apply, if_pos rfl, zero_mul,
++          if_neg (by rw [Finset.mem_Ico]; omega)]
+@@ -334,2 +335,2 @@
+-        rw [hin, IH (L - a) (by omega), ite_eq_left (by rw [Finset.mem_Ico]; omega),
+-          geomHalf_apply, ite_eq_right (by omega), ← mul_assoc,
++        rw [hin, IH (L - a) (by omega), if_pos (by rw [Finset.mem_Ico]; omega),
++          geomHalf_apply, if_neg (by omega), ← mul_assoc,
+@@ -341 +342 @@
+-          refine tsum_eq_zero_iff.mpr fun w => ?_
++          refine ENNReal.tsum_eq_zero.mpr fun w => ?_
+@@ -346 +347 @@
+-        rw [hin, mul_zero, ite_eq_right (by rw [Finset.mem_Ico]; omega)]
++        rw [hin, mul_zero, if_neg (by rw [Finset.mem_Ico]; omega)]
+@@ -348,2 +349,2 @@
+-      tsum_eq_sum (s := Finset.Ico 1 L) (fun a ha => ite_eq_right ha),
+-      Finset.sum_congr rfl (fun a ha => ite_eq_left ha), ← Finset.sum_mul,
++      tsum_eq_sum (s := Finset.Ico 1 L) (fun a ha => if_neg ha),
++      Finset.sum_congr rfl (fun a ha => if_pos ha), ← Finset.sum_mul,
+@@ -364 +365 @@
+-    refine (tsum_eq_zero_iff.mpr fun v => ?_).symm
++    refine (ENNReal.tsum_eq_zero.mpr fun v => ?_).symm
+@@ -376 +377 @@
+-    · rw [ite_eq_left (by omega)]
++    · rw [if_pos (by omega)]
+@@ -378 +379 @@
+-    · rw [ite_eq_right (by omega), Nat.add_sub_cancel]
++    · rw [if_neg (by omega), Nat.add_sub_cancel]
+--- a/TaoCollatz/Syracuse/SyracRV.lean
++++ b/TaoCollatz/Syracuse/SyracRV.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -118 +119 @@
+-    rw [dite_eq_left hik, dite_eq_left hin]
++    rw [dif_pos hik, dif_pos hin]
+@@ -166 +167 @@
+-    unfold preNat; rw [dite_eq_left (Nat.succ_pos n)]; rfl
++    unfold preNat; rw [dif_pos (Nat.succ_pos n)]; rfl
+@@ -171,2 +172,2 @@
+-    · rw [dite_eq_left (by omega : i + 1 < n + 1), dite_eq_left hi]; rfl
+-    · rw [dite_eq_right (by omega : ¬ i + 1 < n + 1), dite_eq_right hi]
++    · rw [dif_pos (by omega : i + 1 < n + 1), dif_pos hi]; rfl
++    · rw [dif_neg (by omega : ¬ i + 1 < n + 1), dif_neg hi]
+@@ -217 +218 @@
+-  rw [tsum_prod']
++  rw [ENNReal.tsum_prod']
+@@ -243,2 +244,2 @@
+-    · rw [ite_eq_left h0, ite_eq_left h0, zero_mul]
+-    · rw [ite_eq_right h0, ite_eq_right h0]
++    · rw [if_pos h0, if_pos h0, zero_mul]
++    · rw [if_neg h0, if_neg h0]
+@@ -439 +440 @@
+-  · rw [ite_eq_left hg, syracZ, PMF.map_apply]
++  · rw [if_pos hg, syracZ, PMF.map_apply]
+@@ -451,4 +452,4 @@
+-    · rw [ite_eq_left (hiff.mpr hc), ite_eq_left hc, mul_one]
+-    · rw [ite_eq_right (fun h => hc (hiff.mp h)), ite_eq_right hc, mul_zero]
+-  · rw [ite_eq_right hg]
+-    rw [tsum_eq_zero_iff.mpr]
++    · rw [if_pos (hiff.mpr hc), if_pos hc, mul_one]
++    · rw [if_neg (fun h => hc (hiff.mp h)), if_neg hc, mul_zero]
++  · rw [if_neg hg]
++    rw [ENNReal.tsum_eq_zero.mpr]
+@@ -460 +461 @@
+-    rw [ite_eq_right hfalse, mul_zero]
++    rw [if_neg hfalse, mul_zero]
+@@ -496,2 +497,2 @@
+-      · rw [ite_eq_left hc, ite_eq_left hc, mul_one]
+-      · rw [ite_eq_right hc, ite_eq_right hc, mul_zero]
++      · rw [if_pos hc, if_pos hc, mul_one]
++      · rw [if_neg hc, if_neg hc, mul_zero]
+@@ -525 +526 @@
+-      rw [ite_eq_left hga, ite_eq_left hgaP]
++      rw [if_pos hga, if_pos hgaP]
+@@ -551 +552 @@
+-      rw [ite_eq_right hga, ite_eq_right hgaP]
++      rw [if_neg hga, if_neg hgaP]
+@@ -571 +572 @@
+-    rw [dite_eq_left hin, dite_eq_left hni]
++    rw [dif_pos hin, dif_pos hni]
+@@ -602 +603 @@
+-  · rw [ite_eq_left, PMF.iid_apply_eq_prod, PMF.iid_apply_eq_prod]
++  · rw [if_pos, PMF.iid_apply_eq_prod, PMF.iid_apply_eq_prod]
+@@ -607 +608 @@
+-    rw [ite_eq_right]
++    rw [if_neg]
+--- a/TaoCollatz/Sec7/Holding.lean
++++ b/TaoCollatz/Sec7/Holding.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -77 +78 @@
+-    rw [PMF.map_apply, tsum_prod']
++    rw [PMF.map_apply, ENNReal.tsum_prod']
+@@ -87 +88 @@
+-    rw [tsum_prod']
++    rw [ENNReal.tsum_prod']
+@@ -118,2 +119,2 @@
+-      refine tsum_eq_zero_iff.mpr fun v => ?_
+-      rw [ite_eq_right (fun h => hk ((congrArg Prod.fst h).symm : k = k₀))]
++      refine ENNReal.tsum_eq_zero.mpr fun v => ?_
++      rw [if_neg (fun h => hk ((congrArg Prod.fst h).symm : k = k₀))]
+@@ -135 +136 @@
+-  rw [hval, PMF.pure_apply, ite_eq_left rfl, mul_one, geomQuarter_toReal]
++  rw [hval, PMF.pure_apply, if_pos rfl, mul_one, geomQuarter_toReal]
+@@ -153 +154 @@
+-    rw [ite_eq_right (fun h => ha (by
++    rw [if_neg (fun h => ha (by
+@@ -157 +158 @@
+-    ite_eq_left (by
++    if_pos (by
+@@ -226 +227 @@
+-  rw [ite_eq_right (by omega : ¬ half < j)]
++  rw [if_neg (by omega : ¬ half < j)]
+@@ -231,2 +232,2 @@
+-  · rw [dite_eq_left h0, hold_zero_of_fst_zero h0, ENNReal.toReal_zero, zero_mul]
+-  · rw [dite_eq_right h0]
++  · rw [dif_pos h0, hold_zero_of_fst_zero h0, ENNReal.toReal_zero, zero_mul]
++  · rw [dif_neg h0]
+--- a/TaoCollatz/Sec7/Triangles.lean
++++ b/TaoCollatz/Sec7/Triangles.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -764 +765 @@
+-  rw [upRun, dite_eq_left hex] at h2
++  rw [upRun, dif_pos hex] at h2
+@@ -778 +779 @@
+-  rw [upRun, dite_eq_left hex]
++  rw [upRun, dif_pos hex]
+@@ -795 +796 @@
+-  rw [upRun, dite_eq_left hex]
++  rw [upRun, dif_pos hex]
+@@ -936 +937 @@
+-  rw [dite_eq_left hex]
++  rw [dif_pos hex]
+--- a/TaoCollatz/Sec7/Monotone.lean
++++ b/TaoCollatz/Sec7/Monotone.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -371 +372 @@
+-    · rw [ite_eq_left h1, ite_eq_right (by omega), ite_eq_right (by omega)]; ring
++    · rw [if_pos h1, if_neg (by omega), if_neg (by omega)]; ring
+@@ -373,2 +374,2 @@
+-      · rw [ite_eq_right (by omega), ite_eq_left ⟨h1, h2⟩, ite_eq_right (by omega)]; ring
+-      · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left ⟨h1, h2⟩]; ring
++      · rw [if_neg (by omega), if_pos ⟨h1, h2⟩, if_neg (by omega)]; ring
++      · rw [if_neg (by omega), if_neg (by omega), if_pos ⟨h1, h2⟩]; ring
+--- a/TaoCollatz/Prob/CharFn.lean
++++ b/TaoCollatz/Prob/CharFn.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -83 +84 @@
+-  · rw [ite_eq_right hz]
++  · rw [if_neg hz]
+@@ -89,2 +90,2 @@
+-    · rw [ite_eq_right h1, zero_mul]
+-    · rw [ite_eq_right h2, mul_zero]
++    · rw [if_neg h1, zero_mul]
++    · rw [if_neg h2, mul_zero]
+@@ -128 +129 @@
+-          (fun y _ hy => by rw [ite_eq_right hy, zero_mul])
++          (fun y _ hy => by rw [if_neg hy, zero_mul])
+@@ -130 +131 @@
+-        rw [ite_eq_left rfl]
++        rw [if_pos rfl]
+@@ -153 +154 @@
+-              rw [ite_eq_right (fun h => hy (by rwa [add_neg_eq_zero] at h)), mul_zero])
++              rw [if_neg (fun h => hy (by rwa [add_neg_eq_zero] at h)), mul_zero])
+@@ -155 +156 @@
+-          rw [ite_eq_left (by rw [add_neg_cancel])]
++          rw [if_pos (by rw [add_neg_cancel])]
+@@ -180 +181 @@
+-        rw [PMF.pure_apply, ite_eq_right hy], ENNReal.toReal_zero, Complex.ofReal_zero,
++        rw [PMF.pure_apply, if_neg hy], ENNReal.toReal_zero, Complex.ofReal_zero,
+@@ -183 +184 @@
+-  rw [PMF.pure_apply, ite_eq_left rfl, ENNReal.toReal_one, Complex.ofReal_one, one_mul,
++  rw [PMF.pure_apply, if_pos rfl, ENNReal.toReal_one, Complex.ofReal_one, one_mul,
+--- a/TaoCollatz/Sec7/Unroll.lean
++++ b/TaoCollatz/Sec7/Unroll.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -86,2 +87,2 @@
+-    · rw [ite_eq_left hj]
+-    · rw [ite_eq_right (by omega), Q_rec _ _ _ _ _ hj]
++    · rw [if_pos hj]
++    · rw [if_neg (by omega), Q_rec _ _ _ _ _ hj]
+@@ -213 +214 @@
+-      refine tsum_le_tsum fun d => ?_
++      refine ENNReal.tsum_le_tsum fun d => ?_
+@@ -222,2 +223,2 @@
+-            rw [PMF.pure_apply, ite_eq_right he, zero_mul])]
+-          rw [PMF.pure_apply, ite_eq_left rfl, one_mul]
++            rw [PMF.pure_apply, if_neg he, zero_mul])]
++          rw [PMF.pure_apply, if_pos rfl, one_mul]
+--- a/TaoCollatz/Prob/Tilt.lean
++++ b/TaoCollatz/Prob/Tilt.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -45 +46 @@
+-    exact CompleteLattice.summable.hasSum⟩
++    exact ENNReal.summable.hasSum⟩
+@@ -196 +197 @@
+-        refine tsum_le_tsum fun d => tsum_le_tsum fun e => ?_
++        refine ENNReal.tsum_le_tsum fun d => ENNReal.tsum_le_tsum fun e => ?_
+@@ -212 +213 @@
+-                rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
++                rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+@@ -215 +216 @@
+-              rw [tsum_add, ENNReal.tsum_mul_right, ENNReal.tsum_mul_right]
++              rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, ENNReal.tsum_mul_right]
+--- a/TaoCollatz/Prob/Mgf.lean
++++ b/TaoCollatz/Prob/Mgf.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -110 +111 @@
+-  · rw [ite_eq_left (Or.inr h3), ite_eq_left h3, mul_zero]
++  · rw [if_pos (Or.inr h3), if_pos h3, mul_zero]
+@@ -112,2 +113,2 @@
+-    · rw [ite_eq_left (Or.inl h2), ite_eq_right h3, ite_eq_left h2, mul_zero]
+-    · rw [ite_eq_right (by tauto), ite_eq_right h3, ite_eq_right h2]
++    · rw [if_pos (Or.inl h2), if_neg h3, if_pos h2, mul_zero]
++    · rw [if_neg (by tauto), if_neg h3, if_neg h2]
+@@ -118 +119 @@
+-  rw [ite_eq_right (by omega)]
++  rw [if_neg (by omega)]
+@@ -136 +137 @@
+-    convert tsum_eq_add_tsum_ite (f := fun b => pascal b * expW lam b) 3
++    convert ENNReal.tsum_eq_add_tsum_ite (f := fun b => pascal b * expW lam b) 3
+@@ -204 +205 @@
+-  rw [ite_eq_right (by omega)]
++  rw [if_neg (by omega)]
+@@ -213 +214 @@
+-    le_tsum (fun d => pascalNe3 d * expW lam d) 2
++    ENNReal.le_tsum (f := fun d => pascalNe3 d * expW lam d) 2
+@@ -359 +360 @@
+-    le_tsum (fun d => hold d * expW2 l1 l2 d) (1, 3)
++    ENNReal.le_tsum (f := fun d => hold d * expW2 l1 l2 d) (1, 3)
+@@ -404 +405 @@
+-          ite_eq_right (by omega)],
++          if_neg (by omega)],
+@@ -461 +462 @@
+-  refine le_trans (tsum_le_tsum hbound) ?_
++  refine le_trans (ENNReal.tsum_le_tsum hbound) ?_
+@@ -464 +465 @@
+-    rw [tsum_eq_zero_add' CompleteLattice.summable]
++    rw [tsum_eq_zero_add' ENNReal.summable]
+@@ -594 +595 @@
+-      rw [ite_eq_right (Nat.succ_ne_zero j), Nat.add_sub_cancel,
++      rw [if_neg (Nat.succ_ne_zero j), Nat.add_sub_cancel,
+@@ -598 +599 @@
+-            ite_eq_right (by omega), Nat.add_sub_cancel]]
++            if_neg (by omega), Nat.add_sub_cancel]]
+@@ -682 +683 @@
+-      rw [ite_eq_right (Nat.succ_ne_zero j), Nat.add_sub_cancel,
++      rw [if_neg (Nat.succ_ne_zero j), Nat.add_sub_cancel,
+@@ -686 +687 @@
+-            ite_eq_right (by omega), Nat.add_sub_cancel],
++            if_neg (by omega), Nat.add_sub_cancel],
+@@ -921 +922 @@
+-      rw [ite_eq_right (Nat.succ_ne_zero j), Nat.add_sub_cancel,
++      rw [if_neg (Nat.succ_ne_zero j), Nat.add_sub_cancel,
+@@ -925 +926 @@
+-            ite_eq_right (by omega), Nat.add_sub_cancel]]
++            if_neg (by omega), Nat.add_sub_cancel]]
+--- a/TaoCollatz/Prob/CharFn1.lean
++++ b/TaoCollatz/Prob/CharFn1.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -52,2 +53,2 @@
+-  refine tsum_eq_zero_iff.mpr fun L => ?_
+-  rw [ite_eq_right]
++  refine ENNReal.tsum_eq_zero.mpr fun L => ?_
++  rw [if_neg]
+--- a/TaoCollatz/Prob/LocalInstances.lean
++++ b/TaoCollatz/Prob/LocalInstances.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -42 +43 @@
+-  rw [tiltZ, tsum_eq_zero_iff] at h
++  rw [tiltZ, ENNReal.tsum_eq_zero] at h
+@@ -233 +234 @@
+-  refine tsum_le_tsum fun L => ?_
++  refine ENNReal.tsum_le_tsum fun L => ?_
+@@ -263,2 +264,2 @@
+-      rw [PMF.pure_apply, ite_eq_right hL, ENNReal.toReal_zero, ite_self])]
+-    rw [PMF.pure_apply, ite_eq_left rfl, ENNReal.toReal_one]
++      rw [PMF.pure_apply, if_neg hL, ENNReal.toReal_zero, ite_self])]
++    rw [PMF.pure_apply, if_pos rfl, ENNReal.toReal_one]
+@@ -340 +341 @@
+-      · rw [ite_eq_left h0]
++      · rw [if_pos h0]
+@@ -342 +343 @@
+-        · exact le_of_eq (ite_eq_left h').symm |>.trans (self_le_add_right _ _)
++        · exact le_of_eq (if_pos h').symm |>.trans (self_le_add_right _ _)
+@@ -344,2 +345,2 @@
+-          exact le_of_eq (ite_eq_left hc).symm |>.trans (self_le_add_left _ _)
+-      · rw [ite_eq_right h0]
++          exact le_of_eq (if_pos hc).symm |>.trans (self_le_add_left _ _)
++      · rw [if_neg h0]
+@@ -349,2 +350,2 @@
+-      refine le_trans (tsum_le_tsum hsplit) ?_
+-      rw [tsum_add]
++      refine le_trans (ENNReal.tsum_le_tsum hsplit) ?_
++      rw [ENNReal.tsum_add]
+@@ -656 +657 @@
+-        rw [ite_eq_right (by omega)]
++        rw [if_neg (by omega)]
+--- a/TaoCollatz/Sec7/HoldLocal.lean
++++ b/TaoCollatz/Sec7/HoldLocal.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -293 +294 @@
+-    refine tsum_le_tsum fun d => ?_
++    refine ENNReal.tsum_le_tsum fun d => ?_
+@@ -350 +351 @@
+-    refine tsum_le_tsum fun d => ?_
++    refine ENNReal.tsum_le_tsum fun d => ?_
+@@ -384,2 +385,2 @@
+-      rw [PMF.pure_apply, ite_eq_right hd, ENNReal.toReal_zero, ite_self])]
+-    rw [PMF.pure_apply, ite_eq_left rfl, ENNReal.toReal_one]
++      rw [PMF.pure_apply, if_neg hd, ENNReal.toReal_zero, ite_self])]
++    rw [PMF.pure_apply, if_pos rfl, ENNReal.toReal_one]
+@@ -457 +458 @@
+-      · rw [ite_eq_left h0]
++      · rw [if_pos h0]
+@@ -461 +462 @@
+-          · exact le_of_eq (ite_eq_left h').symm |>.trans
++          · exact le_of_eq (if_pos h').symm |>.trans
+@@ -465 +466 @@
+-            exact le_of_eq (ite_eq_left hc).symm |>.trans
++            exact le_of_eq (if_pos hc).symm |>.trans
+@@ -469 +470 @@
+-          · exact le_of_eq (ite_eq_left h').symm |>.trans
++          · exact le_of_eq (if_pos h').symm |>.trans
+@@ -472,2 +473,2 @@
+-            exact le_of_eq (ite_eq_left hc).symm |>.trans (self_le_add_left _ _)
+-      · rw [ite_eq_right h0]
++            exact le_of_eq (if_pos hc).symm |>.trans (self_le_add_left _ _)
++      · rw [if_neg h0]
+@@ -480,2 +481,2 @@
+-      refine le_trans (tsum_le_tsum hsplit) ?_
+-      rw [tsum_add, tsum_add, tsum_add]
++      refine le_trans (ENNReal.tsum_le_tsum hsplit) ?_
++      rw [ENNReal.tsum_add, ENNReal.tsum_add, ENNReal.tsum_add]
+--- a/TaoCollatz/Sec7/FpLocation.lean
++++ b/TaoCollatz/Sec7/FpLocation.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -50 +51 @@
+-  rw [renewalMass, tsum_eq_zero_add' CompleteLattice.summable, iidSum_zero, stepMass]
++  rw [renewalMass, tsum_eq_zero_add' ENNReal.summable, iidSum_zero, stepMass]
+@@ -54 +55 @@
+-  rw [renewalMass_eq, PMF.pure_apply, ite_eq_left rfl]
++  rw [renewalMass_eq, PMF.pure_apply, if_pos rfl]
+@@ -86 +87 @@
+-          (if p = d + q then iidSum hold k q else 0) := tsum_comm
++          (if p = d + q then iidSum hold k q else 0) := ENNReal.tsum_comm
+@@ -92 +93 @@
+-        tsum_congr fun _ => congrArg _ tsum_comm
++        tsum_congr fun _ => congrArg _ ENNReal.tsum_comm
+@@ -97,2 +98,2 @@
+-        · simp only [ite_eq_left h, renewalMass]
+-        · simp only [ite_eq_right h, tsum_zero]
++        · simp only [if_pos h, renewalMass]
++        · simp only [if_neg h, tsum_zero]
+@@ -107 +108 @@
+-  rw [tsum_comm]
++  rw [ENNReal.tsum_comm]
+@@ -109,2 +110,2 @@
+-  rw [tsum_eq_single (q + d) (fun e' he' => by rw [ite_eq_right he', ite_self])]
+-  rw [ite_eq_left rfl, add_assoc]
++  rw [tsum_eq_single (q + d) (fun e' he' => by rw [if_neg he', ite_self])]
++  rw [if_pos rfl, add_assoc]
+@@ -121 +122 @@
+-    rw [tsum_eq_single (d + q) (fun p hp => ite_eq_right hp), ite_eq_left rfl]
++    rw [tsum_eq_single (d + q) (fun p hp => if_neg hp), if_pos rfl]
+@@ -128 +129 @@
+-        tsum_congr fun _ => tsum_comm
++        tsum_congr fun _ => ENNReal.tsum_comm
+@@ -130 +131 @@
+-          (if p = d + q then G d q * F p else 0) := tsum_comm
++          (if p = d + q then G d q * F p else 0) := ENNReal.tsum_comm
+@@ -165,3 +166,3 @@
+-        · rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left hp, renewalMass_eq, add_mul]
+-        · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right hp, zero_mul, add_zero]
+-      rw [tsum_congr hsplit, tsum_add]
++        · rw [if_pos hp, if_pos hp, if_pos hp, renewalMass_eq, add_mul]
++        · rw [if_neg hp, if_neg hp, if_neg hp, zero_mul, add_zero]
++      rw [tsum_congr hsplit, ENNReal.tsum_add]
+@@ -171 +172 @@
+-        rw [PMF.pure_apply, ite_eq_right hp, ite_self, zero_mul])]
++        rw [PMF.pure_apply, if_neg hp, ite_self, zero_mul])]
+@@ -173 +174 @@
+-      rw [ite_eq_left h00, PMF.pure_apply, ite_eq_left rfl, one_mul,
++      rw [if_pos h00, PMF.pure_apply, if_pos rfl, one_mul,
+@@ -175 +176 @@
+-          rw [ite_eq_right (by simpa [eq_comm] using hd)]), ite_eq_left (by simp)]
++          rw [if_neg (by simpa [eq_comm] using hd)]), if_pos (by simp)]
+@@ -188,3 +189,3 @@
+-      · rw [dite_eq_left hc, ite_eq_left hc, ite_eq_left hc, add_zero]
+-      · rw [dite_eq_right hc, ite_eq_right hc, ite_eq_right hc, zero_add]
+-    rw [tsum_congr hterm, tsum_add]
++      · rw [dif_pos hc, if_pos hc, if_pos hc, add_zero]
++      · rw [dif_neg hc, if_neg hc, if_neg hc, zero_add]
++    rw [tsum_congr hterm, ENNReal.tsum_add]
+@@ -196 +197 @@
+-            refine tsum_le_tsum fun d' => ?_
++            refine ENNReal.tsum_le_tsum fun d' => ?_
+@@ -199 +200 @@
+-            · rw [ite_eq_left hc]
++            · rw [if_pos hc]
+@@ -201,3 +202,3 @@
+-              · rw [ite_eq_left he, ite_eq_left he, mul_one]
+-              · rw [ite_eq_right he, ite_eq_right he, mul_zero]
+-            · rw [ite_eq_right hc]
++              · rw [if_pos he, if_pos he, mul_one]
++              · rw [if_neg he, if_neg he, mul_zero]
++            · rw [if_neg hc]
+@@ -207 +208 @@
+-              rw [ite_eq_right (by simpa [eq_comm] using hd')]), ite_eq_left rfl]
++              rw [if_neg (by simpa [eq_comm] using hd')]), if_pos rfl]
+@@ -218 +219 @@
+-        · rw [ite_eq_left hc]
++        · rw [if_pos hc]
+@@ -220 +221 @@
+-        · rw [ite_eq_right hc]
++        · rw [if_neg hc]
+@@ -245 +246 @@
+-                      refine tsum_le_tsum fun e' => ?_
++                      refine ENNReal.tsum_le_tsum fun e' => ?_
+@@ -247 +248 @@
+-                      · rw [ite_eq_left he', ite_eq_left he']
++                      · rw [if_pos he', if_pos he']
+@@ -249 +250 @@
+-                      · rw [ite_eq_right he', ite_eq_right he']
++                      · rw [if_neg he', if_neg he']
+@@ -261,3 +262,3 @@
+-                        · simp only [ite_eq_left hce]
+-                        · simp only [ite_eq_right hce, tsum_zero, mul_zero]
+-                      rw [tsum_congr hpush, tsum_comm]
++                        · simp only [if_pos hce]
++                        · simp only [if_neg hce, tsum_zero, mul_zero]
++                      rw [tsum_congr hpush, ENNReal.tsum_comm]
+@@ -272 +273 @@
+-      refine le_trans (tsum_le_tsum hIH) (le_of_eq ?_)
++      refine le_trans (ENNReal.tsum_le_tsum hIH) (le_of_eq ?_)
+@@ -300,3 +301,3 @@
+-            · rw [ite_eq_left hpq, ite_eq_left hps, ite_eq_left hpq, ite_eq_left ⟨by omega, hd2⟩]
+-            · rw [ite_eq_left hpq, ite_eq_right hps,
+-                ite_eq_right (show ¬(d'.2 + q.2 ≤ (s : ℤ) ∧ 0 < d'.2) from
++            · rw [if_pos hpq, if_pos hps, if_pos hpq, if_pos ⟨by omega, hd2⟩]
++            · rw [if_pos hpq, if_neg hps,
++                if_neg (show ¬(d'.2 + q.2 ≤ (s : ℤ) ∧ 0 < d'.2) from
+@@ -306 +307 @@
+-            rw [ite_eq_left hpq, h0, zero_mul]
++            rw [if_pos hpq, h0, zero_mul]
+@@ -308,3 +309,3 @@
+-            · rw [ite_eq_left hps, ite_eq_left hpq, zero_mul]
+-            · rw [ite_eq_right hps]
+-        · rw [ite_eq_right hpq]
++            · rw [if_pos hps, if_pos hpq, zero_mul]
++            · rw [if_neg hps]
++        · rw [if_neg hpq]
+@@ -312,2 +313,2 @@
+-          · rw [ite_eq_left hps, ite_eq_right hpq]
+-          · rw [ite_eq_right hps]
++          · rw [if_pos hps, if_neg hpq]
++          · rw [if_neg hps]
+@@ -317 +318 @@
+-      · simp only [ite_eq_left hps]
++      · simp only [if_pos hps]
+@@ -322 +323 @@
+-      · simp only [ite_eq_right hps, tsum_zero]
++      · simp only [if_neg hps, tsum_zero]
+@@ -340 +341 @@
+-          renewalMass p * (if e = p + d then hold d else 0) := tsum_comm
++          renewalMass p * (if e = p + d then hold d else 0) := ENNReal.tsum_comm
+@@ -347,2 +348,2 @@
+-            · rw [ite_eq_left h, ite_eq_left (by simpa [add_comm] using h), mul_comm]
+-            · simp only [ite_eq_right h, ite_eq_right (by simpa [add_comm] using h), mul_zero]
++            · rw [if_pos h, if_pos (by simpa [add_comm] using h), mul_comm]
++            · simp only [if_neg h, if_neg (by simpa [add_comm] using h), mul_zero]
+@@ -356 +357 @@
+-  refine tsum_le_tsum fun p => ?_
++  refine ENNReal.tsum_le_tsum fun p => ?_
+@@ -358,2 +359,2 @@
+-  · rw [ite_eq_left hp]
+-  · rw [ite_eq_right hp, zero_mul]
++  · rw [if_pos hp]
++  · rw [if_neg hp, zero_mul]
+@@ -423 +424 @@
+-          refine tsum_le_tsum fun e => ?_
++          refine ENNReal.tsum_le_tsum fun e => ?_
+@@ -425 +426 @@
+-          · rw [ite_eq_left he, ite_eq_left he]
++          · rw [if_pos he, if_pos he]
+@@ -427 +428 @@
+-          · rw [ite_eq_right he, ite_eq_right he]
++          · rw [if_neg he, if_neg he]
+@@ -430 +431 @@
+-          rw [tsum_comm]
++          rw [ENNReal.tsum_comm]
+@@ -433,2 +434,2 @@
+-          · rw [ite_eq_left he]
+-            simp_rw [ite_eq_left he]
++          · rw [if_pos he]
++            simp_rw [if_pos he]
+@@ -436,2 +437,2 @@
+-          · rw [ite_eq_right he]
+-            simp_rw [ite_eq_right he]
++          · rw [if_neg he]
++            simp_rw [if_neg he]
+@@ -441 +442 @@
+-        tsum_le_tsum hchern
++        ENNReal.tsum_le_tsum hchern
+@@ -607 +608 @@
+-          refine tsum_le_tsum fun e => ?_
++          refine ENNReal.tsum_le_tsum fun e => ?_
+@@ -609 +610 @@
+-          · rw [ite_eq_left he, ite_eq_left he]
++          · rw [if_pos he, if_pos he]
+@@ -611 +612 @@
+-          · rw [ite_eq_right he, ite_eq_right he]
++          · rw [if_neg he, if_neg he]
+@@ -614 +615 @@
+-          rw [tsum_comm]
++          rw [ENNReal.tsum_comm]
+@@ -617,2 +618,2 @@
+-          · rw [ite_eq_left he]
+-            simp_rw [ite_eq_left he]
++          · rw [if_pos he]
++            simp_rw [if_pos he]
+@@ -620,2 +621,2 @@
+-          · rw [ite_eq_right he]
+-            simp_rw [ite_eq_right he]
++          · rw [if_neg he]
++            simp_rw [if_neg he]
+@@ -625 +626 @@
+-        tsum_le_tsum hchern
++        ENNReal.tsum_le_tsum hchern
+@@ -706 +707 @@
+-    · rw [ite_eq_left hm]
++    · rw [if_pos hm]
+@@ -711 +712 @@
+-    · rw [ite_eq_right hm]
++    · rw [if_neg hm]
+@@ -861 +862 @@
+-    rw [iidSum_zero, PMF.pure_apply, ite_eq_right]
++    rw [iidSum_zero, PMF.pure_apply, if_neg]
+@@ -868 +869 @@
+-    refine tsum_eq_zero_iff.mpr fun d => ?_
++    refine ENNReal.tsum_eq_zero.mpr fun d => ?_
+@@ -873 +874 @@
+-        refine tsum_eq_zero_iff.mpr fun q' => ?_
++        refine ENNReal.tsum_eq_zero.mpr fun q' => ?_
+@@ -875 +876 @@
+-        · rw [ite_eq_left he]
++        · rw [if_pos he]
+@@ -880 +881 @@
+-        · rw [ite_eq_right he]
++        · rw [if_neg he]
+@@ -908 +909 @@
+-  refine tsum_eq_zero_iff.mpr fun k => iidSum_hold_snd_zero k p ?_
++  refine ENNReal.tsum_eq_zero.mpr fun k => iidSum_hold_snd_zero k p ?_
+@@ -933 +934 @@
+-  refine (tsum_eq_single (u - a) (fun q hq => ite_eq_right (fun h => ?_))).trans ?_
++  refine (tsum_eq_single (u - a) (fun q hq => if_neg (fun h => ?_))).trans ?_
+@@ -935 +936 @@
+-  · rw [ite_eq_left (show u = a + (u - a) by ring)]
++  · rw [if_pos (show u = a + (u - a) by ring)]
+@@ -944 +945 @@
+-  rw [← iidSum_map hold Prod.snd rfl (fun _ _ => rfl) k, PMF.map_apply, tsum_prod']
++  rw [← iidSum_map hold Prod.snd rfl (fun _ _ => rfl) k, PMF.map_apply, ENNReal.tsum_prod']
+@@ -946 +947 @@
+-  refine (tsum_eq_single u (fun l hl => ite_eq_right (fun h => ?_))).trans ?_
++  refine (tsum_eq_single u (fun l hl => if_neg (fun h => ?_))).trans ?_
+@@ -948 +949 @@
+-  · rw [ite_eq_left rfl]
++  · rw [if_pos rfl]
+@@ -953 +954 @@
+-  refine tsum_eq_zero_iff.mpr fun k => ?_
++  refine ENNReal.tsum_eq_zero.mpr fun k => ?_
+@@ -955 +956 @@
+-  refine tsum_eq_zero_iff.mpr fun j => ?_
++  refine ENNReal.tsum_eq_zero.mpr fun j => ?_
+@@ -978 +979 @@
+-          tsum_comm
++          ENNReal.tsum_comm
+@@ -985 +986 @@
+-    tsum_eq_zero_add' CompleteLattice.summable, iidSum_zero, PMF.pure_apply]
++    tsum_eq_zero_add' ENNReal.summable, iidSum_zero, PMF.pure_apply]
+@@ -1018 +1019 @@
+-          ≤ ∑' a : ℤ, (hold.map Prod.snd) a := tsum_le_tsum hbody
++          ≤ ∑' a : ℤ, (hold.map Prod.snd) a := ENNReal.tsum_le_tsum hbody
+@@ -1021 +1022 @@
+-    · rw [ite_eq_left hn0]
++    · rw [if_pos hn0]
+@@ -1023 +1024 @@
+-        refine tsum_eq_zero_iff.mpr fun a => ?_
++        refine ENNReal.tsum_eq_zero.mpr fun a => ?_
+@@ -1029 +1030 @@
+-    · rw [ite_eq_right hn0, zero_add]
++    · rw [if_neg hn0, zero_add]
+@@ -1041 +1042 @@
+-      _ = ∑' k : ℕ, ∑' j : ℕ, iidSum hold k (j, u) := tsum_comm
++      _ = ∑' k : ℕ, ∑' j : ℕ, iidSum hold k (j, u) := ENNReal.tsum_comm
+@@ -1055,2 +1056,2 @@
+-      (fun q hq => by rw [PMF.pure_apply, ite_eq_right hq, ite_self]), add_zero,
+-      PMF.pure_apply, ite_eq_left rfl]
++      (fun q hq => by rw [PMF.pure_apply, if_neg hq, ite_self]), add_zero,
++      PMF.pure_apply, if_pos rfl]
+@@ -1058,2 +1059,2 @@
+-  rw [tsum_eq_single p (fun d hd => by rw [ite_eq_right (fun h => hd h.symm), mul_zero]),
+-    ite_eq_left rfl, mul_one]
++  rw [tsum_eq_single p (fun d hd => by rw [if_neg (fun h => hd h.symm), mul_zero]),
++    if_pos rfl, mul_one]
+@@ -1212,2 +1213,2 @@
+-    · rw [ite_eq_left (by omega), ite_eq_left hk]; congr 1; push_cast; ring
+-    · rw [ite_eq_right (by omega), ite_eq_right hk]
++    · rw [if_pos (by omega), if_pos hk]; congr 1; push_cast; ring
++    · rw [if_neg (by omega), if_neg hk]
+@@ -1224 +1225 @@
+-      rw [ite_eq_left (by positivity), ← Real.exp_nat_mul, ← Real.exp_add]
++      rw [if_pos (by positivity), ← Real.exp_nat_mul, ← Real.exp_add]
+@@ -1233 +1234 @@
+-      funext n; rw [ite_eq_right (by omega)]
++      funext n; rw [if_neg (by omega)]
+@@ -1280 +1281 @@
+-    refine tsum_le_tsum fun e => ?_
++    refine ENNReal.tsum_le_tsum fun e => ?_
+@@ -1282,2 +1283,2 @@
+-    · rw [ite_eq_left he, ite_eq_left he]; exact fpDist_le_renewal_conv s e
+-    · rw [ite_eq_right he, ite_eq_right he]
++    · rw [if_pos he, if_pos he]; exact fpDist_le_renewal_conv s e
++    · rw [if_neg he, if_neg he]
+@@ -1299 +1300 @@
+-      · rw [ite_eq_left he]
++      · rw [if_pos he]
+@@ -1302,2 +1303,2 @@
+-        exact tsum_congr fun d => (ite_eq_left he).symm
+-      · simp only [ite_eq_right he, tsum_zero]
++        exact tsum_congr fun d => (if_pos he).symm
++      · simp only [if_neg he, tsum_zero]
+@@ -1312,2 +1313,2 @@
+-      rw [tsum_comm]
+-      exact tsum_congr fun p => tsum_comm
++      rw [ENNReal.tsum_comm]
++      exact tsum_congr fun p => ENNReal.tsum_comm
+@@ -1323,2 +1324,2 @@
+-      rw [tsum_eq_single (p + d) (fun e' he' => by rw [ite_eq_right he', mul_zero, ite_self]),
+-        ite_eq_left rfl, mul_ite, mul_zero]
++      rw [tsum_eq_single (p + d) (fun e' he' => by rw [if_neg he', mul_zero, ite_self]),
++        if_pos rfl, mul_ite, mul_zero]
+@@ -1333 +1334 @@
+-    refine tsum_le_tsum fun p => ?_
++    refine ENNReal.tsum_le_tsum fun p => ?_
+@@ -1339,2 +1340,2 @@
+-      · rw [ite_eq_left hc, ite_eq_left (by simp only [Prod.snd_add] at hc ⊢; omega)]
+-      · rw [ite_eq_right hc, ite_eq_right (by simp only [Prod.snd_add] at hc ⊢; omega)]
++      · rw [if_pos hc, if_pos (by simp only [Prod.snd_add] at hc ⊢; omega)]
++      · rw [if_neg hc, if_neg (by simp only [Prod.snd_add] at hc ⊢; omega)]
+@@ -1363 +1364 @@
+-      rw [tsum_prod']; exact tsum_comm
++      rw [ENNReal.tsum_prod']; exact ENNReal.tsum_comm
+@@ -1365 +1366 @@
+-    refine tsum_le_tsum fun u => ?_
++    refine ENNReal.tsum_le_tsum fun u => ?_
+@@ -1370 +1371 @@
+-        simp only [ite_eq_left hu]; exact renewal_level_le_one u
++        simp only [if_pos hu]; exact renewal_level_le_one u
+@@ -1377,2 +1378,2 @@
+-            (ite_eq_left hu).symm
+-    · simp only [ite_eq_right hu, tsum_zero, zero_mul, le_refl]
++            (if_pos hu).symm
++    · simp only [if_neg hu, tsum_zero, zero_mul, le_refl]
+@@ -2465 +2466 @@
+-    · rw [ite_eq_left hp, tsum_eq_single ((j - p.1, l - p.2) : ℕ × ℤ) ?_, ite_eq_left ?_]
++    · rw [if_pos hp, tsum_eq_single ((j - p.1, l - p.2) : ℕ × ℤ) ?_, if_pos ?_]
+@@ -2472 +2473 @@
+-        rw [ite_eq_right]
++        rw [if_neg]
+@@ -2485,3 +2486,3 @@
+-    · rw [ite_eq_right hp]
+-      refine tsum_eq_zero_iff.mpr fun d => ?_
+-      rw [ite_eq_right]
++    · rw [if_neg hp]
++      refine ENNReal.tsum_eq_zero.mpr fun d => ?_
++      rw [if_neg]
+@@ -2503 +2504 @@
+-      rw [ite_eq_left h2, ite_eq_left h1]
++      rw [if_pos h2, if_pos h1]
+@@ -2513,2 +2514,2 @@
+-        · rw [ite_eq_right h2, zero_mul]
+-      · rw [ite_eq_right h1, mul_zero]
++        · rw [if_neg h2, zero_mul]
++      · rw [if_neg h1, mul_zero]
+@@ -2785 +2786 @@
+-      funext n; rw [hf]; dsimp only; rw [ite_eq_right (by omega)]
++      funext n; rw [hf]; dsimp only; rw [if_neg (by omega)]
+@@ -2793 +2794 @@
+-        rw [ite_eq_left (by push_cast; omega), ← Real.exp_nat_mul, ← Real.exp_add]
++        rw [if_pos (by push_cast; omega), ← Real.exp_nat_mul, ← Real.exp_add]
+@@ -2798 +2799 @@
+-      rw [ite_eq_right (by have := Finset.mem_range.mp hi; omega)]
++      rw [if_neg (by have := Finset.mem_range.mp hi; omega)]
+@@ -2833 +2834 @@
+-    · rw [ite_eq_left hl, hA, hG]
++    · rw [if_pos hl, hA, hG]
+@@ -2839 +2840 @@
+-    · rw [ite_eq_right hl, mul_zero]
++    · rw [if_neg hl, mul_zero]
+@@ -2912 +2913 @@
+-      rw [ite_eq_left (by omega), hE, ← Real.exp_nat_mul, ← Real.exp_add]
++      rw [if_pos (by omega), hE, ← Real.exp_nat_mul, ← Real.exp_add]
+@@ -2917 +2918 @@
+-    rw [ite_eq_right (by have := Finset.mem_range.mp hi; omega)]
++    rw [if_neg (by have := Finset.mem_range.mp hi; omega)]
+@@ -3005 +3006 @@
+-    · rw [ite_eq_left hj, ite_eq_left hj]
++    · rw [if_pos hj, if_pos hj]
+@@ -3056 +3057 @@
+-    · rw [ite_eq_right hj, ite_eq_right hj]
++    · rw [if_neg hj, if_neg hj]
+@@ -3062 +3063 @@
+-    · rw [ite_eq_left hj]
++    · rw [if_pos hj]
+@@ -3065 +3066 @@
+-    · rw [ite_eq_right hj]
++    · rw [if_neg hj]
+--- a/TaoCollatz/Sec7/BlackEdge.lean
++++ b/TaoCollatz/Sec7/BlackEdge.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -300 +301 @@
+-  · rw [ite_eq_left hbig]
++  · rw [if_pos hbig]
+@@ -305 +306 @@
+-  · rw [ite_eq_right hbig]
++  · rw [if_neg hbig]
+@@ -742 +743 @@
+-    rw [ite_eq_right hnle]
++    rw [if_neg hnle]
+@@ -749 +750 @@
+-    · rw [ite_eq_left hjK, ite_eq_right (by omega : ¬ K < j), add_zero]
++    · rw [if_pos hjK, if_neg (by omega : ¬ K < j), add_zero]
+@@ -756 +757 @@
+-    · rw [ite_eq_right hjK, ite_eq_left (by omega : K < j), zero_add]
++    · rw [if_neg hjK, if_pos (by omega : K < j), zero_add]
+@@ -780 +781 @@
+-    rw [ite_eq_right hnle]
++    rw [if_neg hnle]
+@@ -783,2 +784,2 @@
+-    · rw [ite_eq_left h]
+-    · rw [ite_eq_right h]; exact hMnn j
++    · rw [if_pos h]
++    · rw [if_neg h]; exact hMnn j
+@@ -1064,2 +1065,2 @@
+-      · rw [ite_eq_left h, mul_one]
+-      · rw [ite_eq_right h, mul_zero]; exact ENNReal.toReal_nonneg
++      · rw [if_pos h, mul_one]
++      · rw [if_neg h, mul_zero]; exact ENNReal.toReal_nonneg
+@@ -1072 +1073 @@
+-    · rw [ite_eq_left hcond, mul_one]
++    · rw [if_pos hcond, mul_one]
+@@ -1082 +1083 @@
+-    · rw [ite_eq_right hcond, mul_zero]
++    · rw [if_neg hcond, mul_zero]
+@@ -1162,2 +1163,2 @@
+-    · rw [ite_eq_left h, mul_one, ite_eq_left (by omega)]
+-    · rw [ite_eq_right h, mul_zero, ite_eq_right (by omega)]
++    · rw [if_pos h, mul_one, if_pos (by omega)]
++    · rw [if_neg h, mul_zero, if_neg (by omega)]
+@@ -1299 +1300 @@
+-        · rw [ite_eq_left h2]
++        · rw [if_pos h2]
+@@ -1301,3 +1302,3 @@
+-          · rw [ite_eq_left h]; linarith [hind0 (m < 4 * d.1)]
+-          · rw [ite_eq_left h]; linarith [hind0 (m < 4 * e.1)]
+-        · rw [ite_eq_right h2]; linarith [hind0 (m < 4 * e.1), hind0 (m < 4 * d.1)]
++          · rw [if_pos h]; linarith [hind0 (m < 4 * d.1)]
++          · rw [if_pos h]; linarith [hind0 (m < 4 * e.1)]
++        · rw [if_neg h2]; linarith [hind0 (m < 4 * e.1), hind0 (m < 4 * d.1)]
+--- a/TaoCollatz/Sec7/ManyTriangles.lean
++++ b/TaoCollatz/Sec7/ManyTriangles.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -505 +506 @@
+-          rw [ite_eq_right (by omega)]
++          rw [if_neg (by omega)]
+@@ -547 +548 @@
+-        simp only [dite_eq_left hq]
++        simp only [dif_pos hq]
+@@ -553 +554 @@
+-      · simp only [dite_eq_right hq]
++      · simp only [dif_neg hq]
+@@ -647 +648 @@
+-        simp only [dite_eq_left hq]
++        simp only [dif_pos hq]
+@@ -653 +654 @@
+-          rw [ite_eq_left (show c₂ + c < R' + c by omega), ite_eq_left hcR]
++          rw [if_pos (show c₂ + c < R' + c by omega), if_pos hcR]
+@@ -657 +658 @@
+-          rw [ite_eq_right (show ¬ c₂ + c < R' + c by omega), ite_eq_right hcR]
++          rw [if_neg (show ¬ c₂ + c < R' + c by omega), if_neg hcR]
+@@ -659 +660 @@
+-      · simp only [dite_eq_right hq]
++      · simp only [dif_neg hq]
+@@ -750 +751 @@
+-        rw [encStep, dite_eq_right hq]
++        rw [encStep, dif_neg hq]
+@@ -800 +801 @@
+-          rw [hσ', encStep, dite_eq_left hq']
++          rw [hσ', encStep, dif_pos hq']
+@@ -802 +803 @@
+-          rw [hσ', encStep, dite_eq_left hq']
++          rw [hσ', encStep, dif_pos hq']
+@@ -806 +807 @@
+-          rw [hσ', encStep, dite_eq_left hq']
++          rw [hσ', encStep, dif_pos hq']
+@@ -808 +809 @@
+-          rw [ite_eq_left (show (0 : ℕ) < R' + 1 by omega)]
++          rw [if_pos (show (0 : ℕ) < R' + 1 by omega)]
+@@ -818 +819 @@
+-          rw [hσ', encStep, dite_eq_left hq']
++          rw [hσ', encStep, dif_pos hq']
+@@ -823 +824 @@
+-          rw [hσ', encStep, dite_eq_left hq']
++          rw [hσ', encStep, dif_pos hq']
+@@ -839 +840 @@
+-          rw [encStep, dite_eq_right (by exact hq)]
++          rw [encStep, dif_neg (by exact hq)]
+@@ -894 +895 @@
+-              tsum_le_tsum fun e =>
++              ENNReal.tsum_le_tsum fun e =>
+@@ -921 +922 @@
+-  · rw [dite_eq_left hq, dite_eq_left (show 1 ≤ (σ.pos + d + e).1 ∧ (σ.pos + d + e).1 + g ≤ n / 2
++  · rw [dif_pos hq, dif_pos (show 1 ≤ (σ.pos + d + e).1 ∧ (σ.pos + d + e).1 + g ≤ n / 2
+@@ -925 +926 @@
+-    · rw [ite_eq_left hw, ite_eq_left (show σ.pos + d + e ∈ whiteStrip n ξ by rw [hpe]; exact hw)]
++    · rw [if_pos hw, if_pos (show σ.pos + d + e ∈ whiteStrip n ξ by rw [hpe]; exact hw)]
+@@ -927 +928 @@
+-    · rw [ite_eq_right hw, ite_eq_right (show σ.pos + d + e ∉ whiteStrip n ξ by rw [hpe]; exact hw)]
++    · rw [if_neg hw, if_neg (show σ.pos + d + e ∉ whiteStrip n ξ by rw [hpe]; exact hw)]
+@@ -929 +930 @@
+-  · rw [dite_eq_right hq, dite_eq_right (show ¬(1 ≤ (σ.pos + d + e).1 ∧ (σ.pos + d + e).1 + g ≤ n / 2
++  · rw [dif_neg hq, dif_neg (show ¬(1 ≤ (σ.pos + d + e).1 ∧ (σ.pos + d + e).1 + g ≤ n / 2
+@@ -933 +934 @@
+-    · rw [ite_eq_left hw, ite_eq_left (show σ.pos + d + e ∈ whiteStrip n ξ by rw [hpe]; exact hw),
++    · rw [if_pos hw, if_pos (show σ.pos + d + e ∈ whiteStrip n ξ by rw [hpe]; exact hw),
+@@ -935 +936 @@
+-    · rw [ite_eq_right hw, ite_eq_right (show σ.pos + d + e ∉ whiteStrip n ξ by rw [hpe]; exact hw),
++    · rw [if_neg hw, if_neg (show σ.pos + d + e ∉ whiteStrip n ξ by rw [hpe]; exact hw),
+@@ -1005 +1006 @@
+-        rw [ite_eq_left (Or.inr hover)]
++        rw [if_pos (Or.inr hover)]
+@@ -1009,2 +1010,2 @@
+-                rw [PMF.pure_apply, ite_eq_right he]; simp)]
+-              rw [PMF.pure_apply, ite_eq_left rfl]; simp
++                rw [PMF.pure_apply, if_neg he]; simp)]
++              rw [PMF.pure_apply, if_pos rfl]; simp
+@@ -1012 +1013 @@
+-        rw [ite_eq_right (by push Not; exact ⟨by omega, hunder⟩)]
++        rw [if_neg (by push Not; exact ⟨by omega, hunder⟩)]
+@@ -1022 +1023 @@
+-          rw [encStep, dite_eq_right hnc]
++          rw [encStep, dif_neg hnc]
+@@ -1285,2 +1286,2 @@
+-        have hcnt : σ''.count = 1 := by rw [hσ'', encStep, dite_eq_left hq]
+-        have hpos'' : σ''.pos = w + e := by rw [hσ'', encStep, dite_eq_left hq]
++        have hcnt : σ''.count = 1 := by rw [hσ'', encStep, dif_pos hq]
++        have hpos'' : σ''.pos = w + e := by rw [hσ'', encStep, dif_pos hq]
+@@ -1291 +1292 @@
+-          rw [hσ'', encStep, dite_eq_left hq]
++          rw [hσ'', encStep, dif_pos hq]
+@@ -1301 +1302 @@
+-            rw [hσ'', encStep, dite_eq_left hq]
++            rw [hσ'', encStep, dif_pos hq]
+@@ -1304 +1305 @@
+-            rw [hσ'', encStep, dite_eq_left hq]
++            rw [hσ'', encStep, dif_pos hq]
+@@ -1319 +1320 @@
+-            rw [hσ'', encStep, dite_eq_left hq]
++            rw [hσ'', encStep, dif_pos hq]
+@@ -1322 +1323 @@
+-            rw [hσ'', encStep, dite_eq_left hq]
++            rw [hσ'', encStep, dif_pos hq]
+@@ -1338 +1339 @@
+-            rw [encStep, dite_eq_right (by exact hq)]
++            rw [encStep, dif_neg (by exact hq)]
+@@ -1355 +1356 @@
+-            rw [encStep, dite_eq_right (by exact hq)]
++            rw [encStep, dif_neg (by exact hq)]
+@@ -1394 +1395 @@
+-        simp only [ite_eq_left hW, Set.indicator_of_mem hW, Pi.one_apply]
++        simp only [if_pos hW, Set.indicator_of_mem hW, Pi.one_apply]
+@@ -1397 +1398 @@
+-        simp only [ite_eq_right hW, Set.indicator_of_notMem hW]
++        simp only [if_neg hW, Set.indicator_of_notMem hW]
+@@ -1834 +1835 @@
+-    · rw [ite_eq_left hj, ite_eq_left hj]
++    · rw [if_pos hj, if_pos hj]
+@@ -1862 +1863 @@
+-    · rw [ite_eq_right hj, ite_eq_right hj]
++    · rw [if_neg hj, if_neg hj]
+@@ -1867 +1868 @@
+-    · rw [ite_eq_left hj]
++    · rw [if_pos hj]
+@@ -1869 +1870 @@
+-    · rw [ite_eq_right hj]
++    · rw [if_neg hj]
+@@ -1981,2 +1982,2 @@
+-    · rw [Set.indicator_of_mem (hiff.mpr h), Pi.one_apply, ite_eq_left h]
+-    · rw [Set.indicator_of_notMem (fun hm' => h (hiff.mp hm')), ite_eq_right h]
++    · rw [Set.indicator_of_mem (hiff.mpr h), Pi.one_apply, if_pos h]
++    · rw [Set.indicator_of_notMem (fun hm' => h (hiff.mp hm')), if_neg h]
+@@ -2004,2 +2005,2 @@
+-    · rw [ite_eq_left h, ite_eq_left h, mul_one]; exact hcol s a
+-    · rw [ite_eq_right h, ite_eq_right h, mul_zero]
++    · rw [if_pos h, if_pos h, mul_one]; exact hcol s a
++    · rw [if_neg h, if_neg h, mul_zero]
+@@ -2068,2 +2069,2 @@
+-        rw [← tsum_add]
+-        refine tsum_le_tsum fun e => ?_
++        rw [← ENNReal.tsum_add]
++        refine ENNReal.tsum_le_tsum fun e => ?_
+@@ -2138 +2139 @@
+-    refine tsum_le_tsum fun e => ?_
++    refine ENNReal.tsum_le_tsum fun e => ?_
+@@ -2140 +2141 @@
+-    · rw [ite_eq_left hc]
++    · rw [if_pos hc]
+@@ -2147,2 +2148,2 @@
+-        rw [ite_eq_left hb]
+-    · rw [ite_eq_right hc]
++        rw [if_pos hb]
++    · rw [if_neg hc]
+@@ -2163,2 +2164,2 @@
+-    · rw [ite_eq_left hc, Set.indicator_of_mem hc, Pi.one_apply, mul_one]
+-    · rw [ite_eq_right hc, Set.indicator_of_notMem hc, mul_zero, ENNReal.toReal_zero]
++    · rw [if_pos hc, Set.indicator_of_mem hc, Pi.one_apply, mul_one]
++    · rw [if_neg hc, Set.indicator_of_notMem hc, mul_zero, ENNReal.toReal_zero]
+@@ -2789 +2790 @@
+-    · rw [ite_eq_left hyl]
++    · rw [if_pos hyl]
+@@ -2806 +2807 @@
+-          rw [ite_eq_left hsl]
++          rw [if_pos hsl]
+@@ -2835 +2836 @@
+-    · rw [ite_eq_right hyl]
++    · rw [if_neg hyl]
+@@ -2840 +2841 @@
+-    rw [tsum_prod']
++    rw [ENNReal.tsum_prod']
+@@ -2845 +2846 @@
+-    rw [tsum_eq_iSup_sum]
++    rw [ENNReal.tsum_eq_iSup_sum]
+@@ -2876 +2877 @@
+-        tsum_le_tsum hpt
++        ENNReal.tsum_le_tsum hpt
+@@ -3044,2 +3045,2 @@
+-    · rw [ite_eq_left he, Set.indicator_apply,
+-        ite_eq_left (show e ∈ {q : ℕ × ℤ | (s : ℝ) + H ≤ (q.2 : ℝ)} from he),
++    · rw [if_pos he, Set.indicator_apply,
++        if_pos (show e ∈ {q : ℕ × ℤ | (s : ℝ) + H ≤ (q.2 : ℝ)} from he),
+@@ -3047,2 +3048,2 @@
+-    · rw [ite_eq_right he, Set.indicator_apply,
+-        ite_eq_right (show e ∉ {q : ℕ × ℤ | (s : ℝ) + H ≤ (q.2 : ℝ)} from he),
++    · rw [if_neg he, Set.indicator_apply,
++        if_neg (show e ∉ {q : ℕ × ℤ | (s : ℝ) + H ≤ (q.2 : ℝ)} from he),
+@@ -3061 +3062 @@
+-      · rw [ite_eq_left he, fpDistPlus, PMF.bind_apply]
++      · rw [if_pos he, fpDistPlus, PMF.bind_apply]
+@@ -3066,3 +3067,3 @@
+-        · rw [ite_eq_left hew, ite_eq_left hew, ite_eq_left he]
+-        · rw [ite_eq_right hew, ite_eq_right hew, mul_zero]
+-      · rw [ite_eq_right he]
++        · rw [if_pos hew, if_pos hew, if_pos he]
++        · rw [if_neg hew, if_neg hew, mul_zero]
++      · rw [if_neg he]
+@@ -3073 +3074 @@
+-          rw [ite_eq_right he]
++          rw [if_neg he]
+@@ -3083 +3084 @@
+-          else 0) := tsum_comm
++          else 0) := ENNReal.tsum_comm
+@@ -3086 +3087 @@
+-          else 0) := tsum_congr fun f => tsum_comm
++          else 0) := tsum_congr fun f => ENNReal.tsum_comm
+@@ -3090 +3091 @@
+-          rw [tsum_eq_single (f + w) (fun e he => ite_eq_right he), ite_eq_left rfl]
++          rw [tsum_eq_single (f + w) (fun e he => if_neg he), if_pos rfl]
+@@ -3098 +3099 @@
+-    · rw [ite_eq_left hfw]
++    · rw [if_pos hfw]
+@@ -3104 +3105 @@
+-      · rw [ite_eq_left h1]
++      · rw [if_pos h1]
+@@ -3110 +3111 @@
+-        rw [ite_eq_left h2]
++        rw [if_pos h2]
+@@ -3112 +3113 @@
+-    · rw [ite_eq_right hfw]
++    · rw [if_neg hfw]
+@@ -3120 +3121 @@
+-    · simp only [ite_eq_left h1]
++    · simp only [if_pos h1]
+@@ -3122 +3123 @@
+-    · simp only [ite_eq_right h1, tsum_zero]
++    · simp only [if_neg h1, tsum_zero]
+@@ -3150 +3151 @@
+-          tsum_le_tsum fun f => tsum_le_tsum (hsplit f)
++          ENNReal.tsum_le_tsum fun f => ENNReal.tsum_le_tsum (hsplit f)
+@@ -3155,2 +3156,2 @@
+-          rw [← tsum_add]
+-          exact tsum_congr fun f => tsum_add
++          rw [← ENNReal.tsum_add]
++          exact tsum_congr fun f => ENNReal.tsum_add
+@@ -3324 +3325 @@
+-    · rw [ite_eq_left hDj]
++    · rw [if_pos hDj]
+@@ -3338 +3339 @@
+-          rw [ite_eq_left hsl]
++          rw [if_pos hsl]
+@@ -3358 +3359 @@
+-    · rw [ite_eq_right hDj]
++    · rw [if_neg hDj]
+@@ -3363 +3364 @@
+-    rw [tsum_prod']
++    rw [ENNReal.tsum_prod']
+@@ -3367 +3368 @@
+-    rw [tsum_eq_iSup_sum]
++    rw [ENNReal.tsum_eq_iSup_sum]
+@@ -3409 +3410 @@
+-        tsum_le_tsum hpt
++        ENNReal.tsum_le_tsum hpt
+@@ -3542,2 +3543,2 @@
+-    · rw [ite_eq_left he, Set.indicator_apply,
+-        ite_eq_left (show e ∈ {q : ℕ × ℤ | 2 * D ≤ |(q.1 : ℝ) - (s : ℝ) / 4|} from he),
++    · rw [if_pos he, Set.indicator_apply,
++        if_pos (show e ∈ {q : ℕ × ℤ | 2 * D ≤ |(q.1 : ℝ) - (s : ℝ) / 4|} from he),
+@@ -3545,2 +3546,2 @@
+-    · rw [ite_eq_right he, Set.indicator_apply,
+-        ite_eq_right (show e ∉ {q : ℕ × ℤ | 2 * D ≤ |(q.1 : ℝ) - (s : ℝ) / 4|} from he),
++    · rw [if_neg he, Set.indicator_apply,
++        if_neg (show e ∉ {q : ℕ × ℤ | 2 * D ≤ |(q.1 : ℝ) - (s : ℝ) / 4|} from he),
+@@ -3561 +3562 @@
+-      · rw [ite_eq_left he, fpDistPlus, PMF.bind_apply]
++      · rw [if_pos he, fpDistPlus, PMF.bind_apply]
+@@ -3566,3 +3567,3 @@
+-        · rw [ite_eq_left hew, ite_eq_left hew, ite_eq_left he]
+-        · rw [ite_eq_right hew, ite_eq_right hew, mul_zero]
+-      · rw [ite_eq_right he]
++        · rw [if_pos hew, if_pos hew, if_pos he]
++        · rw [if_neg hew, if_neg hew, mul_zero]
++      · rw [if_neg he]
+@@ -3574 +3575 @@
+-          rw [ite_eq_right he]
++          rw [if_neg he]
+@@ -3587 +3588 @@
+-          else 0) := tsum_comm
++          else 0) := ENNReal.tsum_comm
+@@ -3591 +3592 @@
+-          else 0) := tsum_congr fun f => tsum_comm
++          else 0) := tsum_congr fun f => ENNReal.tsum_comm
+@@ -3596 +3597 @@
+-          rw [tsum_eq_single (f + w) (fun e he => ite_eq_right he), ite_eq_left rfl]
++          rw [tsum_eq_single (f + w) (fun e he => if_neg he), if_pos rfl]
+@@ -3605 +3606 @@
+-    · rw [ite_eq_left hfw]
++    · rw [if_pos hfw]
+@@ -3611 +3612 @@
+-      · rw [ite_eq_left h1]
++      · rw [if_pos h1]
+@@ -3626 +3627 @@
+-        rw [ite_eq_left h2]
++        rw [if_pos h2]
+@@ -3628 +3629 @@
+-    · rw [ite_eq_right hfw]
++    · rw [if_neg hfw]
+@@ -3637 +3638 @@
+-    · simp only [ite_eq_left h1]
++    · simp only [if_pos h1]
+@@ -3639 +3640 @@
+-    · simp only [ite_eq_right h1, tsum_zero]
++    · simp only [if_neg h1, tsum_zero]
+@@ -3671 +3672 @@
+-          tsum_le_tsum fun f => tsum_le_tsum (hsplit f)
++          ENNReal.tsum_le_tsum fun f => ENNReal.tsum_le_tsum (hsplit f)
+@@ -3677,2 +3678,2 @@
+-          rw [← tsum_add]
+-          exact tsum_congr fun f => tsum_add
++          rw [← ENNReal.tsum_add]
++          exact tsum_congr fun f => ENNReal.tsum_add
+@@ -4494 +4495 @@
+-    tsum_le_tsum_comp_of_surjective hisurj g
++    ENNReal.tsum_le_tsum_comp_of_surjective hisurj g
+@@ -4497 +4498 @@
+-    Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable
++    Summable.tsum_sum ENNReal.summable ENNReal.summable
+@@ -4609 +4610 @@
+-    le_trans (tsum_mono_subtype g hcover) (tsum_union_le g near far)
++    le_trans (ENNReal.tsum_mono_subtype g hcover) (ENNReal.tsum_union_le g near far)
+@@ -4636,2 +4637,2 @@
+-      CompleteLattice.summable.tsum_le_tsum_of_inj ι hιinj (fun _ _ => zero_le) hle
+-        CompleteLattice.summable
++      ENNReal.summable.tsum_le_tsum_of_inj ι hιinj (fun _ _ => zero_le) hle
++        ENNReal.summable
+@@ -4653 +4654 @@
+-      rw [tsum_prod']
++      rw [ENNReal.tsum_prod']
+@@ -4682 +4683 @@
+-          simp only [he, ite_eq_left hlt]
++          simp only [he, if_pos hlt]
+@@ -4693 +4694 @@
+-          simp only [he, ite_eq_right (not_lt.mpr hge)]
++          simp only [he, if_neg (not_lt.mpr hge)]
+@@ -4721,2 +4722,2 @@
+-        have hep : e p = p.1.1 + (p.2.1 + 1) := by simp only [he, ite_eq_left hp]
+-        have heq' : e q = q.1.1 + (q.2.1 + 1) := by simp only [he, ite_eq_left hq]
++        have hep : e p = p.1.1 + (p.2.1 + 1) := by simp only [he, if_pos hp]
++        have heq' : e q = q.1.1 + (q.2.1 + 1) := by simp only [he, if_pos hq]
+@@ -4755 +4756 @@
+-          simp only [he, ite_eq_right (not_lt.mpr hp)]
++          simp only [he, if_neg (not_lt.mpr hp)]
+@@ -4757 +4758 @@
+-          simp only [he, ite_eq_right (not_lt.mpr hq)]
++          simp only [he, if_neg (not_lt.mpr hq)]
+@@ -4778,2 +4779,2 @@
+-        ≤ ∑' p : far × Fin h, g (e p) := tsum_le_tsum hdom
+-      _ ≤ ∑' y : ℤ, g y := tsum_comp_le_tsum_of_injective heinj g
++        ≤ ∑' p : far × Fin h, g (e p) := ENNReal.tsum_le_tsum hdom
++      _ ≤ ∑' y : ℤ, g y := ENNReal.tsum_comp_le_tsum_of_injective heinj g
+@@ -4878 +4879 @@
+-        tsum_comp_le_tsum_of_injective hψinj
++        ENNReal.tsum_comp_le_tsum_of_injective hψinj
+@@ -4881 +4882 @@
+-        rw [tsum_prod', tsum_comm]
++        rw [ENNReal.tsum_prod', ENNReal.tsum_comm]
+@@ -4883 +4884 @@
+-        refine tsum_le_tsum fun r => ?_
++        refine ENNReal.tsum_le_tsum fun r => ?_
+@@ -5136 +5137 @@
+-            tsum_comp_le_tsum_of_injective
++            ENNReal.tsum_comp_le_tsum_of_injective
+@@ -5155,2 +5156,2 @@
+-    · rw [ite_eq_left he, Set.indicator_apply, ite_eq_left he, Pi.one_apply, mul_one]
+-    · rw [ite_eq_right he, Set.indicator_apply, ite_eq_right he, mul_zero, ENNReal.toReal_zero]
++    · rw [if_pos he, Set.indicator_apply, if_pos he, Pi.one_apply, mul_one]
++    · rw [if_neg he, Set.indicator_apply, if_neg he, mul_zero, ENNReal.toReal_zero]
+@@ -5170 +5171 @@
+-      · rw [ite_eq_left he, fpDistPlus, PMF.bind_apply]
++      · rw [if_pos he, fpDistPlus, PMF.bind_apply]
+@@ -5175,3 +5176,3 @@
+-        · rw [ite_eq_left hew, ite_eq_left hew, ite_eq_left he]
+-        · rw [ite_eq_right hew, ite_eq_right hew, mul_zero]
+-      · rw [ite_eq_right he]
++        · rw [if_pos hew, if_pos hew, if_pos he]
++        · rw [if_neg hew, if_neg hew, mul_zero]
++      · rw [if_neg he]
+@@ -5183 +5184 @@
+-          rw [ite_eq_right he]
++          rw [if_neg he]
+@@ -5196 +5197 @@
+-          else 0) := tsum_comm
++          else 0) := ENNReal.tsum_comm
+@@ -5200 +5201 @@
+-          else 0) := tsum_congr fun f => tsum_comm
++          else 0) := tsum_congr fun f => ENNReal.tsum_comm
+@@ -5205 +5206 @@
+-          rw [tsum_eq_single (f + w) (fun e he => ite_eq_right he), ite_eq_left rfl]
++          rw [tsum_eq_single (f + w) (fun e he => if_neg he), if_pos rfl]
+@@ -5279,2 +5280,2 @@
+-      rw [tsum_prod']
+-      refine tsum_le_tsum fun x => ?_
++      rw [ENNReal.tsum_prod']
++      refine ENNReal.tsum_le_tsum fun x => ?_
+@@ -5284 +5285 @@
+-      · rw [ite_eq_left (hcond_mem x hx)]
++      · rw [if_pos (hcond_mem x hx)]
+@@ -5288 +5289 @@
+-              tsum_le_tsum fun y => by
++              ENNReal.tsum_le_tsum fun y => by
+@@ -5295 +5296 @@
+-          rw [ite_eq_right (fun hc => hx ((hmem_iff (x, y)).mp hc))]
++          rw [if_neg (fun hc => hx ((hmem_iff (x, y)).mp hc))]
+@@ -5335 +5336 @@
+-        _ ≤ _ := tsum_comp_le_tsum_of_injective hφinj
++        _ ≤ _ := ENNReal.tsum_comp_le_tsum_of_injective hφinj
+@@ -5355 +5356 @@
+-    rw [hexp, tsum_comm]
++    rw [hexp, ENNReal.tsum_comm]
+@@ -5362 +5363 @@
+-          tsum_le_tsum hinner
++          ENNReal.tsum_le_tsum hinner
+--- a/TaoCollatz/Sec7/Case3.lean
++++ b/TaoCollatz/Sec7/Case3.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -302 +303 @@
+-      refine tsum_le_tsum fun d => ?_
++      refine ENNReal.tsum_le_tsum fun d => ?_
+@@ -386 +387 @@
+-  refine tsum_le_tsum fun e => mul_le_mul_right ?_ _
++  refine ENNReal.tsum_le_tsum fun e => mul_le_mul_right ?_ _
+@@ -408,2 +409,2 @@
+-      rw [PMF.pure_apply, ite_eq_right hd, zero_mul])]
+-    rw [PMF.pure_apply, ite_eq_left rfl, one_mul, pathSum_zero]
++      rw [PMF.pure_apply, if_neg hd, zero_mul])]
++    rw [PMF.pure_apply, if_pos rfl, one_mul, pathSum_zero]
+@@ -424,2 +425,2 @@
+-        rw [PMF.pure_apply, ite_eq_right hd, zero_mul])]
+-      rw [PMF.pure_apply, ite_eq_left rfl, one_mul]
++        rw [PMF.pure_apply, if_neg hd, zero_mul])]
++      rw [PMF.pure_apply, if_pos rfl, one_mul]
+@@ -713 +714 @@
+-    rw [dite_eq_right hq]
++    rw [dif_neg hq]
+@@ -961 +962 @@
+-      exact ite_eq_left (hall (p + D + i + 1) (by omega) (by omega))
++      exact if_pos (hall (p + D + i + 1) (by omega) (by omega))
+@@ -1014 +1015 @@
+-    rw [dite_eq_left (by
++    rw [dif_pos (by
+@@ -1448 +1449 @@
+-    · rw [ite_eq_left hev]
++    · rw [if_pos hev]
+@@ -1452 +1453 @@
+-    · rw [ite_eq_right hev]; positivity
++    · rw [if_neg hev]; positivity
+@@ -1725 +1726 @@
+-  · rw [ite_eq_left hfew, ENNReal.ofReal_one]
++  · rw [if_pos hfew, ENNReal.ofReal_one]
+@@ -1728 +1729 @@
+-      have hT3one : T3 = 1 := by rw [hT3def, ite_eq_left hcol, ENNReal.ofReal_one]
++      have hT3one : T3 = 1 := by rw [hT3def, if_pos hcol, ENNReal.ofReal_one]
+@@ -1759 +1760 @@
+-          rw [hT1def, ite_eq_left ⟨hreach, hcw⟩, ENNReal.ofReal_one]
++          rw [hT1def, if_pos ⟨hreach, hcw⟩, ENNReal.ofReal_one]
+@@ -1788 +1789 @@
+-  · rw [ite_eq_right hfew, ENNReal.ofReal_zero]
++  · rw [if_neg hfew, ENNReal.ofReal_zero]
+@@ -1840 +1841 @@
+-  refine le_trans (tsum_le_tsum fun e => mul_le_mul_right (hinner e) _) ?_
++  refine le_trans (ENNReal.tsum_le_tsum fun e => mul_le_mul_right (hinner e) _) ?_
+@@ -2165 +2166 @@
+-          refine tsum_le_tsum fun e => mul_le_mul_right ?_ _
++          refine ENNReal.tsum_le_tsum fun e => mul_le_mul_right ?_ _
+@@ -2168 +2169 @@
+-                tsum_le_tsum fun v => mul_le_mul_right (hind_le1 _ _) _
++                ENNReal.tsum_le_tsum fun v => mul_le_mul_right (hind_le1 _ _) _
+@@ -2189 +2190 @@
+-    exact Summable.tsum_finsetSum (fun p _ => CompleteLattice.summable)
++    exact Summable.tsum_finsetSum (fun p _ => ENNReal.summable)
+@@ -2204 +2205 @@
+-    rw [Summable.tsum_finsetSum (fun p _ => CompleteLattice.summable)]
++    rw [Summable.tsum_finsetSum (fun p _ => ENNReal.summable)]
+@@ -2407 +2408 @@
+-    · rw [ite_eq_left h]
++    · rw [if_pos h]
+@@ -2418 +2419 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+@@ -2426 +2427 @@
+-    refine tsum_le_tsum fun x => mul_le_mul_right ?_ _
++    refine ENNReal.tsum_le_tsum fun x => mul_le_mul_right ?_ _
+@@ -2433 +2434 @@
+-          refine tsum_le_tsum fun x => mul_le_mul_right ?_ _
++          refine ENNReal.tsum_le_tsum fun x => mul_le_mul_right ?_ _
+@@ -2722,2 +2723,2 @@
+-    refine tsum_le_tsum fun e => mul_le_mul_right ?_ _
+-    refine tsum_le_tsum fun v => ?_
++    refine ENNReal.tsum_le_tsum fun e => mul_le_mul_right ?_ _
++    refine ENNReal.tsum_le_tsum fun v => ?_
+@@ -2741,2 +2742,2 @@
+-      rw [tsum_congr fun v => by rw [mul_add, mul_add], tsum_add, tsum_add]
+-    rw [tsum_congr fun e => by rw [inner e, mul_add, mul_add], tsum_add, tsum_add]
++      rw [tsum_congr fun v => by rw [mul_add, mul_add], ENNReal.tsum_add, ENNReal.tsum_add]
++    rw [tsum_congr fun e => by rw [inner e, mul_add, mul_add], ENNReal.tsum_add, ENNReal.tsum_add]
+@@ -2884 +2885 @@
+-    · rw [ite_eq_left h]
++    · rw [if_pos h]
+@@ -2888 +2889 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+@@ -2898,2 +2899,2 @@
+-  refine le_trans (tsum_le_tsum fun e => mul_le_mul_right
+-    (tsum_le_tsum fun v => mul_le_mul_right (hpoint e v) _) _) ?_
++  refine le_trans (ENNReal.tsum_le_tsum fun e => mul_le_mul_right
++    (ENNReal.tsum_le_tsum fun v => mul_le_mul_right (hpoint e v) _) _) ?_
+@@ -2932 +2933 @@
+-      rw [tsum_congr fun v => mul_add (hold.iid P v) _ _, tsum_add,
++      rw [tsum_congr fun v => mul_add (hold.iid P v) _ _, ENNReal.tsum_add,
+@@ -2934 +2935 @@
+-    rw [tsum_congr fun e => by rw [inner e, mul_add (fpDist s e)], tsum_add,
++    rw [tsum_congr fun e => by rw [inner e, mul_add (fpDist s e)], ENNReal.tsum_add,
+@@ -3064 +3065 @@
+-    · rw [ite_eq_left hcol]
++    · rw [if_pos hcol]
+@@ -3074 +3075 @@
+-    · rw [ite_eq_right hcol]
++    · rw [if_neg hcol]
+@@ -3107,2 +3108,2 @@
+-  refine le_trans (tsum_le_tsum fun e => mul_le_mul_right
+-    (tsum_le_tsum fun v => mul_le_mul_right (hpoint e v) _) _) ?_
++  refine le_trans (ENNReal.tsum_le_tsum fun e => mul_le_mul_right
++    (ENNReal.tsum_le_tsum fun v => mul_le_mul_right (hpoint e v) _) _) ?_
+@@ -3150 +3151 @@
+-        tsum_add]
++        ENNReal.tsum_add]
+@@ -3159 +3160 @@
+-      rw [inner e, mul_add (fpDist s e)], tsum_add]
++      rw [inner e, mul_add (fpDist s e)], ENNReal.tsum_add]
+@@ -3267,2 +3268,2 @@
+-    refine tsum_le_tsum fun e => mul_le_mul_right ?_ _
+-    refine tsum_le_tsum fun v => ?_
++    refine ENNReal.tsum_le_tsum fun e => mul_le_mul_right ?_ _
++    refine ENNReal.tsum_le_tsum fun v => ?_
+--- a/TaoCollatz/Sec7/Bridge.lean
++++ b/TaoCollatz/Sec7/Bridge.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -60 +61 @@
+-    rw [dite_eq_left (Nat.succ_pos n)]
++    rw [dif_pos (Nat.succ_pos n)]
+@@ -67 +68 @@
+-    · rw [dite_eq_left (by omega : i + 1 < n + 1), dite_eq_left h]
++    · rw [dif_pos (by omega : i + 1 < n + 1), dif_pos h]
+@@ -69 +70 @@
+-    · rw [dite_eq_right (by omega), dite_eq_right h]
++    · rw [dif_neg (by omega), dif_neg h]
+@@ -90 +91 @@
+-    rw [PMF.expect_iid_zero, Rcol, ite_eq_left (by omega : half ≤ j)]
++    rw [PMF.expect_iid_zero, Rcol, if_pos (by omega : half ≤ j)]
+@@ -160 +161 @@
+-    rw [Rcol, ite_eq_right (by omega : ¬ half ≤ j)]
++    rw [Rcol, if_neg (by omega : ¬ half ≤ j)]
+@@ -225 +226 @@
+-    rw [ite_eq_right (by omega), ite_eq_right (by omega),
++    rw [if_neg (by omega), if_neg (by omega),
+@@ -239 +240 @@
+-      · rw [ite_eq_right hb3, ite_eq_right hb2, ite_eq_right (by tauto)]
++      · rw [if_neg hb3, if_neg hb2, if_neg (by tauto)]
+@@ -254 +255 @@
+-    rw [hold_tsum_expand g, tsum_eq_zero_add' CompleteLattice.summable,
++    rw [hold_tsum_expand g, tsum_eq_zero_add' ENNReal.summable,
+@@ -256 +257 @@
+-      tsum_eq_zero_add' CompleteLattice.summable]
++      tsum_eq_zero_add' ENNReal.summable]
+@@ -268 +269 @@
+-      tsum_eq_zero_add' CompleteLattice.summable,
++      tsum_eq_zero_add' ENNReal.summable,
+@@ -308 +309 @@
+-          tsum_comm
++          ENNReal.tsum_comm
+@@ -348 +349 @@
+-          tsum_le_tsum fun d => mul_le_mul_right
++          ENNReal.tsum_le_tsum fun d => mul_le_mul_right
+@@ -359 +360 @@
+-          tsum_le_tsum fun b => mul_le_mul' (hcb b) (hTle b)
++          ENNReal.tsum_le_tsum fun b => mul_le_mul' (hcb b) (hTle b)
+@@ -432 +433 @@
+-        rw [Rcol, ite_eq_right (by omega : ¬ half ≤ j)]
++        rw [Rcol, if_neg (by omega : ¬ half ≤ j)]
+@@ -479 +480 @@
+-          · rw [hp3, ite_eq_left ⟨trivial, hW⟩, hrec, Set.indicator_of_mem hW,
++          · rw [hp3, if_pos ⟨trivial, hW⟩, hrec, Set.indicator_of_mem hW,
+@@ -481 +482 @@
+-          · rw [hp3, ite_eq_right (fun h => hW h.2), hrec, Set.indicator_of_notMem hW,
++          · rw [hp3, if_neg (fun h => hW h.2), hrec, Set.indicator_of_notMem hW,
+@@ -486,3 +487,3 @@
+-          · rw [ite_eq_left hb3, ite_eq_left hb3, zero_mul]
+-          · rw [ite_eq_right hb3, ite_eq_right hb3,
+-              ite_eq_right (fun h => hb3 h.1), mul_one]
++          · rw [if_pos hb3, if_pos hb3, zero_mul]
++          · rw [if_neg hb3, if_neg hb3,
++              if_neg (fun h => hb3 h.1), mul_one]
+@@ -495 +496 @@
+-        rw [Rcol, ite_eq_left hj]
++        rw [Rcol, if_pos hj]
+--- a/TaoCollatz/Sec7/Reduction.lean
++++ b/TaoCollatz/Sec7/Reduction.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -281 +282 @@
+-          rw [ite_eq_right (by simpa using hb), Complex.ofReal_zero, zero_mul]
++          rw [if_neg (by simpa using hb), Complex.ofReal_zero, zero_mul]
+@@ -285,2 +286,2 @@
+-        · rw [ite_eq_left rfl]
+-        · rw [ite_eq_right hb, Complex.ofReal_zero, zero_mul]
++        · rw [if_pos rfl]
++        · rw [if_neg hb, Complex.ofReal_zero, zero_mul]
+@@ -477 +478 @@
+-    rw [ite_eq_left (Nat.le_add_left _ _), Nat.add_sub_cancel]
++    rw [if_pos (Nat.le_add_left _ _), Nat.add_sub_cancel]
+@@ -482 +483 @@
+-    rw [ite_eq_right]
++    rw [if_neg]
+@@ -503 +504 @@
+-    rw [ite_eq_right (by simp at ha; omega)]
++    rw [if_neg (by simp at ha; omega)]
+@@ -524,2 +525,2 @@
+-          · rw [ite_eq_right (by omega)]
+-          · rw [ite_eq_left hab]
++          · rw [if_neg (by omega)]
++          · rw [if_pos hab]
+@@ -540 +541 @@
+-          rw [hIcc, Finset.sum_empty, Finset.sum_empty, pascal_toReal, ite_eq_left hb]
++          rw [hIcc, Finset.sum_empty, Finset.sum_empty, pascal_toReal, if_pos hb]
+@@ -549,2 +550,2 @@
+-            rw [ite_eq_left (by omega), geomHalf_toReal, geomHalf_toReal,
+-              ite_eq_right (by omega), ite_eq_right (by omega)]
++            rw [if_pos (by omega), geomHalf_toReal, geomHalf_toReal,
++              if_neg (by omega), if_neg (by omega)]
+@@ -557 +558 @@
+-          rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, pascal_toReal, ite_eq_right (by omega)]
++          rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, pascal_toReal, if_neg (by omega)]
+@@ -771 +772 @@
+-          (fun c => Finset.prod_le_one₀ (fun j _ => norm_nonneg _)
++          (fun c => Finset.prod_le_one (fun j _ => norm_nonneg _)
+@@ -844 +845 @@
+-          (fun v => Finset.prod_le_one₀ (fun j _ => norm_nonneg _)
++          (fun v => Finset.prod_le_one (fun j _ => norm_nonneg _)
+@@ -915 +916 @@
+-    refine Finset.prod_le_prod₀ (fun j _ => norm_nonneg _) (fun j _ => ?_)
++    refine Finset.prod_le_prod (fun j _ => norm_nonneg _) (fun j _ => ?_)
+@@ -917 +918 @@
+-    · rw [ite_eq_left h, h.1, fCond_three_norm]
++    · rw [if_pos h, h.1, fCond_three_norm]
+@@ -919 +920 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+--- a/TaoCollatz/Sec6/MixingCore.lean
++++ b/TaoCollatz/Sec6/MixingCore.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -507 +508 @@
+-  · rw [ite_eq_left h, ite_eq_left (hlow_iff.mp h)]
++  · rw [if_pos h, if_pos (hlow_iff.mp h)]
+@@ -510 +511 @@
+-  · rw [ite_eq_right h, ite_eq_right (fun hr1 => h (hlow_iff.mpr hr1)), mul_zero, zero_mul]
++  · rw [if_neg h, if_neg (fun hr1 => h (hlow_iff.mpr hr1)), mul_zero, zero_mul]
+@@ -1170,2 +1171,2 @@
+-    · rw [ite_eq_left h, mul_one]; exact le_of_eq (norm_stdAddChar _)
+-    · rw [ite_eq_right h, mul_zero, norm_zero]; exact zero_le_one
++    · rw [if_pos h, mul_one]; exact le_of_eq (norm_stdAddChar _)
++    · rw [if_neg h, mul_zero, norm_zero]; exact zero_le_one
+@@ -1178 +1179 @@
+-    rw [char_offset_split a ξ, pre_castAdd a (le_refl j), h, ite_eq_left rfl]
++    rw [char_offset_split a ξ, pre_castAdd a (le_refl j), h, if_pos rfl]
+@@ -1181 +1182 @@
+-    simp only [ite_eq_right h, mul_zero]
++    simp only [if_neg h, mul_zero]
+@@ -1209,2 +1210,2 @@
+-      · rw [ite_eq_left h]; simp
+-      · rw [ite_eq_right h]; simp
++      · rw [if_pos h]; simp
++      · rw [if_neg h]; simp
+@@ -1272 +1273 @@
+-(`tsum_comm`), and collapse `∑_l 1_{pre(tail)=l} = 1` (single point). -/
++(`ENNReal.tsum_comm`), and collapse `∑_l 1_{pre(tail)=l} = 1` (single point). -/
+@@ -1302 +1303 @@
+-    refine tsum_le_tsum (fun a => ?_)
++    refine ENNReal.tsum_le_tsum (fun a => ?_)
+@@ -1314 +1315 @@
+-        rw [ite_eq_right]; exact fun hc => hl' hc.symm)]
++        rw [if_neg]; exact fun hc => hl' hc.symm)]
+@@ -1320 +1321 @@
+-  rw [syracZ_eq_rev_fnat, PMF.map_apply, tsum_comm]
++  rw [syracZ_eq_rev_fnat, PMF.map_apply, ENNReal.tsum_comm]
+@@ -1448 +1449 @@
+-  exact Finset.sum_congr rfl fun i _ => by rw [dite_eq_left i.isLt]
++  exact Finset.sum_congr rfl fun i _ => by rw [dif_pos i.isLt]
+@@ -1475 +1476 @@
+-  rw [ite_eq_left h0] at hi
++  rw [if_pos h0] at hi
+@@ -1483 +1484 @@
+-      rw [geomHalf_apply, ite_eq_right (by have := hpos i; omega)]),
++      rw [geomHalf_apply, if_neg (by have := hpos i; omega)]),
+@@ -1833 +1834 @@
+-      · rw [ite_eq_right hind, mul_zero]
++      · rw [if_neg hind, mul_zero]
+@@ -1841 +1842 @@
+-          rw [ite_eq_left ⟨hoff₀, hl₀, hW₀⟩, mul_one, geomHalf_iid_apply_pos vt₀ hpos₀, hl₀]
++          rw [if_pos ⟨hoff₀, hl₀, hW₀⟩, mul_one, geomHalf_iid_apply_pos vt₀ hpos₀, hl₀]
+@@ -1855 +1856 @@
+-      · rw [ite_eq_right hind, mul_zero]
++      · rw [if_neg hind, mul_zero]
+@@ -1873,2 +1874,2 @@
+-  · rw [ite_eq_left h, mul_one]; exact le_of_eq (norm_stdAddChar _)
+-  · rw [ite_eq_right h, mul_zero, norm_zero]; exact zero_le_one
++  · rw [if_pos h, mul_one]; exact le_of_eq (norm_stdAddChar _)
++  · rw [if_neg h, mul_zero, norm_zero]; exact zero_le_one
+@@ -2054,2 +2055,2 @@
+-    · rw [ite_eq_left h, mul_one]; exact le_of_eq (norm_stdAddChar _)
+-    · rw [ite_eq_right h, mul_zero, norm_zero]; exact zero_le_one
++    · rw [if_pos h, mul_one]; exact le_of_eq (norm_stdAddChar _)
++    · rw [if_neg h, mul_zero, norm_zero]; exact zero_le_one
+@@ -2061 +2062 @@
+-  · simp only [ite_eq_left h, mul_one]
++  · simp only [if_pos h, mul_one]
+@@ -2063 +2064 @@
+-  · simp only [ite_eq_right h, mul_zero]
++  · simp only [if_neg h, mul_zero]
+@@ -2328 +2329 @@
+-  rw [dite_eq_left hkn]
++  rw [dif_pos hkn]
+--- a/TaoCollatz/Sec6/MixingMain.lean
++++ b/TaoCollatz/Sec6/MixingMain.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -222 +223 @@
+-      (pow_dvd_pow 3 hjj').trans (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 3 z.val :
++      (pow_dvd_pow 3 hjj').trans (pow_padicValNat_dvd :
+@@ -231 +232 @@
+-    have hnat : 3 ^ j' * a = z.val := (by rw [Nat.padicValNat_def]; exact Nat.pow_multiplicity_mul_divMaxPow 3 z.val :
++    have hnat : 3 ^ j' * a = z.val := (Nat.pow_padicValNat_mul_divMaxPow 3 z.val :
+@@ -302 +303 @@
+-      (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 3 ξ.val :
++      (pow_padicValNat_dvd :
+@@ -314 +315 @@
+-    have hnat : 3 ^ j' * a = ξ.val := (by rw [Nat.padicValNat_def]; exact Nat.pow_multiplicity_mul_divMaxPow 3 ξ.val :
++    have hnat : 3 ^ j' * a = ξ.val := (Nat.pow_padicValNat_mul_divMaxPow 3 ξ.val :
+--- a/TaoCollatz/Sec6/MixingError.lean
++++ b/TaoCollatz/Sec6/MixingError.lean
+@@ -0,0 +1 @@
++/- Adapted for Frontier's Lean 4.33.1 toolchain. See TAO-NOTICE. -/
+@@ -141 +142 @@
+-  rw [dite_eq_left h]
++  rw [dif_pos h]
+@@ -156 +157 @@
+-  rw [Finset.sum_range_succ, dite_eq_left hm]
++  rw [Finset.sum_range_succ, dif_pos hm]
+@@ -209 +210 @@
+-    simp only [mainPieceEvent, dite_eq_left h]
++    simp only [mainPieceEvent, dif_pos h]
+@@ -211 +212 @@
+-    rw [dite_eq_right h]
++    rw [dif_neg h]
+@@ -308 +309 @@
+-      rw [ite_eq_left ⟨i, hi, hEi⟩, Finset.sum_eq_single i]
++      rw [if_pos ⟨i, hi, hEi⟩, Finset.sum_eq_single i]
+@@ -311 +312 @@
+-        rw [ite_eq_right]
++        rw [if_neg]
+@@ -314 +315 @@
+-    · rw [ite_eq_right hex]
++    · rw [if_neg hex]
+@@ -317 +318 @@
+-      rw [ite_eq_right]
++      rw [if_neg]
+@@ -428 +429 @@
+-  rw [dite_eq_left hk]
++  rw [dif_pos hk]
+@@ -549 +550 @@
+-  rw [dite_eq_left (lt_of_lt_of_le i.isLt h)]
++  rw [dif_pos (lt_of_lt_of_le i.isLt h)]
+@@ -670 +671 @@
+-  · rw [ite_eq_left hgg]
++  · rw [if_pos hgg]
+@@ -672 +673 @@
+-  · rw [ite_eq_right hgg]
++  · rw [if_neg hgg]
+@@ -682 +683 @@
+-        have hval : g3 r = P := by rw [hg3def]; dsimp only; rw [ite_eq_right (not_le.mpr hr)]
++        have hval : g3 r = P := by rw [hg3def]; dsimp only; rw [if_neg (not_le.mpr hr)]
+@@ -690 +691 @@
+-        have hval : g2 i = P := by rw [hg2def]; dsimp only; rw [ite_eq_right (not_le.mpr hi)]
++        have hval : g2 i = P := by rw [hg2def]; dsimp only; rw [if_neg (not_le.mpr hi)]
+@@ -696 +697 @@
+-      have hval : t1 = P := by rw [ht1def]; rw [ite_eq_right h1]
++      have hval : t1 = P := by rw [ht1def]; rw [if_neg h1]
+@@ -844 +845 @@
+-    · rw [ite_eq_left h]; split
++    · rw [if_pos h]; split
+@@ -847 +848 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+@@ -855 +856 @@
+-      rw [ite_eq_left hb]
++      rw [if_pos hb]
+@@ -950 +951 @@
+-    · rw [ite_eq_left h]
++    · rw [if_pos h]
+@@ -954 +955 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+@@ -959 +960 @@
+-      rw [ite_eq_left hb]
++      rw [if_pos hb]
+@@ -1055 +1056 @@
+-    · rw [ite_eq_left h]; split
++    · rw [if_pos h]; split
+@@ -1058 +1059 @@
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+@@ -1065 +1066 @@
+-      rw [ite_eq_left hb]
++      rw [if_pos hb]
+@@ -1322 +1323 @@
+-    · rw [ite_eq_right hgood]
++    · rw [if_neg hgood]

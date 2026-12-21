@@ -1,0 +1,18 @@
+External Lean dependency for the Collatz limiting law
+
+TaoCollatz, copyright 2026 Trevor Morris, is distributed under Apache 2.0.
+See TAO-LICENSE for the full license and the original source headers
+for each author's attribution. The source is pinned at
+https://github.com/gotrevor/tao-collatz/tree/907302e6dcf796ad64261d668b18b12fecdd7096
+Its README credits autonomous Claude agents from Anthropic with the
+formalization and a human-reviewed proof blueprint. We use Lemma 1.12
+and Proposition 1.14 from Terence Tao's "Almost all orbits of the
+Collatz map attain almost bounded values" (arXiv:1909.03562).
+
+The accompanying patch adapts imports, lemma names and proof steps to
+Frontier's Lean 4.33.1 and Mathlib pin. OpenAI GPT-6 prepared the port.
+The original toolchain was Lean 4.36.0. Each changed source bears an
+adaptation notice. The scripts fetch source from the pinned Git object,
+apply the compatibility edits in a temporary directory, check the SHA-256
+digest of every selected source and recompile the 33 modules used here.
+The upstream authors have not reviewed this port or the new results.
