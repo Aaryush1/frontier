@@ -11,7 +11,9 @@ bounds the largest degree among nonempty rows. FranklBalance.one_triple
 gives the exact half bound at breadth at most three in the presence of
 one nonempty row of size at most three. FranklBalance.gamma_le gives
 a projection estimate for any minimal row. FranklBalance.four_or_less
-uses it to reach one nonempty row of size at most four.
+uses it to reach one nonempty row of size at most four. The final
+theorem FranklFive.five_or_less reaches size five via the threshold
+estimate FranklBalance.tail_le and kernel-checked integer certificates.
 -/
 
 /-
@@ -1555,3 +1557,1492 @@ theorem four_or_less (uc : IsUnionClosed F) (hb : BreadthThree F) (hS : S ∈ F)
 
 end FranklBalance
 #print axioms FranklBalance.four_or_less
+
+/-
+# Threshold versions of the projection estimate
+
+The number c of rows over one outside part can be much larger than two.
+At a chosen threshold k, a part lying in the common cell contributes at
+least k minus the positive part of k-c. This gives new tests that can be
+combined without assuming any upper bound on the size of the selected row.
+-/
+
+namespace FranklBalance
+open Finset UnionClosed FranklBalanceFiber
+variable {α : Type*} [DecidableEq α] {A F : Finset (Finset α)}
+variable {R S Y : Finset α} {i x y : α}
+
+def rate (k n : ℕ) : ℤ := k - 3 * max ((k : ℤ) - n) 0
+
+def tail (A : Finset (Finset α)) (i : α) (k : ℕ) : ℤ :=
+  if ∃ U ∈ A, i ∉ U then rate k (#A) else -3 * (#A : ℤ)
+
+lemma tail_present (hy : Y ∈ away F R i) (k : ℕ) :
+    tail (pieces F R Y) i k = rate k (#(pieces F R Y)) :=
+  if_pos (mem_filter.mp hy).2
+
+lemma tail_deficit (hc : Y ∈ (cuts F R).erase ∅) (hy : Y ∉ away F R i) (hs : #S ≤ 2)
+    (k : ℕ) : 2 * tail (pieces F R Y) i k ≤ 3 * exterior F R S Y := by
+  have he : tail (pieces F R Y) i k = gamma (pieces F R Y) i := by
+    rw [gamma_absent hc hy,tail,if_neg (fun hm => hy (mem_filter.mpr ⟨hc,hm⟩))]
+  rw [he]
+  exact point_deficit hc hy hs
+
+lemma Best.tail_credit (p : Best (away F R i) x y) (hY : Y ∈ away F R i) (k : ℕ) :
+    (k : ℤ) * credit x y Y + 2 * tail (pieces F R Y) i k ≤
+      3 * exterior F R {x,y} Y := by
+  have hxy := p.different
+  rw [tail_present hY,exterior]
+  by_cases hx : x ∈ Y
+  · by_cases hy : y ∈ Y
+    · have hw : weight {x,y} Y = 2 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_mem hy,hxy]
+      rw [hw]
+      simp only [credit,hx,hy,and_self,if_true,rate]
+      omega
+    · have hw : weight {x,y} Y = 0 := by
+        simp [weight,inter_insert_of_mem hx,inter_singleton_of_notMem hy,hxy]
+      simp [hw,credit,hy,rate]
+      omega
+  · have hy := (p.cover Y hY).resolve_left hx
+    have hw : weight {x,y} Y = 0 := by
+      simp [weight,inter_insert_of_notMem hx,inter_singleton_of_mem hy,hxy]
+    simp [hw,credit,hx,rate]
+    omega
+
+lemma Best.tail_le (p : Best (away F R i) x y) (uc : IsUnionClosed F)
+    (b : BreadthThree F) (hr : Rare F) (h : Atom F R) (hi : i ∈ R) (k : ℕ) :
+    (∑ Y ∈ (cuts F R).erase ∅, tail (pieces F R Y) i k) ≤ 3 := by
+  let T := (cuts F R).erase ∅
+  have hs : #({x,y} : Finset α) = 2 := by simp [p.different]
+  have hd : Disjoint R {x,y} := by simp [away_outside p.active,away_outside p.swap.active]
+  have hu := exterior_bound h hr hd
+  rw [hs] at hu
+  have hc := mul_nonneg (Int.natCast_nonneg k)
+    (p.credit_nonneg (away_uc uc hi) (b.away_thin h.mem hi))
+  have he : T.filter (· ∈ away F R i) = away F R i := by
+    ext Y
+    rw [mem_filter]
+    exact ⟨And.right,fun hy => ⟨away_sub hy,hy⟩⟩
+  have ht : (k : ℤ) * (∑ Y ∈ away F R i, credit x y Y) +
+      2 * (∑ Y ∈ T, tail (pieces F R Y) i k) ≤
+      3 * (∑ Y ∈ T, exterior F R {x,y} Y) := by
+    have he' : (∑ Y ∈ away F R i, credit x y Y) =
+        ∑ Y ∈ T, if Y ∈ away F R i then credit x y Y else 0 := by rw [← sum_filter,he]
+    rw [he',mul_sum,mul_sum,mul_sum,← sum_add_distrib]
+    apply sum_le_sum
+    intro Y hy
+    by_cases hw : Y ∈ away F R i
+    · rw [if_pos hw]
+      exact p.tail_credit hw k
+    rw [if_neg hw,mul_zero,zero_add]
+    exact tail_deficit hy hw hs.le k
+  unfold T at ht
+  omega
+
+lemma common_tail (hx : Common (away F R i) x) (hn : (away F R i).Nonempty)
+    (hr : Rare F) (h : Atom F R) (k : ℕ) :
+    (∑ Y ∈ (cuts F R).erase ∅, tail (pieces F R Y) i k) ≤ 3 := by
+  obtain ⟨U,hU⟩ := hn
+  have he := away_outside (mem_biUnion.mpr ⟨U,hU,hx _ hU⟩ : x ∈ (away F R i).biUnion id)
+  have hu := exterior_bound h hr (show Disjoint R {x} by simp [he])
+  have ht : 2 * (∑ Y ∈ (cuts F R).erase ∅, tail (pieces F R Y) i k) ≤
+      3 * (∑ Y ∈ (cuts F R).erase ∅, exterior F R {x} Y) := by
+    rw [mul_sum,mul_sum]
+    apply sum_le_sum
+    intro Y hy
+    by_cases hw : Y ∈ away F R i
+    · have hw' : weight {x} Y = 1 := by simp [weight,inter_singleton_of_mem (hx _ hw)]
+      rw [tail_present hw,exterior,hw',rate]
+      omega
+    exact tail_deficit hy hw (by simp) k
+  rw [card_singleton] at hu
+  omega
+
+/-- A family of inequalities parameterized by a nonnegative threshold. -/
+theorem tail_le (uc : IsUnionClosed F) (b : BreadthThree F) (hr : Rare F)
+    (h : Atom F R) (hi : i ∈ R) (k : ℕ) :
+    (∑ Y ∈ (cuts F R).erase ∅, tail (pieces F R Y) i k) ≤ 3 := by
+  rcases (away F R i).eq_empty_or_nonempty with he | hn
+  · apply le_trans _ (show (0 : ℤ) ≤ 3 by decide)
+    apply sum_nonpos
+    intro Y hy
+    rw [tail,if_neg (fun hh =>
+      (show Y ∉ away F R i by simp [he]) (mem_filter.mpr ⟨hy,hh⟩))]
+    omega
+  by_cases hc : ∃ z, Common (away F R i) z
+  · obtain ⟨z,hz⟩ := hc
+    exact common_tail hz hn hr h k
+  push Not at hc
+  obtain ⟨x,y,p⟩ := (b.away_thin h.mem hi).best away_ne hn hc
+  exact p.tail_le uc b hr h hi k
+
+end FranklBalance
+#print axioms FranklBalance.tail_le
+
+/-
+# A finite lower-bound certificate on union-closed families of traces
+
+Each trace on five points is a bit mask. Membership of a mask is either
+decided or free. A present mask forces its unions with all earlier present
+masks. For an undecided mask, charging the negative part of its cost is
+always a lower bound. All numerical checks use kernel reduction.
+-/
+
+namespace FranklFive
+open Finset
+
+inductive Tree where
+  | done
+  | test (x : ℕ) (absent present : Tree)
+
+def lower (w : ℕ → ℤ) (m : ℕ) (yes no : List ℕ) (x : ℕ) : ℤ :=
+  if x ∈ yes then w x
+  else if x ∈ no ∨ x &&& m ≠ m then 0
+  else min 0 (w x)
+
+def extend (x : ℕ) (yes : List ℕ) : List ℕ :=
+  x :: (yes ++ yes.map (x ||| ·)).eraseDups
+
+def accumulate (w : ℕ → ℤ) : ℕ → ℤ
+  | 0 => 0
+  | n + 1 => accumulate w n + w n
+
+def Tree.ok (w : ℕ → ℤ) (m : ℕ) (offset : ℤ) : Tree → List ℕ → List ℕ → Bool
+  | .done,yes,no => decide (0 ≤ offset + accumulate (lower w m yes no) 32)
+  | .test x a b,yes,no =>
+    a.ok w m offset yes (x :: no) && b.ok w m offset (extend x yes) no
+
+lemma accumulate_sum (w : ℕ → ℤ) (n : ℕ) :
+    accumulate w n = ∑ i ∈ range n, w i := by
+  induction n with
+  | zero => simp [accumulate]
+  | succ n ih => rw [accumulate,ih,sum_range_succ]
+
+variable {A : Finset ℕ} {m : ℕ} {w : ℕ → ℤ} {offset : ℤ}
+
+structure Admissible (A : Finset ℕ) (m : ℕ) : Prop where
+  bounded : ∀ x ∈ A, x < 32
+  includes : ∀ x ∈ A, x &&& m = m
+  closed : ∀ x ∈ A, ∀ y ∈ A, x ||| y ∈ A
+
+lemma Tree.sound (h : Admissible A m) (t : Tree) (yes no : List ℕ)
+    (hy : ∀ x ∈ yes, x ∈ A) (hn : ∀ x ∈ no, x ∉ A)
+    (ok : t.ok w m offset yes no = true) : 0 ≤ offset + ∑ x ∈ A, w x := by
+  induction t generalizing yes no with
+  | done =>
+    rw [Tree.ok,decide_eq_true_eq,accumulate_sum] at ok
+    have he : (range 32).filter (· ∈ A) = A := by
+      ext x
+      rw [mem_filter,mem_range]
+      exact ⟨And.right,fun hx => ⟨h.bounded x hx,hx⟩⟩
+    refine ok.trans (add_le_add_right ?_ _)
+    calc
+      _ ≤ ∑ x ∈ range 32, if x ∈ A then w x else 0 := by
+        apply sum_le_sum
+        intro x _
+        unfold lower
+        by_cases hx : x ∈ A
+        · have hx' : x ∉ no := fun hh => hn _ hh hx
+          simp [hx,hx',h.includes x hx]
+          split
+          · exact le_rfl
+          · exact min_le_right _ _
+        · have hx' : x ∉ yes := fun hh => hx (hy _ hh)
+          rw [if_neg hx',if_neg hx]
+          split
+          · exact le_rfl
+          · exact min_le_left _ _
+      _ = _ := by rw [← sum_filter,he]
+  | test x a b ia ib =>
+    rw [Tree.ok,Bool.and_eq_true] at ok
+    by_cases hx : x ∈ A
+    · refine ib _ _ ?_ hn ok.2
+      intro y he
+      rw [extend,List.mem_cons,List.mem_eraseDups,List.mem_append,List.mem_map] at he
+      rcases he with rfl | hy' | ⟨z,hz,rfl⟩
+      · exact hx
+      · exact hy _ hy'
+      · exact h.closed x hx z (hy _ hz)
+    · refine ia _ _ hy ?_ ok.1
+      intro y he
+      rcases List.mem_cons.mp he with rfl | he
+      · exact hx
+      · exact hn _ he
+
+end FranklFive
+#print axioms FranklFive.Tree.sound
+
+/- The linear costs used in the five-point certificates. -/
+
+namespace FranklFive
+open Finset
+
+/-- A test contributes a nonnegative multiple of either a signed degree
+or a projection estimate at threshold k. -/
+inductive Test where
+  | degree (i w : ℕ)
+  | project (i k w : ℕ)
+
+def Test.valid : Test → Bool
+  | .degree i _ => decide (i < 5)
+  | .project i k _ => decide (i < 5 ∧ k ≤ 4)
+
+def Test.cap : Test → ℤ
+  | .degree _ w => -(w : ℤ)
+  | .project _ _ w => 3 * (w : ℤ)
+
+def Test.start (m t : ℕ) : Test → ℤ
+  | .degree _ _ => 0
+  | .project i k w =>
+    if m.testBit i then 0 else if t < k then -2 * k * w else (k : ℤ) * w
+
+def Test.unit (m t : ℕ) : Test → ℕ → ℤ
+  | .degree i w, x => if x.testBit i then w else -(w : ℤ)
+  | .project i k w, _ =>
+    if m.testBit i then -3 * w else if t < k then 3 * (w : ℤ) else 0
+
+abbrev Plan := List Test
+
+def cap : Plan → ℤ
+  | [] => 0
+  | v :: l => v.cap + cap l
+
+def start (m t : ℕ) : Plan → ℤ
+  | [] => 0
+  | v :: l => v.start m t + start m t l
+
+def cost (m t : ℕ) : Plan → ℕ → ℤ
+  | [],_ => 0
+  | v :: l,x => v.unit m t x + cost m t l x
+
+def check (l : Plan) (b : List ℕ) (tree : ℕ → ℕ → Tree) (m t : ℕ) : Bool :=
+  (tree m t).ok (cost m t l) m (start m t l) [31] b
+
+def verify (l : Plan) (b : List ℕ) (tree : ℕ → ℕ → Tree) : Bool :=
+  decide (cap l < 0) && l.all Test.valid &&
+  (List.range 32).all fun m => (List.range 5).all fun t => check l b tree m t
+
+structure Certificate (l : Plan) (b : List ℕ) : Prop where
+  negative : cap l < 0
+  valid : l.all Test.valid = true
+  correct : ∀ m < 32, ∀ t < 5, ∀ A : Finset ℕ, Admissible A m → 31 ∈ A →
+    (∀ x ∈ b, x ∉ A) → 0 ≤ start m t l + ∑ x ∈ A, cost m t l x
+
+theorem certified {l : Plan} {b : List ℕ} (tree : ℕ → ℕ → Tree)
+    (h : verify l b tree = true) : Certificate l b := by
+  rw [verify,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
+  refine ⟨h.1.1,h.1.2,?_⟩
+  intro m hm t ht A ha top hb
+  have u := List.all_eq_true.mp h.2 m (List.mem_range.mpr hm)
+  have v := List.all_eq_true.mp u t (List.mem_range.mpr ht)
+  exact (tree m t).sound ha _ _ (by simpa using top) hb v
+
+end FranklFive
+#print axioms FranklFive.certified
+
+/- The five selected points and the bit masks of their local traces. -/
+namespace FranklFive
+open Finset UnionClosed FranklBalanceFiber
+
+variable {α : Type*} [DecidableEq α]
+variable {A : Finset (Finset α)} {d : ℕ → α}
+variable {n : ℕ} {R X Y : Finset α}
+
+def tag (d : ℕ → α) (X : Finset α) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => tag d X n ||| (if d n ∈ X then 2 ^ n else 0)
+
+lemma bit (i : ℕ) : (tag d X n).testBit i = true ↔ i < n ∧ d i ∈ X := by
+  induction n with
+  | zero => simp [tag]
+  | succ n ih =>
+    rw [tag,Nat.testBit_or,Bool.or_eq_true,ih]
+    by_cases h : d n ∈ X
+    · simp only [h,if_true,Nat.testBit_two_pow,decide_eq_true_eq]
+      by_cases he : n = i
+      · subst i
+        simp [h]
+      · simp only [he,or_false]
+        exact and_congr_left' (by omega)
+    · simp only [h,if_false,Nat.zero_testBit,Bool.false_eq_true,or_false]
+      by_cases e : i = n
+      · simp [e,h]
+      · exact and_congr_left' (by omega)
+
+lemma tag_lt : tag d X n < 2 ^ n := by
+  induction n with
+  | zero => simp [tag]
+  | succ n ih =>
+    rw [tag]
+    apply Nat.or_lt_two_pow
+    · rw [pow_succ]
+      omega
+    · have h := Nat.two_pow_pos n
+      rw [pow_succ]
+      split <;> omega
+
+lemma tag_union : tag d (X ∪ Y) n = tag d X n ||| tag d Y n := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  apply Bool.eq_iff_iff.mpr
+  rw [Nat.testBit_or,Bool.or_eq_true,bit,bit,bit,mem_union,and_or_left]
+
+def packed (d : ℕ → α) (A : Finset (Finset α)) :=
+  A.image fun X => tag d X 5
+
+def shared (d : ℕ → α) (A : Finset (Finset α)) (R : Finset α) :=
+  tag d (R.filter fun i => ∀ U ∈ A, i ∈ U) 5
+
+def Enumerates (d : ℕ → α) (R : Finset α) := (range 5).image d = R
+
+lemma Enumerates.mem (v : Enumerates d R) {i : ℕ} (hi : i < 5) : d i ∈ R := by
+  rw [← show (range 5).image d = R from v]
+  exact mem_image_of_mem _ (mem_range.mpr hi)
+
+lemma Enumerates.shared_bit (v : Enumerates d R) {i : ℕ} (hi : i < 5) :
+    (shared d A R).testBit i = true ↔ ∀ U ∈ A, d i ∈ U := by
+  simp only [shared,bit,hi,v.mem hi,mem_filter,true_and]
+
+lemma Enumerates.decode (v : Enumerates d R) (hu : X ⊆ R) :
+    ((range 5).filter fun i => (tag d X 5).testBit i).image d = X := by
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hz
+    exact ((bit i).mp (mem_filter.mp hi).2).2
+  · intro hz
+    have hw : z ∈ (range 5).image d := by rw [show (range 5).image d = R from v]; exact hu hz
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hw
+    exact mem_image_of_mem d (mem_filter.mpr ⟨hi,(bit i).mpr ⟨mem_range.mp hi,hz⟩⟩)
+
+lemma Enumerates.injOn (v : Enumerates d R) (h : Local A R) :
+    Set.InjOn (fun X => tag d X 5) ↑A := by
+  intro X hx Y hy he
+  change tag d X 5 = tag d Y 5 at he
+  exact (v.decode (h.small _ hx)).symm.trans (by rw [he,v.decode (h.small _ hy)])
+
+lemma Enumerates.top (v : Enumerates d R) (h : Local A R) : 31 ∈ packed d A := by
+  have ht (i : ℕ) (hi : i < 5) : d i ∈ R := v.mem hi
+  refine mem_image.mpr ⟨R,h.top,?_⟩
+  simp only [tag,ht 0 (by decide),ht 1 (by decide),ht 2 (by decide),
+    ht 3 (by decide),ht 4 (by decide),if_true]
+  decide
+
+lemma valid_cube (d : ℕ → α) (h : Local A R) :
+    Admissible (packed d A) (shared d A R) := by
+  constructor
+  · intro x hx
+    obtain ⟨U,_,rfl⟩ := mem_image.mp hx
+    exact tag_lt (n := 5)
+  · intro x hx
+    obtain ⟨U,hu,rfl⟩ := mem_image.mp hx
+    apply Nat.eq_of_testBit_eq
+    intro i
+    apply Bool.eq_iff_iff.mpr
+    rw [Nat.testBit_and,Bool.and_eq_true]
+    refine ⟨And.right,fun hv => ⟨?_,hv⟩⟩
+    obtain ⟨hi,hv⟩ := (bit i).mp hv
+    exact (bit i).mpr ⟨hi,(mem_filter.mp hv).2 U hu⟩
+  · intro x hx y hy
+    obtain ⟨U,hu,rfl⟩ := mem_image.mp hx
+    obtain ⟨V,hv,rfl⟩ := mem_image.mp hy
+    exact mem_image.mpr ⟨U ∪ V,h.closed U hu V hv,tag_union⟩
+
+end FranklFive
+#print axioms FranklFive.valid_cube
+
+/- Soundness of the five-point tests on the original family. -/
+
+namespace FranklFive
+open Finset UnionClosed FranklBalanceFiber FranklBalance
+variable {α : Type*} [DecidableEq α]
+variable {A F : Finset (Finset α)} {d : ℕ → α}
+variable {R : Finset α} {l : Plan} {b : List ℕ}
+
+def Test.pay (d : ℕ → α) (A : Finset (Finset α)) : Test → ℤ
+  | .degree i w => w * score A (d i)
+  | .project i k w => w * tail A (d i) k
+
+def net (d : ℕ → α) (A : Finset (Finset α)) : Plan → ℤ
+  | [] => 0
+  | v :: l => v.pay d A + net d A l
+
+lemma Test.evaluate (v : Enumerates d R) (f : Test) (hf : f.valid = true) :
+    f.pay d A = f.start (shared d A R) (min 4 #A) +
+      ∑ X ∈ A, f.unit (shared d A R) (min 4 #A) (tag d X 5) := by
+  cases f with
+  | degree i w =>
+    simp only [valid,decide_eq_true_eq] at hf
+    simp only [pay,score,mul_sum,start,zero_add,unit,bit,hf,true_and,signed,mul_ite,
+      mul_one,mul_neg]
+  | project i k w =>
+    simp only [valid,decide_eq_true_eq] at hf
+    simp only [pay,start,unit,v.shared_bit hf.1,sum_const,nsmul_eq_mul,FranklBalance.tail]
+    by_cases he : ∃ X ∈ A, d i ∉ X
+    · have hh : ¬ ∀ X ∈ A, d i ∈ X := by push Not; exact he
+      rw [if_neg hh,if_neg hh,if_pos he,rate]
+      by_cases h : min 4 #A < k
+      · rw [if_pos h,if_pos h,max_eq_left (by omega)]
+        ring
+      · rw [if_neg h,if_neg h,max_eq_right (by omega)]
+        ring
+    · have hh : ∀ X ∈ A, d i ∈ X := by push Not at he; exact he
+      rw [if_pos hh,if_pos hh,if_neg he]
+      ring
+
+lemma evaluate (v : Enumerates d R) (hl : l.all Test.valid = true) :
+    net d A l = start (shared d A R) (min 4 #A) l +
+      ∑ X ∈ A, cost (shared d A R) (min 4 #A) l (tag d X 5) := by
+  induction l with
+  | nil => simp [net,start,cost]
+  | cons f l ih =>
+    rw [List.all_cons,Bool.and_eq_true] at hl
+    simp only [net,start,cost,sum_add_distrib,f.evaluate v hl.1,ih hl.2]
+    ring
+
+lemma Certificate.local_bound (c : Certificate l b) (v : Enumerates d R) (h : Local A R)
+    (hb : ∀ x ∈ b, x ∉ packed d A) : 0 ≤ net d A l := by
+  have hm : shared d A R < 32 := tag_lt (n := 5)
+  have he := c.correct _ hm (min 4 #A) (by omega) _ (valid_cube d h) (v.top h) hb
+  rw [evaluate v c.valid]
+  rw [packed,sum_image (v.injOn h)] at he
+  exact he
+
+lemma Test.global_bound (v : Enumerates d R) (uc : IsUnionClosed F)
+    (rank : BreadthThree F) (hr : Rare F) (h : Atom F R)
+    (f : Test) (hf : f.valid = true) :
+    (∑ Y ∈ (cuts F R).erase ∅, f.pay d (pieces F R Y)) ≤ f.cap := by
+  cases f with
+  | degree i w =>
+    simp only [valid,decide_eq_true_eq] at hf
+    simp only [pay,← mul_sum,cap]
+    have ht := mul_le_mul_of_nonneg_left (score_bound h hr (v.mem hf)) (Int.natCast_nonneg w)
+    simpa only [mul_neg,mul_one] using ht
+  | project i k w =>
+    simp only [valid,decide_eq_true_eq] at hf
+    simp only [pay,← mul_sum,cap]
+    have ht := mul_le_mul_of_nonneg_left (tail_le uc rank hr h (v.mem hf.1) k)
+      (Int.natCast_nonneg w)
+    exact ht.trans_eq (mul_comm _ _)
+
+lemma global_bound (v : Enumerates d R) (uc : IsUnionClosed F)
+    (rank : BreadthThree F) (hr : Rare F) (h : Atom F R) (hl : l.all Test.valid = true) :
+    (∑ Y ∈ (cuts F R).erase ∅, net d (pieces F R Y) l) ≤ cap l := by
+  induction l with
+  | nil => simp [net,cap]
+  | cons f l ih =>
+    rw [List.all_cons,Bool.and_eq_true] at hl
+    simp only [net,cap,sum_add_distrib]
+    exact add_le_add (f.global_bound v uc rank hr h hl.1) (ih hl.2)
+
+theorem Certificate.eliminate (c : Certificate l b) (v : Enumerates d R)
+    (uc : IsUnionClosed F) (rank : BreadthThree F) (hr : Rare F) (h : Atom F R)
+    (hb : ∀ Y, ∀ x ∈ b, x ∉ packed d (pieces F R Y)) : False := by
+  have hu := global_bound v uc rank hr h c.valid
+  refine c.negative.not_ge (le_trans ?_ hu)
+  apply sum_nonneg
+  intro Y hY
+  exact c.local_bound v (pieces_local uc h (mem_erase.mp hY).2) (hb Y)
+
+end FranklFive
+#print axioms FranklFive.Certificate.eliminate
+
+/- A complete five-point template certificate. -/
+
+namespace FranklFive
+
+def plan10001 : Plan :=
+  [.degree 1 6, .degree 2 12, .degree 3 12, .degree 4 14,
+   .project 2 2 1, .project 3 2 1, .project 4 2 1, .project 2 3 2,
+   .project 3 3 2, .project 4 3 2, .project 0 4 1, .project 1 4 2]
+
+def omit10001 : List ℕ := [1, 2, 3, 5, 9, 18]
+
+def route10001 : ℕ → ℕ → Tree
+  | 0, 3 =>
+    .test 0 .done
+      (.test 4
+        (.test 8 .done
+          (.test 16 .done .done))
+        (.test 8
+          (.test 16 .done .done)
+          (.test 16 .done .done)))
+  | 0, 4 =>
+    .test 0
+      (.test 4
+        (.test 8 .done
+          (.test 6 .done .done))
+        (.test 16
+          (.test 17 .done
+            (.test 8 .done .done))
+          (.test 8 .done .done)))
+      (.test 4
+        (.test 8
+          (.test 16
+            (.test 17 .done
+              (.test 6
+                (.test 7 .done .done) .done))
+            (.test 6
+              (.test 7
+                (.test 10
+                  (.test 11 .done .done) .done)
+                (.test 10 .done .done))
+              (.test 10
+                (.test 11 .done .done) .done)))
+          (.test 6
+            (.test 7
+              (.test 16
+                (.test 17
+                  (.test 19 .done .done)
+                  (.test 10
+                    (.test 11 .done .done) .done))
+                (.test 10
+                  (.test 11
+                    (.test 17 .done
+                      (.test 19 .done .done)) .done)
+                  (.test 17 .done .done)))
+              (.test 16
+                (.test 17 .done .done) .done))
+            (.test 16
+              (.test 17
+                (.test 19 .done .done) .done) .done)))
+        (.test 16
+          (.test 17
+            (.test 19
+              (.test 8
+                (.test 10
+                  (.test 11 .done .done) .done)
+                (.test 6
+                  (.test 7
+                    (.test 10
+                      (.test 11 .done .done) .done)
+                    (.test 10 .done .done))
+                  (.test 7
+                    (.test 10 .done
+                      (.test 11 .done .done)) .done)))
+              (.test 8 .done .done))
+            (.test 8
+              (.test 10
+                (.test 11
+                  (.test 6
+                    (.test 7 .done .done) .done) .done) .done)
+              (.test 19 .done .done)))
+          (.test 8
+            (.test 10
+              (.test 11
+                (.test 6
+                  (.test 7
+                    (.test 17 .done
+                      (.test 19 .done .done)) .done)
+                  (.test 17 .done .done)) .done) .done)
+            (.test 6
+              (.test 10
+                (.test 17 .done .done) .done) .done))))
+  | 4, 4 =>
+    .test 4 .done
+      (.test 6 .done
+        (.test 7 .done
+          (.test 20
+            (.test 12
+              (.test 13
+                (.test 21 .done .done) .done) .done) .done)))
+  | 8, 4 =>
+    .test 8 .done
+      (.test 10 .done
+        (.test 11 .done
+          (.test 24
+            (.test 12
+              (.test 13
+                (.test 25 .done .done) .done) .done) .done)))
+  | 16, 4 =>
+    .test 16 .done
+      (.test 17 .done
+        (.test 19 .done
+          (.test 20
+            (.test 21
+              (.test 24
+                (.test 25 .done .done) .done) .done) .done)))
+  | _, _ => .done
+
+set_option maxHeartbeats 9000000 in
+set_option maxRecDepth 3000 in
+theorem checked10001 : Certificate plan10001 omit10001 :=
+  certified route10001 (by decide +kernel)
+
+end FranklFive
+#print axioms FranklFive.checked10001
+
+/- A complete five-point template certificate. -/
+
+namespace FranklFive
+
+def plan10000 : Plan :=
+  [.degree 1 3, .degree 2 6, .degree 3 6, .degree 4 6,
+   .project 0 3 2, .project 2 3 1, .project 3 3 1, .project 4 3 1]
+
+def omit10000 : List ℕ := [1, 2, 3, 5, 9, 17]
+
+def route10000 : ℕ → ℕ → Tree
+  | 0, 3 | 0, 4 =>
+    .test 0
+      (.test 4 .done
+        (.test 8 .done
+          (.test 16 .done .done)))
+      (.test 4
+        (.test 8
+          (.test 16
+            (.test 6 .done
+              (.test 10 .done .done))
+            (.test 6
+              (.test 7
+                (.test 10
+                  (.test 11 .done .done) .done) .done)
+              (.test 10 .done .done)))
+          (.test 6
+            (.test 7
+              (.test 16
+                (.test 18
+                  (.test 19 .done .done) .done)
+                (.test 10
+                  (.test 11
+                    (.test 18
+                      (.test 19 .done .done) .done) .done)
+                  (.test 11 .done .done)))
+              (.test 16 .done .done))
+            (.test 16
+              (.test 18 .done .done) .done)))
+        (.test 8
+          (.test 10
+            (.test 11
+              (.test 16
+                (.test 18
+                  (.test 19 .done .done) .done)
+                (.test 6
+                  (.test 7
+                    (.test 18
+                      (.test 19 .done .done) .done) .done)
+                  (.test 7 .done .done)))
+              (.test 16 .done .done))
+            (.test 16
+              (.test 18 .done .done) .done))
+          (.test 16
+            (.test 18
+              (.test 19
+                (.test 6
+                  (.test 7
+                    (.test 10
+                      (.test 11 .done .done) .done) .done)
+                  (.test 7 .done .done)) .done) .done)
+            (.test 6
+              (.test 10 .done .done) .done))))
+  | 1, 3 | 1, 4 =>
+    .test 7
+      (.test 11 .done
+        (.test 19 .done .done))
+      (.test 11
+        (.test 19 .done .done)
+        (.test 19 .done
+          (.test 25 .done
+            (.test 13 .done .done))))
+  | 3, 3 | 3, 4 =>
+    .test 19 .done
+      (.test 7 .done .done)
+  | 5, 3 | 5, 4 =>
+    .test 7 .done
+      (.test 21 .done
+        (.test 13 .done .done))
+  | 9, 3 | 9, 4 =>
+    .test 11 .done
+      (.test 25 .done
+        (.test 13 .done .done))
+  | 17, 3 | 17, 4 =>
+    .test 19 .done
+      (.test 21 .done
+        (.test 25 .done .done))
+  | _, _ => .done
+
+set_option maxHeartbeats 9000000 in
+set_option maxRecDepth 3000 in
+theorem checked10000 : Certificate plan10000 omit10000 :=
+  certified route10000 (by decide +kernel)
+
+end FranklFive
+#print axioms FranklFive.checked10000
+
+/- A complete five-point template certificate. -/
+
+namespace FranklFive
+
+def plan10012 : Plan :=
+  [.degree 0 4, .degree 1 5, .degree 2 5, .degree 3 9,
+   .degree 4 9, .project 0 3 2, .project 2 3 2, .project 3 3 2,
+   .project 4 3 2]
+
+def omit10012 : List ℕ := [1, 2, 3, 4, 5, 10, 20]
+
+def route10012 : ℕ → ℕ → Tree
+  | 0, 3 | 0, 4 =>
+    .test 0
+      (.test 8 .done
+        (.test 6 .done
+          (.test 16 .done .done)))
+      (.test 8
+        (.test 16
+          (.test 6 .done
+            (.test 9
+              (.test 17 .done .done) .done))
+          (.test 12
+            (.test 9
+              (.test 6
+                (.test 7 .done .done)
+                (.test 17
+                  (.test 7 .done .done) .done))
+              (.test 6 .done .done))
+            (.test 6 .done .done)))
+        (.test 6
+          (.test 7
+            (.test 16
+              (.test 18
+                (.test 17 .done .done) .done)
+              (.test 12
+                (.test 9
+                  (.test 17
+                    (.test 18 .done .done) .done)
+                  (.test 18 .done .done))
+                (.test 9 .done .done)))
+            (.test 16 .done .done))
+          (.test 16
+            (.test 18
+              (.test 17
+                (.test 9
+                  (.test 7 .done .done) .done) .done) .done) .done)))
+  | 8, 3 | 8, 4 =>
+    .test 8 .done
+      (.test 9 .done
+        (.test 12 .done
+          (.test 24
+            (.test 11 .done .done) .done)))
+  | 9, 3 | 9, 4 =>
+    .test 9 .done
+      (.test 11 .done
+        (.test 13 .done .done))
+  | 16, 3 | 16, 4 =>
+    .test 16 .done
+      (.test 17 .done
+        (.test 18 .done
+          (.test 24
+            (.test 21 .done .done) .done)))
+  | 17, 3 | 17, 4 =>
+    .test 17 .done
+      (.test 19 .done
+        (.test 21 .done .done))
+  | _, _ => .done
+
+set_option maxHeartbeats 9000000 in
+set_option maxRecDepth 3000 in
+theorem checked10012 : Certificate plan10012 omit10012 :=
+  certified route10012 (by decide +kernel)
+
+end FranklFive
+#print axioms FranklFive.checked10012
+
+/- A complete five-point template certificate. -/
+
+namespace FranklFive
+
+def plan10043 : Plan :=
+  [.degree 0 1, .degree 1 3, .degree 2 3, .degree 3 3,
+   .degree 4 3, .project 1 3 1, .project 2 3 1, .project 3 3 1,
+   .project 4 3 1]
+
+def omit10043 : List ℕ := [1, 2, 3, 5, 8, 16, 24]
+
+def route10043 : ℕ → ℕ → Tree
+  | 0, 3 | 0, 4 =>
+    .test 0 .done
+      (.test 4
+        (.test 9 .done
+          (.test 6
+            (.test 18
+              (.test 20 .done .done) .done) .done))
+        (.test 10
+          (.test 18
+            (.test 9
+              (.test 17 .done
+                (.test 6
+                  (.test 12 .done .done) .done))
+              (.test 17
+                (.test 6
+                  (.test 20 .done .done) .done) .done))
+            (.test 17 .done .done))
+          (.test 18
+            (.test 9 .done .done) .done)))
+  | 4, 3 | 4, 4 =>
+    .test 4 .done
+      (.test 6
+        (.test 12
+          (.test 20 .done
+            (.test 7 .done .done))
+          (.test 7
+            (.test 20 .done
+              (.test 13 .done .done))
+            (.test 20 .done .done)))
+        (.test 12
+          (.test 13
+            (.test 20 .done
+              (.test 7 .done .done))
+            (.test 20 .done .done))
+          (.test 20
+            (.test 21
+              (.test 7 .done .done) .done) .done)))
+  | 6, 3 | 6, 4 =>
+    .test 6 .done
+      (.test 7 .done
+        (.test 22 .done .done))
+  | 8, 3 | 8, 4 =>
+    .test 9 .done
+      (.test 10 .done
+        (.test 12 .done .done))
+  | 10, 3 | 10, 4 =>
+    .test 10 .done
+      (.test 11 .done
+        (.test 26 .done .done))
+  | 12, 3 | 12, 4 =>
+    .test 12 .done
+      (.test 13 .done
+        (.test 28 .done .done))
+  | 16, 3 | 16, 4 =>
+    .test 17 .done
+      (.test 18 .done
+        (.test 20 .done .done))
+  | 18, 3 | 18, 4 =>
+    .test 18 .done
+      (.test 19 .done
+        (.test 22 .done .done))
+  | 20, 3 | 20, 4 =>
+    .test 20 .done
+      (.test 21 .done
+        (.test 22 .done .done))
+  | _, _ => .done
+
+set_option maxHeartbeats 9000000 in
+set_option maxRecDepth 3000 in
+theorem checked10043 : Certificate plan10043 omit10043 :=
+  certified route10043 (by decide +kernel)
+
+end FranklFive
+#print axioms FranklFive.checked10043
+
+/-
+# Missing singletons and pairs
+
+For each deleted point a, the other four points have some missing
+singleton b. This forbids traces {b} and {a,b} on the whole row.
+-/
+
+namespace FranklFive
+open Finset UnionClosed FranklBalanceFiber FranklBalance
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R : Finset α} {a b c d e : α}
+
+def No (F : Finset (Finset α)) (R U : Finset α) := ∀ X ∈ F, X ∩ R ≠ U
+
+lemma No.flip (h : No F R {a,b}) : No F R {b,a} := by
+  rw [show ({b,a} : Finset α) = {a,b} by ext; grind]
+  exact h
+
+structure Ban (F : Finset (Finset α)) (R : Finset α) (a b : α) : Prop where
+  point : No F R {b}
+  edge : No F R {a,b}
+
+structure Setup (F : Finset (Finset α)) (R : Finset α) : Prop where
+  uc : IsUnionClosed F
+  rank : BreadthThree F
+  hr : Rare F
+  atom : Atom F R
+  size : #R = 5
+
+lemma Setup.choose (h : Setup F R) (ha : a ∈ R) : ∃ b ∈ R, b ≠ a ∧ Ban F R a b := by
+  have hm := h.rank (R.erase a) (by rw [card_erase_of_mem ha,h.size])
+  push Not at hm
+  obtain ⟨b,hb,he⟩ := hm
+  obtain ⟨hne,hbr⟩ := mem_erase.mp hb
+  refine ⟨b,hbr,hne,?_,?_⟩
+  · intro X hx heq
+    apply he X hx
+    rw [inter_erase,heq]
+    exact erase_eq_of_notMem (by simp [Ne.symm hne])
+  · intro X hx heq
+    apply he X hx
+    rw [inter_erase,heq]
+    ext
+    grind
+
+lemma Setup.four (h : Setup F R) (he : R = {a,b,c,d,e}) :
+    Ban F R a b ∨ Ban F R a c ∨ Ban F R a d ∨ Ban F R a e := by
+  obtain ⟨x,hx,hne,hh⟩ := h.choose (show a ∈ R by simp [he])
+  simp only [he,mem_insert,mem_singleton,hne,false_or] at hx
+  rcases hx with rfl | rfl | rfl | rfl <;> tauto
+
+def labels (a b c d e : α) : ℕ → α
+  | 0 => a
+  | 1 => b
+  | 2 => c
+  | 3 => d
+  | _ => e
+
+lemma listed (he : R = {a,b,c,d,e}) : Enumerates (labels a b c d e) R := by
+  unfold Enumerates
+  rw [show range 5 = {0,1,2,3,4} by decide]
+  simp only [image_insert,image_singleton,labels,he]
+
+lemma omit_packed {D : ℕ → α} (v : Enumerates D R) (Y : Finset α) (x : ℕ)
+    (hno : No F R (((range 5).filter fun i => x.testBit i).image D)) :
+    x ∉ packed D (pieces F R Y) := by
+  intro hu
+  obtain ⟨U,hU,rfl⟩ := mem_image.mp hu
+  obtain ⟨X,hX,rfl⟩ := mem_image.mp hU
+  exact hno X (mem_filter.mp hX).1 (v.decode inter_subset_right).symm
+
+end FranklFive
+#print axioms FranklFive.Setup.choose
+
+/- Application of the four sets of missing traces. -/
+
+namespace FranklFive
+open Finset
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R : Finset α} {a b c d e : α}
+
+lemma case10000 (h : Setup F R) (he : R = {a,b,c,d,e})
+    (h1 : No F R {a})
+    (h2 : No F R {b})
+    (h3 : No F R {a,b})
+    (h5 : No F R {a,c})
+    (h9 : No F R {a,d})
+    (h17 : No F R {a,e}) : False := by
+  have v := listed he
+  refine checked10000.eliminate v h.uc h.rank h.hr h.atom ?_
+  intro Y x hx
+  simp only [omit10000,List.mem_cons,List.not_mem_nil,or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (1 : ℕ).testBit i) = {0} by decide]
+    simpa only [image_insert,image_singleton,labels] using h1
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (2 : ℕ).testBit i) = {1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h2
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (3 : ℕ).testBit i) = {0,1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h3
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (5 : ℕ).testBit i) = {0,2} by decide]
+    simpa only [image_insert,image_singleton,labels] using h5
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (9 : ℕ).testBit i) = {0,3} by decide]
+    simpa only [image_insert,image_singleton,labels] using h9
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (17 : ℕ).testBit i) = {0,4} by decide]
+    simpa only [image_insert,image_singleton,labels] using h17
+
+lemma case10001 (h : Setup F R) (he : R = {a,b,c,d,e})
+    (h1 : No F R {a})
+    (h2 : No F R {b})
+    (h3 : No F R {a,b})
+    (h5 : No F R {a,c})
+    (h9 : No F R {a,d})
+    (h18 : No F R {b,e}) : False := by
+  have v := listed he
+  refine checked10001.eliminate v h.uc h.rank h.hr h.atom ?_
+  intro Y x hx
+  simp only [omit10001,List.mem_cons,List.not_mem_nil,or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (1 : ℕ).testBit i) = {0} by decide]
+    simpa only [image_insert,image_singleton,labels] using h1
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (2 : ℕ).testBit i) = {1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h2
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (3 : ℕ).testBit i) = {0,1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h3
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (5 : ℕ).testBit i) = {0,2} by decide]
+    simpa only [image_insert,image_singleton,labels] using h5
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (9 : ℕ).testBit i) = {0,3} by decide]
+    simpa only [image_insert,image_singleton,labels] using h9
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (18 : ℕ).testBit i) = {1,4} by decide]
+    simpa only [image_insert,image_singleton,labels] using h18
+
+lemma case10012 (h : Setup F R) (he : R = {a,b,c,d,e})
+    (h1 : No F R {a})
+    (h2 : No F R {b})
+    (h3 : No F R {a,b})
+    (h4 : No F R {c})
+    (h5 : No F R {a,c})
+    (h10 : No F R {b,d})
+    (h20 : No F R {c,e}) : False := by
+  have v := listed he
+  refine checked10012.eliminate v h.uc h.rank h.hr h.atom ?_
+  intro Y x hx
+  simp only [omit10012,List.mem_cons,List.not_mem_nil,or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (1 : ℕ).testBit i) = {0} by decide]
+    simpa only [image_insert,image_singleton,labels] using h1
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (2 : ℕ).testBit i) = {1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h2
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (3 : ℕ).testBit i) = {0,1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h3
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (4 : ℕ).testBit i) = {2} by decide]
+    simpa only [image_insert,image_singleton,labels] using h4
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (5 : ℕ).testBit i) = {0,2} by decide]
+    simpa only [image_insert,image_singleton,labels] using h5
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (10 : ℕ).testBit i) = {1,3} by decide]
+    simpa only [image_insert,image_singleton,labels] using h10
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (20 : ℕ).testBit i) = {2,4} by decide]
+    simpa only [image_insert,image_singleton,labels] using h20
+
+lemma case10043 (h : Setup F R) (he : R = {a,b,c,d,e})
+    (h1 : No F R {a})
+    (h2 : No F R {b})
+    (h3 : No F R {a,b})
+    (h5 : No F R {a,c})
+    (h8 : No F R {d})
+    (h16 : No F R {e})
+    (h24 : No F R {d,e}) : False := by
+  have v := listed he
+  refine checked10043.eliminate v h.uc h.rank h.hr h.atom ?_
+  intro Y x hx
+  simp only [omit10043,List.mem_cons,List.not_mem_nil,or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (1 : ℕ).testBit i) = {0} by decide]
+    simpa only [image_insert,image_singleton,labels] using h1
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (2 : ℕ).testBit i) = {1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h2
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (3 : ℕ).testBit i) = {0,1} by decide]
+    simpa only [image_insert,image_singleton,labels] using h3
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (5 : ℕ).testBit i) = {0,2} by decide]
+    simpa only [image_insert,image_singleton,labels] using h5
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (8 : ℕ).testBit i) = {3} by decide]
+    simpa only [image_insert,image_singleton,labels] using h8
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (16 : ℕ).testBit i) = {4} by decide]
+    simpa only [image_insert,image_singleton,labels] using h16
+  · apply omit_packed v Y
+    rw [show ((range 5).filter fun i => (24 : ℕ).testBit i) = {3,4} by decide]
+    simpa only [image_insert,image_singleton,labels] using h24
+
+end FranklFive
+#print axioms FranklFive.case10000
+#print axioms FranklFive.case10001
+#print axioms FranklFive.case10012
+#print axioms FranklFive.case10043
+
+/- Permutations of the labels on a five-point row. -/
+
+namespace FranklFive
+open Finset
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R : Finset α} {a b c d e : α}
+
+lemma order01324 (he : R = {a,b,c,d,e}) : R = {a,b,d,c,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order01342 (he : R = {a,b,c,d,e}) : R = {a,b,d,e,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order01423 (he : R = {a,b,c,d,e}) : R = {a,b,e,c,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order02134 (he : R = {a,b,c,d,e}) : R = {a,c,b,d,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order02143 (he : R = {a,b,c,d,e}) : R = {a,c,b,e,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order03124 (he : R = {a,b,c,d,e}) : R = {a,d,b,c,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order03142 (he : R = {a,b,c,d,e}) : R = {a,d,b,e,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order04123 (he : R = {a,b,c,d,e}) : R = {a,e,b,c,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order04132 (he : R = {a,b,c,d,e}) : R = {a,e,b,d,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order10234 (he : R = {a,b,c,d,e}) : R = {b,a,c,d,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order10324 (he : R = {a,b,c,d,e}) : R = {b,a,d,c,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order10342 (he : R = {a,b,c,d,e}) : R = {b,a,d,e,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order10423 (he : R = {a,b,c,d,e}) : R = {b,a,e,c,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order12034 (he : R = {a,b,c,d,e}) : R = {b,c,a,d,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order12043 (he : R = {a,b,c,d,e}) : R = {b,c,a,e,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order13024 (he : R = {a,b,c,d,e}) : R = {b,d,a,c,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order13042 (he : R = {a,b,c,d,e}) : R = {b,d,a,e,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order14023 (he : R = {a,b,c,d,e}) : R = {b,e,a,c,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order14032 (he : R = {a,b,c,d,e}) : R = {b,e,a,d,c} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order20134 (he : R = {a,b,c,d,e}) : R = {c,a,b,d,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order20341 (he : R = {a,b,c,d,e}) : R = {c,a,d,e,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order21304 (he : R = {a,b,c,d,e}) : R = {c,b,d,a,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order21340 (he : R = {a,b,c,d,e}) : R = {c,b,d,e,a} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order21403 (he : R = {a,b,c,d,e}) : R = {c,b,e,a,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order23401 (he : R = {a,b,c,d,e}) : R = {c,d,e,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order24301 (he : R = {a,b,c,d,e}) : R = {c,e,d,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order30124 (he : R = {a,b,c,d,e}) : R = {d,a,b,c,e} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order30241 (he : R = {a,b,c,d,e}) : R = {d,a,c,e,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order31240 (he : R = {a,b,c,d,e}) : R = {d,b,c,e,a} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order32401 (he : R = {a,b,c,d,e}) : R = {d,c,e,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order34201 (he : R = {a,b,c,d,e}) : R = {d,e,c,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order40123 (he : R = {a,b,c,d,e}) : R = {e,a,b,c,d} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order40231 (he : R = {a,b,c,d,e}) : R = {e,a,c,d,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order41230 (he : R = {a,b,c,d,e}) : R = {e,b,c,d,a} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order42301 (he : R = {a,b,c,d,e}) : R = {e,c,d,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+lemma order43201 (he : R = {a,b,c,d,e}) : R = {e,d,c,a,b} := by
+  ext
+  simp only [he,mem_insert,mem_singleton]
+  tauto
+
+end FranklFive
+
+/- Checking the remaining assignments after fixing the first two arrows. -/
+
+namespace FranklFive
+open Finset
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R : Finset α} {a b c d e : α}
+
+set_option maxHeartbeats 2000000 in
+lemma route0 (h : Setup F R) (he : R = {a,b,c,d,e}) (h0 : Ban F R a b)
+    (h1 : Ban F R b a) : False := by
+  have hC := h.four (order20134 he)
+  have hD := h.four (order30124 he)
+  have hE := h.four (order40123 he)
+  rcases hC with h2 | h2 | h2 | h2 <;>
+    rcases hD with h3 | h3 | h3 | h3 <;>
+    rcases hE with h4 | h4 | h4 | h4
+  · exact case10000 h he h1.point h0.point h0.edge h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h he h1.point h0.point h0.edge h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order02134 he) h1.point h4.point h2.edge.flip h0.edge h3.edge.flip h4.edge.flip
+  · exact case10001 h (order03124 he) h1.point h4.point h3.edge.flip h0.edge h2.edge.flip h4.edge.flip
+  · exact case10001 h (order01423 he) h1.point h0.point h0.edge h4.edge.flip h2.edge.flip h3.edge.flip
+  · exact case10001 h (order10342 he) h0.point h1.point h1.edge h3.edge.flip h4.edge.flip h2.edge.flip
+  · exact case10012 h he h1.point h0.point h0.edge h4.point h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10012 h (order10324 he) h0.point h1.point h1.edge h4.point h3.edge.flip h2.edge.flip h4.edge.flip
+  · exact case10001 h (order02143 he) h1.point h3.point h2.edge.flip h0.edge h4.edge.flip h3.edge.flip
+  · exact case10012 h (order02134 he) h1.point h3.point h2.edge.flip h0.point h0.edge h3.edge.flip h4.edge.flip
+  · exact case10001 h (order20341 he) h3.point h1.point h2.edge h3.edge.flip h4.edge.flip h0.edge
+  · exact case10043 h (order32401 he) h4.point h3.point h3.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10001 h (order04123 he) h1.point h3.point h4.edge.flip h0.edge h2.edge.flip h3.edge.flip
+  · exact case10012 h (order10423 he) h0.point h1.point h1.edge h3.point h4.edge.flip h2.edge.flip h3.edge.flip
+  · exact case10043 h (order42301 he) h3.point h4.point h4.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h he h1.point h0.point h0.edge h2.edge.flip h4.point h3.point h3.edge
+  · exact case10001 h (order01342 he) h1.point h0.point h0.edge h3.edge.flip h4.edge.flip h2.edge.flip
+  · exact case10001 h (order10423 he) h0.point h1.point h1.edge h4.edge.flip h2.edge.flip h3.edge.flip
+  · exact case10012 h (order10234 he) h0.point h1.point h1.edge h4.point h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10012 h (order01324 he) h1.point h0.point h0.edge h4.point h3.edge.flip h2.edge.flip h4.edge.flip
+  · exact case10001 h (order10234 he) h0.point h1.point h1.edge h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10000 h (order10234 he) h0.point h1.point h1.edge h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order12034 he) h0.point h4.point h2.edge.flip h1.edge h3.edge.flip h4.edge.flip
+  · exact case10001 h (order13024 he) h0.point h4.point h3.edge.flip h1.edge h2.edge.flip h4.edge.flip
+  · exact case10012 h (order12034 he) h0.point h3.point h2.edge.flip h1.point h1.edge h3.edge.flip h4.edge.flip
+  · exact case10001 h (order12043 he) h0.point h3.point h2.edge.flip h1.edge h4.edge.flip h3.edge.flip
+  · exact case10001 h (order21340 he) h3.point h0.point h2.edge h3.edge.flip h4.edge.flip h1.edge
+  · exact case10043 h (order32401 he) h4.point h3.point h3.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10012 h (order01423 he) h1.point h0.point h0.edge h3.point h4.edge.flip h2.edge.flip h3.edge.flip
+  · exact case10001 h (order14023 he) h0.point h3.point h4.edge.flip h1.edge h2.edge.flip h3.edge.flip
+  · exact case10043 h (order42301 he) h3.point h4.point h4.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order10234 he) h0.point h1.point h1.edge h2.edge.flip h4.point h3.point h3.edge
+  · exact case10001 h (order03142 he) h1.point h2.point h3.edge.flip h0.edge h4.edge.flip h2.edge.flip
+  · exact case10012 h (order01342 he) h1.point h0.point h0.edge h2.point h3.edge.flip h4.edge.flip h2.edge.flip
+  · exact case10043 h (order23401 he) h4.point h2.point h2.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10001 h (order30241 he) h2.point h1.point h3.edge h2.edge.flip h4.edge.flip h0.edge
+  · exact case10012 h (order10342 he) h0.point h1.point h1.edge h2.point h3.edge.flip h4.edge.flip h2.edge.flip
+  · exact case10001 h (order13042 he) h0.point h2.point h3.edge.flip h1.edge h4.edge.flip h2.edge.flip
+  · exact case10043 h (order23401 he) h4.point h2.point h2.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10001 h (order31240 he) h2.point h0.point h3.edge h2.edge.flip h4.edge.flip h1.edge
+  · exact case10043 h (order01423 he) h1.point h0.point h0.edge h4.edge.flip h3.point h2.point h2.edge
+  · exact case10043 h (order10423 he) h0.point h1.point h1.edge h4.edge.flip h3.point h2.point h2.edge
+  · exact case10043 h (order23401 he) h3.point h2.point h2.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order32401 he) h2.point h3.point h3.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order34201 he) h2.point h3.point h3.edge h2.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order34201 he) h2.point h3.point h3.edge h2.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order23401 he) h4.point h2.point h2.edge h4.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order34201 he) h2.point h3.point h3.edge h2.edge.flip h1.point h0.point h0.edge
+  · exact case10001 h (order04132 he) h1.point h2.point h4.edge.flip h0.edge h3.edge.flip h2.edge.flip
+  · exact case10012 h (order14023 he) h0.point h2.point h4.edge.flip h1.point h1.edge h2.edge.flip h3.edge.flip
+  · exact case10043 h (order01324 he) h1.point h0.point h0.edge h3.edge.flip h4.point h2.point h2.edge
+  · exact case10043 h (order43201 he) h2.point h4.point h4.edge h2.edge.flip h1.point h0.point h0.edge
+  · exact case10012 h (order04123 he) h1.point h2.point h4.edge.flip h0.point h0.edge h2.edge.flip h3.edge.flip
+  · exact case10001 h (order14032 he) h0.point h2.point h4.edge.flip h1.edge h3.edge.flip h2.edge.flip
+  · exact case10043 h (order10324 he) h0.point h1.point h1.edge h3.edge.flip h4.point h2.point h2.edge
+  · exact case10043 h (order43201 he) h2.point h4.point h4.edge h2.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order24301 he) h3.point h2.point h2.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order24301 he) h3.point h2.point h2.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order24301 he) h3.point h2.point h2.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order23401 he) h3.point h4.point h3.edge.flip h2.edge h1.point h0.point h0.edge
+  · exact case10001 h (order40231 he) h2.point h1.point h4.edge h2.edge.flip h3.edge.flip h0.edge
+  · exact case10001 h (order41230 he) h2.point h0.point h4.edge h2.edge.flip h3.edge.flip h1.edge
+  · exact case10043 h (order42301 he) h2.point h4.point h4.edge h3.edge.flip h1.point h0.point h0.edge
+  · exact case10043 h (order43201 he) h2.point h4.point h4.edge h2.edge.flip h1.point h0.point h0.edge
+
+end FranklFive
+#print axioms FranklFive.route0
+
+/- Checking the remaining assignments after fixing the first two arrows. -/
+
+namespace FranklFive
+open Finset
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {R : Finset α} {a b c d e : α}
+
+set_option maxHeartbeats 2000000 in
+lemma route2 (h : Setup F R) (he : R = {a,b,c,d,e}) (h0 : Ban F R a b)
+    (h1 : Ban F R b c) : False := by
+  have hC := h.four (order20134 he)
+  have hD := h.four (order30124 he)
+  have hE := h.four (order40123 he)
+  rcases hC with h2 | h2 | h2 | h2 <;>
+    rcases hD with h3 | h3 | h3 | h3 <;>
+    rcases hE with h4 | h4 | h4 | h4
+  · exact case10001 h (order01342 he) h2.point h0.point h0.edge h3.edge.flip h4.edge.flip h1.edge
+  · exact case10001 h he h2.point h0.point h0.edge h2.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order02134 he) h2.point h1.point h2.edge.flip h0.edge h3.edge.flip h4.edge.flip
+  · exact case10012 h (order01324 he) h2.point h0.point h0.edge h4.point h3.edge.flip h1.edge h4.edge.flip
+  · exact case10001 h (order01423 he) h2.point h0.point h0.edge h4.edge.flip h2.edge.flip h3.edge.flip
+  · exact case10000 h (order10234 he) h0.point h2.point h0.edge.flip h1.edge h3.edge.flip h4.edge.flip
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order13024 he) h0.point h4.point h3.edge.flip h0.edge.flip h1.edge h4.edge.flip
+  · exact case10001 h (order02143 he) h2.point h1.point h2.edge.flip h0.edge h4.edge.flip h3.edge.flip
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h3.edge.flip
+  · exact case10001 h (order20341 he) h1.point h2.point h2.edge h3.edge.flip h4.edge.flip h0.edge
+  · exact case10043 h (order32401 he) h4.point h1.point h3.edge h4.edge.flip h2.point h0.point h0.edge
+  · exact case10012 h (order01423 he) h2.point h0.point h0.edge h3.point h4.edge.flip h1.edge h3.edge.flip
+  · exact case10001 h (order14023 he) h0.point h3.point h4.edge.flip h0.edge.flip h1.edge h3.edge.flip
+  · exact case10043 h (order42301 he) h3.point h1.point h4.edge h3.edge.flip h2.point h0.point h0.edge
+  · exact case10043 h he h2.point h0.point h0.edge h2.edge.flip h4.point h3.point h3.edge
+  · exact case10001 h (order01342 he) h3.point h0.point h0.edge h3.edge.flip h4.edge.flip h1.edge
+  · exact case10001 h (order10423 he) h0.point h3.point h0.edge.flip h4.edge.flip h1.edge h3.edge.flip
+  · exact case10012 h (order10234 he) h0.point h3.point h0.edge.flip h1.point h1.edge h3.edge.flip h4.edge.flip
+  · exact case10012 h (order01324 he) h3.point h0.point h0.edge h4.point h3.edge.flip h1.edge h4.edge.flip
+  · exact case10001 h (order10234 he) h0.point h4.point h0.edge.flip h1.edge h3.edge.flip h4.edge.flip
+  · exact case10000 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order13024 he) h0.point h4.point h3.edge.flip h0.edge.flip h1.edge h4.edge.flip
+  · exact case10012 h (order12034 he) h0.point h1.point h1.edge h4.point h0.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h3.edge.flip
+  · exact case10001 h (order21340 he) h1.point h0.point h2.edge h3.edge.flip h4.edge.flip h0.edge.flip
+  · exact case10012 h (order21304 he) h1.point h0.point h2.edge h4.point h3.edge.flip h0.edge.flip h4.edge.flip
+  · exact case10012 h (order01423 he) h4.point h0.point h0.edge h3.point h4.edge.flip h1.edge h3.edge.flip
+  · exact case10001 h (order14023 he) h0.point h3.point h4.edge.flip h0.edge.flip h1.edge h3.edge.flip
+  · exact case10012 h (order21403 he) h1.point h0.point h2.edge h3.point h4.edge.flip h0.edge.flip h3.edge.flip
+  · exact case10043 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h4.point h3.point h3.edge
+  · exact case10043 h (order01423 he) h3.point h0.point h0.edge h4.edge.flip h1.point h2.point h2.edge
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h2.edge
+  · exact case10043 h (order23401 he) h1.point h2.point h2.edge h4.edge.flip h3.point h0.point h0.edge
+  · exact case10001 h (order30241 he) h2.point h3.point h3.edge h2.edge.flip h4.edge.flip h0.edge
+  · exact case10043 h (order01423 he) h4.point h0.point h0.edge h4.edge.flip h1.point h2.point h2.edge
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h2.edge
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h4.edge.flip
+  · exact case10001 h (order13024 he) h0.point h2.point h3.edge.flip h0.edge.flip h1.edge h4.edge.flip
+  · exact case10043 h (order01423 he) h4.point h0.point h0.edge h4.edge.flip h1.point h2.point h2.edge
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h2.edge
+  · exact case10001 h (order21340 he) h1.point h0.point h1.edge.flip h2.edge h4.edge.flip h0.edge.flip
+  · exact case10012 h (order21304 he) h1.point h0.point h1.edge.flip h2.point h2.edge h0.edge.flip h4.edge.flip
+  · exact case10043 h (order01423 he) h4.point h0.point h0.edge h4.edge.flip h1.point h2.point h2.edge
+  · exact case10043 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h2.point h3.point h3.edge
+  · exact case10043 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h2.point h3.point h3.edge
+  · exact case10043 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h2.point h3.point h3.edge
+  · exact case10043 h (order01324 he) h3.point h0.point h0.edge h3.edge.flip h1.point h2.point h2.edge
+  · exact case10043 h (order01324 he) h3.point h0.point h0.edge h3.edge.flip h1.point h2.point h2.edge
+  · exact case10043 h (order01324 he) h3.point h0.point h0.edge h3.edge.flip h1.point h2.point h2.edge
+  · exact case10043 h (order01324 he) h3.point h0.point h0.edge h3.edge.flip h1.point h2.point h2.edge
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h2.edge
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h2.edge
+  · exact case10001 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h3.edge.flip h2.edge
+  · exact case10043 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h2.point h4.point h4.edge
+  · exact case10043 h (order24301 he) h1.point h2.point h2.edge h3.edge.flip h4.point h0.point h0.edge
+  · exact case10001 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h4.edge.flip h3.edge.flip
+  · exact case10001 h (order21340 he) h1.point h0.point h1.edge.flip h3.edge.flip h2.edge h0.edge.flip
+  · exact case10043 h (order12043 he) h0.point h1.point h1.edge h0.edge.flip h2.point h4.point h4.edge
+  · exact case10001 h (order40231 he) h2.point h4.point h4.edge h2.edge.flip h3.edge.flip h0.edge
+  · exact case10001 h (order14023 he) h0.point h2.point h4.edge.flip h0.edge.flip h1.edge h3.edge.flip
+  · exact case10012 h (order21403 he) h1.point h0.point h1.edge.flip h2.point h2.edge h0.edge.flip h3.edge.flip
+  · exact case10043 h (order12034 he) h0.point h1.point h1.edge h0.edge.flip h4.point h2.point h3.edge
+
+end FranklFive
+#print axioms FranklFive.route2
+
+/- A five-point row suffices at join breadth three. -/
+
+namespace FranklFive
+open Finset UnionClosed FranklBalanceFiber FranklBalance
+variable {α : Type*} [DecidableEq α] {F : Finset (Finset α)} {R S : Finset α}
+
+lemma Setup.impossible (h : Setup F R) : False := by
+  obtain ⟨a,ha⟩ := h.atom.ne
+  obtain ⟨b,hb,hne,h0⟩ := h.choose ha
+  have hb' : b ∈ R.erase a := mem_erase.mpr ⟨hne,hb⟩
+  obtain ⟨c,d,e,_,_,_,he'⟩ := card_eq_three.mp (show #((R.erase a).erase b) = 3 by
+    rw [card_erase_of_mem hb',card_erase_of_mem ha,h.size])
+  have he : R = {a,b,c,d,e} := by rw [← he',insert_erase hb',insert_erase ha]
+  rcases h.four (order10234 he) with h1|h1|h1|h1
+  · exact route0 h he h0 h1
+  · exact route2 h he h0 h1
+  · exact route2 h (order01324 he) h0 h1
+  · exact route2 h (order01423 he) h0 h1
+
+/-- At join breadth at most three it suffices that one nonempty
+row has size at most five. -/
+theorem five_or_less (uc : IsUnionClosed F) (hb : BreadthThree F) (hS : S ∈ F)
+    (hn : S.Nonempty) (hs : #S ≤ 5) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  obtain ⟨R,hR,ha⟩ := atom_exists hS hn
+  have hle := (card_le_card hR).trans hs
+  by_cases he : #R ≤ 4
+  · exact four_or_less uc hb ha.mem ha.ne he
+  by_contra! hr
+  refine Setup.impossible (F := F) (R := R) ⟨uc,hb,?_,ha,by omega⟩
+  intro i
+  have hi : (2 : ℚ) * #{X ∈ F | i ∈ X} < #F := by linarith only [hr i]
+  exact_mod_cast hi
+
+end FranklFive
+#print axioms FranklFive.five_or_less

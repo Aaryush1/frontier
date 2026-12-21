@@ -5,8 +5,8 @@ if it has no k + 1 rows each with a private point missing from all the
 others. Equivalently, no k + 1 points realize every singleton as a trace.
 
 **If F has join breadth at most three and contains a nonempty row of
-size at most four, a point occurs in at least half of F.** The theorem
-is `FranklBalance.four_or_less` in [FranklBalance.lean](FranklBalance.lean).
+size at most five, a point occurs in at least half of F.** The theorem
+is `FranklFive.five_or_less` in [FranklBalance.lean](FranklBalance.lean).
 The support and the number of rows are unbounded. The case with no
 small nonempty row, and Frankl's general conjecture, remain open here.
 
@@ -117,6 +117,55 @@ nonempty outside parts, the first term is at most −40 by the degree
 assumption, since the empty outside part has nonnegative signed score
 at each point. The second term is at most 36, a contradiction.
 
+## Five-element rows
+
+Choose a minimal row R of size five. The same reasoning as for four
+points gives a stronger estimate at any nonnegative integer threshold
+k. For nonempty Y define
+
+    γᵢ,ₖ(Y) = k − 3 max(k − c(Y), 0)   if some trace in A(Y) omits i
+              −3 c(Y)                  otherwise.
+
+Then the sum of γᵢ,ₖ(Y) over nonempty Y is at most 3. Indeed the
+multiplicity in the common cell is bounded below by k times its
+cardinality minus the sum of max(k − c(Y), 0) over all projected
+outside parts omitting i. The rest of the proof is unchanged.
+This is `FranklBalance.tail_le`, which holds at any size of R.
+
+Label the points of R from 0 to 4. For each i, breadth at most three
+gives a missing singleton f(i) on the four points other than i.
+Consequently neither {f(i)} nor {i,f(i)} occurs as a trace on R. There
+are 4⁵ possible functions f without fixed points. Up to relabeling, the
+forbidden traces for any such f include the forbidden traces of at
+least one of the following four functions. Here 10001 denotes the list
+of images f(0), f(1), f(2), f(3), f(4). The Lean proof orders the
+first two points so that f(0) = 1, uses symmetry to reduce f(1) to 0
+or 2, then checks each remaining choice.
+
+| f | Degree coefficients | k = 2 | k = 3 | k = 4 |
+|---|---|---|---|---|
+| 10000 | 0,3,6,6,6 | 0 | 2,0,1,1,1 | 0 |
+| 10001 | 0,6,12,12,14 | 0,0,1,1,1 | 0,0,2,2,2 | 1,2,0,0,0 |
+| 10012 | 4,5,5,9,9 | 0 | 2,0,2,2,2 | 0 |
+| 10043 | 1,3,3,3,3 | 0 | 0,1,1,1,1 | 0 |
+
+In each row, multiply the signed degrees sᵢ by the first vector and the
+projection estimates γᵢ,ₖ by the corresponding threshold vectors, then
+add. A single 0 represents an all-zero vector. As in the four-point
+case, the global result is strictly negative if every point is rare.
+The four upper bounds are −6, −8, −8 and −1.
+
+The local sum is nonnegative on every admissible fiber. Lean verifies
+this with a small decision tree for each choice of the common mask
+(the intersection of the traces) and the truncated size min(4,c(Y)).
+With these parameters fixed, the local sum is a constant plus one
+integer cost per trace. A node tests whether a trace is present.
+Presence forces unions with all earlier present traces. At a leaf each
+undecided trace contributes at least the minimum of zero and its cost.
+`FranklFive.Tree.sound` proves this check sufficient. Four instances of
+`FranklFive.certified` use kernel reduction to check all arithmetic and
+trees. The search for weights and trees is outside the trusted proof.
+
 ## Verification and context
 
 V. V. Joshi and B. N. Waphare,
@@ -139,12 +188,13 @@ and Formal Conjectures compiled. In this folder run
 sha256sum -c SHA256SUMS
 FRONTIER_LEAN=/absolute/path/to/frontier/lean ./replay.sh
 python3 audit-four.py | diff -u audit-four.log -
+python3 audit-five.py | diff -u audit-five.log -
 g++ -std=c++20 -O2 -Wall -Wextra -pedantic audit-balance.cpp -o /tmp/audit-balance
 /tmp/audit-balance | diff -u audit-balance.log -
 ```
 
 The replay uses Lean 4.33.1 with automatic implicit variables disabled
-and warnings treated as errors. It checks all 20 listed axiom reports
+and warnings treated as errors. It checks all 37 listed axiom reports
 against `propext`, `Classical.choice` and `Quot.sound`.
 
 The supplemental C++20 audit enumerates exactly the union-closed
@@ -156,5 +206,7 @@ breadth at most three and a nonempty row of size at most three.
 
 The separate standard-library Python audit verifies the four-point
 inequality on all 3,192 union-closed trace families containing the full
-row and omitting the designated singleton. No audit output is used in
-the formal proof.
+row and omitting the designated singleton. A second Python audit checks
+the 1,024 assignments and all 1,658,770 template-family pairs for the
+five-point argument by directly enumerating union-closed families and
+summing their scores. No audit output is used in the formal proof.
