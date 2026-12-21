@@ -6,4 +6,9 @@
 'FranklLink.Link.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.Link.total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.half' depends on axioms: [propext, Classical.choice, Quot.sound]
-Accepted 8 axiom reports.
+'FranklLink.Star.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.BreadthThree.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Star.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Star.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.star_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 13 axiom reports.

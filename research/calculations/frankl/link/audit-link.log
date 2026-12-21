@@ -1,6 +1,6 @@
-points families pivots edges completed_rows zero_net
-1 1 0 0 0 0
-2 4 0 0 0 0
-3 45 15 15 36 3
-4 2270 1536 1536 6732 120
-5 1330499 1283655 1287810 10861965 14010
+points families matching_pivots edges completed_rows zero_net larger_stars star_zero_min star_choices
+1 1 0 0 0 0 0 0 0
+2 4 0 0 0 0 0 0 0
+3 45 15 15 36 3 0 0 0
+4 2270 1536 1536 6732 120 1332 1032 4560
+5 1330499 1283655 1287810 10861965 14010 2101060 1416380 7811040

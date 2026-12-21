@@ -1,11 +1,11 @@
 import FormalConjectures.Wikipedia.UnionClosed
 
 /-!
-# Frankl's conjecture from a matching of transversals
+# Frankl's conjecture from pair transversals
 
 Author: OpenAI GPT-6, December 2026.
 
-The main result is FranklLink.half. It has no upper bound on the
+The results FranklLink.half and FranklLink.star_half impose no bound on the
 support size, row count, sizes of the rows or number of pairs.
 FranklLink.Complete.realize does not require disjoint pairs.
 -/
@@ -492,11 +492,11 @@ lemma prize_sum (E : Finset (Finset α)) (U : Finset α) :
     score E U = ∑ e ∈ E, prize e U := by
   simp only [score,full,miss,prize,sum_sub_distrib,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
 
-lemma Link.witness (l : Link F x E) (a : α) :
+lemma Complete.witness (c : Complete F x E) (pair : ∀ e ∈ E, #e = 2) (a : α) :
     ∃ U ∈ F, U.Nonempty ∧ x ∉ U ∧ a ∉ U := by
   have hn : ¬ Covers F x {a} := by
     intro hc
-    have he := l.matching.pair _ (l.complete _ (by simp) hc)
+    have he := pair _ (c _ (by simp) hc)
     simp at he
   unfold Covers at hn
   push Not at hn
@@ -506,25 +506,27 @@ lemma Link.witness (l : Link F x E) (a : α) :
   have : a ∈ U ∩ {a} := mem_inter.mpr ⟨ha,mem_singleton_self _⟩
   simp [he] at this
 
-lemma Link.double (l : Link F x E) (uc : IsUnionClosed F) (he : e ∈ E) :
+lemma Complete.double (c : Complete F x E) (pair : ∀ e ∈ E, #e = 2)
+    (uc : IsUnionClosed F) (he : e ∈ E) (hit : Covers F x e) :
     ∃ U ∈ F, x ∉ U ∧ e ⊆ U := by
-  obtain ⟨a,b,_,rfl⟩ := card_eq_two.mp (l.matching.pair e he)
-  obtain ⟨U,hu,hne,hx,ha⟩ := l.witness a
-  obtain ⟨V,hv,hne',hx',hb⟩ := l.witness b
-  obtain ⟨i,hi⟩ := l.hit _ he U hu hne hx
-  obtain ⟨j,hj⟩ := l.hit _ he V hv hne' hx'
+  obtain ⟨a,b,_,rfl⟩ := card_eq_two.mp (pair e he)
+  obtain ⟨U,hu,hne,hx,ha⟩ := c.witness pair a
+  obtain ⟨V,hv,hne',hx',hb⟩ := c.witness pair b
+  obtain ⟨i,hi⟩ := hit U hu hne hx
+  obtain ⟨j,hj⟩ := hit V hv hne' hx'
   refine ⟨U ∪ V,uc _ hu _ hv,by simp [hx,hx'],?_⟩
   intro t ht
   grind
 
-lemma Link.other (l : Link F x E) (uc : IsUnionClosed F) (he : e ∈ E) :
+lemma Complete.other (c : Complete F x E) (pair : ∀ e ∈ E, #e = 2)
+    (uc : IsUnionClosed F) (he : e ∈ E) (hit : Covers F x e) :
     0 ≤ ∑ U ∈ F.filter (x ∉ ·), prize e U := by
   let B := F.filter (x ∉ ·)
-  obtain ⟨V,hv,hx,hs⟩ := l.double uc he
+  obtain ⟨V,hv,hx,hs⟩ := c.double pair uc he hit
   have hV : V ∈ B := mem_filter.mpr ⟨hv,hx⟩
   have hp : prize e V = 1 := by
     have hn : ¬ Disjoint e V := by
-      obtain ⟨i,hi⟩ := card_pos.mp (show 0 < #e by rw [l.matching.pair e he]; decide)
+      obtain ⟨i,hi⟩ := card_pos.mp (show 0 < #e by rw [pair e he]; decide)
       exact fun hd => disjoint_left.mp hd hi (hs hi)
     simp [prize,hs,hn]
   change 0 ≤ ∑ U ∈ B, _
@@ -546,7 +548,7 @@ lemma Link.other (l : Link F x E) (uc : IsUnionClosed F) (he : e ∈ E) :
       · rw [if_pos hn,prize]
         split_ifs <;> omega
       obtain ⟨hu',hx'⟩ := mem_filter.mp hu
-      obtain ⟨i,hi⟩ := l.hit _ he U hu' (nonempty_iff_ne_empty.mpr hn) hx'
+      obtain ⟨i,hi⟩ := hit U hu' (nonempty_iff_ne_empty.mpr hn) hx'
       have hd : ¬ Disjoint e U := fun hd =>
         disjoint_left.mp hd (mem_inter.mp hi).2 (mem_inter.mp hi).1
       rw [if_neg hn,prize,if_neg hd]
@@ -557,7 +559,7 @@ lemma Link.total (l : Link F x E) (h : BreadthThree F) (uc : IsUnionClosed F) :
   have hp := l.conditional h uc
   simp only [prize_sum] at hp
   rw [sum_comm] at hp
-  have ho := sum_nonneg (s := E) (fun e he => l.other uc he)
+  have ho := sum_nonneg (s := E) (fun e he => l.complete.other l.matching.pair uc he (l.hit e he))
   have ht := add_nonneg hp ho
   rw [← sum_add_distrib] at ht
   simpa only [sum_filter_add_sum_filter_not] using ht
@@ -588,3 +590,275 @@ theorem half (uc : IsUnionClosed F) (h : BreadthThree F) (l : Link F x E) :
 end FranklLink
 #print axioms FranklLink.Link.total
 #print axioms FranklLink.half
+
+/-
+# A star of pairs completing a transversal
+
+If the link of x is a star with center y and leaves L, a row through x
+missing both y and a leaf can be extended by adjoining y alone, by
+adjoining all leaves, or by adjoining both.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F E A : Finset (Finset α)} {x y a b : α} {U V L : Finset α}
+
+structure Star (F : Finset (Finset α)) (x y : α) (L : Finset α) : Prop where
+  ne : L.Nonempty
+  apart : y ∉ L
+  hit : ∀ i ∈ L, Covers F x {y,i}
+  complete : Complete F x (L.image fun i => {y,i})
+
+lemma Star.toggle (s : Star F x y L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ F) (hx : x ∈ U) (ha : a ∈ L) (hna : a ∉ U) : insert y U ∈ F := by
+  obtain ⟨X,hX,hne,hxn,hs⟩ := s.complete.realize (V := {y}) h hu hx (by
+    intro e he _
+    obtain ⟨i,_,rfl⟩ := mem_image.mp he
+    exact ⟨y,by simp⟩)
+  have hy : y ∈ X ∨ y ∈ U := by
+    obtain ⟨i,hi⟩ := s.hit a ha _ hX hne hxn
+    have hay : a ≠ y := fun he => s.apart (he ▸ ha)
+    grind
+  have he : insert y U = U ∪ X := by grind
+  exact he.symm ▸ uc U hu X hX
+
+lemma Star.fill (s : Star F x y L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ F) (hx : x ∈ U) (hy : y ∉ U) : U ∪ L ∈ F := by
+  obtain ⟨X,hX,hne,hxn,hs⟩ := s.complete.realize (V := L) h hu hx (by
+    intro e he _
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp he
+    exact ⟨i,by simp [hi]⟩)
+  have hny : y ∉ X := fun ht => (mem_union.mp (hs ht)).elim hy s.apart
+  have hl : L ⊆ X := by
+    intro i hi
+    obtain ⟨j,hj⟩ := s.hit i hi _ hX hne hxn
+    grind
+  have he : U ∪ L = U ∪ X :=
+    Subset.antisymm (union_subset_union_right hl) (union_subset subset_union_left hs)
+  exact he.symm ▸ uc U hu X hX
+
+lemma Star.both (s : Star F x y L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ F) (hx : x ∈ U) (hy : y ∉ U)
+    (ha : a ∈ L) (hna : a ∉ U) : insert y (U ∪ L) ∈ F := by
+  have ht := s.toggle h uc hu hx ha hna
+  have hf := s.fill h uc hu hx hy
+  rw [show insert y (U ∪ L) = insert y U ∪ (U ∪ L) by ext; grind]
+  exact uc _ ht _ hf
+
+def avoid2 (A : Finset (Finset α)) (a b : α) :=
+  A.filter (fun U => a ∉ U ∧ b ∉ U)
+
+lemma avoid2.trade {d : α} (hu : U ∈ avoid2 A a b) (hd : d ∈ U)
+    (hm : #(avoid2 A a b) ≤ #(avoid2 A d b)) :
+    ∃ W ∈ A, a ∈ W ∧ d ∉ W ∧ b ∉ W := by
+  by_contra! he
+  have hs : avoid2 A d b ⊆ avoid2 A a b := by
+    intro X hX
+    obtain ⟨hX',hd',hb'⟩ := mem_filter.mp hX
+    exact mem_filter.mpr ⟨hX',fun ha' => hb' (he X hX' ha' hd'),hb'⟩
+  have heq := eq_of_subset_of_card_le hs hm
+  exact (mem_filter.mp (show U ∈ avoid2 A d b from heq.symm ▸ hu)).2.1 hd
+
+lemma avoid2.swap (A : Finset (Finset α)) (a b : α) :
+    avoid2 A a b = avoid2 A b a := by
+  ext
+  simp only [avoid2,mem_filter,and_comm]
+
+lemma avoid2.minimize (A : Finset (Finset α)) (hne : L.Nonempty) :
+    ∃ a ∈ L, ∃ b ∈ L, ∀ i ∈ L, ∀ j ∈ L, #(avoid2 A a b) ≤ #(avoid2 A i j) := by
+  obtain ⟨p,hp,hm⟩ := exists_min_image (L ×ˢ L) (fun p => #(avoid2 A p.1 p.2))
+    (hne.product hne)
+  obtain ⟨ha,hb⟩ := mem_product.mp hp
+  exact ⟨p.1,ha,p.2,hb,fun i hi j hj => hm (i,j) (mem_product.mpr ⟨hi,hj⟩)⟩
+
+end FranklLink
+#print axioms FranklLink.Star.both
+
+/-
+# Two leaves and an injection
+
+Minimize the number of rows avoiding two selected leaves. Every row
+in that class has the same trace on all leaves. Otherwise a difference
+would yield the fourth witness forbidden by the rank bound.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F A C : Finset (Finset α)} {x y a b : α} {U V L : Finset α}
+
+def Uniform (A : Finset (Finset α)) (L : Finset α) (a b : α) :=
+  ∀ U ∈ avoid2 A a b, ∀ V ∈ avoid2 A a b, U ∩ L ⊆ V
+
+lemma Uniform.swap (h : Uniform A L a b) : Uniform A L b a := by
+  unfold Uniform
+  rw [avoid2.swap]
+  exact h
+
+lemma BreadthThree.uniform (h : BreadthThree F) (hne : L.Nonempty)
+    (sub : A ⊆ F) (absent : ∀ U ∈ A, y ∉ U)
+    (gate : ∀ U ∈ A, ∀ d ∈ L, d ∉ U → ∃ W ∈ F, y ∈ W ∧ W ∩ L ⊆ U) :
+    ∃ a ∈ L, ∃ b ∈ L, Uniform A L a b := by
+  obtain ⟨a,ha,b,hb,hm⟩ := avoid2.minimize A hne
+  refine ⟨a,ha,b,hb,?_⟩
+  intro U hu V hv d hd
+  obtain ⟨hdu,hdl⟩ := mem_inter.mp hd
+  by_contra hdv
+  obtain ⟨hu',hau,hbu⟩ := mem_filter.mp hu
+  obtain ⟨hv',hav,hbv⟩ := mem_filter.mp hv
+  obtain ⟨W,hw,hyw,hs⟩ := gate V hv' d hdl hdv
+  obtain ⟨R,hr,har,hdr,hbr⟩ := avoid2.trade hu hdu (hm d hdl b hb)
+  rw [avoid2.swap] at hu
+  have hm' := hm a ha d hdl
+  rw [avoid2.swap A a b,avoid2.swap A a d] at hm'
+  obtain ⟨S,ht,hbt,hdt,hat⟩ := avoid2.trade hu hdu hm'
+  have hab : a ≠ b := fun he => hbr (he ▸ har)
+  have had : a ≠ d := fun he => hdr (he ▸ har)
+  have hbd : b ≠ d := fun he => hdt (he ▸ hbt)
+  have hp : #({a,b,d} : Finset α) ≤ 2 := by
+    apply h.bound hw hyw
+    · apply disjoint_left.mpr
+      intro i hi hiw
+      have hil : i ∈ L := by grind
+      have hiv := hs (mem_inter.mpr ⟨hiw,hil⟩)
+      grind
+    intro i hi
+    simp only [mem_insert,mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl
+    · exact ⟨R,sub hr,absent _ hr,by ext; grind⟩
+    · exact ⟨S,sub ht,absent _ ht,by ext; grind⟩
+    · exact ⟨U,sub hu',absent _ hu',by ext; grind⟩
+  simp [hab,had,hbd] at hp
+
+def both2 (C : Finset (Finset α)) (y b : α) :=
+  C.filter (fun U => y ∈ U ∧ b ∈ U)
+
+lemma Star.cross (s : Star F x y L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (ha : a ∈ L) (hb : b ∈ L)
+    (hp : Uniform ((F.filter (x ∈ ·)).filter (y ∉ ·)) L a b) :
+    #(avoid2 (F.filter (x ∈ ·)) y a) ≤ #(both2 (F.filter (x ∈ ·)) y b) := by
+  let move := fun U : Finset α => if b ∈ U then insert y U else insert y (U ∪ L)
+  have hay : a ≠ y := fun he => s.apart (he ▸ ha)
+  apply card_le_card_of_injOn move
+  · intro U hu
+    obtain ⟨hu',hy,hna⟩ := mem_filter.mp hu
+    obtain ⟨huf,hx⟩ := mem_filter.mp hu'
+    by_cases ht : b ∈ U
+    · have hw := s.toggle h uc huf hx ha hna
+      simp [both2,move,ht,hw,hx]
+    have hw := s.both h uc huf hx hy ha hna
+    simp [both2,move,ht,hw,hx,hb]
+  intro U hu V hv he
+  obtain ⟨hu',hy,hna⟩ := mem_filter.mp hu
+  obtain ⟨hv',hy',hna'⟩ := mem_filter.mp hv
+  dsimp only [move] at he
+  by_cases ht : b ∈ U <;> by_cases ht' : b ∈ V
+  · rw [if_pos ht,if_pos ht'] at he
+    have hf := congrArg (fun S : Finset α => S.erase y) he
+    simpa only [erase_insert hy,erase_insert hy'] using hf
+  · rw [if_pos ht,if_neg ht'] at he
+    have hh : a ∈ insert y U := he.symm ▸ mem_insert_of_mem (mem_union_right _ ha)
+    simp [hay,hna] at hh
+  · rw [if_neg ht,if_pos ht'] at he
+    have hh : a ∈ insert y V := he ▸ mem_insert_of_mem (mem_union_right _ ha)
+    simp [hay,hna'] at hh
+  rw [if_neg ht,if_neg ht'] at he
+  have hU : U ∈ avoid2 ((F.filter (x ∈ ·)).filter (y ∉ ·)) a b :=
+    mem_filter.mpr ⟨mem_filter.mpr ⟨hu',hy⟩,hna,ht⟩
+  have hV : V ∈ avoid2 ((F.filter (x ∈ ·)).filter (y ∉ ·)) a b :=
+    mem_filter.mpr ⟨mem_filter.mpr ⟨hv',hy'⟩,hna',ht'⟩
+  have h₁ := hp _ hU _ hV
+  have h₂ := hp _ hV _ hU
+  have h₃ : U ∪ L = V ∪ L := by
+    have hf := congrArg (fun S : Finset α => S.erase y) he
+    simpa only [erase_insert (show y ∉ U ∪ L by simp [hy,s.apart]),
+      erase_insert (show y ∉ V ∪ L by simp [hy',s.apart])] using hf
+  apply Subset.antisymm
+  · intro i hi
+    have hm : i ∈ V ∪ L := h₃ ▸ mem_union_left _ hi
+    exact (mem_union.mp hm).elim id fun hl => h₁ (mem_inter.mpr ⟨hi,hl⟩)
+  · intro i hi
+    have hm : i ∈ U ∪ L := h₃.symm ▸ mem_union_left _ hi
+    exact (mem_union.mp hm).elim id fun hl => h₂ (mem_inter.mpr ⟨hi,hl⟩)
+
+end FranklLink
+#print axioms FranklLink.BreadthThree.uniform
+#print axioms FranklLink.Star.cross
+
+/-
+# A star of any size suffices
+
+For the selected leaves a,b, rows missing y,a inject into rows through
+y,b and conversely with a,b exchanged. The two score sums therefore
+have nonnegative total.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F A : Finset (Finset α)} {x y a b : α} {U V L : Finset α}
+
+lemma pair_total (A : Finset (Finset α)) (a b : α) :
+    (∑ U ∈ A, prize {a,b} U) = #(both2 A a b) - (#(avoid2 A a b) : ℤ) := by
+  have he (U : Finset α) : prize {a,b} U =
+      (if a ∈ U ∧ b ∈ U then (1 : ℤ) else 0) -
+      (if a ∉ U ∧ b ∉ U then (1 : ℤ) else 0) := by
+    by_cases ha : a ∈ U <;> by_cases hb : b ∈ U <;> simp [prize_pair,ha,hb]
+  simp only [he,sum_sub_distrib,← sum_filter,sum_const,nsmul_eq_mul,mul_one,both2,avoid2]
+
+lemma Star.other (s : Star F x y L) (uc : IsUnionClosed F) (ha : a ∈ L) :
+    0 ≤ ∑ U ∈ F.filter (x ∉ ·), prize {y,a} U := by
+  apply s.complete.other _ uc (mem_image_of_mem _ ha) (s.hit a ha)
+  intro e he
+  obtain ⟨i,hi,rfl⟩ := mem_image.mp he
+  have hyi : y ≠ i := fun he => s.apart (he.symm ▸ hi)
+  simp [hyi]
+
+lemma Star.total (s : Star F x y L) (h : BreadthThree F) (uc : IsUnionClosed F) :
+    ∃ a ∈ L, ∃ b ∈ L,
+      0 ≤ (∑ U ∈ F, prize {y,a} U) + (∑ U ∈ F, prize {y,b} U) := by
+  let C := F.filter (x ∈ ·)
+  let A := C.filter (y ∉ ·)
+  have hs : A ⊆ F := (filter_subset _ _).trans (filter_subset _ _)
+  have hab : ∀ U ∈ A, y ∉ U := fun _ hu => (mem_filter.mp hu).2
+  have hg : ∀ U ∈ A, ∀ d ∈ L, d ∉ U → ∃ W ∈ F, y ∈ W ∧ W ∩ L ⊆ U := by
+    intro U hu d hd hdu
+    obtain ⟨hu',hx⟩ := mem_filter.mp (mem_filter.mp hu).1
+    refine ⟨insert y U,s.toggle h uc hu' hx hd hdu,mem_insert_self _ _,?_⟩
+    intro i hi
+    obtain ⟨hiu,hil⟩ := mem_inter.mp hi
+    rcases mem_insert.mp hiu with rfl | he
+    · exact (s.apart hil).elim
+    exact he
+  obtain ⟨a,ha,b,hb,hp⟩ := h.uniform s.ne hs hab hg
+  refine ⟨a,ha,b,hb,?_⟩
+  have hc : 0 ≤ (∑ U ∈ C, prize {y,a} U) + (∑ U ∈ C, prize {y,b} U) := by
+    rw [pair_total,pair_total]
+    have h₁ := s.cross h uc ha hb hp
+    have h₂ := s.cross h uc hb ha hp.swap
+    unfold C
+    omega
+  have ha' := sum_filter_add_sum_filter_not F (x ∈ ·) (prize {y,a})
+  have hb' := sum_filter_add_sum_filter_not F (x ∈ ·) (prize {y,b})
+  rw [← ha',← hb',add_add_add_comm]
+  exact
+    add_nonneg hc (add_nonneg (s.other uc ha) (s.other uc hb))
+
+/-- The half bound for a star of pairs at any pivot. -/
+theorem star_half (uc : IsUnionClosed F) (h : BreadthThree F) (s : Star F x y L) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  by_contra! hr
+  have rare (i : α) : 2 * #{U ∈ F | i ∈ U} < #F := by
+    have hi : (2 : ℚ) * #{U ∈ F | i ∈ U} < #F := by linarith only [hr i]
+    exact_mod_cast hi
+  obtain ⟨a,_,b,_,hp⟩ := s.total h uc
+  simp only [prize_pair,sum_sub_distrib,sum_add_distrib,← sum_filter,sum_const,nsmul_eq_mul,mul_one] at hp
+  have ha := rare a
+  have hb := rare b
+  have hy := rare y
+  omega
+
+end FranklLink
+#print axioms FranklLink.Star.total
+#print axioms FranklLink.star_half
