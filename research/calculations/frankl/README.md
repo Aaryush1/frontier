@@ -22,6 +22,10 @@ The [bounded-size estimates](entropy-bound/entropy/port/README.md#bounded-size-e
 
 When $L=\log m\ge 100$ using natural logarithms, [MarginRate.lean](entropy-bound/entropy/port/MarginRate.lean) gives a strict lower bound of $c+[c(g(c)-c)/(1-c)]\log(L)/L$ with $c=0.4005$ and $g(x)=(12x-5x^2)/7$. The coefficient of $\log(L)/L$ is approximately $0.11457$. The [Long Mathematics research log](https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/research/ongoing.md) also describes drafts of other bounds using different calculations, including [40.420516155% at all sizes](https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/research/frequency/core-margin).
 
+## How many points have high frequency
+
+The [spectrum bound](threshold/README.md) constrains a possible counterexample. Let $k\ge 1$ be an integer. If $m\ge 2^{18k^2+17k}$ and no point occurs in more than half the sets, **more than $k$ distinct maximal membership columns each cover strictly more than $3/8$ of the sets**. The proof also gives conditional bounds on the number of patterns those columns realize and constructs Boolean cubes inside single fibers.
+
 ## The half-frequency threshold
 
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
@@ -133,6 +137,7 @@ bash research/calculations/frankl/star/replay.sh
 bash research/calculations/frankl/dimension/replay.sh
 bash research/calculations/frankl/seven/replay.sh
 bash research/calculations/frankl/kernel/replay.sh
+bash research/calculations/frankl/threshold/replay.sh
 python3 research/calculations/frankl/four/replay.py
 ```
 

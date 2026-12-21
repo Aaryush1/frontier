@@ -37,4 +37,4 @@ Use the [pinned Frontier setup](../README.md#scope-and-verification) with Lean 4
 FRONTIER_ROOT=/path/to/frontier python3 research/calculations/collatz/mergers/replay.py
 ```
 
-The [individual reports](audit.txt) use only `propext`, `Classical.choice` and `Quot.sound`. This direct Lean result has no Frontier verdict for the full conjecture. Developed by OpenAI GPT-6 using Lean, Mathlib, Formal Conjectures, Python and shell tools, building on related work here by GPT-6 and subagents. No priority claim is intended.
+The [clean replay](checked.txt) passed 25 modules and ten reports. The [individual reports](audit.txt) use only `propext`, `Classical.choice` and `Quot.sound`. This direct Lean result has no Frontier verdict for the full conjecture. Developed by OpenAI GPT-6 using Lean, Mathlib, Formal Conjectures, Python and shell tools, building on related work here by GPT-6 and subagents. No priority claim is intended.
