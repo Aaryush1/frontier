@@ -71,7 +71,7 @@ python3 research/calculations/collatz/complexity/replay.py
 
 The script fetches [Subspace-Theorems at a pinned commit](https://github.com/rwst/Subspace-Theorems/tree/09835cb23557ae5ae0cf55a9c4ab9055f5d60338), applies the [compatibility patch](lean-4.33.1.patch), verifies [148 file digests](subspace-sources.sha256) and compiles the resulting dependencies and local proofs in a temporary directory. Set `SUBSPACE_REPO` to an absolute path to a local Git clone containing that commit for offline use. `FRONTIER_ROOT` can select a separate prepared Frontier checkout. `LEAN_JOB` optionally selects a command wrapper to serialize the builds.
 
-The [recorded checks](checked.txt) cover a strict rebuild of the local proof modules against the compiled dependencies. The script also rebuilds the third-party modules from source. In particular, the only axioms permitted in the endpoint reports are `propext`, `Classical.choice` and `Quot.sound`. There is no Frontier proof verdict on convergence.
+The [recorded checks](checked.txt) cover all 176 modules from source, including the 148 pinned dependency files. In particular, the only axioms permitted in the endpoint reports are `propext`, `Classical.choice` and `Quot.sound`. There is no Frontier proof verdict on convergence.
 
 ## Sources
 

@@ -1,0 +1,63 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+Summability  2d6200bed56046040c806bee3006ed9d1e410edb378e88565cc9b36c81adc8b8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+UnitBarrier  5669686d97ea524bbea2bf60c2b04c11f4fb1a7dca5310438ca8935acb3b3087
+LogLaw  085c466bd380cd6bad26d8f25110cd8b21c9528ec219744dd79239042f9b9e50
+BenfordLaw  87e4545428ad76a3f833484fdeee9bc4fda5f1004898612960f3de454d8aa5cb
+Backward  fdd7a44c6778581f73928f8b5ecdb3855e123b3731ec037bb11f8a99c6c4ace6
+Counting  38ec351522fc8f0b13aec837655c74e6f3506ac0c3daedb47b4f454e86437c49
+Lower  514a0acebc2ad3f97c54223fb461126c15c6f96f1f71186f1e1b630cb79aac16
+Approximants  0f5ecdcd22f2b86cd728faa46fefb7957dc43386d9cff547a4b8eb1d45c82bce
+CrossingBound  f1d374120b45cffa628e7cd2910e7b6afb653ceacdd13f1512185e422c4477f6
+GainDensity  3cafdc2c750804d655c35c05d7f4d95807e09ad3d4729ece2150f125c5fc4465
+EscapeTests  06ebd1cd4a2e77292cd7ea9967ed952b591dfdb11e0f596470df39d38fd194a6
+Excursions  21eeb5fa76ba069608c74e18b592c395d7271526dea4d61b6924c61be3118106
+JointLaw  c7fb768b444239f1155cef8c005abff2d7a04023be0bc6dc32266e7fad84ab05
+Submean  429843128253bd417872b0997b764647ddc9cd64ff23dc80c8507fad81ddca7a
+SlopeLaw  8917196efe155b2b13aeb4bdbd7a114e6b1ecfe9bc5fbe031c50606cf01748d9
+GainAsymptotics  b08e9df48fcd0474dec661cec7d2d7be053826c153ad05fef1c5c422ed4512e4
+TernarySpectrum  381f07537b07937ec65b8d4f012680a368ec64d2d6924ba42eac9e45523ae6ea
+TernaryTransport  2432f4dbaee1d406cee8ffcbd84df8429a6cff74665530b6edbdab1caa6d631e
+AuditTransport  9fae04867342a42d3b4643d24c402ec22affcab6c37ff22b01c091d102662fca
+'CollatzVisits.Scales.point_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.score_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.odd_arrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.credit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.totalAt_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.transport_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.peak_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.orbit_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.floorPeak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.escape_forces_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.survival_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_infrequent_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.weighted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.survival_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.retained_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.survival_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.score_pointwise_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.score_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.weighted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.peak_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.peak_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.peak_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_limitingPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.head_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.bounded_iff_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.credit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.finalCredit_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.finalCredit_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Scales.certificate_mass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 21 modules and 40 axiom reports.

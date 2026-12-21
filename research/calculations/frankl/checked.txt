@@ -95,6 +95,8 @@ GraphTransversal
 'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 GraphTriples
 'FranklTransversal.three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphQuartic
+'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 FranklEquality
 'FranklTight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.cover_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

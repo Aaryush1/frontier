@@ -1,33 +1,190 @@
-Sparse
-Summability
-LogLaw
-MergeBarrier
-Pieces
-Window
-Grouping
-Threshold
-CycleSize
-Parity
-Rotate
-TilingBounds
-Valleys
-Landing
-Adic23
-Powers
-Sharp
-Clock
-RawTiles
-OrdinaryBounds
-RawComplexity
-Climb
-Peaks
-Factors
-Places23
-Evertse
+Pinned and verified 148 Subspace-Theorems modules at 09835cb23557ae5ae0cf55a9c4ab9055f5d60338
+[1/176] ArithmeticHeights/Arakelov.lean
+[2/176] ArithmeticHeights/Extension.lean
+[3/176] ArithmeticHeights/FinitePlaceIdeal.lean
+[4/176] ArithmeticHeights/UnitHeight.lean
+[5/176] ArithmeticHeights/SUnit.lean
+[6/176] ArithmeticHeights/SUnitTheorem.lean
+[7/176] ArithmeticHeights/SRegulator.lean
+[8/176] DiophantineApproximation/SIntegerLocalization.lean
+[9/176] DiophantineApproximation/SAdicHeight.lean
+[10/176] DiophantineApproximation/Nonarchimedean.lean
+[11/176] DiophantineApproximation/PlacesOverFinite.lean
+  Third-party diagnostics: 1 warnings
+[12/176] DiophantineApproximation/PlacesOverInfinite.lean
+[13/176] DiophantineApproximation/PlacesOver.lean
+  Third-party diagnostics: 1 warnings
+[14/176] DiophantineApproximation/LogComparison.lean
+[15/176] ArithmeticHeights/Absolute.lean
+[16/176] ArithmeticHeights/Plucker.lean
+[17/176] ArithmeticHeights/Subspace.lean
+[18/176] ArithmeticHeights/Affine.lean
+[19/176] ArithmeticHeights/LinearForm.lean
+[20/176] ArithmeticHeights/Matrix.lean
+[21/176] ArithmeticHeights/RowSpace.lean
+  Third-party diagnostics: 2 warnings
+[22/176] ArithmeticHeights/Duality.lean
+[23/176] ArithmeticHeights/Extraction.lean
+[24/176] ArithmeticHeights/AdaptedBasis.lean
+[25/176] ArithmeticHeights/QuotientFubini.lean
+[26/176] ArithmeticHeights/SuccessiveMinima.lean
+[27/176] ArithmeticHeights/MinkowskiSecond.lean
+[28/176] ArithmeticHeights/GaussMeasure.lean
+[29/176] ArithmeticHeights/PrekopaLeindler.lean
+[30/176] ArithmeticHeights/LogConcave.lean
+[31/176] ArithmeticHeights/SliceBound.lean
+[32/176] ArithmeticHeights/ProductOfBalls.lean
+[33/176] ArithmeticHeights/CubeSlicing.lean
+[34/176] ArithmeticHeights/CauchyBinet.lean
+[35/176] ArithmeticHeights/NormProd.lean
+[36/176] ArithmeticHeights/MixedLattice.lean
+[37/176] ArithmeticHeights/PseudoBasis.lean
+[38/176] ArithmeticHeights/GramCovolume.lean
+[39/176] ArithmeticHeights/NumberFieldLattice.lean
+[40/176] ArithmeticHeights/MixedBall.lean
+[41/176] ArithmeticHeights/MixedCube.lean
+[42/176] ArithmeticHeights/BombieriVaalerMaxNorm.lean
+[43/176] ArithmeticHeights/Hadamard.lean
+[44/176] ArithmeticHeights/Nonarchimedean.lean
+[45/176] ArithmeticHeights/RowEntryHeight.lean
+[46/176] ArithmeticHeights/BombieriVaalerEntries.lean
+[47/176] ArithmeticHeights/RestrictScalars.lean
+[48/176] ArithmeticHeights/BombieriVaalerRelative.lean
+[49/176] ArithmeticHeights/Polynomial.lean
+[50/176] DiophantineApproximation/MvHasseDeriv.lean
+[51/176] DiophantineApproximation/BoxMonomial.lean
+[52/176] DiophantineApproximation/CountingVolume.lean
+[53/176] DiophantineApproximation/MvHasseDerivTaylor.lean
+[54/176] DiophantineApproximation/WeightedOrder.lean
+[55/176] DiophantineApproximation/PolynomialIndex.lean
+[56/176] DiophantineApproximation/IndexConditions.lean
+[57/176] DiophantineApproximation/MvHasseDerivHeight.lean
+[58/176] DiophantineApproximation/MonomialHeight.lean
+[59/176] DiophantineApproximation/AuxiliaryPolynomial.lean
+[60/176] DiophantineApproximation/HeightTransport.lean
+[61/176] DiophantineApproximation/MvPolynomialEvalBound.lean
+[62/176] DiophantineApproximation/DisjointVariables.lean
+[63/176] ArithmeticHeights/GaussLemma.lean
+[64/176] ArithmeticHeights/Gelfond.lean
+[65/176] DiophantineApproximation/IndexRename.lean
+[66/176] DiophantineApproximation/RothBaseCase.lean
+[67/176] DiophantineApproximation/Wronskian.lean
+[68/176] DiophantineApproximation/GeneralizedWronskian.lean
+[69/176] DiophantineApproximation/RothDecomposition.lean
+[70/176] DiophantineApproximation/PolynomialDeterminantHeight.lean
+[71/176] DiophantineApproximation/RothDeterminant.lean
+[72/176] DiophantineApproximation/RothEstimates.lean
+[73/176] DiophantineApproximation/RothLemma.lean
+[74/176] DiophantineApproximation/RothAuxiliary.lean
+[75/176] DiophantineApproximation/ApproximationClass.lean
+[76/176] DiophantineApproximation/IndependentHeights.lean
+[77/176] DiophantineApproximation/RothClass.lean
+[78/176] DiophantineApproximation/FundamentalInequality.lean
+  Third-party diagnostics: 1 warnings
+[79/176] DiophantineApproximation/GlobalBound.lean
+[80/176] DiophantineApproximation/RothLocalBound.lean
+[81/176] DiophantineApproximation/RothKeyInequality.lean
+[82/176] DiophantineApproximation/RothTheorem.lean
+[83/176] DiophantineApproximation/RothInfinity.lean
+[84/176] DiophantineApproximation/ProjectiveTarget.lean
+[85/176] DiophantineApproximation/ApproxProd.lean
+  Third-party diagnostics: 2 warnings
+[86/176] DiophantineApproximation/FormBaseChange.lean
+[87/176] DiophantineApproximation/ConjugatePlaces.lean
+  Third-party diagnostics: 1 warnings
+[88/176] DiophantineApproximation/LocalExtension.lean
+[89/176] DiophantineApproximation/PlaceConjugation.lean
+[90/176] DiophantineApproximation/ExtensionApproxProd.lean
+  Third-party diagnostics: 1 warnings
+[91/176] DiophantineApproximation/FinitePlaceValues.lean
+[92/176] DiophantineApproximation/ModuleCovolume.lean
+[93/176] DiophantineApproximation/ApproximationDomain.lean
+[94/176] DiophantineApproximation/RationalPlaces.lean
+[95/176] DiophantineApproximation/UnitNormalization.lean
+[96/176] DiophantineApproximation/SubspaceReduction.lean
+[97/176] DiophantineApproximation/ApproximationVolume.lean
+[98/176] ArithmeticHeights/MinimaBasis.lean
+[99/176] DiophantineApproximation/ReducedIntegralBasis.lean
+[100/176] DiophantineApproximation/FieldMinima.lean
+[101/176] DiophantineApproximation/FieldMinkowski.lean
+[102/176] DiophantineApproximation/ApproximationRank.lean
+[103/176] DiophantineApproximation/WedgeForm.lean
+[104/176] DiophantineApproximation/SIntegerApproximation.lean
+[105/176] DiophantineApproximation/EvertseLemma.lean
+[106/176] DiophantineApproximation/WedgeDomain.lean
+[107/176] DiophantineApproximation/SubspaceNormal.lean
+[108/176] DiophantineApproximation/LinearFormValue.lean
+[109/176] DiophantineApproximation/SubspaceHeightBounds.lean
+[110/176] DiophantineApproximation/MinimaBounds.lean
+[111/176] DiophantineApproximation/WedgeExponentBound.lean
+[112/176] DiophantineApproximation/WedgeRecovery.lean
+[113/176] DiophantineApproximation/WedgeDomainAt.lean
+[114/176] DiophantineApproximation/ExponentGrid.lean
+[115/176] DiophantineApproximation/MinimaGrid.lean
+[116/176] ArithmeticHeights/Northcott.lean
+[117/176] ArithmeticHeights/NorthcottSubspace.lean
+[118/176] DiophantineApproximation/ExceptionalSubspace.lean
+[119/176] DiophantineApproximation/MultiHomogeneous.lean
+[120/176] DiophantineApproximation/FormIndex.lean
+[121/176] DiophantineApproximation/PolynomialGrid.lean
+[122/176] DiophantineApproximation/SmallPoint.lean
+[123/176] DiophantineApproximation/FormIndexSubspace.lean
+[124/176] DiophantineApproximation/FormSpecialization.lean
+[125/176] DiophantineApproximation/GeneralizedRothLemma.lean
+[126/176] DiophantineApproximation/MonomialDeviation.lean
+[127/176] DiophantineApproximation/SubspaceAuxiliary.lean
+[128/176] DiophantineApproximation/SubspaceValueBound.lean
+[129/176] DiophantineApproximation/SubspaceKeyInequality.lean
+[130/176] DiophantineApproximation/PenultimateMinimum.lean
+[131/176] DiophantineApproximation/ParametricSubspace.lean
+[132/176] DiophantineApproximation/SubspaceTheorem.lean
+[133/176] DiophantineApproximation/SubspaceAlgebraic.lean
+[134/176] DiophantineApproximation/GeneralPosition.lean
+[135/176] DiophantineApproximation/SubspaceGeneralPosition.lean
+[136/176] DiophantineApproximation/AffineProd.lean
+[137/176] DiophantineApproximation/UnitEquation.lean
+[138/176] DiophantineApproximation/SIntegerSquares.lean
+[139/176] DiophantineApproximation/LinearFormSubspaces.lean
+[140/176] DiophantineApproximation/SimultaneousSubspaces.lean
+[141/176] DiophantineApproximation/RepetitionSubspaces.lean
+[142/176] DiophantineApproximation/UnitEquationSeveral.lean
+[143/176] DiophantineApproximation/NormForm.lean
+[144/176] DiophantineApproximation/PlaceProd.lean
+[145/176] DiophantineApproximation/SumForms.lean
+[146/176] DiophantineApproximation/SubspaceAffine.lean
+[147/176] Evertse1984/SumForms.lean
+[148/176] Evertse1984/SUnitSums.lean
+[149/176] Sparse.lean
+[150/176] Summability.lean
+[151/176] LogLaw.lean
+[152/176] MergeBarrier.lean
+[153/176] Collatz/ThirdParty/EvanOman/TwoLogBound.lean
+[154/176] Pieces.lean
+[155/176] Window.lean
+[156/176] Grouping.lean
+[157/176] Threshold.lean
+[158/176] CycleSize.lean
+[159/176] Parity.lean
+[160/176] Rotate.lean
+[161/176] TilingBounds.lean
+[162/176] Valleys.lean
+[163/176] Landing.lean
+[164/176] Adic23.lean
+[165/176] Powers.lean
+[166/176] Sharp.lean
+[167/176] Clock.lean
+[168/176] RawTiles.lean
+[169/176] OrdinaryBounds.lean
+[170/176] RawComplexity.lean
+[171/176] Climb.lean
+[172/176] Peaks.lean
+[173/176] Factors.lean
+[174/176] Places23.lean
+[175/176] Evertse.lean
 'NumberField.exists_pos_forall_placeProd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.valuation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Conclusions
+[176/176] Conclusions.lean
 'Collatz.ThirdParty.EvanOman.two_log_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.Return.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -47,4 +204,4 @@ Conclusions
 'CollatzPieces.cyclic_words' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.first_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzPieces.factor_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK
+OK. 176 modules, 22 axiom reports.

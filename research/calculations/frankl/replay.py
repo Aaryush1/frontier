@@ -12,7 +12,7 @@ modules = [
     "FranklDensity", "MonotoneLift", "Equivalent", "Double", "Unique", "WeightedSplit", "Packing", "EntropyCost",
     "Blocks", "Cube", "Consequence", "Profile", "Transversal", "FranklCompression",
     "FranklQuotient", "Boundary", "FranklGraph", "Graph7", "GraphProfiles", "Graph8",
-    "GraphCore", "GraphLinear", "GraphResidual", "GraphWeights", "GraphTransversal", "GraphTriples",
+    "GraphCore", "GraphLinear", "GraphResidual", "GraphWeights", "GraphTransversal", "GraphTriples", "GraphQuartic",
     "FranklEquality", "FranklDivisibility", "FranklSpectrum",
 ]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
