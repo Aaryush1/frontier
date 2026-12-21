@@ -10,7 +10,7 @@ $$\lim_{r\to\infty} r^2 d(r) = \kappa,\qquad
 
 The shortcut upper bound $16 r^2 d(r)\le15$ holds for every real $r>1$. The coefficient $\kappa$ is defined by the proof. No exact numerical value for it is claimed.
 
-These are iterated limits. **The Collatz conjecture remains open.** The estimates do not settle what happens when the target height and required gain grow together. In particular, a single unbounded trajectory could make the empirical moment at the critical moving threshold differ from the sum of the fixed-threshold limits. The [reachability results](../reachability/README.md) give precise statements about that obstruction.
+These are iterated limits. **The Collatz conjecture remains open.** The [shortest-path chapter](../lengths/README.md) proves a simultaneous limit for $N\ge r^{40}$. Smaller heights near the critical quadratic scale remain a problem. In particular, a single unbounded trajectory could make the empirical moment at the critical moving threshold differ from the sum of the fixed-threshold limits. The [reachability results](../reachability/README.md) give precise statements about that obstruction.
 
 ## Where do the marked targets land?
 

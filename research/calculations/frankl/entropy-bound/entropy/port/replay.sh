@@ -36,7 +36,9 @@ for name in YZCertificate4005 Improved FrontierForm Dilution PointCost PointPost
             PointLoss PointArithmetic PointFinite PointThresholds \
             TwoCost TwoPost TwoArithmetic TwoSelection TwoCover TwoFinite TwoThresholds \
             Perturb PerturbWinner Output OutputCover Clipping ClipScalar ClipFinite ClipThresholds ClipRate \
-            Thin Balance DeleteBound DeleteTests DeleteFrequency DeleteThresholds; do
+            Thin Balance DeleteBound DeleteTests DeleteFrequency DeleteThresholds \
+            Maximum Hellinger Reflection OptimalBound RationalLoss Contraction \
+            ActiveMargin MarginBound MarginTests MarginLarge MarginSmall MarginRate; do
     bash ./build-one "$name"
 done
 if [[ "${1:-all}" != --frequency-only ]]; then

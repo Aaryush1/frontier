@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Optional fast path after a successful full v2, v3 or v4 replay in a separate directory.
+# Optional fast path after a successful full v2, v3, v4 or v5 replay in a separate directory.
 set -euo pipefail
 here="$(cd -- "$(dirname -- "$0")" && pwd)"
-v2="$(cd -- "${1:?Pass the old v2, v3 or v4 entropy/port directory}" && pwd)"
+v2="$(cd -- "${1:?Pass the old v2, v3, v4 or v5 entropy/port directory}" && pwd)"
 cd "$here"
 if [[ "$v2" == "$here" || -e "$here/build" || -e "$here/adapted" ]]; then
-    echo "Use a fresh v5 checkout and pass the separate completed v2, v3 or v4 port directory" >&2
+    echo "Use a fresh v6 checkout and pass the separate completed v2, v3, v4 or v5 port directory" >&2
     exit 2
 fi
 (cd "$v2" && python3 audit.py >/dev/null)
@@ -43,7 +43,14 @@ for name in Perturb PerturbWinner Output OutputCover Clipping ClipScalar ClipFin
     bash ./build-one "$name"
 done
 fi
+if [[ ! -e "$v2/DeleteFrequency.lean" ]]; then
 for name in Thin Balance DeleteBound DeleteTests DeleteFrequency DeleteThresholds; do
+    bash ./build-one "$name"
+done
+fi
+for name in \
+            Maximum Hellinger Reflection OptimalBound RationalLoss Contraction \
+            ActiveMargin MarginBound MarginTests MarginLarge MarginSmall MarginRate; do
     bash ./build-one "$name"
 done
 python3 audit.py

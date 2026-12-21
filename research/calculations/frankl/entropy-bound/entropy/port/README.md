@@ -53,20 +53,60 @@ once. Frequencies in the conclusion are measured on the original A.
 
 Let m count the empty set once as above. All conclusions concern
 frequencies measured in the original family. With L = log m ≥ 100 and
-natural logs, [ClipRate.lean](ClipRate.lean) proves that some point has
+natural logs, [MarginRate.lean](MarginRate.lean) proves that some point has
 frequency strictly above
 
-    0.4005 + 0.04 log(L)/L.
+    c + c (g(c)−c)/(1−c) · log(L)/L,
+    c = 0.4005,   g(x) = (12x−5x²)/7.
 
-This improves the checked 0.4005 for every such m. The correction tends
-to zero, and it does not supersede stronger reported uniform bounds from
-the literature.
+The coefficient is about 0.1145716071. This strengthens the coefficient
+0.04 in [ClipRate.lean](ClipRate.lean). The correction tends to zero.
+The unrestricted numerical bound here remains below the stronger
+reported uniform bounds discussed under context and provenance.
+
+### Bounded-size estimates from constrained entropy maximization
+
+[MarginLarge.lean](MarginLarge.lean) and [MarginSmall.lean](MarginSmall.lean)
+prove **67 strict lower bounds**. Selected values are below. For example,
+`FranklPoint.margin_above_4050` establishes more than 40.5% through
+8.4 × 10^55 rows including the empty row. The frequencies refer to the
+family before adjoining that row.
+
+| Lower bound | Maximum m | Lower bound | Maximum m |
+| ---: | ---: | ---: | ---: |
+| 0.4006 | 14 × 10^4818 | 0.4100 | 44 × 10^19 |
+| 0.4007 | 29 × 10^2212 | 0.4110 | 54 × 10^16 |
+| 0.4008 | 27 × 10^1399 | 0.4120 | 44 × 10^14 |
+| 0.4009 | 43 × 10^1007 | 0.4125 | 40 × 10^13 |
+| 0.4010 | 46 × 10^780 | 0.4130 | 70 × 10^12 |
+| 0.4015 | 39 × 10^348 | 0.4140 | 23 × 10^11 |
+| 0.4020 | 15 × 10^215 | 0.4150 | 11 × 10^10 |
+| 0.4025 | 19 × 10^152 | 0.4160 | 92 × 10^8 |
+| 0.4030 | 31 × 10^115 | 0.4170 | 10 × 10^8 |
+| 0.4035 | 10 × 10^92 | 0.4180 | 16 × 10^7 |
+| 0.4040 | 63 × 10^75 | 0.4190 | 31 × 10^6 |
+| 0.40421 | 35 × 10^70 | 0.4200 | 7,500,000 |
+| 0.40425 | 31 × 10^69 | 0.4210 | 2,100,000 |
+| 0.4045 | 53 × 10^63 | 0.4220 | 680,000 |
+| 0.4050 | 84 × 10^54 | 0.4230 | 270,000 |
+| 0.4055 | 18 × 10^47 | 0.4240 | 110,000 |
+| 0.4060 | 77 × 10^41 | 0.4250 | 51,000 |
+| 0.4065 | 19 × 10^37 | 0.4260 | 26,000 |
+| 0.4070 | 46 × 10^33 | 0.4270 | 14,000 |
+| 0.4075 | 11 × 10^30 | 0.4280 | 8,200 |
+| 0.4080 | 44 × 10^27 | 0.4290 | 4,900 |
+| 0.4085 | 12 × 10^25 | 0.4300 | 3,000 |
+| 0.4090 | 11 × 10^23 | 0.4350 | 530 |
+| 0.4095 | 13 × 10^21 | 0.4400 | 160 |
+
+The files below retain the earlier intermediate results and alternative
+proofs.
 
 ### Bounded-size estimates from fractional deletion
 
 [DeleteFrequency.lean](DeleteFrequency.lean) and
-[DeleteThresholds.lean](DeleteThresholds.lean) give the strongest estimates
-here for the indicated thresholds. For example
+[DeleteThresholds.lean](DeleteThresholds.lean) give earlier estimates
+for the indicated thresholds. For example
 `FranklPoint.delete_above_4050` proves **more than 40.5% through
 1.4 × 10^32 rows**. Each bound is strict. The family size m counts the
 empty row once, and frequencies are measured before adjoining that row.
@@ -402,6 +442,81 @@ simultaneously for r = 3 or 4 and t a product of powers of 2, 3 and 5.
 The log bounds use the checked Mathlib inequalities on these three primes.
 This argument still has a finite range for every fixed d above 0.4005.
 
+### Maximum entropy and the margin for an extra empty-row weight
+
+Assume all uniform frequencies are at most d ≥ c, where c = 0.4005.
+Among probability laws on the family with all frequencies at most c,
+let P maximize entropy. The empty row makes the constraints feasible.
+Write D(S) = log m − H(S) for the deficit of a law S. The uniform law
+violates a constraint by the strict general theorem, so D(P) > 0.
+Comparison with the diluted uniform law gives D(P) ≤ loss(m,c/d), where
+loss is the exact expression from the one-point argument.
+
+If a law T has higher entropy than P, it must have some marginal above c
+at a point whose P marginal is exactly c. Otherwise a small mixture of
+P and T remains feasible and has higher entropy. This argument only uses
+finitely many constraints after restriction to the support. See
+[Maximum.lean](Maximum.lean).
+
+Use the average posterior output Q corresponding to P. Its entropy is at
+least H(P) by the Gibbs inequality, including for a law with zero entries.
+This follows in [Hellinger.lean](Hellinger.lean) by first adding a small
+positive constant to all entries of the output test. That module also
+derives equality with the uniform law when the entropy is log m.
+[Reflection.lean](Reflection.lean) and [OptimalBound.lean](OptimalBound.lean)
+give a direct application of this estimate to a law with density
+1 + E_U w − w under the uniform law U.
+
+For sharper bounds use w = min(1, a m Q) with a = log(t)/(t−1) ≤ A ≤ 0.3585,
+write u = E_U w ≤ a, and use the law R with density (1−w)/(1−u).
+Two pointwise estimates are
+
+    3(x−1)² ≤ 2(x+2)(x log x − x + 1),
+    (min(1, ax) − a)² ≤ K(a)(x log x − x + 1),   K(a) = 2a(1+2a)/3.
+
+[RationalLoss.lean](RationalLoss.lean) proves the first by differentiating
+log x − (x−1)(5x+1)/(2x(x+2)). The derivative (x−1)³/(x²(x+2)²)
+changes sign at 1. The zero endpoint follows directly. For the second
+estimate, split according to whether ax exceeds 1. The variance of
+w is at most E_U[(w−a)²], and the entropy deficit of R is at most the
+variance of its density. Hence [Contraction.lean](Contraction.lean) gives
+
+    (1−u)² D(R) ≤ K(a) D(Q) ≤ K(A) D(P).
+
+Choose L ≥ log m and σ ≥ 0 with K(A) < (1−A)²(1−σL). Then
+H(R) > (1+σD(P)) H(P). Give one extra weight σD(P) to the empty row
+and normalize by 1+σD(P). By concavity this law still has entropy
+above H(P). Therefore [ActiveMargin.lean](ActiveMargin.lean) gives an
+event E of the form “a given point is present” with
+
+    P(E) = c,     R(E) > (1+σD(P)) c.
+
+The output has Q(E) ≥ g(c). Meanwhile the inequality on R gives
+
+    E_U[w 1_E] ≤ d−c + cu − (1−A)cσ D(P).
+
+The excess comparison from clipping above gives a bound by D(P) on the
+spill log(t)−(t−1)u. Combining the event and spill inequalities yields
+
+    log(t)(g(c)−c) − (t−1)(d−c) ≤ (1−c−b) D(P),
+    b = (t−1)(1−A)cσ.
+
+When b ≤ 1−c, substitute loss(M,c/d) on the right for m ≤ M.
+[MarginBound.lean](MarginBound.lean) gives this criterion and
+[MarginTests.lean](MarginTests.lean) reduces its checks to rational
+arithmetic for the numerical tables.
+
+For the explicit correction set L = log m ≥ 100, r = (1−c)/c,
+X = rL + 2 log(2L), t = 1+X, A = log(2L)/X, σ = r/(X(1−A)).
+Then 1+X ≤ 2L and 7A < 1. The cost condition holds since
+
+    (1−A)²(1−σL) = A(1−A) > K(A).
+
+Here b = 1−c, canceling the entire unknown deficit. The inequality
+log(1+X) > X log(L)/(rL) follows from log(1+X) ≥ log L + 0.36,
+log L ≤ 0.47 √L and log(2L) ≤ 0.54 √L. This proves the claimed
+rate in [MarginRate.lean](MarginRate.lean).
+
 ## Reproduction
 
 Use a clean Linux directory, Git, Bash, GNU coreutils and Python 3.12.
@@ -438,7 +553,10 @@ Set `FRONTIER_LEAN` to an absolute path. Use `bash replay.sh --frequency-only`
 for the general numerical bounds without the growth or density corollaries.
 The full replay compiles one module at a time and can take tens of minutes.
 Generated artifacts go in `adapted/`, `build/` and `logs/`. The script
-requires each Lean invocation to exit successfully. [audit.py](audit.py)
+requires each Lean module to compile successfully. The first invocation
+uses two Lean workers and a memory limit of 8500 MB. On a Lean
+`memory_exception` it retries once with one worker and 9800 MB, preserving
+the first log next to the final one. The source is unchanged. [audit.py](audit.py)
 checks the output of `#print axioms` for the main theorems. The allowed
 list is `propext`, `Classical.choice`, `Quot.sound`. The older Lean version
 issues linter warnings in some imported files. No external verifier run
@@ -469,10 +587,17 @@ environment with SHA-256
 Floating-point optimizers on other machines may select different points.
 Replay always uses the fixed certificate.
 
-### Optional upgrade from a local v2, v3 or v4 build
+The separate program `python3 margin-numbers.py` uses only the standard
+library to rediscover the approximate finite-size parameters. Its output
+lists d, the powers i, j, h in t = 2^i 3^j 5^h, t, the exponents k and n
+for the two log tangents, and integers B and p giving M = B × 10^p.
+The Lean tables use fixed integers and check all rational inequalities
+directly, independently of this floating-point search.
+
+### Optional upgrade from a local v2, v3, v4 or v5 build
 
 After a complete successful replay, run the following from a **fresh**
-v5 `entropy/port` directory in the same Lean environment.
+v6 `entropy/port` directory in the same Lean environment.
 
 ```sh
 bash upgrade-v2.sh /path/to/earlier-build/entropy/port
@@ -482,6 +607,7 @@ This compares the reused Lean sources byte for byte and copies the prior
 build and logs. Starting from v2, the script first checks the modules
 affected by the change to `PointPost.lean` and the seven new two-point
 modules from v3. From v2 or v3, it checks the nine new clipping modules.
-From any of the three older versions it checks the six new deletion
-modules. It uses a symbolic link to the earlier pinned upstream checkout.
+From v2 through v4 it checks the six new deletion modules. From any
+earlier version supported here it checks the twelve new modules on entropy
+optimization, contraction, active constraints, numerical bounds and rate. It uses a symbolic link to the earlier pinned upstream checkout.
 For a fully independent replay use the normal reproduction procedure.

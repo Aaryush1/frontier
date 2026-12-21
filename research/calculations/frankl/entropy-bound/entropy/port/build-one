@@ -9,18 +9,30 @@ runner=()
 if [[ -x /workspace/scratch/frontier-parallel/lean-job ]]; then
   runner=(/workspace/scratch/frontier-parallel/lean-job)
 fi
-"${runner[@]}" timeout 1200s lake env bash -c '
+run_lean_module() {
+  "${runner[@]}" timeout 1200s lake env bash -c '
   export LEAN_PATH="$1/build:$1/adapted:$1:$1/../bridge:$1/../../structure:${LEAN_PATH:-}"
   source_root="$1/adapted"
   if [[ -f "$1/$2.lean" ]]; then source_root="$1"; fi
   echo "Started $2 at $(date -u +%FT%T)" >&2
-  time lean -j2 -M 8500 -DmaxHeartbeats=3000000 -DmaxRecDepth=6000 -DautoImplicit=false -DrelaxedAutoImplicit=false \
+  time lean "-j$3" -M "$4" -DmaxHeartbeats=3000000 -DmaxRecDepth=6000 -DautoImplicit=false -DrelaxedAutoImplicit=false \
     --root="$source_root" -o "$1/build/$2.olean" "$source_root/$2.lean"
-' bash "$base" "$mod" >"$base/logs/$mod.log" 2>&1 || {
+' bash "$base" "$mod" "$1" "$2" >"$base/logs/$mod.log" 2>&1
+}
+module_failed() {
   echo "Failed $mod"
   grep -m 12 -E 'error|timeout|PANIC' "$base/logs/$mod.log" || true
   tail -4 "$base/logs/$mod.log"
   exit 1
 }
+if ! run_lean_module 2 8500; then
+  if grep -q 'lean::memory_exception' "$base/logs/$mod.log"; then
+    cp "$base/logs/$mod.log" "$base/logs/$mod.first-attempt"
+    echo "Retrying $mod with one Lean worker and a 9800 MB limit"
+    run_lean_module 1 9800 || module_failed
+  else
+    module_failed
+  fi
+fi
 echo "Checked $mod"
 tail -3 "$base/logs/$mod.log"

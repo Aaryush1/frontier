@@ -39,6 +39,19 @@ targets += ['FranklPoint.delete_above_'+n for n in (
     '4009 4010 4015 4020 4025 4030 4035 4040 40421 40425 4043 4045 40475 4050 '
     '40525 4055 40575 4060 40625 4065 40675 4070 40725 4075 40775 4080 40825 4085 '
     '40875 4090 40925 4095').split()]
+modules += ('Maximum Hellinger Reflection OptimalBound RationalLoss Contraction '
+            'ActiveMargin MarginBound MarginTests MarginLarge MarginSmall MarginRate').split()
+targets += ['FranklPoint.'+n for n in (
+    'Optimum.active Optimum.active_ratio Optimum.clip_active clip_loss '
+    'clip_reflect clip_thin exists_optimum hellinger_sum '
+    'margin_bound margin_frequency margin_rate optimal_bound '
+    'output_entropy rational_loss uniform_of_entropy variance_bound').split()]
+targets += ['FranklPoint.margin_above_'+n for n in (
+    '4006 4007 4008 4009 4010 4015 4020 4025 4030 4035 4040 40421 40425 4045 '
+    '4050 4055 4060 4065 4070 4075 4080 4085 4090 4095 4100 4105 4110 4115 '
+    '4120 4125 4130 4135 4140 4145 4150 4155 4160 4165 4170 4175 4180 4185 '
+    '4190 4195 4200 4210 4220 4230 4240 4250 4260 4270 4280 4290 4300 4310 '
+    '4320 4330 4340 4350 4360 4370 4380 4390 4400 4450 4500').split()]
 if '--frequency-only' not in sys.argv:
     modules += ('MaskCost MaskPost CoverMask MaskResult TightPost TightBound TightTransport '
                 'TightGrowth TightStrong TightDecimal TightThresholds TightCover DensityResult').split()

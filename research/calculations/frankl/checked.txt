@@ -80,6 +80,21 @@ GraphProfiles
 'FranklGraph.wide_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 Graph8
 'FranklGraph.eight_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphCore
+'FranklGraph.layer_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.nonstar_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphLinear
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphResidual
+'FranklResidual.half_overlap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklResidual.thin_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphWeights
+'FranklWeights.weighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklWeights.codegree_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphTransversal
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphTriples
+'FranklTransversal.three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 FranklEquality
 'FranklTight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.cover_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -93,4 +108,16 @@ FranklEquality
 'FranklTight.full_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.separating_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.frontier_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklDivisibility
+'FranklMix.near_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFill.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFill.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFill.regular_from_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFill.frankl_iff_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklSpectrum
+'FranklSizes.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSizes.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSizes.all_large_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSizes.all_large_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSizes.frankl_iff_unbounded_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK
