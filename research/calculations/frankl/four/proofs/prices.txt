@@ -1,0 +1,20 @@
+00A  [3, 12]  240 bounds
+01A  [3, 28]  1888 bounds
+02A  [3, 5, 6]  64 bounds
+03A  [3, 5, 14]  352 bounds
+04A  [3, 13, 50]  6784 bounds
+05A  [3, 13, 22]  1712 bounds
+06A  [3, 13, 14]  464 bounds
+07A  [7, 56, 448]  237056 bounds
+08A  [14, 49, 193]  79488 bounds
+09A  [28, 35, 67]  27904 bounds
+10A  [13, 50, 67]  25088 bounds
+11A  [25, 38, 7]  5760 bounds
+11B  [25, 38, 7]  4800 bounds
+11C  [25, 38, 7]  5504 bounds
+11D  [25, 38, 7]  5696 bounds
+12A  [11, 21, 38]  7296 bounds
+13A  [19, 13, 14]  1888 bounds
+13B  [19, 13, 14]  1504 bounds
+14A  [7, 11, 13, 14]  464 bounds
+OK. 15 shapes, 19 tables, 218 admissible marked sets and 413952 bounds.

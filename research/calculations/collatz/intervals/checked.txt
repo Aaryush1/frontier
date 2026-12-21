@@ -1,0 +1,67 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+Summability  2d6200bed56046040c806bee3006ed9d1e410edb378e88565cc9b36c81adc8b8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+UnitBarrier  5669686d97ea524bbea2bf60c2b04c11f4fb1a7dca5310438ca8935acb3b3087
+LogLaw  085c466bd380cd6bad26d8f25110cd8b21c9528ec219744dd79239042f9b9e50
+BenfordLaw  87e4545428ad76a3f833484fdeee9bc4fda5f1004898612960f3de454d8aa5cb
+CriticalEntropy  3cdd123a00b9ad2662d0ea124736a7ef35e6ae04c9ae31d3443786a0e8d2d6ef
+RecedingWall  f315f5314e2afb7de22ff5422a1d14f92110e0ec01af2c2de00e258c91c6a10f
+BridgeBound  c1e3e22fe4bf7bede2ebf4d225781161682c32c4695c01728baf250563707c8b
+SharpVisits  38479c1a946dce052d4455cd9a742faa1163f543be0af18c511b0d8f064893b2
+TranslatedIntervals  48b4675c34e7122ec19d37f3b520da672a8e29027b7e889999a98953f193880d
+CriticalPotential  530555714f5cb7ce4a5cba898d4288928efa8294ab995b30cbf534dace8afbf5
+AuditIntervals  4bda1b1ddd4a56615f766c17dcbb3d1cea6558a196fc3f6434f81f7fb22f38d4
+'CollatzVisits.Critical.Edge.walk_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.walk_relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.flat_capital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.flat_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.worth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.wing_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.bounded_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.nodes_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.total_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.count_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.middle_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.sharp_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.sharp_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.rate_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.rate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.bridge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.sharp_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.dyadic_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.unsafe_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.local_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.local_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.image_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.local_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.packet_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.rack_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.local_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.local_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.translated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.shortcut_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.ordinary_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.annulus_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.log_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.radial_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.block_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.radial_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.radial_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.radial_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.ordinary_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.shortcut_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 13 modules and 52 axiom reports.

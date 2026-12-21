@@ -1,0 +1,2 @@
+'FranklPrice.entropyProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPrice.pricedGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]

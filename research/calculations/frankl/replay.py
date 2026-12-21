@@ -14,6 +14,8 @@ modules = [
     "FranklQuotient", "Boundary", "FranklGraph", "Graph7", "GraphProfiles", "Graph8",
     "GraphCore", "GraphLinear", "GraphResidual", "GraphWeights", "GraphTransversal", "GraphTriples", "GraphQuartic",
     "GraphQuintic", "GraphSix", "GraphSeven",
+    "GraphSource", "GraphProjection", "GraphUniform", "GraphVariable", "GraphEstimates",
+    "GraphOrder", "GraphPredict", "GraphBias", "GraphCover",
     "FranklEquality", "FranklDivisibility", "FranklSpectrum",
 ]
 allowed = {"propext", "Classical.choice", "Quot.sound"}

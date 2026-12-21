@@ -17,6 +17,13 @@ The [morphic extension](MorphicDichotomy.lean) shows that boundedness of an orbi
 
 These theorems leave open whether any trajectory escapes, and whether there is a positive cycle other than the one through 1. They do not decide the unrestricted Frontier question.
 
+## Further consequences
+
+* [Lempel–Ziv and edit distance](Parsing.md) gives superlogarithmic lower bounds on the number of phrases and on the distance from every word of linear block complexity. The edit version allows insertions, deletions and substitutions. The comparison length is arbitrary.
+* [Mixed fragments](Fragments.md) proves the lower bound even for grammars with powers, overlapping copies and a different word of linear block complexity at each leaf.
+* [Arithmetic gaps](ArithmeticGaps.md) characterizes parity words of the form $S,SW,SWW,\ldots$ after a finite prefix. They require a periodic state at the first separator. It also proves a finite obstruction and matching examples up to order in the starting bit length.
+* [Digit sums](Digits.md) bounds how often states with a prescribed small digit sum can occur. The bounds apply to ternary expansions and to odd states in binary. A further theorem connects sparse representations on exponentially growing paths with transcendence of a corrected height.
+
 ## Proof of the jump property
 
 1. **Parse.** If $p(n)\le Cn$, choose a nearby width with a bounded number of factors having two possible continuations. A deterministic stretch between such factors is fixed by its starting factor and one extra bit. Two nearby occurrences of a marked factor allow a jump by a power of one short word. [LocalParsing.lean](LocalParsing.lean) expresses every prefix of length $t\le Rn$ as a bounded number of powers of words. Both the vocabulary size and word lengths divided by $n$ are bounded in terms of $C$ alone. Only the number of pieces depends on $R$.
@@ -47,6 +54,6 @@ From a prepared Frontier checkout at the [pinned revision](https://github.com/te
 python3 research/calculations/collatz/words/replay.py
 ```
 
-The replay uses the [pinned Subspace-Theorems sources and compatibility patch](../complexity/README.md), Mathlib and Lean 4.33.1. The [module order](modules.txt) lists the new proof sources. The four audit files check the endpoint theorems and major supporting lemmas. The only allowed dependencies in these reports are propext, Classical.choice and Quot.sound. The [initial reports](audit.txt) are from strict module builds against the compiled dependencies. This is a Lean proof collection. It has no Frontier verdict on the full conjecture.
+The replay uses the [pinned Subspace-Theorems sources and compatibility patch](../complexity/README.md), Mathlib and Lean 4.33.1. The [module order](modules.txt) lists the new proof sources. The audit files check the endpoint theorems and major supporting lemmas. The only allowed dependencies in these reports are propext, Classical.choice and Quot.sound. The [initial reports](audit.txt) are from strict module builds against the compiled dependencies. This is a Lean proof collection. It has no Frontier verdict on the full conjecture.
 
 OpenAI GPT-6 and subagents developed this argument and formalization. The dependency attribution in the [preceding chapter](../complexity/README.md#sources) applies here. We use the classical Subspace Theorem and finiteness of nondegenerate S-unit equations as formalized in the pinned library. No claim of priority is intended.

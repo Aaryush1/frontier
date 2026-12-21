@@ -1,0 +1,36 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+Summability  2d6200bed56046040c806bee3006ed9d1e410edb378e88565cc9b36c81adc8b8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+UnitBarrier  5669686d97ea524bbea2bf60c2b04c11f4fb1a7dca5310438ca8935acb3b3087
+LogLaw  085c466bd380cd6bad26d8f25110cd8b21c9528ec219744dd79239042f9b9e50
+BenfordLaw  87e4545428ad76a3f833484fdeee9bc4fda5f1004898612960f3de454d8aa5cb
+CriticalEntropy  3cdd123a00b9ad2662d0ea124736a7ef35e6ae04c9ae31d3443786a0e8d2d6ef
+AuditCritical  7d7cd406d101c16776082309ae5a96d1a17db636ceddb215ef3b16f15f75ad82
+'CollatzVisits.Critical.entropy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.entropy_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.mean_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.centered_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.reserve_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.survival_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.bridgeMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.bridge_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.below_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.high_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.weight_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.price_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.bill_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.bill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.bounded_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.finite_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.excess_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.critical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.critical_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.toll_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.band_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.uniform_toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.simple_toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.shortcut_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.ordinary_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 8 modules and 26 axiom reports.

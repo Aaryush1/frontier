@@ -1,0 +1,56 @@
+import CriticalPotential
+
+/-! Dependency audit for translated interval estimates. -/
+
+#print axioms CollatzVisits.Critical.Edge.walk_split
+#print axioms CollatzVisits.Critical.Edge.walk_relax
+#print axioms CollatzVisits.Critical.Edge.centered
+#print axioms CollatzVisits.Critical.Edge.flat_capital
+#print axioms CollatzVisits.Critical.Edge.flat_survival
+#print axioms CollatzVisits.Critical.Edge.worth_bound
+#print axioms CollatzVisits.Critical.Edge.wing_survival
+#print axioms CollatzVisits.Critical.Edge.stein
+#print axioms CollatzVisits.Critical.Edge.variance
+#print axioms CollatzVisits.Critical.Edge.bounded_covariance
+#print axioms CollatzVisits.Critical.Edge.point_bound
+#print axioms CollatzVisits.Critical.Edge.expansion
+#print axioms CollatzVisits.Critical.Edge.free_bound
+#print axioms CollatzVisits.Critical.Edge.nodes_mix
+#print axioms CollatzVisits.Critical.Edge.dual
+#print axioms CollatzVisits.Critical.Edge.reverse_sum
+#print axioms CollatzVisits.Critical.Edge.total_walk
+#print axioms CollatzVisits.Critical.Edge.count_walk
+#print axioms CollatzVisits.Critical.Edge.middle_segment
+#print axioms CollatzVisits.Critical.Edge.sharp_bridge
+#print axioms CollatzVisits.Critical.Edge.sharp_charge
+#print axioms CollatzVisits.Critical.Edge.rate_lag
+#print axioms CollatzVisits.Critical.Edge.polynomial
+#print axioms CollatzVisits.Critical.Edge.rate_error
+#print axioms CollatzVisits.Critical.Edge.bridge_cost
+#print axioms CollatzVisits.Critical.Edge.sharp_net
+#print axioms CollatzVisits.Critical.Edge.dyadic_visits
+#print axioms CollatzVisits.Critical.Edge.classify
+#print axioms CollatzVisits.Critical.Edge.first_failure
+#print axioms CollatzVisits.Critical.Edge.unsafe_mem
+#print axioms CollatzVisits.Critical.Edge.local_cover
+#print axioms CollatzVisits.Critical.Edge.local_safe
+#print axioms CollatzVisits.Critical.Edge.contraction
+#print axioms CollatzVisits.Critical.Edge.image_close
+#print axioms CollatzVisits.Critical.Edge.local_lag
+#print axioms CollatzVisits.Critical.Edge.packet_cost
+#print axioms CollatzVisits.Critical.Edge.rack_cost
+#print axioms CollatzVisits.Critical.Edge.local_net
+#print axioms CollatzVisits.Critical.Edge.local_dyadic
+#print axioms CollatzVisits.Critical.Edge.translated_count
+#print axioms CollatzVisits.Critical.Edge.shortcut_interval
+#print axioms CollatzVisits.Critical.Edge.ordinary_interval
+#print axioms CollatzVisits.Critical.Edge.annulus_close
+#print axioms CollatzVisits.Critical.Edge.log_second
+#print axioms CollatzVisits.Critical.Edge.radial_bound
+#print axioms CollatzVisits.Critical.Edge.radial_shell
+#print axioms CollatzVisits.Critical.Edge.block_price
+#print axioms CollatzVisits.Critical.Edge.radial_uniform
+#print axioms CollatzVisits.Critical.Edge.radial_tail
+#print axioms CollatzVisits.Critical.Edge.radial_simple
+#print axioms CollatzVisits.Critical.Edge.ordinary_radial
+#print axioms CollatzVisits.Critical.Edge.shortcut_radial
