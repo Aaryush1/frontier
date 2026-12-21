@@ -1,0 +1,22 @@
+[1/10] FranklGraph.lean a437a10ec69c4d35f5e2a3ef91b95280c93b1f0eff0c07052fb65069b3c9a599
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2/10] GraphLinear.lean 94135f0a92758b286b17f559b95d39c09f38c2f023c7a2779ca62a2171edff1e
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/10] GraphTransversal.lean 5776abf790990d6a018f21cb6d1eb9ca4e1ad2c8e823545abb6b3e9e998bcd28
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/10] GraphQuartic.lean 87f98a0cc49cfb2973c1f38288c09c44324e6ca9aa97caf4dbb315a32034c66d
+'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[5/10] QuarticDef.lean d2cb483023b09f1d40ba8a8ad2923b7f0b76964133eca1382a8341ece56816e4
+[6/10] aggregate/WeightedFlow.lean c3ba6b93721e5bb295731a2285fd33bf4af9b502aa13ed307d48cbc740459a06
+[7/10] minor/MinorCodes.lean ad41c1fd40020dbcfc3063bbdc60c2f414fa3fbcda57dac4ac373eb7f2d87e0e
+[8/10] GraphMoment.lean a50e44fc45dc07474c78d2f3d4aa43026cf5808e23d04fdd38248c730935ff98
+'FranklMoment.moment_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[9/10] GraphThirdBound.lean 38fdc75a4f887e7702455e61597a4617cd2393c71e78271f7586847f3448f7ca
+'FranklMoment.uniform_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklMoment.sparse_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklMoment.triple_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[10/10] GraphThirdSharp.lean 867f7befd71a24399be68f09dc46e5804dee9e07cbbcb37aca0ccb5c28d90024
+'FranklMoment.sharp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklMoment.nine_five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 10 modules including shared support. 11 axiom reports.
