@@ -8,6 +8,7 @@ or problem source is changed.
 
 ## Results and proofs
 
+* [Predicting the first-entry time](passage/README.md) gives a uniform $O(K/\sqrt{\log(N/(M+1))})$ bound on the chance of a hit in one of $K$ times chosen separately for each endpoint of any target in $[0,M]$, for starts below $N$ with $N/(M+1)$ sufficiently large. It also treats windows of adjacent starts, both clocks and growing time moduli.
 * [Two clocks at first entry](joint/README.md) gives the exact condition for joint uniformity of the shortcut and ordinary time remainders, independently of the landing value. For equal growing moduli there are matching bounds of fourth-root order in the logarithm of sample size along a sequence of scales.
 * [Finite affine walks and cycle rates](lattice/README.md) gives a sequence of exact rational sums with limit zero precisely when the conjecture holds. Its exponential growth rate detects nontrivial cycles. The proof also gives a separate test for unbounded trajectories. The required limiting estimate remains open.
 * [Parity blocks on a nonrepeating orbit](words/Uniform.md) proves that the number of distinct length-$n$ parity blocks divided by $n$ tends to infinity. The [finite theorem](words/ParityGrowth.lean) finds the blocks in a linearly long prefix uniformly over starts with linearly many bits. Both clocks satisfy the result. Their parity words are [automatic or exponentially morphic](words/README.md) exactly for bounded trajectories.

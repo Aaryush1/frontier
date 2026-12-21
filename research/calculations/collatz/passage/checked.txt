@@ -1,0 +1,126 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+TwinWalk  0389b51d2f186d4d15fe027db425bd6c4061fbec027c530438407560a7c71d58
+TwinHold  81a8a7d3cc12b02df3886a71dfd15b7ee2280ad0f57eb9a7bc6179d234a5d70c
+TwinMove  b7197eb62030d0c5259277d766e8ba090f71e7338658913333365d4ed8f0d4af
+TwinBlocks  86a97dd1083811d18427523f4cbb6af3a9b0681ea652572236ce998e2826998f
+TwinMoments  01f2bb01ddb3bc3c3dde863d169b28f87562418a8bf92ddebf64d9697ce7325a
+TwinLower  56741b90a2f25c0ec960e6a9b9acb5d6a8333128b164d010c170f02bdc41c3d3
+TwinDelay  cf6587faa2e0904ad1760a35fe5c2c5a6aedbe0a702d7941229af4ab342c9bd9
+TwinCharge  090db1644e7dd3f875814064c5d668b12679cc2a07750f05341743dcf3162e17
+TwinOffset  554d0418e6b74bd9e8f8be5ec65500a036ca13104c4750817a93040a662dc909
+TwinBond  f52260c03430a61a4653550a589391f6d4949e55dec2b824ec280e304225ecdd
+TwinAbsorb  0f30a5aba406d1e00b34134661f730e0bba0a660db246a57c14618d3df55122b
+TwinCapital  92ef23c2d25c58816a047aeddd3921f04238ae3593400f42c546999d685ba0b8
+TwinTail  1101b99b85b4c55a037a1291db4705f5087e534880122a0b59ba20e2d7337f8e
+TwinUpper  eb8ca432fafa4c5d0b15567e035aff9c4dbc6ff408900465067367c105a0d0b8
+TwinClocks  aee7fe97dfedf25eebb6865955bca97bf116df3b881db06b8eef0ba1259e434e
+TwinDensity  4e1897b3733fe3978379d310c44081f8614f0c51f3c973ca3e6593442d48f9ef
+TwinIntervals  5307e96f64c4aa2e19edcdd766c72c16dd7c0fbdb1184c719bb0ca23c4050e51
+WindowLift  08736c125bab37e1c136e77597c4b3b6225c73129c4f333dbdffe6118f833ef4
+WindowAverage  75c12fa2f7ece6e38e432e8fd95888c7d1125d7da9110c4b3ba07e0555dcd2c4
+WindowErrors  71faf250b6f9febea2bd066988fa823f93d73ed2cf468eb014afc51d67d8db2e
+WindowLink  88f8f2fa5c2c04786fa06bf620ed9f5d6ded975fb09a8d69c0b94102947ff9ae
+WindowPrice  1cc74edd031eb600b014f24e2248c23c6e22bcb8d7cdfde6b21ffdd426ecd7c7
+WindowChain  8fd071d0da1ac5e957aeaea91655dab74f9d7514a764c7b1850ee9123ed8d137
+WindowWarm  466bf8c24bdaf64c935ac1944ed2e4f1fc6cde160176cc86f18a7f5ef2bf7fd2
+WindowClocks  78c3f89caa2653aa6b53aa74c4fccffac503ce4e17a955f04f4f2bcc51eb4b71
+WindowSample  7bf658b0417fc2b487fc5398f614a0495990baeed1cc4c29849c941a67d386fc
+WindowBounds  a489352bb284c1c2940a969a97108fa24aba32f51f314c84976d4048b0c034f1
+WindowSpread  f4252b77e80d84f2a26dfb94a052cb644a2025b485ee4e2b36860f726574b623
+WindowSurvival  f3458489c4abf63cea4d58d134ebf720bd07be93e5f6b9a5843edca9d260fc23
+WindowExponential  3edd1308d2cc6e048a2eff01907a4a4abb87ac27592873220c379ce5499ce333
+WindowCoins  b989e1df7936e0778890046404cd7c4d2cc96edd206c923b2624152516431186
+WindowSelect  1ee29894f814d6986ea3715a7193deabcc0b57772c43ead4c157ab169cbd3536
+WindowCentral  04f04abe3972a1fb9b69df462dbe3ef34cf6fd3a5e87ff9acd3e1ea58d56881b
+WindowLower  ed721dbbcb24ba3894039c71f7b9d5af9f444fcfb78074af6c924cfc51474691
+WindowCap  22bffbc0f78187237e3594dfa92edeb2e5db67097e57aa7874145c9f8582ee9f
+WindowOutcomes  d24566d472a3a3f255ac4a59fd1648e8a29c04e0c8dda5116b645fd859de3b48
+PassageLabel  398af9b20faf8892d54bf8fdc9b84240d7519e2a0b3519da662080c43fb0445d
+PassageRows  c48a6d4232e0c4a81cd7b6f53106665e3188a4924d1021984540af8107f659eb
+PassageWeights  c160d301e53bade0b7266a3bc141d03c9c84b0fceb0276271287a52c556ddcd9
+PassageLaw  122734f1040806d5d9bf1f9f45067eefff57753905a5aa59bb1af1e9f1220962
+PassageEntry  005cecbb94bbe1c1c5a07b7410ffbd19ec39ada8742a1be3704aa721e18673a7
+PassageShift  05d586e15ec1244408a35e0c4f8f7600f0ee036cda4ba80e0c357251813af531
+PassageTargets  a9060996762eec11e17301b459caa1a63c2d1830459ebff5b2d4701f944520c2
+PassagePrefix  d7e098f344f826a08b83572edd563a5f868563a95b1bab72dccbb8b504d86886
+PassageBounds  7c43b77ae997dfcc3951827aaeb3585f2192202cc23d5dca6cf9ddfb3b2efa03
+PassageMod  e77d954dfbc1c97578f866fdea2924859eda37d63e0380dbb817c10e907e7899
+PassageCrossing  67d904fd95ad30dc2def7cda9d8732ced7425f158a5a972f1a3ced13ceb3e18c
+PassagePigeonhole  2825c3d642b6176e474d3fb5603c203a4cfe374da58306a4211a20e3c966722e
+PassageExponents  947ec7fdc0b861f61b098be3ecab23170e39f985a5d21f83b5b4c5ca3097715e
+PassageShell  244161f9e2095f50b39e643f4ff6b73c261695a461af04867ca702717902e4d8
+PassageIterate  a1c912e46ea88fc14008fe559b058bd89e50cd3664ec387c65eac3ad05563291
+PassagePeriodic  365ce80878ad8d559646445a4a364aed810a157e01cbd1822ef1ed1f177d2ad8
+PassageMarked  ddc52473a24c85d266a65fa5e21eb0d529657419c69571cc3c6858f855d2ddda
+PassageFirst  673ef221f5cc49d2e489d1eb29f7d68b1a3b01b7a51d1ef74826a2b541544092
+PassagePeak  e8243d2c8f2aafb0afdf613a398f5ad605d89ccd09bca12ec3e38c570cde54f9
+PassageGood  96cb4b4b6d24be40e2af3052bc6279a5f7d9f7afc0316d66147e92f59920ab69
+PassageBand  07ebab7f0ab222a146929969a67181463ee6b358c12f275060a66954ba3c6f49
+PassageRange  ab4cbad43c39d933c09ed61c211527a54e1e645b6a4b3539af1ff9beaa65e7fd
+PassageCentral  8ed4a0d7fc3b1f6e2daff1bc659d6feeaacebd6e3745f7a9193e8995670ca4f6
+PassageSharp  2507771973bc949124ac12031ffe992305c1f3216923816751bf39fb72677c94
+PassageRare  a93ef6159e4820571cda8b637d8d2b855aa107c202ea341fc56a09537e91db61
+PassageAlive  2f92f473b4a338c769a7b7a235628c2967af7f042945e964b6d0a915f00f7223
+PassageRetain  1f0eeb534a4695d6178aa6679578aa2548783ab11f67ccece304fbe0ce04b868
+PassagePair  454bce98bd361b5e86f7bf9e34e4a44ce9516c1a4f5f958e3da455045d61d667
+PassageBlocks  ac7278a1ad415ff907a2b042a74e2191b8877595fa142d9ab3e9ec4e058be9ab
+PassageJump  1a059f6e79423234c60acc9e94d848c2d4263f5fb00936916867b5abd526b705
+PassageSeparate  9f7e14f673e53b878d01e48304c537b4181a6731d1ae8e7d91029dd82e6009a6
+PassageDiameter  3c5dc2cbe5d16791725376d43b1c2a6c1eb92994a8b1b86bdacc20b28919e840
+PassageTransfer  a7f97cdc8d4faad075d6c57636cb2e6778655fba0c3488a702ee95278d8acf22
+AuditPassage  23564ae14f3f6a5a4d58f52423833bb74291f5a80f1ab97fcf2febc6e64ad076
+'CollatzVisits.Passage.clock.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.Label.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.Label.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.entry_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.entry_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.rows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.sum_by_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.H_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.label_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.marked_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.harmonic_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.to_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.natural_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.first_time_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.avg_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.iter_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.residue_dyad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.period_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.observe_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.marked_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.charge_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.Band.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.first_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.middle_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.central_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.first_time_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.first_time_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.never_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.probe_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.cubic_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.tilt_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.signal_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.prefix_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.large_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.split_of_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.window_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.width_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.outside_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.rare_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.both_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.width_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Passage.window_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 72 modules and 52 axiom reports.
