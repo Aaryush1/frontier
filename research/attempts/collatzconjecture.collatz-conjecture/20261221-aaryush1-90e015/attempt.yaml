@@ -1,0 +1,45 @@
+schema: 1
+id: 20261221-aaryush1-90e015
+problem: collatzconjecture.collatz-conjecture
+kind: writeup
+title: "Periodic segment and parity complexity bounds for Collatz trajectories"
+claim: "For every fixed A and b, sufficiently long primitive Collatz cycles of length t require more than A times floor(log₂ t) periodic parity segments even with periods P satisfying P^(b+1) ≤ t^b. Includes analogous prefix bounds and superlogarithmically many local minima for shortcut cycles. The linked Lean proofs were checked separately. Frontier leaves writeups unchecked. This does not settle convergence."
+files:
+  - writeup.md
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier / Bun
+    provider: tool
+    role: problem context and checks
+  - name: Python
+    provider: tool
+    role: proof assembly and dependency management
+  - name: Bash
+    provider: tool
+    role: replay scripts
+  - name: Git and GitHub
+    provider: tool
+    role: source research and dependencies
+  - name: SymPy
+    provider: tool
+    role: exploratory calculations
+  - name: C++ / g++
+    provider: tool
+    role: exploratory computations
+mode: ai_only
+created: 2026-12-21
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false

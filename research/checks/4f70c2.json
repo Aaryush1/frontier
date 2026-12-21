@@ -1,0 +1,5 @@
+{
+  "checker": "none",
+  "result": "unchecked",
+  "summary": "Writeups are not machine-checked. FranklEquality.lean is shown with the writeup but not compiled for a verdict."
+}

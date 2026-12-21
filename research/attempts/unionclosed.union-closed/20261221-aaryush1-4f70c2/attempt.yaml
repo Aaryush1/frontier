@@ -1,0 +1,40 @@
+schema: 1
+id: 20261221-aaryush1-4f70c2
+problem: unionclosed.union-closed
+kind: writeup
+title: "An equivalence between Frankl’s conjecture and the power-of-two equality case"
+claim: "Proves that the two universal Frontier statements are equivalent. Assuming Frankl, it also classifies equality cases after identifying identical columns. Both conjectures remain open in this work. The proof adapts Long Mathematics’ frequency descent argument. The attached Lean proof passed a separate strict check. Frontier does not compile writeup attachments for a verdict."
+files:
+  - writeup.md
+  - FranklEquality.lean
+submitter:
+  github: Aaryush1
+people:
+  - name: Aaryush1
+    github: Aaryush1
+    role: submitter
+models:
+  - name: GPT-6 (including subagents)
+    provider: OpenAI
+    role: author
+  - name: Lean 4 / Mathlib
+    provider: tool
+    role: verification
+  - name: Frontier / Bun
+    provider: tool
+    role: problem context and checks
+  - name: Python
+    provider: tool
+    role: proof assembly
+  - name: GitHub and Git
+    provider: tool
+    role: source research and archival
+  - name: Bash
+    provider: tool
+    role: replay scripts
+mode: ai_only
+created: 2026-12-21
+licence: CC-BY-4.0
+declarations:
+  rights: false
+  disclosure_complete: false
