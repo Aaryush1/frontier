@@ -1,0 +1,95 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+TwinWalk  0389b51d2f186d4d15fe027db425bd6c4061fbec027c530438407560a7c71d58
+TwinMoments  01f2bb01ddb3bc3c3dde863d169b28f87562418a8bf92ddebf64d9697ce7325a
+TwinLower  56741b90a2f25c0ec960e6a9b9acb5d6a8333128b164d010c170f02bdc41c3d3
+TwinHold  81a8a7d3cc12b02df3886a71dfd15b7ee2280ad0f57eb9a7bc6179d234a5d70c
+TwinDelay  cf6587faa2e0904ad1760a35fe5c2c5a6aedbe0a702d7941229af4ab342c9bd9
+TwinOffset  554d0418e6b74bd9e8f8be5ec65500a036ca13104c4750817a93040a662dc909
+TwinCharge  090db1644e7dd3f875814064c5d668b12679cc2a07750f05341743dcf3162e17
+TwinAbsorb  0f30a5aba406d1e00b34134661f730e0bba0a660db246a57c14618d3df55122b
+TwinBond  f52260c03430a61a4653550a589391f6d4949e55dec2b824ec280e304225ecdd
+TwinCapital  92ef23c2d25c58816a047aeddd3921f04238ae3593400f42c546999d685ba0b8
+TwinTail  1101b99b85b4c55a037a1291db4705f5087e534880122a0b59ba20e2d7337f8e
+TwinUpper  eb8ca432fafa4c5d0b15567e035aff9c4dbc6ff408900465067367c105a0d0b8
+TwinMove  b7197eb62030d0c5259277d766e8ba090f71e7338658913333365d4ed8f0d4af
+TwinBlocks  86a97dd1083811d18427523f4cbb6af3a9b0681ea652572236ce998e2826998f
+TwinClocks  aee7fe97dfedf25eebb6865955bca97bf116df3b881db06b8eef0ba1259e434e
+TwinDensity  4e1897b3733fe3978379d310c44081f8614f0c51f3c973ca3e6593442d48f9ef
+TwinIntervals  5307e96f64c4aa2e19edcdd766c72c16dd7c0fbdb1184c719bb0ca23c4050e51
+RampBits  42c09646bbff851a2c97b18ab42e71c40ec46caf1eea5b302b10fd1324cd0381
+RampMean  665dfd79a289f470d0b7e6381aa9784b25d45897a739b7a17bfe51a9223b3fc8
+RampResidue  35da15d49a5f134de2c85306c525425953a8e20438b6ee99fd73cd385750f94e
+RampHeat  6c8083dd012566bd6b391258711a13b4875240eee9de4971b49f40fc27119e6e
+RampSmooth  b69bdc12bf18b53a6cd301ce7377f5d6269b50ab4c03b37571cee24debaf1181
+RampRelease  bdf8498a8791cb93944e8d19e876bdc3337b0e33e280f86e2b21706b96a7aeed
+RampLift  a6e81630ef0b44b62e4904732249ed418e4ad20840771a14fc3c7f97f8dbadd3
+RampActive  a5ff2454b2747546c3309fcbe98ef8c7e9d0730b2952ae3f7308294b7e4a2812
+RampSize  f78b285ce6a9dcfd92de217b71f9d8fcd4edc3aaa6011bf9c13f38cb8f237513
+RampBudget  ac168dfba0f5ee2e249de245afd7d1cbd5caf4a2e24088d82778ed930be0f3cd
+RampStage  25b364bf345d362c3bf81f1da53b89762a0005ab6ede6c2d6578f0dc3d53e54d
+RampUniform  553211d23f6abb9ccf74982cc8f8aa8389aad9fc72a85a47c1ac85e53318f31f
+RampPhysical  35d619cb8d96418e4603d0c9e6b6e72d8a4ed14ed33efa2d8c32f6c80890c75c
+RampSlope  01bd5f96715d7715de0ff1cdf5d3af3d7a2fd17bd84f988151c3a03b5224f70e
+RampIntercept  1e8825bd6bf971edc3524b635e32eded206091af4364aca66f3cf217abf6178c
+RampLimit  20c5945f9d342645cabb860c46e1b7a3c7b95f5e5c9509eea27dbbda62e8e11f
+RampOrbit  da3ec8446f64197f48c4f21c7b726d28f1bc603b0f5d6995e90f7249832c8446
+RampLength  922274888b264aac7a19f87101ab9792ca2ffa79e4950e57007a14aafa3a1d1b
+RampProper  4593cf1373bfa34b1bac0c9ebb235eb9aef748add1d1074deaa3edb04f7792c4
+RampScale  31e049c84e58db8eb41e01f2839f7ff29918b11b077a78f116d19d0454fb5be8
+RampMetricTail  b2a72fef6f279e02fcfffd76994f53562f4e486d6f52a3af9e25f0f49ac8fc9c
+RampRate  6649d22b32c7debe7806acba8cc574fc166d0b929405e692df612be161d43f32
+RampHamming  cddf25a18fea1511611e1353e14597677733b55b268f3cc95cc2c3668f78c206
+RampCompare  d2356ffb0d9431015bc51447ab2eab2c4c6cde90772737b86dfc88e510868874
+RampPacking  0af70645acdafd6830679a5a71bf6284fd539104823c85bded31e14797c1308e
+RampExceptional  d2ab6fe51b90e145ac664547ddf2ba1b12deed9a0c42761b7d291cb778ef1a67
+AuditDisplacements  16f84bc2aaa9b2c67f058926674a8d75bf04d376c0bbfa984878c7266dd40469
+'CollatzVisits.Twins.mix.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.spread_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.sq_to_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.square_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.cloud_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.cloud_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.heat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.heat_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.pause_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.long_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.ramp_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.finite_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.active_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.early_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.total_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.stage_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.early_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.height_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tail_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.chance_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.gap_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.curve_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.common_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.additive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.converge_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.limit_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.limit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.exact_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.affine_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tau_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tau_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tau_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tau_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.tau_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.affine_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.limit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.limit_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.survival_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.metric_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.metric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.height_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.chips_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.capped_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.parity_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.cheap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Twins.typical_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 46 modules and 47 axiom reports.

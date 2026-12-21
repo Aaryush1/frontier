@@ -1,0 +1,51 @@
+import RampRate
+import RampExceptional
+/-! # Dependency audit for the displacement results -/
+open CollatzVisits.Twins
+#print axioms mix.nine
+#print axioms spread_mean
+#print axioms sq_to_first
+#print axioms square_residue
+#print axioms cloud_period
+#print axioms cloud_mean
+#print axioms heat_energy
+#print axioms heat_lower
+#print axioms pause_spread
+#print axioms long_pause
+#print axioms ramp_active
+#print axioms finite_active
+#print axioms active_zero
+#print axioms early_test
+#print axioms total_fits
+#print axioms stage_or
+#print axioms early_price
+#print axioms height_uniform
+#print axioms tail_uniform
+#print axioms chance_grows
+#print axioms gap_grows
+#print axioms curve_summable
+#print axioms common_slope
+#print axioms additive_bound
+#print axioms converge_height
+#print axioms limit_harmonic
+#print axioms limit_unit
+#print axioms exact_height
+#print axioms affine_triangle
+#print axioms tau_add
+#print axioms tau_neg
+#print axioms tau_double
+#print axioms tau_large
+#print axioms tau_proper
+#print axioms affine_proper
+#print axioms limit_growth
+#print axioms limit_controls
+#print axioms survival_controls
+#print axioms metric_upper
+#print axioms metric_lower
+#print axioms height_rate
+#print axioms chips_bound
+#print axioms capped_average
+#print axioms parity_partition
+#print axioms packing
+#print axioms cheap_count
+#print axioms typical_gaps
