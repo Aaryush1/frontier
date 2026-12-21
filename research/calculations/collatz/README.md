@@ -8,6 +8,7 @@ or problem source is changed.
 
 ## Results and proofs
 
+* [Finite affine walks and cycle rates](lattice/README.md) gives a sequence of exact rational sums with limit zero precisely when the conjecture holds. Its exponential growth rate detects nontrivial cycles. The proof also gives a separate test for unbounded trajectories. The required limiting estimate remains open.
 * [Parity blocks on a nonrepeating orbit](words/Uniform.md) proves that the number of distinct length-$n$ parity blocks divided by $n$ tends to infinity. The [finite theorem](words/ParityGrowth.lean) finds the blocks in a linearly long prefix uniformly over starts with linearly many bits. Both clocks satisfy the result. Their parity words are [automatic or exponentially morphic](words/README.md) exactly for bounded trajectories.
 * [Compression and edit distance](words/Parsing.md) shows that on a nonrepeating orbit the number of phrases in a Lempel–Ziv parsing of the first $N$ parity bits grows faster than $\log N$. This also holds for the [grammar size](words/Fragments.md) and for the edit distance to any word with a fixed linear bound on block complexity. Other restrictions concern [arithmetic gaps](words/ArithmeticGaps.md) and [small digit sums](words/Digits.md).
 * [Visits to arbitrary intervals](intervals/README.md) proves that every trajectory has at most $C N^h/(1+\log N)^{3/2}$ distinct states in any interval of length $N\ge 1$, uniformly in the starting point and interval location. Here $h\approx0.9499555272$. See also [summability at the same exponent](critical/README.md).

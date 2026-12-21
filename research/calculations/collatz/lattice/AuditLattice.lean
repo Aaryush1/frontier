@@ -1,0 +1,50 @@
+import LatticeRecover
+import LatticeMoments
+/-! # Dependency audit for lattice scores and their spectra -/
+open CollatzLattice
+#print axioms affine
+#print axioms word_image
+#print axioms residue_code
+#print axioms lift_bounds
+#print axioms tiltProb_total
+#print axioms ratio_eq
+#print axioms U_exact
+#print axioms V_exact
+#print axioms cost_loop_pos
+#print axioms test_iff
+#print axioms onLoop_iff_test
+#print axioms Escapes.unbounded
+#print axioms escapes_of_unbounded
+#print axioms convergence_iff
+#print axioms U_limit
+#print axioms U_zero_iff
+#print axioms V_limit
+#print axioms V_infinite
+#print axioms V_zero_iff
+#print axioms mean_iff
+#print axioms finite_above
+#print axioms top_mean
+#print axioms spectral_gap
+#print axioms dominant_pos_iff
+#print axioms cost_global
+#print axioms log_upper
+#print axioms log_lower
+#print axioms pressure
+#print axioms Basin.profile_weight
+#print axioms series_bound
+#print axioms Mean.bound
+#print axioms error_bound
+#print axioms expansion
+#print axioms line_pos_iff
+#print axioms line_periodic
+#print axioms line_sum
+#print axioms spectral_expansion
+#print axioms rest_estimate
+#print axioms recovery
+#print axioms no_escape_floors
+#print axioms floorTest_complete
+#print axioms integer_criterion
+#print axioms moment_exact
+#print axioms moment_escape
+#print axioms moment_polynomial
+#print axioms moment_sufficient

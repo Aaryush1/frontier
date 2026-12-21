@@ -1,0 +1,65 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+Summability  2d6200bed56046040c806bee3006ed9d1e410edb378e88565cc9b36c81adc8b8
+LogLaw  085c466bd380cd6bad26d8f25110cd8b21c9528ec219744dd79239042f9b9e50
+LatticeWords  4c0af540c60d6abb332ada8636fd46f5a88ac25e034846c74a5c6f9415b8bb07
+LatticeCost  31300336986adba71ac4f7c94a4a89f8ae09fee4c969bce1de864667b8aab9e8
+LatticeCycles  d4747e078467b53125561b2e9f3956591ac82707d765091910169a68fcffa14d
+LatticeBridge  27579c01646e414572b19d1827d07a08d8debc14b71696a602a29e8ded436446
+LatticeLimit  ecea5efa34110065ade907ceb2bdc9b36d796c96191e549371ba24bb9c5b567d
+LatticeRates  c41758764fbd07d91bec291f86f4220359c7c577271932452c5082111208df1d
+LatticePressure  05352d330297b69e1a9be831df707788de11f8d519869f71bc8944015a58923d
+LatticeProfile  0197541d8ca28f2668e67f8158be153d0eb5defa2c40be42bb65e8a0db55c136
+LatticeExpansion  51e150f9f071c8e41c09ee8661fa558d1a0eb5752365e868111bd940abeaf881
+LatticeSpectrum  57c41534fe9eb3eb3d603fda704961da16e1f1d78f95cdd31fdcf2fdfe239a62
+LatticeRecover  4765cb0e979d37b1f1cc8cc50464da36714e081a87ed4b85e4f41a7bcdb4052a
+LatticeInteger  8f5fddd00ea7369a80a33e18ff135d36945d1c6cbcf592e7e8046d8981bcf82a
+LatticeMoments  13a0d254cdda65ccf822569cbbdeac0b5ad281e4f62bb7c08b69f835c3ecf3c6
+AuditLattice  962597ea64fa3454ee8080647c43dac9e8264f0739e6531ee7d8bb101cb84e56
+'CollatzLattice.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.word_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.residue_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.tiltProb_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.U_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.V_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.cost_loop_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.onLoop_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.Escapes.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.escapes_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.U_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.U_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.V_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.V_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.V_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.mean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.finite_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.top_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.dominant_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.cost_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.Basin.profile_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.Mean.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.line_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.line_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.spectral_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.rest_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.no_escape_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.floorTest_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.integer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.moment_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.moment_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.moment_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLattice.moment_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 17 modules and 46 axiom reports.
