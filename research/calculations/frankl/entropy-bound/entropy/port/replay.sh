@@ -6,6 +6,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 bash ./fetch-upstream.sh
 python3 prepare.py
 python3 prepare-tight.py
+python3 prepare-point.py
 python3 split-pairs.py
 python3 check_certificate.py | tee logs/check_certificate.log
 case "${1:-all}" in
@@ -29,7 +30,8 @@ for i in {01..12}; do
     bash ./build-one "YZPairs$i"
     bash ./build-one "YZCorners$i"
 done
-for name in YZCertificate4005 Improved FrontierForm; do
+for name in YZCertificate4005 Improved FrontierForm Dilution PointCost PointPost PointCover \
+            PointLoss PointArithmetic PointFinite PointThresholds; do
     bash ./build-one "$name"
 done
 if [[ "${1:-all}" != --frequency-only ]]; then

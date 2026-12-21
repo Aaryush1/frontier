@@ -49,6 +49,32 @@ once. Frequencies in the conclusion are measured on the original A.
 | 10^134 | 6 |
 | 10^167 | 6.005 |
 
+### Stronger bounds for bounded families
+
+[PointFinite.lean](PointFinite.lean) gives a family-size test for any
+proposed d ≥ 0.4005. [PointThresholds.lean](PointThresholds.lean) proves
+28 instances. Here m again counts the empty set once, and **all** the
+quoted lower bounds are strict and concern the original family. For example
+`FranklPoint.above_4020` gives more than 40.2% through 33 billion rows.
+These are unconditional for families in the specified size range.
+
+| Lower bound | Maximum m | Lower bound | Maximum m |
+| ---: | ---: | ---: | ---: |
+| 0.4006 | 10^120 | 0.4024 | 58 × 10^7 |
+| 0.4007 | 6 × 10^61 | 0.4025 | 27 × 10^7 |
+| 0.4008 | 17 × 10^41 | 0.4030 | 14 × 10^6 |
+| 0.4009 | 25 × 10^31 | 0.4035 | 21 × 10^5 |
+| 0.4010 | 3 × 10^26 | 0.4040 | 52 × 10^4 |
+| 0.4015 | 36 × 10^13 | 0.4050 | 72000 |
+| 0.4017 | 35 × 10^11 | 0.4060 | 20000 |
+| 0.40178 | 8 × 10^11 | 0.4070 | 7900 |
+| 0.4018 | 59 × 10^10 | 0.4080 | 3800 |
+| 0.4019 | 12 × 10^10 | 0.4090 | 2000 |
+| 0.4020 | 33 × 10^9 | 0.4100 | 1300 |
+| 0.4021 | 10^10 | 0.4120 | 610 |
+| 0.4022 | 35 × 10^8 | 0.4150 | 250 |
+| 0.4023 | 13 × 10^8 | 0.4200 | 90 |
+
 ## Context and provenance
 
 The starting point is Luke Ivers' [Lean proof of 0.4002](https://github.com/lukeivers/frankl-union-closed-4002-lean4/tree/5a66e6cc573ce790ac6819fd6c2e13584d952714),
@@ -147,6 +173,46 @@ otherwise, gives
 Bounding the logarithmic loss yields the asymptotic coefficient and
 the explicit decimal thresholds above. All logarithms are natural.
 The independent bridge directory also retains weaker conditional estimates.
+
+### Saving at one point and dilution
+
+Let d bound every uniform frequency in the family with the empty set
+adjoined. Let f be the largest actual frequency and let c = 0.4005. We
+already know f > c. Draw a uniform row with probability a = c/f and use
+the empty row otherwise. Call this law P. All marginals are at most c,
+and a point of maximum frequency has omission probability q = 1−c under
+P. This use of dilution is related to the family step in the Long
+Mathematics draft cited above.
+
+At the chosen point write K for the number of misses in the first pair
+and K′ for the resampled pair. They have the same marginal law. The
+expected number of misses in the four cross-unions is E[KK′], bounded
+above by E[K²] = 2q+2q². The independent union misses with probability
+q². Give each output row weight t if the chosen point is present and
+weight 1 otherwise. The total weight is at most m(1+d(t−1)) when t ≥ 1,
+and Gibbs' inequality bounds its entropy by
+
+    log m + log(1+d(t−1)) − Pr(point present) log t.
+
+Use t = 8/5 for cross-unions and t = 8/3 for the independent union.
+Take the log tangents at 5/4 and 5/3 respectively. The resulting saving in
+the combined output bound is at least 2.438547 − 4.92d. The posterior
+certificate still gives the lower bound 7H(P) for this weighted sum.
+Neither step requires P to be monotone.
+
+Consequently 7 times the following exact entropy loss must pay for
+that saving.
+
+    log m − H(P) = (a−a/m) log a + (1−a+a/m) log(a + m(1−a)).
+
+[PointLoss.lean](PointLoss.lean) proves that the loss increases with m and
+decreases with a by the tangent inequality for the logarithm. For m ≤ M,
+we can therefore use M and c/d. The arithmetic test takes a log tangent
+at 1 for the first term and at a chosen power of two for the second term.
+If its resulting upper bound multiplied by seven is strictly smaller
+than the saving, the supposed maximum d is impossible. This gives the
+finite-size conclusions above. The argument does not give a fixed
+improvement to the general threshold as M tends to infinity.
 
 ## Reproduction
 

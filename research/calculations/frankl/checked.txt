@@ -68,4 +68,9 @@ FranklQuotient
 'FranklQuotient.Core.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Boundary
 'FranklQuotient.Residual.five_forces_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklGraph
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graph7
+'FranklGraph.seven_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK
