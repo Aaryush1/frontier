@@ -1,0 +1,5 @@
+Owner assignments: 729, representatives: 16.
+Window size 4: 4 certificates, 60 legal trace checks, 12 deficit terms, 12 injections, 8 joins.
+Window size 5: 10 certificates, 284 legal trace checks, 50 deficit terms, 111 injections, 16 joins.
+Window size 6: 22 certificates, 1014 legal trace checks, 122 deficit terms, 250 injections, 0 joins.
+Accepted 36 integer certificates.

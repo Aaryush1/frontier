@@ -28,6 +28,7 @@ The [spectrum bound](threshold/README.md) constrains a possible counterexample. 
 
 ## The half-frequency threshold
 
+* **Two triples.** Take two distinct three-element members and let $U$ be their union. If no four-point subset of $U$ has all four singleton traces, [some point in $U$ occurs in at least half the family](pair/README.md). In particular a strict failure of join breadth at most three can have at most one three-element member.
 * **Two small transversals.** Suppose two groups of at most three points each meet every nonempty member. If their union contains a nonempty member, [Lean proves the half-frequency bound](covers/README.md). The groups may overlap. At join breadth at most three, any counterexample with a nonempty member must admit three pairwise disjoint transversals of size three.
 * **No shattered triple above any nonempty member.** For each nonempty member, restrict to its supersets in the family. Suppose that on every triple of points at most seven of the eight membership patterns occur in each such restriction. The [two-column theorem](anchor/README.md) gives two distinct active points with combined frequency at least the family size whenever two points are active. In particular one occurs in at least half. The condition permits the full family to shatter a triple.
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
