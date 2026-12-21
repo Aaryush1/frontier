@@ -5,7 +5,8 @@ import FormalConjectures.Wikipedia.UnionClosed
 
 Author: OpenAI GPT-6, December 2026.
 
-The results FranklLink.half and FranklLink.star_half impose no bound on the
+The results FranklLink.half, FranklLink.star_half and
+FranklLink.bip_half impose no bound on the
 support size, row count, sizes of the rows or number of pairs.
 FranklLink.Complete.realize does not require disjoint pairs.
 -/
@@ -862,3 +863,457 @@ theorem star_half (uc : IsUnionClosed F) (h : BreadthThree F) (s : Star F x y L)
 end FranklLink
 #print axioms FranklLink.Star.total
 #print axioms FranklLink.star_half
+
+/-
+# Complete bipartite links
+
+A row through x which misses a point in each part can be extended by
+filling either part. For each fixed point in one part, the opposite
+part admits a pair of leaves with the common-trace property.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x t a : α} {U V H L : Finset α}
+
+def bip (H L : Finset α) : Finset (Finset α) := H.biUnion fun i => L.image fun j => {i,j}
+
+structure Bip (F : Finset (Finset α)) (x : α) (H L : Finset α) : Prop where
+  left : H.Nonempty
+  right : L.Nonempty
+  apart : Disjoint H L
+  hit : ∀ i ∈ H, ∀ j ∈ L, Covers F x {i,j}
+  complete : Complete F x (bip H L)
+
+def through (F : Finset (Finset α)) (x : α) := F.filter (x ∈ ·)
+
+lemma Bip.swap (b : Bip F x H L) : Bip F x L H := by
+  refine ⟨b.right,b.left,b.apart.symm,?_,?_⟩
+  · intro j hj i hi
+    rw [show ({j,i} : Finset α) = {i,j} by ext; grind]
+    exact b.hit _ hi _ hj
+  intro P hp hc
+  obtain ⟨i,hi,hp'⟩ := mem_biUnion.mp (b.complete _ hp hc)
+  obtain ⟨j,hj,rfl⟩ := mem_image.mp hp'
+  exact mem_biUnion.mpr ⟨j,hj,mem_image.mpr ⟨i,hi,by ext; grind⟩⟩
+
+lemma Bip.fill (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (hu : U ∈ through F x) (ha : a ∈ L) (hna : a ∉ U) :
+    U ∪ H ∈ through F x := by
+  obtain ⟨huf,hx⟩ := mem_filter.mp hu
+  obtain ⟨W,hw,hn,hxn,hs⟩ := b.complete.realize (V := H) h huf hx (by
+    intro e he _
+    obtain ⟨i,hi,he'⟩ := mem_biUnion.mp he
+    obtain ⟨j,_,rfl⟩ := mem_image.mp he'
+    exact ⟨i,by simp [hi]⟩)
+  have hna' : a ∉ W := fun h' => (mem_union.mp (hs h')).elim hna
+    (fun ha' => disjoint_left.mp b.apart ha' ha)
+  have ht : H ⊆ W := by
+    intro i hi
+    obtain ⟨j,hj⟩ := b.hit _ hi _ ha _ hw hn hxn
+    grind
+  have he : U ∪ H = U ∪ W :=
+    Subset.antisymm (union_subset_union_right ht) (union_subset subset_union_left hs)
+  exact mem_filter.mpr ⟨he.symm ▸ uc _ huf _ hw,mem_union_left _ hx⟩
+
+lemma Bip.other (b : Bip F x H L) (uc : IsUnionClosed F)
+    (ht : t ∈ H) (ha : a ∈ L) :
+    0 ≤ ∑ U ∈ F.filter (x ∉ ·), prize {t,a} U := by
+  have he : {t,a} ∈ bip H L := mem_biUnion.mpr
+    ⟨t,ht,mem_image.mpr ⟨a,ha,rfl⟩⟩
+  apply b.complete.other _ uc he (b.hit t ht a ha)
+  intro e he'
+  obtain ⟨i,hi,he''⟩ := mem_biUnion.mp he'
+  obtain ⟨j,hj,rfl⟩ := mem_image.mp he''
+  have hn : i ≠ j := fun h' => disjoint_left.mp b.apart hi (h'.symm ▸ hj)
+  simp [hn]
+
+structure Choice (C : Finset (Finset α)) (H L : Finset α) (t : α) where
+  ht : t ∈ H
+  a : α
+  b : α
+  ha : a ∈ L
+  hb : b ∈ L
+  uniform : Uniform (C.filter (t ∉ ·)) L a b
+  apart : Disjoint H L
+
+lemma Bip.select (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (ht : t ∈ H) : Nonempty (Choice (through F x) H L t) := by
+  let A := (through F x).filter (t ∉ ·)
+  have hs : A ⊆ F := (filter_subset _ _).trans (filter_subset _ _)
+  have gate : ∀ U ∈ A, ∀ d ∈ L, d ∉ U → ∃ W ∈ F, t ∈ W ∧ W ∩ L ⊆ U := by
+    intro U hu d hd hdn
+    have he := b.fill h uc (mem_filter.mp hu).1 hd hdn
+    refine ⟨U ∪ H,(mem_filter.mp he).1,mem_union_right _ ht,?_⟩
+    intro i hi
+    obtain ⟨hi',hil⟩ := mem_inter.mp hi
+    exact (mem_union.mp hi').resolve_right fun hih => disjoint_left.mp b.apart hih hil
+  obtain ⟨a,ha,c,hc,hp⟩ := h.uniform b.right hs
+    (fun _ hu => (mem_filter.mp hu).2) gate
+  exact ⟨⟨ht,a,c,ha,hc,hp,b.apart⟩⟩
+
+end FranklLink
+#print axioms FranklLink.Bip.fill
+#print axioms FranklLink.Bip.select
+
+/-
+# Exceptional classes
+
+Rows are in the same class when they agree off H. For each choice of
+a pair of leaves, a class is exceptional if one row misses the two
+leaves and the corresponding center. The trace on L is then determined.
+Filling L injects these classes, as rows, into the rows containing L.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x t i : α} {U V H L : Finset α}
+
+def mark (t : α) (U : Finset α) : ℤ := if t ∈ U then 1 else 0
+
+def mass (H U : Finset α) : ℤ := #(H ∩ U)
+
+lemma mass_nn (H U : Finset α) : 0 ≤ mass H U := Int.natCast_nonneg _
+
+lemma same_trace (hd : Disjoint H L) (he : U ∪ H = V ∪ H) (hi : i ∈ L) :
+    i ∈ U ↔ i ∈ V := by
+  have hh : i ∉ H := fun hw => disjoint_left.mp hd hw hi
+  have ht : i ∈ U ∪ H ↔ i ∈ V ∪ H := he ▸ Iff.rfl
+  simpa [hh] using ht
+
+namespace Choice
+variable (p : Choice C H L t)
+
+def leaves (U : Finset α) : ℤ := mark p.a U + mark p.b U
+
+def exceptional (U : Finset α) : Prop :=
+  ∃ W ∈ C, t ∉ W ∧ W ∪ H = U ∪ H ∧ p.a ∉ W ∧ p.b ∉ W
+
+instance exceptionalDec (U : Finset α) : Decidable (p.exceptional U) := by
+  unfold exceptional
+  infer_instance
+
+def flag (U : Finset α) : ℤ := if p.exceptional U then 1 else 0
+
+lemma flag_cases (U : Finset α) : p.flag U = 0 ∨ p.flag U = 1 := by
+  unfold flag
+  split <;> simp
+
+lemma leaves_nn (U : Finset α) : 0 ≤ p.leaves U := by
+  unfold leaves mark
+  split_ifs <;> decide
+
+lemma flagged (he : p.exceptional U) : p.a ∉ U ∧ p.b ∉ U := by
+  obtain ⟨W,_,_,hw,ha,hb⟩ := he
+  exact ⟨fun ha' => ha ((same_trace p.apart hw p.ha).mpr ha'),
+    fun hb' => hb ((same_trace p.apart hw p.hb).mpr hb')⟩
+
+lemma avoids (hu : U ∈ C) (ht : t ∉ U) : 1 ≤ p.leaves U + p.flag U := by
+  by_cases he : p.exceptional U
+  · have hnn := p.leaves_nn U
+    rw [flag,if_pos he]
+    omega
+  have hh : p.a ∈ U ∨ p.b ∈ U := by
+    by_contra! hn
+    exact he ⟨U,hu,ht,rfl,hn⟩
+  rw [flag,if_neg he]
+  unfold leaves mark
+  rcases hh with hp | hp <;> split_ifs <;> first | contradiction | decide
+
+lemma stable (he : U ∪ H = V ∪ H) :
+    p.leaves U = p.leaves V ∧ p.flag U = p.flag V := by
+  have ha := same_trace p.apart he p.ha
+  have hb := same_trace p.apart he p.hb
+  have hh : p.exceptional U ↔ p.exceptional V := by simp only [exceptional,he]
+  simp only [leaves,mark,ha,hb,flag,hh,and_self]
+
+lemma full (hs : L ⊆ U) : p.leaves U = 2 ∧ p.flag U = 0 := by
+  have hn : ¬ p.exceptional U := fun he => (p.flagged he).1 (hs p.ha)
+  simp [leaves,mark,hs p.ha,hs p.hb,flag,hn]
+
+lemma incl (he : p.exceptional U) (hf : p.exceptional V) : U ∩ L ⊆ V := by
+  obtain ⟨W,hw,ht,hew,ha,hb⟩ := he
+  obtain ⟨Y,hy,ht',hey,ha',hb'⟩ := hf
+  have hu : W ∈ avoid2 (C.filter (t ∉ ·)) p.a p.b :=
+    mem_filter.mpr ⟨mem_filter.mpr ⟨hw,ht⟩,ha,hb⟩
+  have hv : Y ∈ avoid2 (C.filter (t ∉ ·)) p.a p.b :=
+    mem_filter.mpr ⟨mem_filter.mpr ⟨hy,ht'⟩,ha',hb'⟩
+  intro i hi
+  obtain ⟨hiu,hil⟩ := mem_inter.mp hi
+  have hiw := (same_trace p.apart hew hil).mpr hiu
+  exact (same_trace p.apart hey hil).mp (p.uniform W hu Y hv (mem_inter.mpr ⟨hiw,hil⟩))
+
+lemma transfer (he : p.exceptional U) (hf : p.exceptional V) (h : U ∪ L = V ∪ L) :
+    U ⊆ V := by
+  intro i hi
+  have hi' : i ∈ V ∪ L := h ▸ mem_union_left _ hi
+  exact (mem_union.mp hi').elim id fun hil => p.incl he hf (mem_inter.mpr ⟨hi,hil⟩)
+
+end Choice
+
+lemma Bip.image (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (p : Choice (through F x) H L t) (hu : U ∈ through F x)
+    (he : p.exceptional U) : U ∪ L ∈ through F x := by
+  by_cases hs : H ⊆ U
+  · obtain ⟨W,hw,ht,hew,_⟩ := he
+    have hf := b.swap.fill h uc hw p.ht ht
+    have hw' : W ⊆ U :=
+      (subset_union_left.trans hew.subset).trans (union_subset Subset.rfl hs)
+    have heq : U ∪ (W ∪ L) = U ∪ L := by rw [← union_assoc,union_eq_left.mpr hw']
+    rw [← heq]
+    obtain ⟨hu',hx⟩ := mem_filter.mp hu
+    exact mem_filter.mpr ⟨uc _ hu' _ (mem_filter.mp hf).1,mem_union_left _ hx⟩
+  obtain ⟨i,hi,hn⟩ := not_subset.mp hs
+  exact b.swap.fill h uc hu hi hn
+
+lemma Bip.pay (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (p : Choice (through F x) H L t) :
+    (∑ U ∈ through F x, p.flag U * mass H U) ≤
+      ∑ U ∈ through F x, if L ⊆ U then mass H U else 0 := by
+  simp only [Choice.flag,ite_mul,one_mul,zero_mul,← sum_filter]
+  let S := (through F x).filter p.exceptional
+  have hin : Set.InjOn (fun U => U ∪ L) ↑S := by
+    intro U hu V hv he
+    have heu := (mem_filter.mp hu).2
+    have hev := (mem_filter.mp hv).2
+    exact Subset.antisymm (p.transfer heu hev he) (p.transfer hev heu he.symm)
+  have hs : S.image (· ∪ L) ⊆ (through F x).filter (L ⊆ ·) := by
+    intro W hw
+    obtain ⟨U,hu,rfl⟩ := mem_image.mp hw
+    obtain ⟨hu',he⟩ := mem_filter.mp hu
+    exact mem_filter.mpr ⟨b.image h uc p hu' he,subset_union_right⟩
+  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hs (fun U _ _ => mass_nn H U))
+  rw [sum_image hin]
+  apply sum_le_sum
+  intro U _
+  unfold mass
+  exact_mod_cast card_le_card (inter_subset_inter (Subset.rfl : H ⊆ H)
+    (subset_union_left : U ⊆ U ∪ L))
+
+end FranklLink
+#print axioms FranklLink.Bip.pay
+
+/-
+# Two centers
+
+The adjusted row score uses one unit per occupied center to pay for
+each exceptional class. Rows containing all leaves have already paid
+out that amount for both centers. Every negative row is paid for by
+its completion, and at most one row per completion is negative.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x u v t : α} {U V H L : Finset α}
+
+lemma mark_cases (t : α) (U : Finset α) : mark t U = 0 ∨ mark t U = 1 := by
+  unfold mark
+  split <;> simp
+
+lemma mass_eq (he : H = {u,v}) (hn : u ≠ v) (U : Finset α) :
+    mass H U = mark u U + mark v U := by
+  by_cases hu : u ∈ U <;> by_cases hv : v ∈ U <;>
+    simp [mass,he,mark,hu,hv,insert_inter_of_mem,insert_inter_of_notMem,
+      singleton_inter_of_mem,singleton_inter_of_notMem,hn]
+
+lemma Choice.lower (p : Choice C H L t) (hu : U ∈ C) :
+    1 ≤ mark t U + p.leaves U + p.flag U := by
+  by_cases ht : t ∈ U
+  · have hl := p.leaves_nn U
+    have hf := p.flag_cases U
+    rw [mark,if_pos ht]
+    omega
+  have hh := p.avoids hu ht
+  rw [mark,if_neg ht]
+  omega
+
+variable (p : Choice C H L u) (q : Choice C H L v)
+
+def adjusted (U : Finset α) : ℤ :=
+  if L ⊆ U then 0 else
+    2 * mass H U + p.leaves U + q.leaves U - 4 +
+      p.flag U * mass H U + q.flag U * mass H U
+
+lemma adjusted.partial (h : adjusted p q U < 0) : ¬ L ⊆ U := by
+  intro hs
+  simp [adjusted,hs] at h
+
+lemma adjusted.cost (he : H = {u,v}) (hn : u ≠ v)
+    (hu : U ∈ C) (h : adjusted p q U < 0) :
+    -adjusted p q U ≤ adjusted p q (U ∪ H) := by
+  have hs := adjusted.partial p q h
+  have hs' : ¬ L ⊆ U ∪ H := by
+    intro hi
+    apply hs
+    intro i hit
+    exact (mem_union.mp (hi hit)).resolve_right
+      (fun him => disjoint_left.mp p.apart him hit)
+  obtain ⟨hp,hp'⟩ := p.stable (show (U ∪ H) ∪ H = U ∪ H by simp)
+  obtain ⟨hq,hq'⟩ := q.stable (show (U ∪ H) ∪ H = U ∪ H by simp)
+  have hr : mass H (U ∪ H) = 2 := by
+    rw [mass_eq he hn]
+    simp [mark,he]
+  have hmu := mark_cases u U
+  have hmv := mark_cases v U
+  have hm := p.lower hu
+  have hm' := q.lower hu
+  rw [adjusted,if_neg hs,adjusted,if_neg hs',hr,hp,hp',hq,hq',mass_eq he hn]
+  rcases p.flag_cases U with hp | hp <;> rcases q.flag_cases U with hq | hq <;>
+    rw [hp,hq] <;> omega
+
+lemma adjusted.within (he : H = {u,v}) (hn : u ≠ v)
+    (hu : U ∈ C) (h : adjusted p q U < 0) (hv : V ∈ C) (hs : U ∪ H = V ∪ H) :
+    U ⊆ V := by
+  obtain ⟨hp,hp'⟩ := p.stable hs
+  obtain ⟨hq,hq'⟩ := q.stable hs
+  have hm := p.lower hu
+  have hm' := q.lower hu
+  have hw := p.lower hv
+  have hw' := q.lower hv
+  have h₁ := mark_cases u U
+  have h₂ := mark_cases v U
+  have h₃ := mark_cases u V
+  have h₄ := mark_cases v V
+  have h₅ := p.leaves_nn U
+  have h₆ := q.leaves_nn U
+  rw [adjusted,if_neg (adjusted.partial p q h),mass_eq he hn] at h
+  have hb : mark u U ≤ mark u V ∧ mark v U ≤ mark v V := by
+    rcases p.flag_cases U with h₇ | h₇ <;> rcases q.flag_cases U with h₈ | h₈ <;>
+      rw [h₇,h₈] at h <;> omega
+  intro i hi
+  have hh : i ∈ V ∪ H := hs ▸ mem_union_left _ hi
+  rcases mem_union.mp hh with hit | hit
+  · exact hit
+  simp only [he,mem_insert,mem_singleton] at hit
+  rcases hit with rfl | rfl
+  · by_contra hx
+    simp [mark,hi,hx] at hb
+  · by_contra hx
+    simp [mark,hi,hx] at hb
+
+end FranklLink
+#print axioms FranklLink.adjusted.cost
+#print axioms FranklLink.adjusted.within
+
+/-
+# Summing the adjusted score
+
+All classes can be handled by one injection on the negative-score
+rows and a sum over the remaining nonnegative terms.
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F C : Finset (Finset α)} {x u v t : α} {U V H L : Finset α}
+
+lemma pay_by_map (C : Finset (Finset α)) (w : Finset α → ℤ) (g : Finset α → Finset α)
+    (maps : ∀ U ∈ C, w U < 0 → g U ∈ C)
+    (inj : ∀ U ∈ C, w U < 0 → ∀ V ∈ C, w V < 0 → g U = g V → U = V)
+    (lower : ∀ U ∈ C, w U < 0 → -w U ≤ w (g U)) : 0 ≤ ∑ U ∈ C, w U := by
+  let N := C.filter (fun U => w U < 0)
+  have hi : Set.InjOn g ↑N := fun U hu V hv => inj _ (mem_filter.mp hu).1
+    (mem_filter.mp hu).2 _ (mem_filter.mp hv).1 (mem_filter.mp hv).2
+  have hs : N.image g ⊆ C.filter (fun U => ¬ w U < 0) := by
+    intro Y hy
+    obtain ⟨U,hu,rfl⟩ := mem_image.mp hy
+    obtain ⟨hu',hn⟩ := mem_filter.mp hu
+    have hh := lower U hu' hn
+    exact mem_filter.mpr ⟨maps U hu' hn,by omega⟩
+  have hp : -(∑ U ∈ N, w U) ≤ ∑ U ∈ N.image g, w U := by
+    rw [sum_image hi,← sum_neg_distrib]
+    exact sum_le_sum fun U hu => lower _ (mem_filter.mp hu).1 (mem_filter.mp hu).2
+  have ht := hp.trans (sum_le_sum_of_subset_of_nonneg hs
+    (fun _ hu _ => le_of_not_gt (mem_filter.mp hu).2))
+  rw [← sum_filter_add_sum_filter_not C (fun U => w U < 0)]
+  unfold N at ht
+  omega
+
+variable (p : Choice (through F x) H L u) (q : Choice (through F x) H L v)
+
+lemma Bip.nonnegative (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (he : H = {u,v}) (hn : u ≠ v) :
+    0 ≤ ∑ U ∈ through F x, adjusted p q U := by
+  refine pay_by_map _ _ (· ∪ H) ?_ ?_ (fun _ hu => adjusted.cost p q he hn hu)
+  · intro U hu hg
+    obtain ⟨i,hi,hni⟩ := not_subset.mp (adjusted.partial p q hg)
+    exact b.fill h uc hu hi hni
+  intro U hu hu' V hv hv' heq
+  exact Subset.antisymm (adjusted.within p q he hn hu hu' hv heq)
+    (adjusted.within p q he hn hv hv' hu heq.symm)
+
+def raw (U : Finset α) :=
+  prize {u,p.a} U + prize {u,p.b} U + prize {v,q.a} U + prize {v,q.b} U
+
+lemma adjusted.expand (he : H = {u,v}) (hn : u ≠ v) (U : Finset α) :
+    adjusted p q U = raw p q U + p.flag U * mass H U + q.flag U * mass H U -
+      ((if L ⊆ U then mass H U else 0) + (if L ⊆ U then mass H U else 0)) := by
+  have hp : raw p q U = 2 * mass H U + p.leaves U + q.leaves U - 4 := by
+    simp only [raw,prize_pair,mass_eq he hn,Choice.leaves,mark]
+    ring
+  rw [hp,adjusted]
+  by_cases hs : L ⊆ U
+  · rw [if_pos hs,if_pos hs,(p.full hs).1,(p.full hs).2,(q.full hs).1,(q.full hs).2]
+    ring
+  rw [if_neg hs,if_neg hs]
+  ring
+
+lemma Bip.conditional (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (he : H = {u,v}) (hn : u ≠ v) :
+    0 ≤ ∑ U ∈ through F x, raw p q U := by
+  have ht := b.nonnegative p q h uc he hn
+  simp only [adjusted.expand p q he hn,sum_sub_distrib,sum_add_distrib] at ht
+  have hp := b.pay h uc p
+  have hq := b.pay h uc q
+  omega
+
+end FranklLink
+#print axioms FranklLink.Bip.conditional
+
+/-
+# The half bound for two centers and any number of leaves
+-/
+
+namespace FranklLink
+open Finset UnionClosed
+variable {α : Type*} [DecidableEq α]
+variable {F : Finset (Finset α)} {x u v : α} {H L : Finset α}
+
+lemma Bip.total (b : Bip F x H L) (h : BreadthThree F) (uc : IsUnionClosed F)
+    (p : Choice (through F x) H L u) (q : Choice (through F x) H L v)
+    (he : H = {u,v}) (hn : u ≠ v) :
+    0 ≤ ∑ U ∈ F, raw p q U := by
+  rw [← sum_filter_add_sum_filter_not F (x ∈ ·)]
+  refine add_nonneg (b.conditional p q h uc he hn) ?_
+  simp only [raw,sum_add_distrib]
+  exact add_nonneg (add_nonneg (add_nonneg (b.other uc p.ht p.ha)
+    (b.other uc p.ht p.hb)) (b.other uc q.ht q.ha)) (b.other uc q.ht q.hb)
+
+/-- A complete bipartite link with two points on one side suffices for
+the exact half bound, with no restriction on the other side. -/
+theorem bip_half (uc : IsUnionClosed F) (h : BreadthThree F)
+    (b : Bip F x H L) (size : #H = 2) :
+    ∃ i : α, (1 / 2 : ℚ) * #F ≤ #{X ∈ F | i ∈ X} := by
+  by_contra! hr
+  have rare (i : α) : 2 * #{U ∈ F | i ∈ U} < #F := by
+    have hi : (2 : ℚ) * #{U ∈ F | i ∈ U} < #F := by linarith only [hr i]
+    exact_mod_cast hi
+  obtain ⟨u,v,hn,he⟩ := card_eq_two.mp size
+  obtain ⟨p⟩ := b.select h uc (show u ∈ H by simp [he])
+  obtain ⟨q⟩ := b.select h uc (show v ∈ H by simp [he])
+  have ht := b.total h uc p q he hn
+  simp only [raw,prize_pair,sum_sub_distrib,sum_add_distrib,
+    ← sum_filter,sum_const,nsmul_eq_mul,mul_one] at ht
+  have ha := rare u
+  have hb := rare v
+  have hc := rare p.a
+  have hd := rare p.b
+  have he' := rare q.a
+  have hf := rare q.b
+  omega
+
+end FranklLink
+#print axioms FranklLink.bip_half

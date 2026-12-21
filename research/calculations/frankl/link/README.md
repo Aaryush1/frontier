@@ -1,19 +1,21 @@
-# Frankl’s conjecture from a matching or a star of transversals
+# Frankl’s conjecture from the graph of pair transversals
 
 Let F be a finite union-closed family of join breadth at most three.
 This means there are no four points on which the family realizes all
 four singleton traces. Choose a point x and form B from the nonempty
 rows omitting x. Suppose the transversals of B of size at most two
-form a nonempty collection E of two-element sets. Assume either of the
+form a nonempty collection E of two-element sets. Assume one of the
 following conditions.
 
 * The pairs in E are pairwise disjoint.
 * All the pairs in E contain a common point.
+* The pairs in E are the edges of a complete bipartite graph
+  with two vertices on one side and any positive number on the other.
 
 Then **some point occurs in at least half the rows of F**.
 
-The standalone Lean theorems are `FranklLink.half` and
-`FranklLink.star_half`. The sizes of the rows, the support, E and the
+The standalone Lean theorems are `FranklLink.half`,
+`FranklLink.star_half` and `FranklLink.bip_half`. The sizes of the rows, the support, E and the
 family are unbounded. Consider a possible counterexample of breadth at
 most three with no two-point transversal of its nonempty rows. At every
 x in a three-point transversal, two distinct three-point transversals
@@ -102,6 +104,50 @@ scores for the two pairs have nonnegative total, with each pair counted
 once even if they coincide. As before, the nonempty x-free rows pay
 for the possible empty row.
 
+## Two centers and any number of leaves
+
+Suppose E consists of all pairs joining H = {u,v} to L, with H,L
+disjoint. Call the points of H centers and the points of L leaves.
+Write C for the rows containing x. The realization lemma allows
+adjoining H to any row in C missing a leaf. Indeed the realizing row
+must contain both centers to meet the pairs with that leaf. Similarly
+we may adjoin L to any row in C missing a center.
+
+For each center t, apply the common-trace argument above to the rows
+in C missing t. Again we obtain two leaves, with repetition allowed,
+such that among rows missing those leaves and t, the trace on L is
+fixed. We use two pairs for u and two for v. Write kₜ(U) for the number
+of t’s selected leaves occurring in U, counted with multiplicities.
+Set r(U) = |U ∩ H|. The total score of the four pairs on U is
+
+    W(U) = 2r(U) + kᵤ(U) + kᵥ(U) − 4.
+
+Within C group rows by their completion U ∪ H. For each center t let
+mₜ(U) be 1 if some row in U's group omits t and its two selected leaves,
+and 0 otherwise. This flag is constant on a group. For each t, adjoining
+L injects all flagged rows into the rows in C containing L. To see that
+the image belongs to C, if U misses a center then adjoin L directly.
+If it contains both, take a witness row in its group missing t, adjoin L
+to the witness and take the union with U. The injection follows because
+all flagged rows have the same trace on L.
+
+Each flagged row can therefore draw r(U) units from its image for each
+flag. Rows containing L have W(U) = 2r(U), enough for both injections.
+It now suffices to prove the adjusted score has nonnegative total. It
+is zero on rows containing L, and elsewhere is
+
+    G(U) = W(U) + r(U)(mᵤ(U) + mᵥ(U)).
+
+Only rows missing a center can have negative G. For each center t
+missing from a row we have kₜ + mₜ ≥ 1 throughout the group. If a row
+with r = 0 exists, its group has kᵤ + kᵥ + mᵤ + mᵥ ≥ 2, so every row
+with r ≥ 1 in that group has nonnegative G. If a row with r = 1 has
+negative G, the same center is present in all rows of its group.
+Consequently at most one row per group can have negative G. In either
+case its completion pays the entire loss, since the completion has
+adjusted score kᵤ + kᵥ + 2(mᵤ + mᵥ). The combined score on C is
+nonnegative. Each pair again has nonnegative total score outside C.
+
 ## Verification
 
 The proof uses the pinned
@@ -120,10 +166,12 @@ sha256sum -c SHA256SUMS
 FRONTIER_LEAN=/absolute/path/to/frontier/lean ./replay.sh
 g++ -std=c++20 -O2 -Wall -Wextra -pedantic audit-link.cpp -o /tmp/audit-link
 /tmp/audit-link | diff -u audit-link.log -
+g++ -std=c++20 -O2 -Wall -Wextra -pedantic audit-bip.cpp -o /tmp/audit-bip
+/tmp/audit-bip | diff -u audit-bip.log -
 ```
 
 The replay uses Lean 4.33.1 with automatic implicit variables disabled
-and warnings treated as errors. All thirteen axiom reports are checked
+and warnings treated as errors. All twenty axiom reports are checked
 against `propext`, `Classical.choice` and `Quot.sound`.
 
 The independent C++20 audit enumerates all union-closed families with
@@ -133,4 +181,10 @@ and makes the half bound harder. At five points it checks 1,283,655
 matching choices of family and pivot, and 10,861,965 rows through those
 pivots. It also checks 2,101,060 pivots with stars of at least two edges,
 including the injections for all 7,811,040 minimizing ordered choices
-of leaves. The Lean proof does not use the audit output.
+of leaves.
+
+The second C++20 audit fixes the x-free rows to be ∅, H, L and H ∪ L,
+then enumerates all nonempty choices for C consistent with union closure
+and breadth at most three. With three leaves it checks 450,194 families,
+7,391,199 rows through x, and the payments for 975,377 negative rows.
+The Lean proof does not use either audit output.

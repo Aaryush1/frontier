@@ -11,4 +11,11 @@
 'FranklLink.Star.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.Star.total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklLink.star_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-Accepted 13 axiom reports.
+'FranklLink.Bip.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Bip.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Bip.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.adjusted.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.adjusted.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.Bip.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLink.bip_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 20 axiom reports.
