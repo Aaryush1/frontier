@@ -50,7 +50,7 @@ private lemma mass_right (F : Finset (Row n)) (P : Row n → ℝ)
   rw [return_moment F P hp L (fun _ y => miss i y), sum_comm]
   simp only [← sum_mul, hp.2, one_mul, miss_mass F P hp i]
 
-private lemma mass_pair (F : Finset (Row n)) (P : Row n → ℝ)
+lemma mass_pair (F : Finset (Row n)) (P : Row n → ℝ)
     (hp : IsProbDist F P) (L : LabelRule n) (i : Fin n) :
     (∑ p ∈ suppXYG F ×ˢ suppXYG F, resampledDist F P L p *
       (miss i p.1.1 * miss i p.1.2.1)) = (1 - ∑ x ∈ F.filter (i ∈ ·), P x)^2 := by
@@ -81,7 +81,7 @@ private lemma second_moment (F : Finset (Row n)) (P : Row n → ℝ)
   rw [← sum_mul, mass_pair F P hp L i]
   ring
 
-private lemma cross_moment (F : Finset (Row n)) (P : Row n → ℝ)
+lemma cross_moment (F : Finset (Row n)) (P : Row n → ℝ)
     (hp : IsProbDist F P) (L : LabelRule n) (i : Fin n) :
     let K (x : SpaceXYG n) := miss i x.1 + miss i x.2.1
     (∑ p ∈ suppXYG F ×ˢ suppXYG F, resampledDist F P L p * (K p.1 * K p.2)) ≤

@@ -4,9 +4,9 @@
 
 The main bound for general union-closed families containing a nonempty
 set is strictly greater than **801/2000**. The [bounded-size
-theorems](entropy/port/PointThresholds.lean) give stronger results, including
-above **0.402** through 33 billion rows and above **0.41** through 1,300
-rows. The size count includes the empty set. Several density conditions
+theorems](entropy/port/DeleteThresholds.lean) give stronger results, including
+above **0.405** through 1.4 × 10^32 rows and above **0.409** through 1.2
+billion rows. The size count includes the empty set. Several density conditions
 give the full **1/2** conclusion. The unrestricted conjecture is open.
 
 The files under `entropy/bridge` give the conditional amplification

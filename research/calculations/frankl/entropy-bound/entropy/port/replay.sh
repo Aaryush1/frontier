@@ -7,6 +7,8 @@ bash ./fetch-upstream.sh
 python3 prepare.py
 python3 prepare-tight.py
 python3 prepare-point.py
+python3 prepare-two.py
+python3 prepare-output.py
 python3 split-pairs.py
 python3 check_certificate.py | tee logs/check_certificate.log
 case "${1:-all}" in
@@ -31,7 +33,10 @@ for i in {01..12}; do
     bash ./build-one "YZCorners$i"
 done
 for name in YZCertificate4005 Improved FrontierForm Dilution PointCost PointPost PointCover \
-            PointLoss PointArithmetic PointFinite PointThresholds; do
+            PointLoss PointArithmetic PointFinite PointThresholds \
+            TwoCost TwoPost TwoArithmetic TwoSelection TwoCover TwoFinite TwoThresholds \
+            Perturb PerturbWinner Output OutputCover Clipping ClipScalar ClipFinite ClipThresholds ClipRate \
+            Thin Balance DeleteBound DeleteTests DeleteFrequency DeleteThresholds; do
     bash ./build-one "$name"
 done
 if [[ "${1:-all}" != --frequency-only ]]; then

@@ -173,8 +173,8 @@ The [newer Formal Conjectures snapshot](https://github.com/google-deepmind/forma
 
 ## Major conjectures
 
-* [Collatz](calculations/collatz/) includes a uniform sparsity estimate on individual paths, a Benford law for any nonrepeating orbit and explicit obstructions to early mergers with smaller starts. These results leave both nontrivial cycles and divergent trajectories open.
-* [Frankl’s union-closed sets conjecture](calculations/frankl/) holds for families with up to 54 sets, up to nine distinct nonempty incidence columns, or at most four nonempty sets per such column. For every family containing a nonempty set, Lean verifies that some point occurs in more than 40.05% of the sets. The results include fractional packing tests and two equivalent formulations of the full conjecture using monotone weights and unique equality cases. The unrestricted conjecture remains open here.
+* [Collatz](calculations/collatz/) includes lower bounds on parity complexity and local minima, a Benford law for nonrepeating paths, an inverse square law for backward reachability and bounds on the number of starts avoiding early mergers with smaller orbits. These results leave both nontrivial cycles and divergent trajectories open.
+* [Frankl’s union-closed sets conjecture](calculations/frankl/) holds for families with up to 54 sets, up to nine distinct nonempty incidence columns, up to eight generators or at most four nonempty sets per distinct column. For every family containing a nonempty set, Lean verifies that some point occurs in more than 40.05% of the sets. The results include fractional packing tests and a proof that Frontier’s power-of-two equality conjecture is equivalent to Frankl’s conjecture. The unrestricted conjecture remains open here.
 
 ## Further reading
 

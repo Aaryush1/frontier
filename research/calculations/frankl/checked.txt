@@ -73,4 +73,24 @@ FranklGraph
 'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 Graph7
 'FranklGraph.seven_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphProfiles
+'FranklGraph.bound_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.avoiding_boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.profile_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.wide_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graph8
+'FranklGraph.eight_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklEquality
+'FranklTight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.cover_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.avoid_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.frankl_implies_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.frankl_iff_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.boolean_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.full_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.separating_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.frontier_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK

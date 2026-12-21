@@ -6,7 +6,15 @@ forced halving. The full convergence conjecture remains open. The proofs
 use the pinned Frontier Lean environment. No catalog statement, checker
 or problem source is changed.
 
-## What is proved
+## Results and proofs
+
+* [Parity words and local minima](complexity/README.md) proves that the number of local minima on any sufficiently long primitive shortcut cycle exceeds any fixed multiple of the logarithm of its length. This extends to descriptions by periodic segments with growing periods, for both the shortcut and ordinary steps. The same analysis bounds the maximum height and number of distinct parity words. See the [unconditional theorems](complexity/Conclusions.lean).
+* [Backward reachability and forward excursions](reachability/README.md) studies how often a target has a much smaller ancestor. It proves existence and bounds for natural densities, exact past–future independence for the shortcut map, and a conditional route to boundedness by interchanging a limit and a weighted sum. It also counts starts that avoid every smaller orbit through a logarithmic time.
+* [An inverse square law](asymptotics/README.md) gives the limiting density of targets with an ancestor smaller by a factor of at least $r$, as $r$ grows. For the shortcut it is asymptotic to $\kappa/r^2$ with a strictly positive constant. The ordinary step has coefficient $5\kappa/2$. The height limit is taken first. The proof also determines the limiting probabilities of specified incoming parity words.
+
+Each linked collection includes its own replay and axiom reports. The six shared and supporting modules below can also be checked separately.
+
+## Individual trajectory estimates
 
 * **Sparse.lean** proves `visits_bound`. For any start x, the number of
   distinct shortcut states ever visited below 2^k is at most

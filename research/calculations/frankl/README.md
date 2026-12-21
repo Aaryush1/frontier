@@ -6,25 +6,34 @@
 
 For any such family containing a nonempty set, **some element occurs in strictly more than 40.05% of its members**. The same bound holds for a probability distribution on the sets with weights increasing under inclusion. The [proof and certificate](entropy-bound/entropy/port/README.md) adapt Luke Ivers’ Lean proof of 40.02%, based on the method of Yaoran Yang and Yutong Zhang. See the [Lean axiom reports](entropy-bound/entropy/port/evidence/axioms.log) and [integer checks](entropy-bound/entropy/port/evidence/check_certificate.log). Long Mathematics reports a stronger [general bound of 40.168055558%](https://hexagonmath.org/2612.01607v1) and [larger finite cases](https://github.com/long-mathematics/frankl-union-closed-sets). No record claim is intended.
 
-For a family with a nonempty member, the [28 finite-size bounds](entropy-bound/entropy/port/README.md#stronger-bounds-for-bounded-families) include the following. Count the empty set once when applying the size limit. The frequencies refer to the original family.
+The [fractional deletion](entropy-bound/entropy/port/README.md#bounded-size-estimates-from-fractional-deletion) and [clipping](entropy-bound/entropy/port/README.md#bounded-size-estimates-from-clipping) theorems give stronger guarantees. Count the empty set once when applying the size limit. The frequencies refer to the original family containing a nonempty member.
 
 | Size at most | Some element occurs in more than |
 | ---: | ---: |
-| 1,300 | 41% |
-| 72,000 | 40.5% |
-| 10,000,000,000 | 40.21% |
-| 33,000,000,000 | 40.2% |
+| 114,000 | 41% |
+| 1,200,000,000 | 40.9% |
+| $2.8 \times 10^{13}$ | 40.8% |
+| $1.5 \times 10^{18}$ | 40.7% |
+| $1.7 \times 10^{24}$ | 40.6% |
+| $1.4 \times 10^{32}$ | 40.5% |
+| $1.2 \times 10^{41}$ | 40.421% |
+
+When $L=\log m\ge 100$ using natural logarithms, [ClipRate.lean](entropy-bound/entropy/port/ClipRate.lean) gives a strict lower bound of $0.4005+0.04\log(L)/L$. The [Long Mathematics research log](https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/research/ongoing.md) also describes drafts of other bounds using different calculations, including [40.420516155% at all sizes](https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/research/frequency/core-margin).
 
 ## The half-frequency threshold
 
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
 * **Up to nine distinct nonempty columns** in the membership table, with no bound on the number of sets. See the [proof](Nine.md) of `FranklTrace.union_closed_nine`. It implies the result for at most nine ground points.
 * **The 50-set case** is an intermediate step. [FranklDensity.lean](FranklDensity.lean) proves `FranklTrace.family_card`, matching the exact type of the known 50-member variant in Formal Conjectures. The [counting proof](Fifty.md) uses separating families, entropy and a separate analysis of a three-element row.
-* **Few or sparsely overlapping generators.** A set of $g$ members generates the family if every nonempty member is a union of some of them. The conclusion holds when $g\le 7$, when $2^g$ is at most four times the family size, or when each point occurs in at most two generators. These are three separate tests. [The proof](Graph.md) uses a directed graph and two injections.
+* **Few or sparsely overlapping generators.** A set of $g$ members generates the family if every nonempty member is a union of some of them. The conclusion holds when $g\le 8$, when $2^g$ is at most four times the family size, or when each point occurs in at most two generators. These are three separate tests. [The generator proof](Graph.md) uses a directed graph and two injections. The [extension to eight](GraphProfiles.md) uses projections of disjoint blocks and also gives the half threshold when there are more than $2^{g-5}$ distinct nonempty incidence columns.
 * **Disjoint sets and fractional packings.** Adjoin the empty set if necessary and write $m$ for the resulting family size. If there are $k\ge 1$ disjoint nonempty members and $m\le 2^{k+1}$, some element occurs in at least half of the original members. More generally, the disjoint members can be replaced by a fractional packing of weight at least $k$. A fractional packing assigns nonnegative weights to nonempty members so that the weights at every element sum to at most one. [The packing proof](Packings.md) also gives a $3\cdot2^k$ cutoff when the total weight strictly exceeds $k$.
 * **Monotone weights.** [Equivalent.lean](Equivalent.lean) proves that the universal conjecture is equivalent to the corresponding half-of-total-weight conclusion for families with nonnegative real weights increasing under inclusion. The [proof](Weights.md) converts a weighted counterexample into an ordinary one by using many copies of the family and adding fresh elements.
 
 ## Equality and the full conjecture
+
+[FranklEquality.lean](FranklEquality.lean) proves that the full Frankl conjecture **is equivalent** to the conjecture that every nonempty union-closed family with maximum frequency exactly half has a power-of-two number of sets. See the [proof and attribution](Equality.md) and `FranklTight.frontier_equivalence` for the two Frontier statements written out explicitly.
+
+Under the universal Frankl assumption, the proof also establishes the full equality classification. After dropping unused points and identifying identical columns, every subset occurs. The argument uses a finite product with one blank label and an upper bound on pair counts.
 
 [Unique.lean](Unique.lean) proves `FranklTight.frankl_iff_unique`. The following question is equivalent to the full conjecture, when both are quantified over all nonempty ground types.
 

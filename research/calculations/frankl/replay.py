@@ -11,7 +11,7 @@ driver = [os.environ["LEAN_JOB"]] if os.environ.get("LEAN_JOB") else []
 modules = [
     "FranklDensity", "MonotoneLift", "Equivalent", "Double", "Unique", "WeightedSplit", "Packing", "EntropyCost",
     "Blocks", "Cube", "Consequence", "Profile", "Transversal", "FranklCompression",
-    "FranklQuotient", "Boundary", "FranklGraph", "Graph7",
+    "FranklQuotient", "Boundary", "FranklGraph", "Graph7", "GraphProfiles", "Graph8", "FranklEquality",
 ]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 

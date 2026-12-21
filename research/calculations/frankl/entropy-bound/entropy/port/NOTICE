@@ -18,8 +18,9 @@ OpenAI GPT-6 with subagents prepared the local changes and accompanying
 mathematics. The proof-module splits, Lean 4.33.1 compatibility changes, stronger small-entropy
 range, 0.4005 dual multipliers and prices, revised boundary of the last two
 bands, mask cost argument, product amplification, density consequences,
-single-point entropy saving and explicit bounded-family thresholds
-are local additions or adaptations. The generated CoverMask, TightCover and PointCover
+one- and two-point entropy savings, clipping the posterior law, the
+perturbation estimate, fractional deletion, bounded-family thresholds and asymptotic rate
+are local additions or adaptations. The generated CoverMask, TightCover, PointCover, TwoCover and OutputCover
 proofs explicitly reuse part of YangZhangReduction.lean. The routines in
 check_certificate.py and search.py use formulas and inputs derived from
 the Ivers library. Generated changes are marked in the Lean sources.
@@ -30,8 +31,8 @@ No verification results for a different theorem or toolchain are inherited.
 Adding the empty row to dilute the input distribution is an established
 idea. See also Long Mathematics, research/frequency/resampling/mixture/anchor
 (13 December 2026), for a use of this idea for general bounds. The local
-finite-size argument retains the exact entropy loss and uses a one-point
-output estimate. No source code or data from Long Mathematics is included.
+finite-size argument retains the exact entropy loss and uses one- and two-point
+output estimates. No source code or data from Long Mathematics is included.
 
 Tools used here include Lean 4.33.1, Mathlib, Formal Conjectures, Python,
 NumPy, SciPy (HiGHS), Bash, Git and GitHub for source access. The structural

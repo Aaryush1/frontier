@@ -1,0 +1,50 @@
+Sparse
+Summability
+LogLaw
+MergeBarrier
+Pieces
+Window
+Grouping
+Threshold
+CycleSize
+Parity
+Rotate
+TilingBounds
+Valleys
+Landing
+Adic23
+Powers
+Sharp
+Clock
+RawTiles
+OrdinaryBounds
+RawComplexity
+Climb
+Peaks
+Factors
+Places23
+Evertse
+'NumberField.exists_pos_forall_placeProd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.valuation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conclusions
+'Collatz.ThirdParty.EvanOman.two_log_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.Return.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.sharp_templates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.templates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.nonrepeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.raw_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.raw_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.raw_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.local_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.cycle_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.distinct_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.cyclic_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.first_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPieces.factor_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK

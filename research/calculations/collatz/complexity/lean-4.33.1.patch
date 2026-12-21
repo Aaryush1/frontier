@@ -1,0 +1,3115 @@
+Local modifications to Subspace-Theorems at 09835cb23557ae5ae0cf55a9c4ab9055f5d60338
+OpenAI GPT-6, December 2026. Each source file listed below is changed in this
+patch for compatibility with Lean 4.33.1, the corresponding Mathlib and the
+pre-existing names in the Formal Conjectures environment.
+See THIRD_PARTY_NOTICES.md and SUBSPACE-LICENSE for attribution and terms.
+
+diff --git a/ArithmeticHeights/Absolute.lean b/ArithmeticHeights/Absolute.lean
+index 4943aaf..ef95d04 100644
+--- a/ArithmeticHeights/Absolute.lean
++++ b/ArithmeticHeights/Absolute.lean
+@@ -138,13 +138,13 @@ private lemma absMulHeight_def {x : ι → K} (hx : ∀ i, IsIntegral ℚ (x i))
+     absMulHeight x =
+       Height.mulHeight (fun i ↦ (⟨x i, subset_adjoin ℚ _ ⟨i, rfl⟩⟩ : adjoin ℚ (Set.range x)))
+         ^ ((finrank ℚ (adjoin ℚ (Set.range x)) : ℝ))⁻¹ := by
+-  rw [absMulHeight, dite_eq_left_of_eq_true (eq_true hx)]
++  rw [absMulHeight, dif_pos hx]
+ 
+ open scoped Classical in
+ /-- The junk value: a tuple with a coordinate that is not algebraic has absolute height `1`. -/
+ lemma absMulHeight_eq_one_of_not_isIntegral {x : ι → K} (hx : ¬ ∀ i, IsIntegral ℚ (x i)) :
+     absMulHeight x = 1 := by
+-  rw [absMulHeight, dite_eq_right_of_eq_false (eq_false hx)]
++  rw [absMulHeight, dif_neg hx]
+ 
+ lemma absLogHeight_eq_zero_of_not_isIntegral {x : ι → K} (hx : ¬ ∀ i, IsIntegral ℚ (x i)) :
+     absLogHeight x = 0 := by
+@@ -446,11 +446,11 @@ theorem absMulHeight_eq_absMulHeight₁ (x : K) : absMulHeight ![x, 1] = absMulH
+         = ![AdjoinSimple.gen ℚ x, 1] := by
+       funext i
+       fin_cases i <;> exact Subtype.ext rfl
+-    rw [absMulHeight_eq_of_mem hmem, heq, absMulHeight₁, dite_eq_left_of_eq_true (eq_true hx),
++    rw [absMulHeight_eq_of_mem hmem, heq, absMulHeight₁, dif_pos hx,
+       Height.mulHeight₁_eq_mulHeight]
+   · have hne : ¬ ∀ i, IsIntegral ℚ ((![x, 1] : Fin 2 → K) i) := fun h ↦ hx (by simpa using h 0)
+     rw [absMulHeight_eq_one_of_not_isIntegral hne, absMulHeight₁,
+-      dite_eq_right_of_eq_false (eq_false hx)]
++      dif_neg hx]
+ 
+ /-- The logarithmic form of `NumberField.absMulHeight_eq_absMulHeight₁`. -/
+ theorem absLogHeight_eq_absLogHeight₁ (x : K) : absLogHeight ![x, 1] = absLogHeight₁ x :=
+@@ -755,7 +755,8 @@ as a value. -/
+ private lemma absMulHeight_fin_two_real : absMulHeight ![(3 / 4 : ℝ), 1] = 4 := by
+   rw [show ![(3 / 4 : ℝ), 1] = ⇑(Algebra.ofId ℚ ℝ) ∘ ![(3 / 4 : ℚ), 1] from by
+     funext i
+-    fin_cases i <;> simp, absMulHeight_comp, absMulHeight_fin_two_rat]
++    fin_cases i <;> simp]
++  exact (absMulHeight_comp (Algebra.ofId ℚ ℝ) ![(3 / 4 : ℚ), 1]).trans absMulHeight_fin_two_rat
+ 
+ /-- **Rejection test.** Scaling invariance fails for a transcendental scalar: `c • ![3/4, 1]` has
+ transcendental coordinates, so its absolute height is the junk value `1`, while the height of
+diff --git a/ArithmeticHeights/Arakelov.lean b/ArithmeticHeights/Arakelov.lean
+index 2dca257..5827138 100644
+--- a/ArithmeticHeights/Arakelov.lean
++++ b/ArithmeticHeights/Arakelov.lean
+@@ -224,7 +224,7 @@ lemma one_le_arakelovMulHeight (x : ι → K) : 1 ≤ arakelovMulHeight x := by
+   have hx' : (x i)⁻¹ • x ≠ 0 := by simp [hi, hx]
+   have hi' : ((x i)⁻¹ • x) i = 1 := by simp [hi]
+   rw [← arakelovMulHeight_smul_eq x (inv_ne_zero hi), arakelovMulHeight_eq hx']
+-  refine one_le_mul_of_one_le_of_one_le (Finset.one_le_prod₀ fun v _ ↦ ?_)
++  refine one_le_mul_of_one_le_of_one_le (Finset.one_le_prod fun v _ ↦ ?_)
+     (one_le_finprod fun v ↦ Finite.le_ciSup_of_le i (by simp [hi']))
+   have h1 : (1 : ℝ) ≤ ∑ j, v (((x i)⁻¹ • x) j) ^ 2 :=
+     le_trans (le_of_eq (by simp [hi']))
+@@ -385,7 +385,7 @@ private lemma sum_rpow_le_card_rpow_mul (v : InfinitePlace K) (x : ι → K) :
+ private lemma prod_iSup_pow_mult_le [Nonempty ι] (x : ι → K) :
+     ∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult ≤
+       ∏ v : InfinitePlace K, (∑ i, v (x i) ^ 2) ^ (v.mult / 2 : ℝ) :=
+-  Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (Real.iSup_nonneg fun i ↦ apply_nonneg v (x i)) _)
++  Finset.prod_le_prod (fun v _ ↦ pow_nonneg (Real.iSup_nonneg fun i ↦ apply_nonneg v (x i)) _)
+     fun v _ ↦ iSup_pow_mult_le_sum_rpow v x
+ 
+ /-- The archimedean half of the upper comparison. The exponent is collected with
+@@ -398,7 +398,7 @@ private lemma prod_sum_rpow_le (x : ι → K) :
+   calc ∏ v : InfinitePlace K, (∑ i, v (x i) ^ 2) ^ (v.mult / 2 : ℝ)
+       ≤ ∏ v : InfinitePlace K,
+           ((Fintype.card ι : ℝ) ^ ((1 : ℝ) / 2)) ^ v.mult * (⨆ i, v (x i)) ^ v.mult :=
+-        Finset.prod_le_prod₀ (fun v _ ↦ by positivity) fun v _ ↦ sum_rpow_le_card_rpow_mul v x
++        Finset.prod_le_prod (fun v _ ↦ by positivity) fun v _ ↦ sum_rpow_le_card_rpow_mul v x
+     _ = (∏ v : InfinitePlace K, ((Fintype.card ι : ℝ) ^ ((1 : ℝ) / 2)) ^ v.mult) *
+           ∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult := prod_mul_distrib
+     _ = (Fintype.card ι : ℝ) ^ ((totalWeight K : ℝ) / 2) *
+diff --git a/ArithmeticHeights/BombieriVaalerEntries.lean b/ArithmeticHeights/BombieriVaalerEntries.lean
+index bc47ecf..1c6c1bb 100644
+--- a/ArithmeticHeights/BombieriVaalerEntries.lean
++++ b/ArithmeticHeights/BombieriVaalerEntries.lean
+@@ -184,7 +184,7 @@ theorem exists_ne_zero_mem_ker_absMulHeight_le (A : Matrix (Fin m) ι K)
+     calc H ^ k = ∏ _l : Fin k, H := by
+           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+       _ ≤ ∏ l, absMulHeight fun j ↦ (b l : ι → K) j :=
+-          Finset.prod_le_prod₀ (fun l _ ↦ by positivity) fun l _ ↦ hl₀ l
++          Finset.prod_le_prod (fun l _ ↦ by positivity) fun l _ ↦ hl₀ l
+   have hfinal : H ≤ |(NumberField.discr K : ℝ)| ^ (2 * finrank ℚ K : ℝ)⁻¹
+       * C ^ ((A.rank : ℝ) / (Fintype.card ι - A.rank)) := by
+     have hstep := Real.rpow_le_rpow (by positivity) hpow
+diff --git a/ArithmeticHeights/BombieriVaalerMaxNorm.lean b/ArithmeticHeights/BombieriVaalerMaxNorm.lean
+index 1822a22..88e210a 100644
+--- a/ArithmeticHeights/BombieriVaalerMaxNorm.lean
++++ b/ArithmeticHeights/BombieriVaalerMaxNorm.lean
+@@ -173,7 +173,7 @@ theorem mulHeight_le_of_mem_smul_mixedCube [Finite ι] {r : ℝ} (hr : 0 < r) {x
+     · calc ∏ v ∈ Finset.univ.filter (fun v : InfinitePlace K ↦ v.IsReal),
+               (⨆ i, v (x i)) ^ v.mult
+           ≤ ∏ _v ∈ Finset.univ.filter (fun v : InfinitePlace K ↦ v.IsReal), (r * ballRadius 1) := by
+-            refine Finset.prod_le_prod₀
++            refine Finset.prod_le_prod
+               (fun v _ ↦ pow_nonneg (Real.iSup_nonneg fun i ↦ apply_nonneg _ _) _) fun v hv ↦ ?_
+             rw [Finset.mem_filter] at hv
+             rw [show v.mult = 1 from mult_isReal ⟨v, hv.2⟩, pow_one]
+@@ -184,7 +184,7 @@ theorem mulHeight_le_of_mem_smul_mixedCube [Finite ι] {r : ℝ} (hr : 0 < r) {x
+               (⨆ i, v (x i)) ^ v.mult
+           ≤ ∏ _v ∈ Finset.univ.filter (fun v : InfinitePlace K ↦ ¬ v.IsReal),
+               ((r * ballRadius 2) ^ 2) := by
+-            refine Finset.prod_le_prod₀
++            refine Finset.prod_le_prod
+               (fun v _ ↦ pow_nonneg (Real.iSup_nonneg fun i ↦ apply_nonneg _ _) _) fun v hv ↦ ?_
+             rw [Finset.mem_filter] at hv
+             have hc : v.IsComplex := not_isReal_iff_isComplex.1 hv.2
+@@ -407,7 +407,7 @@ theorem exists_basis_prod_mulHeight_le :
+     ring
+   calc (∏ l, Height.mulHeight ((x ∘ s) l))
+       ≤ ∏ l : Fin (finrank K V), C * lam (finrank ℚ K * l.val) ^ finrank ℚ K :=
+-        Finset.prod_le_prod₀ (fun l _ ↦ (Height.mulHeight_pos _).le) fun l _ ↦ hheight l
++        Finset.prod_le_prod (fun l _ ↦ (Height.mulHeight_pos _).le) fun l _ ↦ hheight l
+     _ = C ^ finrank K V * ∏ l : Fin (finrank K V), lam (finrank ℚ K * l.val) ^ finrank ℚ K := by
+         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+     _ ≤ C ^ finrank K V * ∏ j ∈ Finset.range (finrank ℚ K * finrank K V), lam j := by
+diff --git a/ArithmeticHeights/BombieriVaalerRelative.lean b/ArithmeticHeights/BombieriVaalerRelative.lean
+index f8be988..7eb3476 100644
+--- a/ArithmeticHeights/BombieriVaalerRelative.lean
++++ b/ArithmeticHeights/BombieriVaalerRelative.lean
+@@ -96,19 +96,19 @@ private lemma prod_range_pow_le {k : ℕ} (G : ℕ → ℝ) (h1 : ∀ i, 1 ≤ G
+   set P₁ := ∏ i ∈ Finset.range k', G i with hP1def
+   set P₂ := ∏ i ∈ Finset.Ico k' k, G i with hP2def
+   have hP : P₁ * P₂ = ∏ i ∈ Finset.range k, G i := Finset.prod_range_mul_prod_Ico G hk'
+-  have hP1 : 1 ≤ P₁ := Finset.one_le_prod₀ fun i _ ↦ h1 i
+-  have hP2 : 1 ≤ P₂ := Finset.one_le_prod₀ fun i _ ↦ h1 i
++  have hP1 : 1 ≤ P₁ := Finset.one_le_prod fun i _ ↦ h1 i
++  have hP2 : 1 ≤ P₂ := Finset.one_le_prod fun i _ ↦ h1 i
+   set c := G k' with hcdef
+   have hc1 : 1 ≤ c := h1 k'
+   have hub : P₁ ≤ c ^ k' := by
+     calc P₁ ≤ ∏ _i ∈ Finset.range k', c :=
+-          Finset.prod_le_prod₀ (fun i _ ↦ by linarith [h1 i])
++          Finset.prod_le_prod (fun i _ ↦ by linarith [h1 i])
+             (fun i hi ↦ hm i k' (le_of_lt (Finset.mem_range.1 hi)) hlt)
+       _ = c ^ k' := by rw [Finset.prod_const, Finset.card_range]
+   have hlb : c ^ (k - k') ≤ P₂ := by
+     calc c ^ (k - k') = ∏ _i ∈ Finset.Ico k' k, c := by
+           rw [Finset.prod_const, Nat.card_Ico]
+-      _ ≤ P₂ := Finset.prod_le_prod₀ (fun i _ ↦ by linarith)
++      _ ≤ P₂ := Finset.prod_le_prod (fun i _ ↦ by linarith)
+             (fun i hi ↦ hm k' i (Finset.mem_Ico.1 hi).1 (Finset.mem_Ico.1 hi).2)
+   have key : P₁ ^ (k - k') ≤ P₂ ^ k' := by
+     calc P₁ ^ (k - k') ≤ (c ^ k') ^ (k - k') := pow_le_pow_left₀ (by linarith) hub _
+@@ -222,7 +222,7 @@ private theorem exists_linearIndependent_mem_ker_prod_absMulHeight_le_aux
+   set Dk : ℝ := |(NumberField.discr K : ℝ)| with hDkdef
+   have hDk0 : (0 : ℝ) ≤ Dk := abs_nonneg _
+   have hP1 : 1 ≤ P :=
+-    Finset.one_le_prod₀ fun i _ ↦ one_le_pow₀
++    Finset.one_le_prod fun i _ ↦ one_le_pow₀
+       (Real.one_le_rpow (one_le_arakelovMulHeight _) (by positivity))
+   set Q : ℝ := Dk ^ ((k : ℝ) / (2 * finrank ℚ K)) * P with hQdef
+   have hQ0 : (0 : ℝ) ≤ Q := by positivity
+@@ -341,7 +341,7 @@ private theorem exists_ne_zero_mem_ker_absMulHeight_le_relative_aux (A : Matrix
+   set Dk : ℝ := |(NumberField.discr K : ℝ)| with hDkdef
+   have hDk0 : (0 : ℝ) ≤ Dk := abs_nonneg _
+   have hP1 : 1 ≤ P :=
+-    Finset.one_le_prod₀ fun i _ ↦ one_le_pow₀
++    Finset.one_le_prod fun i _ ↦ one_le_pow₀
+       (Real.one_le_rpow (one_le_arakelovMulHeight _) (by positivity))
+   set H : ℝ := absMulHeight (x l₀) with hHdef
+   have hH1 : 1 ≤ H := one_le_absMulHeight _
+@@ -350,7 +350,7 @@ private theorem exists_ne_zero_mem_ker_absMulHeight_le_relative_aux (A : Matrix
+     calc H ^ k' = ∏ _l : Fin k', H := by
+           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+       _ ≤ ∏ l, absMulHeight (x l) :=
+-          Finset.prod_le_prod₀ (fun l _ ↦ by positivity) fun l _ ↦ hl₀ l
++          Finset.prod_le_prod (fun l _ ↦ by positivity) fun l _ ↦ hl₀ l
+   have hfinal : H ≤ Dk ^ (2 * finrank ℚ K : ℝ)⁻¹ * P ^ ((k' : ℝ))⁻¹ := by
+     have hstep := Real.rpow_le_rpow (by positivity) hpow
+       (by positivity : (0 : ℝ) ≤ (k' : ℝ)⁻¹)
+diff --git a/ArithmeticHeights/Extension.lean b/ArithmeticHeights/Extension.lean
+index e98df49..616ed0e 100644
+--- a/ArithmeticHeights/Extension.lean
++++ b/ArithmeticHeights/Extension.lean
+@@ -102,7 +102,7 @@ private lemma card_filter_comp_eq (ψ : K →+* ℂ) :
+     #{φ : L →+* ℂ | φ.comp (algebraMap K L) = ψ} = finrank K L := by
+   let : Algebra K ℂ := ψ.toAlgebra
+   rw [← AlgHom.card K L ℂ]
+-  refine (Finset.card_nbij AlgHom.toRingHom (fun σ _ ↦ ?_) AlgHom.toRingHom_injective.injOn
++  refine (Finset.card_nbij AlgHom.toRingHom (fun σ _ ↦ ?_) (fun _ _ _ _ eq => AlgHom.ext (fun a => DFunLike.congr_fun eq a))
+     (fun φ hφ ↦ ?_)).symm
+   · simp only [Finset.coe_filter, Set.mem_ofPred_eq, mem_univ, true_and]
+     ext r
+@@ -267,7 +267,7 @@ theorem absMulHeight₁_eq (x : K) :
+   have hx : IsIntegral ℚ x := Algebra.IsIntegral.isIntegral x
+   have : FiniteDimensional ℚ ℚ⟮x⟯ := IntermediateField.adjoin.finiteDimensional hx
+   have : NumberField ℚ⟮x⟯ := {}
+-  rw [absMulHeight₁, dite_eq_left_of_eq_true (eq_true hx)]
++  rw [absMulHeight₁, dif_pos hx]
+   have key : Height.mulHeight₁ (IntermediateField.AdjoinSimple.gen ℚ x) ^ finrank ℚ⟮x⟯ K
+       = Height.mulHeight₁ x := mulHeight₁_pow_finrank _
+   have hpos : (0 : ℝ) ≤ Height.mulHeight₁ (IntermediateField.AdjoinSimple.gen ℚ x) :=
+diff --git a/ArithmeticHeights/GaussLemma.lean b/ArithmeticHeights/GaussLemma.lean
+index ef2bfca..24fa0de 100644
+--- a/ArithmeticHeights/GaussLemma.lean
++++ b/ArithmeticHeights/GaussLemma.lean
+@@ -243,7 +243,7 @@ theorem iSup_coeff_eq_gaussNorm (v : AbsoluteValue K ℝ) (p : K[X]) :
+ theorem iSup_coeff_eq_iSup_fin (v : AbsoluteValue K ℝ) (p : K[X]) :
+     (⨆ n : ℕ, v (p.coeff n)) = ⨆ i : Fin (p.natDegree + 1), v (p.coeff i.val) := by
+   refine le_antisymm (Real.iSup_le (fun n ↦ ?_) (Real.iSup_nonneg fun _ ↦ v.nonneg _))
+-    (Real.iSup_le (fun i ↦ le_ciSup (Finsupp.bddAbove_range_apply p.coeff v) i.val)
++    (Real.iSup_le (fun i ↦ le_ciSup (Finsupp.bddAbove_range_apply p.toFinsupp.coeff v) i.val)
+       (Real.iSup_nonneg fun _ ↦ v.nonneg _))
+   rcases le_or_gt n p.natDegree with h | h
+   · exact Finite.le_ciSup_of_le (⟨n, Nat.lt_succ_of_le h⟩ : Fin (p.natDegree + 1)) le_rfl
+@@ -255,7 +255,7 @@ theorem iSup_coeff_pos {v : AbsoluteValue K ℝ} {p : K[X]} (hp : p ≠ 0) :
+     0 < ⨆ n : ℕ, v (p.coeff n) := by
+   obtain ⟨n, hn⟩ := Polynomial.support_nonempty.mpr hp
+   exact lt_of_lt_of_le (v.pos (Polynomial.mem_support_iff.mp hn))
+-    (le_ciSup (Finsupp.bddAbove_range_apply p.coeff v) n)
++    (le_ciSup (Finsupp.bddAbove_range_apply p.toFinsupp.coeff v) n)
+ 
+ /-- **Gauss's lemma for heights** (Bombieri–Gubler, Lemma 1.6.3; Hindry–Silverman, §B.7). At a
+ nonarchimedean absolute value the local factor of the height is exactly multiplicative. This is
+@@ -288,7 +288,7 @@ What remains is a hypothesis at the archimedean places only; Layer 2.3 supplies
+ -/
+ 
+ omit [AdmissibleAbsValues K] in
+-private lemma coeff_ne_zero {p : K[X]} (hp : p ≠ 0) : p.coeff ≠ 0 :=
++private lemma coeff_ne_zero {p : K[X]} (hp : p ≠ 0) : p.toFinsupp.coeff ≠ 0 :=
+   Finsupp.support_nonempty_iff.mp (Polynomial.support_nonempty.mpr hp)
+ 
+ /-- **The height of a product, upper half.** A bound on the local factors at the *archimedean*
+@@ -385,8 +385,8 @@ classically for any `σ` — and none of the well-foundedness that `MonomialOrde
+ -/
+ 
+ omit [Field K] in
+-private lemma coeff_ne_zero [CommSemiring K] {p : MvPolynomial σ K} (hp : p ≠ 0) :
+-    p.coeff ≠ 0 :=
++private lemma coeff_ne_zero {R : Type*} [CommSemiring R] {p : MvPolynomial σ R} (hp : p ≠ 0) :
++    (AddMonoidAlgebra.coeff p) ≠ 0 :=
+   Finsupp.support_nonempty_iff.mp (MvPolynomial.support_nonempty.mpr hp)
+ 
+ /-- The local factor of a nonzero polynomial is positive. -/
+@@ -394,15 +394,15 @@ theorem iSup_coeff_pos {v : AbsoluteValue K ℝ} {p : MvPolynomial σ K} (hp : p
+     0 < ⨆ m : σ →₀ ℕ, v (p.coeff m) := by
+   obtain ⟨m, hm⟩ := Finsupp.support_nonempty_iff.mpr (coeff_ne_zero hp)
+   exact lt_of_lt_of_le (v.pos (Finsupp.mem_support_iff.mp hm))
+-    (le_ciSup (Finsupp.bddAbove_range_apply p.coeff v) m)
++    (le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff p) v) m)
+ 
+ private lemma iSup_coeff_mul_le {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
+     (p q : MvPolynomial σ K) :
+     (⨆ m : σ →₀ ℕ, v ((p * q).coeff m))
+       ≤ (⨆ m : σ →₀ ℕ, v (p.coeff m)) * ⨆ m : σ →₀ ℕ, v (q.coeff m) := by
+   classical
+-  have hbp := Finsupp.bddAbove_range_apply p.coeff v
+-  have hbq := Finsupp.bddAbove_range_apply q.coeff v
++  have hbp := Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff p) v
++  have hbq := Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff q) v
+   have hnp : (0 : ℝ) ≤ ⨆ m : σ →₀ ℕ, v (p.coeff m) := Real.iSup_nonneg fun _ ↦ v.nonneg _
+   have hnq : (0 : ℝ) ≤ ⨆ m : σ →₀ ℕ, v (q.coeff m) := Real.iSup_nonneg fun _ ↦ v.nonneg _
+   refine Real.iSup_le (fun m ↦ ?_) (by positivity)
+@@ -417,23 +417,23 @@ private lemma le_iSup_coeff_mul [LinearOrder σ] {v : AbsoluteValue K ℝ} (hv :
+     (⨆ m : σ →₀ ℕ, v (p.coeff m)) * (⨆ m : σ →₀ ℕ, v (q.coeff m))
+       ≤ ⨆ m : σ →₀ ℕ, v ((p * q).coeff m) := by
+   classical
+-  have hbp := Finsupp.bddAbove_range_apply p.coeff v
+-  have hbq := Finsupp.bddAbove_range_apply q.coeff v
+-  have hbpq := Finsupp.bddAbove_range_apply (p * q).coeff v
++  have hbp := Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff p) v
++  have hbq := Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff q) v
++  have hbpq := Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff (p * q)) v
+   obtain ⟨i, hi, hilt⟩ :=
+     Finsupp.exists_min_eq_iSup_apply (toLex : (σ →₀ ℕ) → Lex (σ →₀ ℕ)) (coeff_ne_zero hp) v
+   obtain ⟨j, hj, hjlt⟩ :=
+     Finsupp.exists_min_eq_iSup_apply (toLex : (σ →₀ ℕ) → Lex (σ →₀ ℕ)) (coeff_ne_zero hq) v
+   have key : v ((p * q).coeff (i + j)) = v (p.coeff i * q.coeff j) := by
+     rw [MvPolynomial.coeff_mul]
+-    refine hv.apply_sum_eq_of_lt (fun x : (σ →₀ ℕ) × (σ →₀ ℕ) ↦ p.coeff x.1 * q.coeff x.2)
+-      v.map_neg (k := (i, j)) (Finset.mem_antidiagonal.mpr rfl) ?_
++    refine hv.apply_sum_eq_of_lt (l := fun x : (σ →₀ ℕ) × (σ →₀ ℕ) ↦ p.coeff x.1 * q.coeff x.2)
++      (fun x => (v.map_neg x).symm) (k := (i, j)) (Finset.mem_antidiagonal.mpr rfl) ?_
+     rintro ⟨a, b⟩ hab hne
+     have hsum : a + b = i + j := Finset.mem_antidiagonal.mp hab
+     have hane : a ≠ i := by
+       rintro rfl
+       exact hne (by simp [add_left_cancel hsum])
+-    rw [map_mul, map_mul, hi, hj]
++    erw [map_mul, map_mul, hi, hj]
+     rcases lt_or_gt_of_ne (fun h ↦ hane (toLex.injective h)) with h | h
+     · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (le_ciSup hbq b) (v.nonneg _))
+         (mul_lt_mul_of_pos_right (hilt a h) (iSup_coeff_pos hq))
+@@ -445,7 +445,7 @@ private lemma le_iSup_coeff_mul [LinearOrder σ] {v : AbsoluteValue K ℝ} (hv :
+       exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_ciSup hbp a) (v.nonneg _))
+         (mul_lt_mul_of_pos_left (hjlt b hb) (iSup_coeff_pos hp))
+   calc (⨆ m : σ →₀ ℕ, v (p.coeff m)) * ⨆ m : σ →₀ ℕ, v (q.coeff m)
+-      = v ((p * q).coeff (i + j)) := by rw [key, map_mul, hi, hj]
++      = v ((p * q).coeff (i + j)) := by erw [key, map_mul, hi, hj]; rfl
+     _ ≤ ⨆ m : σ →₀ ℕ, v ((p * q).coeff m) := le_ciSup hbpq _
+ 
+ /-- **Gauss's lemma for heights, multivariate.** At a nonarchimedean absolute value the local
+@@ -610,7 +610,7 @@ example : (((X : ℚ[X]) - C 2) * ((X : ℚ[X]) - C 3)).mulHeight
+       = (Int.cast : ℤ → ℚ) ∘ (![6, -5, 1] : Fin 3 → ℤ) := by
+     funext i
+     fin_cases i <;> simp [hexp]
+-  have hcov : ∀ m ∈ (((X : ℚ[X]) - C 2) * ((X : ℚ[X]) - C 3)).coeff.support,
++  have hcov : ∀ m ∈ (((X : ℚ[X]) - C 2) * ((X : ℚ[X]) - C 3)).toFinsupp.coeff.support,
+       m ∈ Set.range (Fin.val : Fin 3 → ℕ) := by
+     intro m hm
+     have hm2 : m ∈ (((X : ℚ[X]) - C 2) * ((X : ℚ[X]) - C 3)).support := hm
+@@ -620,7 +620,7 @@ example : (((X : ℚ[X]) - C 2) * ((X : ℚ[X]) - C 3)).mulHeight
+   have hsup : (⨆ i : Fin 3, |(![6, -5, 1] : Fin 3 → ℤ) i|) = 6 := by
+     refine le_antisymm (ciSup_le fun i ↦ ?_) (Finite.le_ciSup_of_le 0 (by decide))
+     fin_cases i <;> decide
+-  rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov,
++  erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov,
+     hcoeff, Rat.mulHeight_eq_max_abs_of_gcd_eq_one (by decide), hsup, mulHeight_X_sub_C,
+     mulHeight_X_sub_C, show ((2 : ℚ)) = ((2 : ℕ) : ℚ) by norm_num,
+     show ((3 : ℚ)) = ((3 : ℕ) : ℚ) by norm_num, Rat.mulHeight₁_natCast, Rat.mulHeight₁_natCast]
+diff --git a/ArithmeticHeights/Gelfond.lean b/ArithmeticHeights/Gelfond.lean
+index 040a15f..31018b0 100644
+--- a/ArithmeticHeights/Gelfond.lean
++++ b/ArithmeticHeights/Gelfond.lean
+@@ -254,9 +254,9 @@ theorem iSup_coeff_mul_le_card_support (v : AbsoluteValue K ℝ) (p q : K[X]) :
+   rw [Nat.cast_min, min_mul_of_nonneg _ _ hnn]
+   refine le_min ?_ ?_
+   · rw [coeff_mul]
+-    exact Finsupp.sum_antidiagonal_le v p.coeff q.coeff n
++    exact Finsupp.sum_antidiagonal_le v p.toFinsupp.coeff q.toFinsupp.coeff n
+   · rw [mul_comm p q, coeff_mul, mul_comm (⨆ n : ℕ, v (p.coeff n))]
+-    exact Finsupp.sum_antidiagonal_le v q.coeff p.coeff n
++    exact Finsupp.sum_antidiagonal_le v q.toFinsupp.coeff p.toFinsupp.coeff n
+ 
+ /-- The local estimate in terms of the degrees: the constant `min (natDegree p) (natDegree q) + 1`
+ is the length of the shorter side of the convolution. -/
+@@ -490,9 +490,9 @@ theorem iSup_coeff_mul_le_card_support (v : AbsoluteValue K ℝ) (p q : MvPolyno
+   rw [Nat.cast_min, min_mul_of_nonneg _ _ hnn]
+   refine le_min ?_ ?_
+   · rw [coeff_mul]
+-    exact Finsupp.sum_antidiagonal_le v p.coeff q.coeff m
++    exact Finsupp.sum_antidiagonal_le v (AddMonoidAlgebra.coeff p) (AddMonoidAlgebra.coeff q) m
+   · rw [mul_comm p q, coeff_mul, mul_comm (⨆ m : σ →₀ ℕ, v (p.coeff m))]
+-    exact Finsupp.sum_antidiagonal_le v q.coeff p.coeff m
++    exact Finsupp.sum_antidiagonal_le v (AddMonoidAlgebra.coeff q) (AddMonoidAlgebra.coeff p) m
+ 
+ /-- The multivariate form of `Polynomial.iSup_coeff_mul_le_two_pow`, with the total degree in the
+ exponent. The index type `σ` is arbitrary. -/
+@@ -511,8 +511,8 @@ theorem iSup_coeff_mul_le_two_pow (v : AbsoluteValue K ℝ) (p q : MvPolynomial
+     (MvPolynomial.le_totalDegree (Finsupp.mem_support_iff.mpr h)).trans
+       (MvPolynomial.totalDegree_mul p q)
+   rw [coeff_mul]
+-  refine (Finsupp.sum_antidiagonal_card_le v p.coeff q.coeff m).trans ?_
+-  gcongr
++  refine (Finsupp.sum_antidiagonal_card_le v (AddMonoidAlgebra.coeff p) (AddMonoidAlgebra.coeff q) m).trans ?_
++  refine mul_le_mul_of_nonneg_right ?_ hnn
+   · have hcard : #(antidiagonal m) ≤ 2 ^ (p.totalDegree + q.totalDegree) := by
+       refine le_trans (Finset.card_le_card_of_injOn (t := Finset.Iic m) Prod.fst
+         (fun a ha ↦ Finset.mem_Iic.mpr ?_) (fun a ha b hb hab ↦ Prod.ext hab ?_)) ?_
+@@ -590,7 +590,7 @@ example : ((X : ℚ[X]) + 1).mulHeight = 1
+       = (Int.cast : ℤ → ℚ) ∘ (![1, 2, 1] : Fin 3 → ℤ) := by
+     funext i
+     fin_cases i <;> simp [hexp, coeff_one]
+-  have hcov : ∀ m ∈ (((X : ℚ[X]) + 1) * ((X : ℚ[X]) + 1)).coeff.support,
++  have hcov : ∀ m ∈ (((X : ℚ[X]) + 1) * ((X : ℚ[X]) + 1)).toFinsupp.coeff.support,
+       m ∈ Set.range (Fin.val : Fin 3 → ℕ) := by
+     intro m hm
+     have hm2 : m ∈ (((X : ℚ[X]) + 1) * ((X : ℚ[X]) + 1)).support := hm
+@@ -602,7 +602,7 @@ example : ((X : ℚ[X]) + 1).mulHeight = 1
+     fin_cases i <;> decide
+   refine ⟨by rw [show ((X : ℚ[X]) + 1) = X - C (-1) by simp, mulHeight_X_sub_C,
+     Height.mulHeight₁_neg, Height.mulHeight₁_one], ?_, ?_⟩
+-  · rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov,
++  · erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov,
+       hcoeff, Rat.mulHeight_eq_max_abs_of_gcd_eq_one (by decide), hsup]
+     norm_num
+   · have hd1 : ((X : ℚ[X]) + 1).natDegree = 1 := by rw [← C_1, natDegree_X_add_C]
+diff --git a/ArithmeticHeights/Hadamard.lean b/ArithmeticHeights/Hadamard.lean
+index 81840d0..022389d 100644
+--- a/ArithmeticHeights/Hadamard.lean
++++ b/ArithmeticHeights/Hadamard.lean
+@@ -341,7 +341,7 @@ theorem abs_det_le_prod_sum_abs (M : Matrix (Fin n) (Fin n) K) :
+     calc M.det ^ 2 = (M * Mᵀ).det := by rw [Matrix.det_mul, Matrix.det_transpose, ← pow_two]
+       _ ≤ ∏ i, M.row i ⬝ᵥ M.row i := det_mul_transpose_self_le_prod M
+       _ ≤ ∏ i, (∑ j, |M i j|) ^ 2 :=
+-          Finset.prod_le_prod₀ (fun i _ ↦ Finset.sum_nonneg fun j _ ↦ mul_self_nonneg _)
++          Finset.prod_le_prod (fun i _ ↦ Finset.sum_nonneg fun j _ ↦ mul_self_nonneg _)
+             fun i _ ↦ hrow i
+   exact le_of_pow_le_pow_left₀ two_ne_zero
+     (Finset.prod_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ abs_nonneg _) hsq
+diff --git a/ArithmeticHeights/LinearForm.lean b/ArithmeticHeights/LinearForm.lean
+index 88bcf29..c1dba71 100644
+--- a/ArithmeticHeights/LinearForm.lean
++++ b/ArithmeticHeights/LinearForm.lean
+@@ -175,7 +175,7 @@ theorem mulHeight_sum_comp_le' [Finite ι] [Finite κ] {n : ℕ} (hn : 0 < n) {s
+   refine mul_le_mul ?_ ?_ ?_ ?_
+   · exact Multiset.prod_map_le_prod_map₀ _ _
+       (fun v _ ↦ Real.iSup_nonneg_of_nonnegHomClass v _) fun v _ ↦ v.iSup_abv_sum_comp_le' hs f w
+-  · exact finprod_le_finprod₀ (hasFiniteMulSupport_iSup_nonarchAbsVal h0)
++  · exact finprod_le_finprod (hasFiniteMulSupport_iSup_nonarchAbsVal h0)
+       (fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _)
+       (hasFiniteMulSupport_iSup_nonarchAbsVal hw) fun v ↦
+         (isNonarchimedean _ v.prop).iSup_abv_sum_comp_le' s f w
+@@ -352,11 +352,11 @@ theorem arakelovMulHeight_linearMap_apply_le (A : ι' × ι → K) (x : ι → K
+   rw [arakelovMulHeight_eq h0, arakelovMulHeight_eq hA, arakelovMulHeight_eq hx, mul_mul_mul_comm]
+   refine mul_le_mul ?_ ?_ ?_ ?_
+   · rw [← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun v _ ↦ by positivity) fun v _ ↦ ?_
++    refine Finset.prod_le_prod (fun v _ ↦ by positivity) fun v _ ↦ ?_
+     rw [← Real.mul_rpow (by positivity) (by positivity)]
+     exact Real.rpow_le_rpow (by positivity) (sum_sq_apply_linearMap_le v A x) (by positivity)
+   · rw [← _root_.finprod_mul_distrib hfinA hfinx]
+-    exact finprod_le_finprod₀ hfin0 (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
++    exact finprod_le_finprod hfin0 (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
+       (hfinA.mul hfinx) hnonarch
+   · exact _root_.finprod_nonneg fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _
+   · positivity
+diff --git a/ArithmeticHeights/Matrix.lean b/ArithmeticHeights/Matrix.lean
+index ed5f535..288adbb 100644
+--- a/ArithmeticHeights/Matrix.lean
++++ b/ArithmeticHeights/Matrix.lean
+@@ -391,7 +391,7 @@ theorem mulHeight₁_det_le_mulHeightAff_pow (A : Matrix n n K) :
+       * mulHeightAff A ^ Fintype.card n := by
+   refine (mulHeight₁_det_le A).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+   calc ∏ j, Height.mulHeightAff (fun i ↦ A i j) ≤ ∏ _j : n, mulHeightAff A :=
+-        Finset.prod_le_prod₀ (fun j _ ↦ (Height.mulHeightAff_pos _).le)
++        Finset.prod_le_prod (fun j _ ↦ (Height.mulHeightAff_pos _).le)
+           fun j _ ↦ mulHeightAff_col_le A j
+     _ = mulHeightAff A ^ Fintype.card n := by rw [Finset.prod_const, Finset.card_univ]
+ 
+@@ -551,11 +551,11 @@ theorem arakelovMulHeight_mul_le (A : Matrix m n K) (B : Matrix n p K) :
+     NumberField.arakelovMulHeight_eq hB, mul_mul_mul_comm]
+   refine mul_le_mul ?_ ?_ ?_ ?_
+   · rw [← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun v _ ↦ by positivity) fun v _ ↦ ?_
++    refine Finset.prod_le_prod (fun v _ ↦ by positivity) fun v _ ↦ ?_
+     rw [← Real.mul_rpow (by positivity) (by positivity)]
+     exact Real.rpow_le_rpow (by positivity) (sum_sq_mul_le v A B) (by positivity)
+   · rw [← _root_.finprod_mul_distrib hfinA hfinB]
+-    exact finprod_le_finprod₀ hfin0 (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
++    exact finprod_le_finprod hfin0 (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
+       (hfinA.mul hfinB) fun v ↦ iSup_mul_le (NumberField.FinitePlace.add_le v) A B
+   · exact _root_.finprod_nonneg fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _
+   · positivity
+diff --git a/ArithmeticHeights/MixedBall.lean b/ArithmeticHeights/MixedBall.lean
+index ce15f70..d965a4c 100644
+--- a/ArithmeticHeights/MixedBall.lean
++++ b/ArithmeticHeights/MixedBall.lean
+@@ -197,7 +197,7 @@ theorem measurePreserving_uncurry {α β X : Type*} [Fintype α] [Fintype β]
+     MeasurePreserving (fun f : α → β → X ↦ fun p : α × β ↦ f p.1 p.2)
+       (Measure.pi fun _ : α ↦ Measure.pi fun _ : β ↦ μ) (Measure.pi fun _ : α × β ↦ μ) := by
+   have hmeas : Measurable (fun f : α → β → X ↦ fun p : α × β ↦ f p.1 p.2) := by
+-    apply Measurable.of_eval
++    apply measurable_pi_lambda
+     intro p
+     exact (measurable_pi_apply p.2).comp (measurable_pi_apply p.1)
+   refine ⟨hmeas, ?_⟩
+diff --git a/ArithmeticHeights/Nonarchimedean.lean b/ArithmeticHeights/Nonarchimedean.lean
+index 96af4a6..f737628 100644
+--- a/ArithmeticHeights/Nonarchimedean.lean
++++ b/ArithmeticHeights/Nonarchimedean.lean
+@@ -13,7 +13,7 @@ public import Mathlib.Data.Fintype.Order
+ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+ 
+ -- Used only inside proofs.
+-import Mathlib.Basic.Real.Pointwise
++import Mathlib.Data.Real.Pointwise
+ import Mathlib.LinearAlgebra.Matrix.Adjugate
+ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+ 
+@@ -225,7 +225,7 @@ private theorem apply_det_le_one (hv : IsNonarchimedean v) {n : Type*} [Fintype
+   have h1 : v ((Equiv.Perm.sign σ : ℤ) : K) = 1 := by
+     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
+   rw [h1, one_mul, map_prod]
+-  exact Finset.prod_le_one₀ (fun i _ ↦ v.nonneg _) fun i _ ↦ hM _ _
++  exact Finset.prod_le_one (fun i _ ↦ v.nonneg _) fun i _ ↦ hM _ _
+ 
+ /-- Every Plücker coordinate of an integral family is integral. -/
+ theorem iSup_plucker_le_one (hv : IsNonarchimedean v) {X : Fin k → (ι → K)}
+diff --git a/ArithmeticHeights/Polynomial.lean b/ArithmeticHeights/Polynomial.lean
+index 4cd0b40..77fd6e3 100644
+--- a/ArithmeticHeights/Polynomial.lean
++++ b/ArithmeticHeights/Polynomial.lean
+@@ -244,7 +244,7 @@ variable {K : Type*} [Field K] [AdmissibleAbsValues K]
+ /-- **The height of a polynomial** is the height of its coefficient `Finsupp`. `Polynomial.coeff`
+ *is* that `Finsupp`, so this constructs nothing new. The zero polynomial takes the junk value `1`,
+ as `Height.mulHeight` does. -/
+-@[expose] noncomputable def mulHeight (p : K[X]) : ℝ := Finsupp.mulHeight p.coeff
++@[expose] noncomputable def mulHeight (p : K[X]) : ℝ := Finsupp.mulHeight p.toFinsupp.coeff
+ 
+ /-- The logarithmic height of a polynomial. As everywhere in this development, it is *defined* as
+ the logarithm of the multiplicative height and never independently. -/
+@@ -282,7 +282,7 @@ theorem logHeight_zero : (0 : K[X]).logHeight = 0 := by
+ height `1` by the product formula. -/
+ @[simp]
+ theorem mulHeight_monomial (n : ℕ) (a : K) : (monomial n a).mulHeight = 1 := by
+-  have hcov : ∀ m ∈ (monomial n a : K[X]).coeff.support, m ∈ Set.range fun _ : Fin 1 ↦ n :=
++  have hcov : ∀ m ∈ (monomial n a : K[X]).toFinsupp.coeff.support, m ∈ Set.range fun _ : Fin 1 ↦ n :=
+     fun m hm ↦ ⟨0, (Finset.mem_singleton.mp (support_monomial_subset n a hm)).symm⟩
+   rw [Polynomial.mulHeight,
+     Finsupp.mulHeight_eq_mulHeight_comp _ _ (fun i j _ ↦ Subsingleton.elim i j) hcov]
+@@ -316,7 +316,7 @@ theorem mulHeight_X : (X : K[X]).mulHeight = 1 := by
+ /-- The height of a polynomial is invariant under scaling by a nonzero constant. -/
+ theorem mulHeight_smul (p : K[X]) {c : K} (hc : c ≠ 0) : (c • p).mulHeight = p.mulHeight := by
+   rw [Polynomial.mulHeight, Polynomial.mulHeight,
+-    show (c • p).coeff = c • p.coeff from Finsupp.ext fun n ↦ by simp,
++    show (c • p).toFinsupp.coeff = c • p.toFinsupp.coeff from rfl,
+     Finsupp.mulHeight_smul _ hc]
+ 
+ /-- The logarithmic form of `Polynomial.mulHeight_smul`. -/
+@@ -343,7 +343,7 @@ support and leaves the height alone. -/
+ theorem mulHeight_mul_X_pow (p : K[X]) (n : ℕ) : (p * X ^ n).mulHeight = p.mulHeight := by
+   have hinj : Function.Injective fun i : p.support ↦ i.val + n :=
+     fun i j h ↦ Subtype.ext (Nat.add_right_cancel h)
+-  have hcov : ∀ m ∈ (p * X ^ n).coeff.support, m ∈ Set.range fun i : p.support ↦ i.val + n := by
++  have hcov : ∀ m ∈ (p * X ^ n).toFinsupp.coeff.support, m ∈ Set.range fun i : p.support ↦ i.val + n := by
+     intro m hm
+     have hm' : (p * X ^ n).coeff m ≠ 0 := Finsupp.mem_support_iff.mp hm
+     rw [coeff_mul_X_pow'] at hm'
+@@ -354,9 +354,10 @@ theorem mulHeight_mul_X_pow (p : K[X]) (n : ℕ) : (p * X ^ n).mulHeight = p.mul
+       = fun i : p.support ↦ p.coeff i.val := by
+     funext i
+     exact coeff_mul_X_pow p n i.val
+-  rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
++  erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
+     Polynomial.mulHeight,
+-    Finsupp.mulHeight_eq_mulHeight_subtype p.coeff (Finset.Subset.refl p.support)]
++    Finsupp.mulHeight_eq_mulHeight_subtype p.toFinsupp.coeff (Finset.Subset.refl p.support)]
++  rfl
+ 
+ @[simp]
+ theorem logHeight_mul_X_pow (p : K[X]) (n : ℕ) : (p * X ^ n).logHeight = p.logHeight := by
+@@ -365,7 +366,7 @@ theorem logHeight_mul_X_pow (p : K[X]) (n : ℕ) : (p * X ^ n).logHeight = p.log
+ /-- **The compatibility with Mathlib's affine height.** The monic linear polynomial with root `a`
+ has the height of `a`: its coefficient tuple is `![-a, 1]`, which has the height of `![a, 1]`. -/
+ theorem mulHeight_X_sub_C (a : K) : ((X : K[X]) - C a).mulHeight = Height.mulHeight₁ a := by
+-  have hcov : ∀ m ∈ ((X : K[X]) - C a).coeff.support, m ∈ Set.range (Fin.val : Fin 2 → ℕ) := by
++  have hcov : ∀ m ∈ ((X : K[X]) - C a).toFinsupp.coeff.support, m ∈ Set.range (Fin.val : Fin 2 → ℕ) := by
+     intro m hm
+     have hm2 : m ∈ ((X : K[X]) - C a).support := hm
+     have h1 := le_natDegree_of_mem_supp m hm2
+@@ -374,7 +375,7 @@ theorem mulHeight_X_sub_C (a : K) : ((X : K[X]) - C a).mulHeight = Height.mulHei
+   have hfun : (fun i : Fin 2 ↦ ((X : K[X]) - C a).coeff i.val) = ![-a, 1] := by
+     funext i
+     fin_cases i <;> simp
+-  rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov, hfun,
++  erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov, hfun,
+     ← Height.mulHeight₁_eq_mulHeight, Height.mulHeight₁_neg]
+ 
+ /-- The logarithmic form of `Polynomial.mulHeight_X_sub_C`. -/
+@@ -388,13 +389,13 @@ over different fields are not comparable in general; `Polynomial.mulHeight_pow_f
+ case where they are. -/
+ theorem mulHeight_map {L : Type*} [Field L] [AdmissibleAbsValues L] (f : K →+* L) (p : K[X]) :
+     (p.map f).mulHeight = Height.mulHeight fun i : p.support ↦ f (p.coeff i.val) := by
+-  have hsupp : (p.map f).coeff.support ⊆ p.support :=
++  have hsupp : (p.map f).toFinsupp.coeff.support ⊆ p.support :=
+     (support_map_of_injective p f.injective).subset
+   have hfun : (fun i : p.support ↦ (p.map f).coeff i.val)
+       = fun i : p.support ↦ f (p.coeff i.val) := by
+     funext i
+     exact coeff_map f i.val
+-  rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_subtype (p.map f).coeff hsupp, hfun]
++  erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_subtype (p.map f).toFinsupp.coeff hsupp, hfun]
+ 
+ omit [AdmissibleAbsValues K] in
+ /-- The logarithmic form of `Polynomial.mulHeight_map`. -/
+@@ -413,7 +414,7 @@ polynomial form of `NumberField.mulHeight_pow_finrank`. -/
+ theorem mulHeight_pow_finrank (p : K[X]) :
+     p.mulHeight ^ Module.finrank K L = (p.map (algebraMap K L)).mulHeight := by
+   rw [mulHeight_map, Polynomial.mulHeight, Finsupp.mulHeight,
+-    NumberField.mulHeight_pow_finrank (L := L) fun i : p.coeff.support ↦ p.coeff i.val]
++    NumberField.mulHeight_pow_finrank (L := L) fun i : p.toFinsupp.coeff.support ↦ p.toFinsupp.coeff i.val]
+   rfl
+ 
+ /-- The logarithmic form of `Polynomial.mulHeight_pow_finrank`. -/
+@@ -440,7 +441,7 @@ variable {K : Type*} [Field K] [AdmissibleAbsValues K] {σ : Type*}
+ 
+ /-- **The height of a multivariate polynomial** is the height of its coefficient `Finsupp`, as in
+ the univariate case. -/
+-@[expose] noncomputable def mulHeight (p : MvPolynomial σ K) : ℝ := Finsupp.mulHeight p.coeff
++@[expose] noncomputable def mulHeight (p : MvPolynomial σ K) : ℝ := Finsupp.mulHeight (AddMonoidAlgebra.coeff p)
+ 
+ /-- The logarithmic height of a multivariate polynomial. -/
+ @[expose] noncomputable def logHeight (p : MvPolynomial σ K) : ℝ := Real.log p.mulHeight
+@@ -467,7 +468,7 @@ theorem logHeight_zero : (0 : MvPolynomial σ K).logHeight = 0 := by
+ /-- A monomial has height `1`, whatever its exponent vector and coefficient. -/
+ @[simp]
+ theorem mulHeight_monomial (m : σ →₀ ℕ) (a : K) : (monomial m a).mulHeight = 1 := by
+-  have hcov : ∀ s ∈ (monomial m a : MvPolynomial σ K).coeff.support,
++  have hcov : ∀ s ∈ (AddMonoidAlgebra.coeff (monomial m a : MvPolynomial σ K)).support,
+       s ∈ Set.range fun _ : Fin 1 ↦ m :=
+     fun s hs ↦ ⟨0, (Finset.mem_singleton.mp (support_monomial_subset hs)).symm⟩
+   rw [MvPolynomial.mulHeight,
+@@ -494,7 +495,7 @@ theorem mulHeight_one : (1 : MvPolynomial σ K).mulHeight = 1 := by rw [← C_1,
+ theorem mulHeight_smul (p : MvPolynomial σ K) {c : K} (hc : c ≠ 0) :
+     (c • p).mulHeight = p.mulHeight := by
+   rw [MvPolynomial.mulHeight, MvPolynomial.mulHeight,
+-    show (c • p).coeff = c • p.coeff from Finsupp.ext fun n ↦ by simp,
++    show AddMonoidAlgebra.coeff (c • p) = c • AddMonoidAlgebra.coeff p from rfl,
+     Finsupp.mulHeight_smul _ hc]
+ 
+ /-- The logarithmic form of `MvPolynomial.mulHeight_smul`. -/
+@@ -519,13 +520,13 @@ omit [AdmissibleAbsValues K] in
+ theorem mulHeight_map {L : Type*} [Field L] [AdmissibleAbsValues L] (f : K →+* L)
+     (p : MvPolynomial σ K) :
+     (map f p).mulHeight = Height.mulHeight fun i : p.support ↦ f (p.coeff i.val) := by
+-  have hsupp : (map f p).coeff.support ⊆ p.support :=
++  have hsupp : (AddMonoidAlgebra.coeff (map f p)).support ⊆ p.support :=
+     (support_map_of_injective p f.injective).subset
+   have hfun : (fun i : p.support ↦ (map f p).coeff i.val)
+       = fun i : p.support ↦ f (p.coeff i.val) := by
+     funext i
+     exact coeff_map f p i.val
+-  rw [MvPolynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_subtype (map f p).coeff hsupp, hfun]
++  erw [MvPolynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff (map f p)) hsupp, hfun]
+ 
+ end General
+ 
+@@ -537,8 +538,8 @@ variable {σ : Type*}
+ /-- The multivariate form of `Polynomial.mulHeight_pow_finrank`. -/
+ theorem mulHeight_pow_finrank (p : MvPolynomial σ K) :
+     p.mulHeight ^ Module.finrank K L = (map (algebraMap K L) p).mulHeight := by
+-  rw [mulHeight_map, MvPolynomial.mulHeight, Finsupp.mulHeight,
+-    NumberField.mulHeight_pow_finrank (L := L) fun i : p.coeff.support ↦ p.coeff i.val]
++  erw [mulHeight_map, MvPolynomial.mulHeight, Finsupp.mulHeight,
++    NumberField.mulHeight_pow_finrank (L := L) fun i : (AddMonoidAlgebra.coeff p).support ↦ p.coeff i.val]
+   rfl
+ 
+ /-- The logarithmic form of `MvPolynomial.mulHeight_pow_finrank`. -/
+@@ -592,7 +593,7 @@ example : ((X : ℚ[X]) + 1).mulHeight = 1 ∧ 2 ≤ (((X : ℚ[X]) + 1) ^ 2).mu
+       rw [map_ofNat, map_one]; ring
+     funext i
+     fin_cases i <;> simp [h, coeff_one]
+-  have hcov : ∀ m ∈ (((X : ℚ[X]) + 1) ^ 2).coeff.support,
++  have hcov : ∀ m ∈ (((X : ℚ[X]) + 1) ^ 2).toFinsupp.coeff.support,
+       m ∈ Set.range (Fin.val : Fin 3 → ℕ) := by
+     intro m hm
+     have hm2 : m ∈ (((X : ℚ[X]) + 1) ^ 2).support := hm
+@@ -611,7 +612,7 @@ example : ((X : ℚ[X]) + 1).mulHeight = 1 ∧ 2 ≤ (((X : ℚ[X]) + 1) ^ 2).mu
+       _ ≤ Height.mulHeight ![(1 : ℚ), 2, 1] := Height.mulHeight_comp_le _ _
+   refine ⟨by rw [show ((X : ℚ[X]) + 1) = X - C (-1) by simp, mulHeight_X_sub_C,
+     Height.mulHeight₁_neg, Height.mulHeight₁_one], ?_⟩
+-  rw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov, hcoeff]
++  erw [Polynomial.mulHeight, Finsupp.mulHeight_eq_mulHeight_comp _ _ Fin.val_injective hcov, hcoeff]
+   exact le_of_eq_of_le h2.symm hle
+ 
+ /-- **Conformance.** The height sees neither the degree nor the position of the coefficients: a
+diff --git a/ArithmeticHeights/PrekopaLeindler.lean b/ArithmeticHeights/PrekopaLeindler.lean
+index e35815c..928ef60 100644
+--- a/ArithmeticHeights/PrekopaLeindler.lean
++++ b/ArithmeticHeights/PrekopaLeindler.lean
+@@ -587,7 +587,7 @@ theorem hasPrekopaLeindler_pi : ∀ n : ℕ, HasPrekopaLeindler (volume : Measur
+     · exact (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0 :
+         MeasurePreserving (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0) _ _)
+     · simp only [LinearEquiv.symm_symm]
+-      refine Measurable.of_eval fun i => ?_
++      refine measurable_pi_lambda _ fun i => ?_
+       induction i using Fin.cases with
+       | zero => exact measurable_fst
+       | succ j => exact (measurable_pi_apply j).comp measurable_snd
+diff --git a/ArithmeticHeights/RestrictScalars.lean b/ArithmeticHeights/RestrictScalars.lean
+index 3a39a96..cdab4e4 100644
+--- a/ArithmeticHeights/RestrictScalars.lean
++++ b/ArithmeticHeights/RestrictScalars.lean
+@@ -106,7 +106,7 @@ variable {ι : Type*} [Fintype ι] {m r : ℕ}
+ of `F` turns the `M × N` system over `F` into an `r M × N` system over `K` with the same
+ `K`-rational solutions. The rows are indexed by `Fin m × Fin r`: the row `(i, t)` is the `t`-th
+ coordinate of the `i`-th row of `A`. -/
+-@[expose] def restrictScalars (e : Basis (Fin r) K F) (A : Matrix (Fin m) ι F) :
++@[expose] noncomputable def restrictScalars (e : Basis (Fin r) K F) (A : Matrix (Fin m) ι F) :
+     Matrix (Fin m × Fin r) ι K :=
+   Matrix.of fun p j ↦ e.repr (A p.1 j) p.2
+ 
+diff --git a/ArithmeticHeights/RowEntryHeight.lean b/ArithmeticHeights/RowEntryHeight.lean
+index 31e173a..4fb964e 100644
+--- a/ArithmeticHeights/RowEntryHeight.lean
++++ b/ArithmeticHeights/RowEntryHeight.lean
+@@ -56,7 +56,7 @@ lands in `ℝ` and the two Gram matrices agree.
+ ⚠ **The two halves are bounded by products over the rows, and the product formula then has to
+ cross a `Finset.prod` with a `finprod`.** At the infinite places that is `Finset.prod_comm`; at
+ the finite places it is `finprod_prod_comm`, which needs each row's factor to have finite
+-multiplicative support — and, on the other side, `finprod_le_finprod₀` needs the *product over the
++multiplicative support — and, on the other side, `finprod_le_finprod` needs the *product over the
+ rows* to have finite multiplicative support as well, which is `Function.hasFiniteMulSupport_prod`.
+ 
+ ⚠ **Every row of a matrix with a nonzero Plücker point is nonzero**, and that is what lets the
+@@ -119,7 +119,7 @@ theorem iSup_plucker_le_prod {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
+   rw [h1, one_mul, map_prod]
+   calc ∏ i, v (Matrix.of (fun i j ↦ X i (Set.powersetCard.ofFinEmbEquiv.symm s j)) (σ i) i)
+       ≤ ∏ i, ⨆ j, v (X (σ i) j) :=
+-        Finset.prod_le_prod₀ (fun i _ ↦ v.nonneg _) fun i _ ↦ Finite.le_ciSup_of_le _ le_rfl
++        Finset.prod_le_prod (fun i _ ↦ v.nonneg _) fun i _ ↦ Finite.le_ciSup_of_le _ le_rfl
+     _ = ∏ i, ⨆ j, v (X i j) := Equiv.prod_comp σ fun i ↦ ⨆ j, v (X i j)
+ 
+ end exteriorPower
+@@ -162,7 +162,7 @@ theorem arakelovMulHeight_plucker_row_le_prod (A : Matrix (Fin m) ι K) :
+   classical
+   rcases eq_or_ne (plucker m A.row) 0 with h0 | h0
+   · rw [h0, NumberField.arakelovMulHeight_zero]
+-    exact Finset.one_le_prod₀ fun _ _ ↦ NumberField.one_le_arakelovMulHeight _
++    exact Finset.one_le_prod fun _ _ ↦ NumberField.one_le_arakelovMulHeight _
+   have hrow : ∀ i, A i ≠ 0 := row_ne_zero_of_plucker_row_ne_zero h0
+   have hfinp : (fun v : FinitePlace K ↦
+       ⨆ s : Set.powersetCard ι m, v (plucker m A.row s)).HasFiniteMulSupport :=
+@@ -177,13 +177,13 @@ theorem arakelovMulHeight_plucker_row_le_prod (A : Matrix (Fin m) ι K) :
+   rw [NumberField.arakelovMulHeight_eq h0, hexp]
+   refine mul_le_mul ?_ ?_ ?_ ?_
+   · rw [Finset.prod_comm]
+-    refine Finset.prod_le_prod₀ (fun v _ ↦ by positivity) fun v _ ↦ ?_
++    refine Finset.prod_le_prod (fun v _ ↦ by positivity) fun v _ ↦ ?_
+     rw [Real.finsetProd_rpow _ _ (fun i _ ↦ Finset.sum_nonneg fun j _ ↦ by positivity) _]
+     exact Real.rpow_le_rpow (Finset.sum_nonneg fun s _ ↦ by positivity)
+       (sum_sq_plucker_row_le_prod v A) (by positivity)
+   · rw [← finprod_prod_comm Finset.univ (fun (v : FinitePlace K) i ↦ ⨆ j, v (A i j))
+       fun i _ ↦ hfini i]
+-    refine finprod_le_finprod₀ hfinp (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
++    refine finprod_le_finprod hfinp (fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
+       (Function.hasFiniteMulSupport_prod _ _ fun i _ ↦ hfini i) fun v ↦ ?_
+     exact iSup_plucker_le_prod (NumberField.FinitePlace.add_le v) A.row
+   · exact _root_.finprod_nonneg fun v ↦ Real.iSup_nonneg fun _ ↦ apply_nonneg _ _
+@@ -221,7 +221,7 @@ theorem arakelovMulHeight_span_range_row_le_prod' (A : Matrix (Fin m) ι K) :
+         rw [← Finset.prod_sdiff (Finset.subset_univ (Finset.univ.image f))]
+         exact le_mul_of_one_le_left
+           (Finset.prod_nonneg fun i _ ↦ (NumberField.arakelovMulHeight_pos _).le)
+-          (Finset.one_le_prod₀ fun i _ ↦ NumberField.one_le_arakelovMulHeight _)
++          (Finset.one_le_prod fun i _ ↦ NumberField.one_le_arakelovMulHeight _)
+ 
+ omit [Fintype ι] [LinearOrder ι] in
+ /-- A row of a matrix has height at most the height of the matrix, which is the height of the
+@@ -257,7 +257,7 @@ theorem arakelovMulHeight_span_range_row_le_pow [Nonempty ι] (A : Matrix (Fin m
+   calc ∏ i : Fin R, NumberField.arakelovMulHeight ((A.submatrix f id) i)
+       ≤ ∏ _i : Fin R, (Fintype.card ι : ℝ) ^ ((Height.totalWeight K : ℝ) / 2)
+           * Matrix.mulHeight A :=
+-        Finset.prod_le_prod₀ (fun i _ ↦ (NumberField.arakelovMulHeight_pos _).le)
++        Finset.prod_le_prod (fun i _ ↦ (NumberField.arakelovMulHeight_pos _).le)
+           fun i _ ↦ arakelovMulHeight_row_le A (f i)
+     _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+ 
+diff --git a/ArithmeticHeights/RowSpace.lean b/ArithmeticHeights/RowSpace.lean
+index c131761..d16edfc 100644
+--- a/ArithmeticHeights/RowSpace.lean
++++ b/ArithmeticHeights/RowSpace.lean
+@@ -414,9 +414,9 @@ example :
+   · rw [Matrix.plucker_row_eq_det_submatrix, h01, Matrix.det_fin_two]
+     norm_num
+   · rw [Matrix.plucker_row_eq_det_submatrix, h02, Matrix.det_fin_two]
+-    norm_num
++    norm_num <;> rfl
+   · rw [Matrix.plucker_row_eq_det_submatrix, h12, Matrix.det_fin_two]
+-    norm_num
++    norm_num <;> rfl
+ 
+ /-- **Rejection test: the height of the entries is not a height on the Grassmannian.** A row
+ operation leaves the row space, and hence its height, alone, while it changes the height of the
+diff --git a/ArithmeticHeights/SuccessiveMinima.lean b/ArithmeticHeights/SuccessiveMinima.lean
+index f04cfc5..28534e2 100644
+--- a/ArithmeticHeights/SuccessiveMinima.lean
++++ b/ArithmeticHeights/SuccessiveMinima.lean
+@@ -274,7 +274,7 @@ private theorem finite_gauge_le_inter (L : Submodule ℤ E) [DiscreteTopology L]
+     linarith [hx', mul_comm t R]
+   · have : DiscreteTopology L.toAddSubgroup := inferInstanceAs (DiscreteTopology L)
+     rw [← Submodule.coe_toAddSubgroup]
+-    exact AddSubgroup.isClosed_of_discreteTopology
++    exact AddSubgroup.isClosed_of_discrete
+ 
+ /-- The gauge attains its minimum on any nonempty set of lattice points: the points of gauge at
+ most that of a chosen member form a finite set. -/
+@@ -575,7 +575,7 @@ theorem Finset.prod_pow_le_prod_range {f : ℕ → ℝ} {N : ℕ} (hf0 : ∀ i,
+     calc f (d * k) ^ d = ∏ _i ∈ Finset.range d, f (d * k) := by
+           rw [Finset.prod_const, Finset.card_range]
+       _ ≤ ∏ i ∈ Finset.range d, f (d * k + i) := by
+-          refine Finset.prod_le_prod₀ (fun i _ ↦ hf0 _) fun i hi ↦ ?_
++          refine Finset.prod_le_prod (fun i _ ↦ hf0 _) fun i hi ↦ ?_
+           rw [Finset.mem_range] at hi
+           exact hmono _ _ (Nat.le_add_right _ _) (by omega)
+ 
+diff --git a/DiophantineApproximation/AffineProd.lean b/DiophantineApproximation/AffineProd.lean
+index e4b7bf2..7458e8a 100644
+--- a/DiophantineApproximation/AffineProd.lean
++++ b/DiophantineApproximation/AffineProd.lean
+@@ -195,7 +195,7 @@ their Theorem 7.2.2. -/
+ theorem affineProd_le_iff_of_isPrimitive (S : Finset (HeightOneSpectrum (𝓞 K)))
+     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
+     (L : AbsoluteValue K ℝ → ι → Dual F (ι → F)) {x : ι → K}
+-    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x) {ε : ℝ} :
++    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive x) {ε : ℝ} :
+     affineProd S w L x ≤ mulHeight x ^ (-ε) ↔
+       approxProd Finset.univ (S.image FinitePlace.mk) w L x
+         ≤ mulHeight x ^ (-(Fintype.card ι : ℝ) - ε) := by
+diff --git a/DiophantineApproximation/ApproxProd.lean b/DiophantineApproximation/ApproxProd.lean
+index fef9de3..834b668 100644
+--- a/DiophantineApproximation/ApproxProd.lean
++++ b/DiophantineApproximation/ApproxProd.lean
+@@ -204,8 +204,8 @@ theorem det_ne_zero_of_linearIndependent [Finite ι] {i₀ i₁ : ι} (hne : i
+   have key : ∀ c₀ c₁ : F, (∀ y : ι → F, c₀ * L i₀ y + c₁ * L i₁ y = 0) → c₀ = 0 ∧ c₁ = 0 := by
+     intro c₀ c₁ hrel
+     set g : ι → F := fun i ↦ if i = i₀ then c₀ else c₁ with hg
+-    have hg₀ : g i₀ = c₀ := by rw [hg]; exact ite_eq_left rfl
+-    have hg₁ : g i₁ = c₁ := by rw [hg]; exact ite_eq_right (Ne.symm hne)
++    have hg₀ : g i₀ = c₀ := by rw [hg]; exact if_pos rfl
++    have hg₁ : g i₁ = c₁ := by rw [hg]; exact if_neg (Ne.symm hne)
+     have hsum : ∑ i, g i • L i = 0 := by
+       refine LinearMap.ext fun y ↦ ?_
+       rw [LinearMap.sum_apply, LinearMap.zero_apply,
+diff --git a/DiophantineApproximation/ApproximationRank.lean b/DiophantineApproximation/ApproximationRank.lean
+index c341bfd..955f77f 100644
+--- a/DiophantineApproximation/ApproximationRank.lean
++++ b/DiophantineApproximation/ApproximationRank.lean
+@@ -290,7 +290,7 @@ theorem le_successiveMinimum_approx_pow [Nonempty ι]
+         successiveMinimum (approxModule Sfin L c Q) (approxBody L c Q) i
+       ≤ ∏ _i ∈ Finset.range (Fintype.card ι),
+           successiveMinimum (approxModule Sfin L c Q) (approxBody L c Q) (Fintype.card ι - 1) :=
+-        Finset.prod_le_prod₀ (fun i _ ↦ successiveMinimum_nonneg _ _ _) fun i hi ↦
++        Finset.prod_le_prod (fun i _ ↦ successiveMinimum_nonneg _ _ _) fun i hi ↦
+           successiveMinimum_le_of_le _ (convex_approxBody L c Q)
+             (fun x hx ↦ neg_mem_approxBody hx)
+             ⟨0, mem_interior_iff_mem_nhds.2 (approxBody_mem_nhds_zero L c hQ)⟩
+diff --git a/DiophantineApproximation/ApproximationVolume.lean b/DiophantineApproximation/ApproximationVolume.lean
+index 8e2ba4a..1ece0b4 100644
+--- a/DiophantineApproximation/ApproximationVolume.lean
++++ b/DiophantineApproximation/ApproximationVolume.lean
+@@ -323,8 +323,8 @@ theorem volume_div_covolume_le {Sfin : Finset (FinitePlace K)}
+     (volume (approxBody L c Q)).toReal / ZLattice.covolume (approxLattice Sfin L c Q) ≤
+       approxConst Sfin L * Q ^ approxWeight Sfin c := by
+   rw [volume_div_covolume_eq hLInf hLFin c hQ, rpow_approxWeight _ _ hQ, ← mul_assoc]
+-  refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod₀ (fun v _ ↦ Finset.prod_nonneg fun i _ ↦
+-    (v.floorValue_pos _).le) fun v _ ↦ Finset.prod_le_prod₀ (fun i _ ↦ (v.floorValue_pos _).le)
++  refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod (fun v _ ↦ Finset.prod_nonneg fun i _ ↦
++    (v.floorValue_pos _).le) fun v _ ↦ Finset.prod_le_prod (fun i _ ↦ (v.floorValue_pos _).le)
+       fun i _ ↦ v.floorValue_le (Real.rpow_pos_of_pos hQ _)) ?_
+   exact mul_nonneg (approxConst_pos hLInf hLFin).le (Finset.prod_nonneg fun w _ ↦ pow_nonneg
+     (Finset.prod_nonneg fun i _ ↦ (Real.rpow_pos_of_pos hQ _).le) _)
+@@ -347,11 +347,11 @@ theorem le_volume_div_covolume {Sfin : Finset (FinitePlace K)}
+   have hle : (∏ v ∈ Sfin, (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ Fintype.card ι)⁻¹ *
+       ∏ v ∈ Sfin, ∏ i, Q ^ c v.1 i ≤ ∏ v ∈ Sfin, ∏ i, v.floorValue (Q ^ c v.1 i) := by
+     rw [← Finset.prod_inv_distrib, ← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun v _ ↦ mul_nonneg (inv_nonneg.2 (pow_pos (hN v) _).le)
++    refine Finset.prod_le_prod (fun v _ ↦ mul_nonneg (inv_nonneg.2 (pow_pos (hN v) _).le)
+       (Finset.prod_nonneg fun i _ ↦ (Real.rpow_pos_of_pos hQ _).le)) fun v _ ↦ ?_
+     rw [← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_inv_distrib,
+       ← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun i _ ↦ mul_nonneg (inv_nonneg.2 (hN v).le)
++    refine Finset.prod_le_prod (fun i _ ↦ mul_nonneg (inv_nonneg.2 (hN v).le)
+       (Real.rpow_pos_of_pos hQ _).le) fun i _ ↦ ?_
+     rw [inv_mul_le_iff₀ (hN v)]
+     exact (v.lt_mul_floorValue (Real.rpow_pos_of_pos hQ _)).le
+diff --git a/DiophantineApproximation/AuxiliaryPolynomial.lean b/DiophantineApproximation/AuxiliaryPolynomial.lean
+index 50793f0..29b184f 100644
+--- a/DiophantineApproximation/AuxiliaryPolynomial.lean
++++ b/DiophantineApproximation/AuxiliaryPolynomial.lean
+@@ -378,7 +378,7 @@ theorem exists_ne_zero_le_index_logHeight_le_of_pow_le
+     simp
+   have hProdM : ∏ j, (d j : ℝ) ≤ (MM : ℝ) := by
+     rw [hMprod]
+-    exact Finset.prod_le_prod₀ (fun j _ ↦ Nat.cast_nonneg _)
++    exact Finset.prod_le_prod (fun j _ ↦ Nat.cast_nonneg _)
+       fun j _ ↦ le_add_of_nonneg_right zero_le_one
+   -- the rows
+   obtain ⟨n, e⟩ : Σ' n : ℕ, Fin n ≃ (Σ k : Fin N, {I : ∀ j, Fin (d j + 1) //
+diff --git a/DiophantineApproximation/BoxMonomial.lean b/DiophantineApproximation/BoxMonomial.lean
+index 0d38ff9..1b94d87 100644
+--- a/DiophantineApproximation/BoxMonomial.lean
++++ b/DiophantineApproximation/BoxMonomial.lean
+@@ -142,7 +142,7 @@ theorem coeff_ofBox (x : (∀ j, Fin (d j + 1)) → K) (I : ∀ j, Fin (d j + 1)
+   · simp [coeff_monomial]
+   · intro J _ hJ
+     rw [coeff_monomial]
+-    exact ite_eq_right fun h ↦ absurd (boxMonomial_injective h) hJ
++    exact if_neg fun h ↦ absurd (boxMonomial_injective h) hJ
+ 
+ /-- Outside the box the polynomial named by a coefficient vector has no coefficients. -/
+ theorem coeff_ofBox_of_not_le (x : (∀ j, Fin (d j + 1)) → K) {ν : σ →₀ ℕ}
+diff --git a/DiophantineApproximation/ConjugatePlaces.lean b/DiophantineApproximation/ConjugatePlaces.lean
+index e696836..32146bc 100644
+--- a/DiophantineApproximation/ConjugatePlaces.lean
++++ b/DiophantineApproximation/ConjugatePlaces.lean
+@@ -93,8 +93,8 @@ theorem exists_smul_eq_of_liesOver_infinitePlace [IsGalois K F] (v : InfinitePla
+     ∃ σ : F ≃ₐ[K] F, σ • w = w' := by
+   obtain ⟨w₁, hw₁⟩ := exists_infinitePlace_eq_of_liesOver v w
+   obtain ⟨w₁', hw₁'⟩ := exists_infinitePlace_eq_of_liesOver v w'
+-  have h₁ : w₁.LiesOver v := ⟨by rw [hw₁]; exact AbsoluteValue.LiesOver.under_eq w v.1⟩
+-  have h₁' : w₁'.LiesOver v := ⟨by rw [hw₁']; exact AbsoluteValue.LiesOver.under_eq w' v.1⟩
++  have h₁ : w₁.LiesOver v := ⟨by rw [hw₁]; exact AbsoluteValue.LiesOver.comp_eq w v.1⟩
++  have h₁' : w₁'.LiesOver v := ⟨by rw [hw₁']; exact AbsoluteValue.LiesOver.comp_eq w' v.1⟩
+   obtain ⟨σ, hσ⟩ := InfinitePlace.exists_smul_eq_of_comap_eq
+     ((InfinitePlace.LiesOver.comap_eq w₁ v).trans (InfinitePlace.LiesOver.comap_eq w₁' v).symm)
+   refine ⟨σ, AbsoluteValue.ext fun x => ?_⟩
+diff --git a/DiophantineApproximation/DisjointVariables.lean b/DiophantineApproximation/DisjointVariables.lean
+index 9a75578..bfe3905 100644
+--- a/DiophantineApproximation/DisjointVariables.lean
++++ b/DiophantineApproximation/DisjointVariables.lean
+@@ -193,11 +193,11 @@ theorem sumElim_eq_mapDomain_add (m : α →₀ M) (n : β →₀ M) :
+   ext c
+   cases c with
+   | inl a =>
+-      rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
++      rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+         mapDomain_inr_apply_inl, add_zero]
+       rfl
+   | inr b =>
+-      rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
++      rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective,
+         mapDomain_inl_apply_inr, zero_add]
+       rfl
+ 
+@@ -262,8 +262,8 @@ theorem coeff_sumElim_rename_mul_rename (f : MvPolynomial σ R) (g : MvPolynomia
+     coeff_rename_mapDomain _ Sum.inl_injective, coeff_rename_mapDomain _ Sum.inr_injective]
+ 
+ /-- A nonzero polynomial has a nonzero coefficient `Finsupp`. -/
+-theorem coeff_ne_zero_of_ne_zero {p : MvPolynomial σ R} (hp : p ≠ 0) : p.coeff ≠ 0 :=
+-  fun h ↦ hp (MvPolynomial.ext _ _ fun m ↦ by rw [h]; simp)
++theorem coeff_ne_zero_of_ne_zero {p : MvPolynomial σ R} (hp : p ≠ 0) : (AddMonoidAlgebra.coeff p) ≠ 0 :=
++  fun h ↦ hp (MvPolynomial.ext _ _ fun m ↦ by simpa using! DFunLike.congr_fun h m)
+ 
+ /-- Embedding two disjoint sets of variables into one is the same as embedding `σ ⊕ τ`. -/
+ theorem rename_mul_rename_eq_rename_sumElim {u : σ → υ} {w : τ → υ} (f : MvPolynomial σ R)
+@@ -289,8 +289,8 @@ theorem iSup_coeff_rename_inl_mul_rename_inr (f : MvPolynomial σ K) (g : MvPoly
+     (v : AbsoluteValue K ℝ) :
+     (⨆ k : σ ⊕ τ →₀ ℕ, v ((rename Sum.inl f * rename Sum.inr g).coeff k))
+       = (⨆ m : σ →₀ ℕ, v (f.coeff m)) * ⨆ n : τ →₀ ℕ, v (g.coeff n) :=
+-  Finsupp.iSup_apply_eq_iSup_mul_iSup (x := f.coeff) (y := g.coeff)
+-    (z := (rename Sum.inl f * rename Sum.inr g).coeff)
++  Finsupp.iSup_apply_eq_iSup_mul_iSup (x := (AddMonoidAlgebra.coeff f)) (y := (AddMonoidAlgebra.coeff g))
++    (z := (AddMonoidAlgebra.coeff (rename Sum.inl f * rename Sum.inr g)))
+     (e := fun p : (σ →₀ ℕ) × (τ →₀ ℕ) ↦ Finsupp.sumElim p.1 p.2)
+     (fun p ↦ coeff_sumElim_rename_mul_rename f g p.1 p.2)
+     (fun c hc ↦ absurd (Finsupp.sumElim_surjective c) (by simpa using hc)) v
+@@ -307,9 +307,9 @@ theorem iSup_coeff_rename_of_injective {e : σ → τ} (he : Function.Injective
+       exact Real.iSup_nonneg fun _ ↦ v.nonneg _
+     · obtain ⟨u, rfl, -⟩ := coeff_rename_ne_zero e P d h
+       rw [coeff_rename_mapDomain e he P u]
+-      exact le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) u
++      exact le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) u
+   · rw [← coeff_rename_mapDomain e he P m]
+-    exact le_ciSup (Finsupp.bddAbove_range_apply (rename e P).coeff v) _
++    exact le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff (rename e P)) v) _
+ 
+ /-- **The local factor, in the form with two injections of disjoint range.** -/
+ theorem iSup_coeff_rename_mul_rename_of_disjoint {u : σ → υ} {w : τ → υ}
+@@ -333,8 +333,8 @@ sets of variables is the product of the heights, exactly. -/
+ theorem mulHeight_rename_inl_mul_rename_inr {f : MvPolynomial σ K} {g : MvPolynomial τ K}
+     (hf : f ≠ 0) (hg : g ≠ 0) :
+     (rename Sum.inl f * rename Sum.inr g).mulHeight = f.mulHeight * g.mulHeight := by
+-  change Finsupp.mulHeight (rename Sum.inl f * rename Sum.inr g).coeff
+-    = Finsupp.mulHeight f.coeff * Finsupp.mulHeight g.coeff
++  change Finsupp.mulHeight (AddMonoidAlgebra.coeff (rename Sum.inl f * rename Sum.inr g))
++    = Finsupp.mulHeight (AddMonoidAlgebra.coeff f) * Finsupp.mulHeight (AddMonoidAlgebra.coeff g)
+   exact Finsupp.mulHeight_eq_mulHeight_mul_mulHeight
+     (e := fun p : (σ →₀ ℕ) × (τ →₀ ℕ) ↦ Finsupp.sumElim p.1 p.2) Finsupp.sumElim_injective
+     (fun p ↦ coeff_sumElim_rename_mul_rename f g p.1 p.2)
+@@ -353,19 +353,20 @@ theorem logHeight_rename_inl_mul_rename_inr {f : MvPolynomial σ K} {g : MvPolyn
+ /-- **Renaming the variables injectively leaves the height alone.** -/
+ theorem mulHeight_rename_of_injective {e : σ → τ} (he : Function.Injective e)
+     (P : MvPolynomial σ K) : (rename e P).mulHeight = P.mulHeight := by
+-  have hinj : Function.Injective fun m : P.coeff.support ↦ Finsupp.mapDomain e m.val :=
++  have hinj : Function.Injective fun m : (AddMonoidAlgebra.coeff P).support ↦ Finsupp.mapDomain e m.val :=
+     fun m n h ↦ Subtype.ext (Finsupp.mapDomain_injective he h)
+-  have hcov : ∀ d ∈ (rename e P).coeff.support,
+-      d ∈ Set.range fun m : P.coeff.support ↦ Finsupp.mapDomain e m.val := by
++  have hcov : ∀ d ∈ (AddMonoidAlgebra.coeff (rename e P)).support,
++      d ∈ Set.range fun m : (AddMonoidAlgebra.coeff P).support ↦ Finsupp.mapDomain e m.val := by
+     intro d hd
+     obtain ⟨u, hu, hu0⟩ := coeff_rename_ne_zero e P d (Finsupp.mem_support_iff.mp hd)
+     exact ⟨⟨u, Finsupp.mem_support_iff.mpr hu0⟩, hu⟩
+-  have hfun : (fun m : P.coeff.support ↦ (rename e P).coeff (Finsupp.mapDomain e m.val))
+-      = fun m : P.coeff.support ↦ P.coeff m.val :=
++  have hfun : (fun m : (AddMonoidAlgebra.coeff P).support ↦ (rename e P).coeff (Finsupp.mapDomain e m.val))
++      = fun m : (AddMonoidAlgebra.coeff P).support ↦ P.coeff m.val :=
+     funext fun m ↦ coeff_rename_mapDomain e he P m.val
+-  change Finsupp.mulHeight (rename e P).coeff = Finsupp.mulHeight P.coeff
+-  rw [Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
+-    Finsupp.mulHeight_eq_mulHeight_subtype P.coeff (Finset.Subset.refl _)]
++  change Finsupp.mulHeight (AddMonoidAlgebra.coeff (rename e P)) = Finsupp.mulHeight (AddMonoidAlgebra.coeff P)
++  erw [Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
++    Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff P) (Finset.Subset.refl _)]
++  rfl
+ 
+ /-- The logarithmic form of `MvPolynomial.mulHeight_rename_of_injective`. -/
+ theorem logHeight_rename_of_injective {e : σ → τ} (he : Function.Injective e)
+@@ -420,20 +421,20 @@ private theorem mulHeight_X_add_C_unit (a : ℚ) :
+   have hinj : Function.Injective (![0, Finsupp.single () 1] : Fin 2 → (Unit →₀ ℕ)) := by
+     intro i j h
+     fin_cases i <;> fin_cases j <;> simp_all
+-  have hcov : ∀ k ∈ (X () + C a : MvPolynomial Unit ℚ).coeff.support,
++  have hcov : ∀ k ∈ (AddMonoidAlgebra.coeff (X () + C a : MvPolynomial Unit ℚ)).support,
+       k ∈ Set.range (![0, Finsupp.single () 1] : Fin 2 → (Unit →₀ ℕ)) := by
+     intro k hk
+     by_cases h0 : (0 : Unit →₀ ℕ) = k
+     · exact ⟨0, by simp [h0]⟩
+     by_cases h1 : (Finsupp.single () 1 : Unit →₀ ℕ) = k
+     · exact ⟨1, by simp [h1]⟩
+-    · exact absurd (by simp [coeff_X, coeff_C, h0, h1]) (Finsupp.mem_support_iff.mp hk)
++    · exact absurd (show (X () + C a : MvPolynomial Unit ℚ).coeff k = 0 by simp [coeff_X, coeff_C, h0, h1]) (Finsupp.mem_support_iff.mp hk)
+   have hfun : (fun i : Fin 2 ↦ (X () + C a : MvPolynomial Unit ℚ).coeff
+       (![0, Finsupp.single () 1] i)) = ![a, 1] := by
+     funext i
+     fin_cases i <;> simp [coeff_X, coeff_C, h01, Ne.symm h01]
+-  change Finsupp.mulHeight (X () + C a : MvPolynomial Unit ℚ).coeff = Height.mulHeight₁ a
+-  rw [Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
++  change Finsupp.mulHeight (AddMonoidAlgebra.coeff (X () + C a : MvPolynomial Unit ℚ)) = Height.mulHeight₁ a
++  erw [Finsupp.mulHeight_eq_mulHeight_comp _ _ hinj hcov, hfun,
+     ← Height.mulHeight₁_eq_mulHeight]
+ 
+ /-- **Acceptance test: the coefficient identity.** -/
+diff --git a/DiophantineApproximation/EvertseLemma.lean b/DiophantineApproximation/EvertseLemma.lean
+index 0194ea9..70beabe 100644
+--- a/DiophantineApproximation/EvertseLemma.lean
++++ b/DiophantineApproximation/EvertseLemma.lean
+@@ -756,7 +756,7 @@ example : (∀ (w : InfinitePlace ℚ) i j, w (![form2 (2/5) 1, form2 (-2/5) 1]
+   · rw [infinitePlace_rat_apply]
+     rcases fin_card_two_cases j with rfl | rfl <;>
+       rcases (by revert i; decide : i = 0 ∨ i = 1) with rfl | rfl <;>
+-      norm_num [form2_apply, basis2_zero, basis2_one]
++      norm_num [form2_apply, basis2_zero, basis2_one] <;> exact le_rfl
+   rintro ⟨ξ, π, h⟩
+   have h0 := h Rat.infinitePlace 0 1
+   have h1 := h Rat.infinitePlace 1 1
+diff --git a/DiophantineApproximation/ExceptionalSubspace.lean b/DiophantineApproximation/ExceptionalSubspace.lean
+index 0f08bd9..3246017 100644
+--- a/DiophantineApproximation/ExceptionalSubspace.lean
++++ b/DiophantineApproximation/ExceptionalSubspace.lean
+@@ -191,14 +191,14 @@ theorem one_le_mul_rpow_weightAt {Q : ℝ} (hQ : 1 ≤ Q) {D : K} (hD : D ≠ 0)
+   have hpf := NumberField.prod_abs_eq_one hD
+   have h1 : (∏ w : InfinitePlace K, w D ^ w.mult)
+       ≤ ∏ w : InfinitePlace K, (A * Q ^ c w.1 (k w.1)) ^ w.mult :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
++    Finset.prod_le_prod (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
+       fun w _ ↦ pow_le_pow_left₀ (w.1.nonneg _) (hI w) _
+   have h2 : (∏ᶠ w : FinitePlace K, w D)
+       ≤ ∏ w ∈ S₀, (A * Q ^ c w.1 (k w.1)) ^ (fun _ ↦ 1 : FinitePlace K → ℕ) w := by
+     simp only [pow_one]
+     refine le_trans (finprod_le_prod_of_le_one_outside S₀ (fun w ↦ w.1.nonneg _) hO
+       (FinitePlace.hasFiniteMulSupport hD)) ?_
+-    exact Finset.prod_le_prod₀ (fun w _ ↦ w.1.nonneg _) fun w hw ↦ hF w hw
++    exact Finset.prod_le_prod (fun w _ ↦ w.1.nonneg _) fun w hw ↦ hF w hw
+   have h3 : (1 : ℝ) ≤ (∏ w : InfinitePlace K, (A * Q ^ c w.1 (k w.1)) ^ w.mult)
+       * ∏ w ∈ S₀, (A * Q ^ c w.1 (k w.1)) ^ (fun _ ↦ 1 : FinitePlace K → ℕ) w := by
+     rw [← hpf]
+@@ -261,11 +261,11 @@ theorem one_le_mul_mulHeight_rpow_weightAt {κ : Type*} [Finite κ] {Q : ℝ} (h
+   have hpf := NumberField.prod_abs_eq_one hD
+   have h1 : (∏ w : InfinitePlace K, w D ^ w.mult)
+       ≤ ∏ w : InfinitePlace K, ((A * Q ^ c w.1 (k w.1)) * ⨆ i, w (ζ i)) ^ w.mult :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
++    Finset.prod_le_prod (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
+       fun w _ ↦ pow_le_pow_left₀ (w.1.nonneg _) ((hI w).trans_eq (mul_right_comm _ _ _)) _
+   have h2 : (∏ᶠ w : FinitePlace K, w D) ≤ (∏ᶠ w, g w) * ∏ᶠ w : FinitePlace K, ⨆ i, w (ζ i) := by
+     rw [← finprod_mul_distrib hgsupp hζsupp]
+-    exact finprod_le_finprod₀ (FinitePlace.hasFiniteMulSupport hD) (fun w ↦ w.1.nonneg _)
++    exact finprod_le_finprod (FinitePlace.hasFiniteMulSupport hD) (fun w ↦ w.1.nonneg _)
+       ((hgsupp.union hζsupp).subset (Function.mulSupport_mul _ _)) hfin
+   have hgS : ∏ᶠ w, g w
+       = ∏ w ∈ S₀, (A * Q ^ c w.1 (k w.1)) ^ (fun _ ↦ 1 : FinitePlace K → ℕ) w := by
+diff --git a/DiophantineApproximation/ExtensionApproxProd.lean b/DiophantineApproximation/ExtensionApproxProd.lean
+index 8a10d15..23dfd4f 100644
+--- a/DiophantineApproximation/ExtensionApproxProd.lean
++++ b/DiophantineApproximation/ExtensionApproxProd.lean
+@@ -116,10 +116,10 @@ theorem exists_conjSystem_inf [IsGalois K E] (hw : ∀ v ∈ Sinf, (w' v.1).Lies
+     rw [hVeq] at h1
+     have h2 : w' p.1.1 (algebraMap K E y) = p.1 y :=
+       congrFun (congrArg (fun (a : AbsoluteValue K ℝ) ↦ (a : K → ℝ))
+-        (AbsoluteValue.LiesOver.under_eq (w' p.1.1) p.1.1 (K := K))) y
++        (AbsoluteValue.LiesOver.comp_eq (w' p.1.1) p.1.1 (K := K))) y
+     have h3 : V (algebraMap K E y) = v y :=
+       congrFun (congrArg (fun (a : AbsoluteValue K ℝ) ↦ (a : K → ℝ))
+-        (AbsoluteValue.LiesOver.under_eq V.1 v.1 (K := K))) y
++        (AbsoluteValue.LiesOver.comp_eq V.1 v.1 (K := K))) y
+     rw [h2] at h1
+     rw [← InfinitePlace.coe_apply, ← InfinitePlace.coe_apply, ← h1, h3]
+   refine ⟨p.2.2, fun z ↦ ?_, ?_⟩
+@@ -161,7 +161,7 @@ theorem exists_conjSystem_fin [IsGalois K E] (hw : ∀ v ∈ Sfin, (w' v.1).Lies
+       rwa [AlgEquiv.commutes, hVeq] at this
+     have h2 : w' p.1.1 (algebraMap K E y) = p.1 y :=
+       congrFun (congrArg (fun (a : AbsoluteValue K ℝ) ↦ (a : K → ℝ))
+-        (AbsoluteValue.LiesOver.under_eq (w' p.1.1) p.1.1 (K := K))) y
++        (AbsoluteValue.LiesOver.comp_eq (w' p.1.1) p.1.1 (K := K))) y
+     have h3 : V (algebraMap K E y) = v y ^ V.localDegree K := V.apply_algebraMap v y
+     rw [h2, h3] at h1
+     exact (pow_left_inj₀ (apply_nonneg _ _) (apply_nonneg _ _) he.ne').1 h1.symm
+@@ -240,8 +240,8 @@ theorem pairwiseDisjoint_placesOverFinset_inf (S : Finset (InfinitePlace K)) :
+   simp only [Function.onFun, Finset.disjoint_left]
+   intro V hV hV'
+   rw [InfinitePlace.mem_placesOverFinset] at hV hV'
+-  have h1 : V.1.under K = v.1 := by have := hV; exact AbsoluteValue.LiesOver.under_eq V.1 v.1
+-  have h2 : V.1.under K = v'.1 := by have := hV'; exact AbsoluteValue.LiesOver.under_eq V.1 v'.1
++  have h1 : V.1.comp (algebraMap K E).injective = v.1 := by have := hV; exact AbsoluteValue.LiesOver.comp_eq V.1 v.1
++  have h2 : V.1.comp (algebraMap K E).injective = v'.1 := by have := hV'; exact AbsoluteValue.LiesOver.comp_eq V.1 v'.1
+   exact hne (Subtype.ext (h1.symm.trans h2))
+ 
+ open scoped Classical in
+@@ -287,7 +287,7 @@ theorem approxProd_conjSystem [IsGalois K E] [Nonempty ι]
+           funext j
+           have := hVmem
+           exact congrFun (congrArg (fun (a : AbsoluteValue K ℝ) ↦ (a : K → ℝ))
+-            (AbsoluteValue.LiesOver.under_eq V.1 v.1 (K := K))) (x j)
++            (AbsoluteValue.LiesOver.comp_eq V.1 v.1 (K := K))) (x j)
+         rw [hfun]
+       congr 1
+       rw [hsup]
+diff --git a/DiophantineApproximation/FieldMinima.lean b/DiophantineApproximation/FieldMinima.lean
+index faea248..44f50fe 100644
+--- a/DiophantineApproximation/FieldMinima.lean
++++ b/DiophantineApproximation/FieldMinima.lean
+@@ -117,7 +117,7 @@ theorem linearIndependent_pi [Finite ι] {κ : Type*} {x : κ → ι → K}
+     hx.map' Q.equivFun.toLinearMap Q.equivFun.ker
+   have hR := (linearIndependent_algebraMap_comp_iff (S := ℝ)).2 hc
+   refine LinearIndependent.of_comp P.equivFun.toLinearMap ?_
+-  convert hR using 1
++  convert hR using 1 <;> try rfl
+   ext k ⟨j, r⟩
+   simp [P, Q, latticeBasis_repr_apply]
+ 
+@@ -431,7 +431,7 @@ theorem finite_setOf_mem_of_isBounded [Finite ι] (Λ : Submodule (𝓞 K) (ι 
+     have : DiscreteTopology Λ.mixedImage.toAddSubgroup :=
+       inferInstanceAs (DiscreteTopology Λ.mixedImage)
+     rw [← Submodule.coe_toAddSubgroup]
+-    exact AddSubgroup.isClosed_of_discreteTopology
++    exact AddSubgroup.isClosed_of_discrete
+   refine (hfin.preimage ?_).subset fun x hx ↦ ⟨hx.2, Submodule.mem_mixedImage.2 ⟨x, hx.1, rfl⟩⟩
+   intro x _ y _ hxy
+   funext j
+diff --git a/DiophantineApproximation/FieldMinkowski.lean b/DiophantineApproximation/FieldMinkowski.lean
+index 24ce477..1ff5eac 100644
+--- a/DiophantineApproximation/FieldMinkowski.lean
++++ b/DiophantineApproximation/FieldMinkowski.lean
+@@ -92,7 +92,7 @@ private theorem prod_range_mul_le_prod_pow {f g : ℕ → ℝ} (hf0 : ∀ i, 0 
+     refine mul_le_mul (ih fun j r hj hr ↦ h j r (by omega) hr) ?_
+       (Finset.prod_nonneg fun i _ ↦ hf0 _) (Finset.prod_nonneg fun j _ ↦ pow_nonneg (hg0 j) d)
+     calc ∏ r ∈ Finset.range d, f (d * k + r) ≤ ∏ _r ∈ Finset.range d, g k :=
+-          Finset.prod_le_prod₀ (fun r _ ↦ hf0 _) fun r hr ↦
++          Finset.prod_le_prod (fun r _ ↦ hf0 _) fun r hr ↦
+             h k r (by omega) (Finset.mem_range.1 hr)
+       _ = g k ^ d := by rw [Finset.prod_const, Finset.card_range]
+ 
+@@ -128,7 +128,7 @@ theorem prod_successiveMinimum_pow_mul_measure_le (Λ : Submodule (𝓞 K) (ι 
+     (zlattice_successiveMinimum_nonneg Λ hB₀ hB₁ hB₂ hB₃)
+     (fun i j hij hj ↦ ZLattice.successiveMinimum_le_of_le hij (hdim ▸ hj) hB₀ hB₁ hB₂)
+     (finrank ℚ K) (Fintype.card ι) le_rfl)
+-  exact Finset.prod_le_prod₀ (fun i _ ↦ pow_nonneg (successiveMinimum_nonneg _ _ _) _)
++  exact Finset.prod_le_prod (fun i _ ↦ pow_nonneg (successiveMinimum_nonneg _ _ _) _)
+     fun i hi ↦ pow_le_pow_left₀ (successiveMinimum_nonneg _ _ _)
+       (successiveMinimum_le_successiveMinimum_mixedImage Λ hB₀ hB₁ hB₂ hB₃
+         (Finset.mem_range.1 hi)) _
+diff --git a/DiophantineApproximation/FinitePlaceValues.lean b/DiophantineApproximation/FinitePlaceValues.lean
+index 4608552..0c45cec 100644
+--- a/DiophantineApproximation/FinitePlaceValues.lean
++++ b/DiophantineApproximation/FinitePlaceValues.lean
+@@ -107,7 +107,9 @@ theorem exists_apply_eq_one_forall_apply_lt_one (v₀ : FinitePlace K) (T : Fins
+       intro hle
+       have := v.maximalIdeal.isMaximal.eq_of_le v₀.maximalIdeal.isPrime.ne_top hle
+       exact hv (FinitePlace.maximalIdeal_injective (HeightOneSpectrum.ext this))
+-    obtain ⟨p, hp, hp'⟩ := IsConcreteLE.not_le_iff_exists.1 hle
++    obtain ⟨p, hp, hp'⟩ : ∃ p, p ∈ v.maximalIdeal.asIdeal ∧ p ∉ v₀.maximalIdeal.asIdeal := by
++      by_contra! h
++      exact hle fun _ hp => h _ hp
+     exact ⟨p, fun _ ↦ ⟨hp, hp'⟩⟩
+   choose p hp using hp
+   have hne : ∀ v ∈ T, v ≠ v₀ := fun v hv h ↦ hv₀ (h ▸ hv)
+@@ -191,9 +193,9 @@ theorem zpow_mem_range (v : FinitePlace K) (k : ℤ) :
+     exact WithZero.zero_ne_coe hπ
+   have hv : v π = (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ (-1 : ℤ) := by
+     rw [apply_eq_mk_maximalIdeal, FinitePlace.mk_apply, FinitePlace.norm_embedding,
+-      HeightOneSpectrum.adicAbv_def,
+-      WithZeroMulInt.toNNReal_neg_apply _ ((Valuation.ne_zero_iff _).2 hπ0)]
+-    rw [hπ, WithZero.log_exp]
++      HeightOneSpectrum.adicAbv_def, hπ,
++      WithZeroMulInt.toNNReal_neg_apply _ (by simp)]
++    simp only [WithZero.exp, WithZero.unzero_coe]
+     push_cast
+     rfl
+   refine ⟨π ^ (-k), ?_⟩
+@@ -263,6 +265,6 @@ theorem apply_det_le_prod {ι : Type*} [Fintype ι] [DecidableEq ι] (v : Finite
+   have hs : v ((σ.sign : ℤ) : K) = 1 := by
+     rcases Int.units_eq_one_or σ.sign with h | h <;> simp [h]
+   rw [hs, one_mul, map_prod, ← Equiv.prod_comp σ r]
+-  exact Finset.prod_le_prod₀ (fun i _ ↦ apply_nonneg _ _) fun i _ ↦ h (σ i) i
++  exact Finset.prod_le_prod (fun i _ ↦ apply_nonneg _ _) fun i _ ↦ h (σ i) i
+ 
+ end NumberField.FinitePlace
+diff --git a/DiophantineApproximation/FormIndex.lean b/DiophantineApproximation/FormIndex.lean
+index 9976797..55f71f4 100644
+--- a/DiophantineApproximation/FormIndex.lean
++++ b/DiophantineApproximation/FormIndex.lean
+@@ -109,7 +109,7 @@ theorem prod_X_pow_eq_monomial_finset_sum {σ α R : Type*} [CommSemiring R] (s
+   | empty => simp
+   | insert a s ha ih =>
+       rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq_monomial,
+-        monomial_mul_monomial, one_mul]
++        monomial_mul, one_mul]
+ 
+ /-- **The ideal of polynomials of weighted order at least `c`.** It is an ideal because the
+ weighted order is superadditive on products and ultrametric on sums. -/
+@@ -232,7 +232,7 @@ theorem mem_monIdeal_iff {d : κ → ℝ} (hd : ∀ h, 0 ≤ d h) (i₀ : κ →
+     have hsplit : monomial ν (Q.coeff ν)
+         = monomial (ν - ∑ h, Finsupp.single ((h, i₀ h) : κ × ι) (ν (h, i₀ h))) (Q.coeff ν)
+           * ∏ h, (X (h, i₀ h) : MvPolynomial (κ × ι) K) ^ ν (h, i₀ h) := by
+-      rw [prod_X_pow_blockDiag, monomial_mul_monomial, mul_one, tsub_add_cancel_of_le hle]
++      rw [prod_X_pow_blockDiag, monomial_mul, mul_one, tsub_add_cancel_of_le hle]
+     rw [hsplit]
+     refine Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨fun h ↦ ν (h, i₀ h), ?_, rfl⟩)
+     have hw := le_trans hQ (weightedOrder_le_of_coeff_ne_zero
+diff --git a/DiophantineApproximation/FormIndexSubspace.lean b/DiophantineApproximation/FormIndexSubspace.lean
+index 18eb29e..12abb52 100644
+--- a/DiophantineApproximation/FormIndexSubspace.lean
++++ b/DiophantineApproximation/FormIndexSubspace.lean
+@@ -111,12 +111,12 @@ theorem coeff_zeroCoords (P : MvPolynomial σ K) {μ : σ →₀ ℕ} (hμ : ∀
+   rw [map_sum, coeff_sum]
+   rw [Finset.sum_eq_single μ]
+   · by_cases hm : μ ∈ P.support
+-    · rw [zeroCoords_monomial_of_forall hμ, coeff_monomial, ite_eq_left rfl]
++    · rw [zeroCoords_monomial_of_forall hμ, coeff_monomial, if_pos rfl]
+     · rw [notMem_support_iff.mp hm]
+       simp
+   · intro ν _ hne
+     by_cases hall : ∀ j, s j → ν j = 0
+-    · rw [zeroCoords_monomial_of_forall hall, coeff_monomial, ite_eq_right hne]
++    · rw [zeroCoords_monomial_of_forall hall, coeff_monomial, if_neg hne]
+     · push Not at hall
+       obtain ⟨j, hj, hjν⟩ := hall
+       rw [zeroCoords_monomial_of_exists hj hjν]
+@@ -191,12 +191,12 @@ theorem substFormInv_eq_linSubst (i₀ : κ → ι) (M : κ → ι → K) :
+       rw [formCoordInv_of_eq]
+       simp only [hl', ite_false, C_mul, C_neg]
+       ring
+-    rw [hsum, formCoordInv_of_eq, ite_eq_left (rfl : i₀ h = i₀ h), mul_one]
++    rw [hsum, formCoordInv_of_eq, if_pos (rfl : i₀ h = i₀ h), mul_one]
+     ring
+   · rw [substFormInv_X_of_ne i₀ M hi, Finset.sum_eq_single i]
+-    · rw [formCoordInv_of_ne i₀ M h i hi, ite_eq_left (rfl : i = i), C_1, one_mul]
++    · rw [formCoordInv_of_ne i₀ M h i hi, if_pos (rfl : i = i), C_1, one_mul]
+     · intro l _ hl
+-      rw [formCoordInv_of_ne i₀ M h l hi, ite_eq_right hl, C_0, zero_mul]
++      rw [formCoordInv_of_ne i₀ M h l hi, if_neg hl, C_0, zero_mul]
+     · intro hc
+       exact absurd (Finset.mem_univ i) hc
+ 
+@@ -241,13 +241,13 @@ theorem exists_linSubst_hasseDeriv_ne_zero_of_formIndex_le
+     · exact Nat.zero_le _
+   have hJsum : ∀ h : κ, ∑ i, J (h, i) = ν (h, i₀ h) := fun h ↦ by
+     rw [Finset.sum_eq_single (i₀ h)]
+-    · rw [hJapply, ite_eq_left (rfl : i₀ h = i₀ h)]
++    · rw [hJapply, if_pos (rfl : i₀ h = i₀ h)]
+     · intro i _ hi
+-      rw [hJapply, ite_eq_right hi]
++      rw [hJapply, if_neg hi]
+     · intro hc
+       exact absurd (Finset.mem_univ (i₀ h)) hc
+   have hsub0 : ∀ p : κ × ι, p.2 = i₀ p.1 → (ν - J) p = 0 := fun p hp ↦ by
+-    rw [Finsupp.tsub_apply, hJapply p, ite_eq_left hp, Nat.sub_self]
++    rw [Finsupp.tsub_apply, hJapply p, if_pos hp, Nat.sub_self]
+   have hcoeff : (hasseDeriv J Q).coeff (ν - J) ≠ 0 := by
+     rw [hasseDeriv_coeff, tsub_add_cancel_of_le hJle]
+     have hone : (J.prod fun j k ↦ ((ν - J) j + k).choose k) = 1 := by
+@@ -256,7 +256,7 @@ theorem exists_linSubst_hasseDeriv_ne_zero_of_formIndex_le
+       have hjne : J j ≠ 0 := Finsupp.mem_support_iff.mp hj
+       have hjp : j.2 = i₀ j.1 := by
+         by_contra hc
+-        exact hjne (by rw [hJapply j, ite_eq_right hc])
++        exact hjne (by rw [hJapply j, if_neg hc])
+       rw [hsub0 j hjp, Nat.zero_add, Nat.choose_self]
+     rw [hone, Nat.cast_one, one_mul]
+     exact hν
+diff --git a/DiophantineApproximation/FormSpecialization.lean b/DiophantineApproximation/FormSpecialization.lean
+index 515532b..d76a6a9 100644
+--- a/DiophantineApproximation/FormSpecialization.lean
++++ b/DiophantineApproximation/FormSpecialization.lean
+@@ -157,8 +157,8 @@ theorem coeff_evalZeroAt_ne_zero {t : σ} {P : MvPolynomial σ R} {ν : σ →
+     (h : (evalZeroAt t P).coeff ν ≠ 0) : ν t = 0 ∧ P.coeff ν ≠ 0 := by
+   rw [coeff_evalZeroAt] at h
+   by_cases hν : ν t = 0
+-  · exact ⟨hν, by rwa [ite_eq_left hν] at h⟩
+-  · exact absurd (ite_eq_right hν) h
++  · exact ⟨hν, by rwa [if_pos hν] at h⟩
++  · exact absurd (if_neg hν) h
+ 
+ theorem weightedOrder_le_weightedOrder_evalZeroAt (w : σ → ℝ≥0∞) (t : σ)
+     (P : MvPolynomial σ R) :
+@@ -254,7 +254,7 @@ theorem exists_layer {d : κ → ℝ} (hd : ∀ h, 0 ≤ d h) {i₀ : κ → ι}
+     Finset.mem_image.mp (Finset.min'_mem _ hSne)
+   set e : κ × ι →₀ ℕ := Finsupp.single ((t₁, t₂) : κ × ι) k with hedef
+   have hezero : ∀ s, s ≠ ((t₁, t₂) : κ × ι) → e s = 0 := fun s hs ↦ by
+-    rw [hedef, Finsupp.single_apply, ite_eq_right (Ne.symm hs)]
++    rw [hedef, Finsupp.single_apply, if_neg (Ne.symm hs)]
+   have hele : ∀ ν ∈ P.support, e ≤ ν := by
+     intro ν hν s
+     rcases eq_or_ne s ((t₁, t₂) : κ × ι) with rfl | hs
+@@ -279,7 +279,7 @@ theorem exists_layer {d : κ → ℝ} (hd : ∀ h, 0 ≤ d h) {i₀ : κ → ι}
+   set Q := evalZeroAt ((t₁, t₂) : κ × ι) R with hQdef
+   have hcoeffQ : ∀ ν, Q.coeff ν ≠ 0 → Q.coeff ν = P.coeff (ν + e) := by
+     intro ν hν
+-    rw [hQdef, coeff_evalZeroAt, ite_eq_left (coeff_evalZeroAt_ne_zero (by rwa [← hQdef])).1,
++    rw [hQdef, coeff_evalZeroAt, if_pos (coeff_evalZeroAt_ne_zero (by rwa [← hQdef])).1,
+       hcoeffR]
+   have hsuppQ : ∀ ν ∈ Q.support, ν ((t₁, t₂) : κ × ι) = 0 := fun ν hν ↦
+     (coeff_evalZeroAt_ne_zero (by rw [← hQdef]; exact mem_support_iff.mp hν)).1
+@@ -291,7 +291,7 @@ theorem exists_layer {d : κ → ℝ} (hd : ∀ h, 0 ≤ d h) {i₀ : κ → ι}
+     have hz : (ν₀ - e) ((t₁, t₂) : κ × ι) = 0 := by
+       have : e ((t₁, t₂) : κ × ι) = k := by rw [hedef, Finsupp.single_eq_same]
+       simp [Finsupp.tsub_apply, this, hν₀t]
+-    rw [ite_eq_left hz, hcoeffR, tsub_add_cancel_of_le hle0] at hcq
++    rw [if_pos hz, hcoeffR, tsub_add_cancel_of_le hle0] at hcq
+     exact hcq
+   refine ⟨e, Q, hezero, hQ0, hcoeffQ, hsuppQ,
+     ⟨fun h ↦ r h - ∑ i, e (h, i), fun h ↦ Nat.sub_le _ _, ?_⟩, ?_⟩
+@@ -590,13 +590,13 @@ theorem deHom_coeff_correspondence (hne : ∀ h, i₁ h ≠ i₀ h) {r : κ →
+   · rw [hdeHom, coeff_sum, Finset.sum_eq_single_of_mem ν hν (fun ν' hν' hne' ↦ ?_)]
+     · simp [coeff_monomial]
+     · rw [coeff_monomial]
+-      exact ite_eq_right (fun hc ↦ hne' (hinj ν' hν' ν hν hc))
++      exact if_neg (fun hc ↦ hne' (hinj ν' hν' ν hν hc))
+   · by_contra hc
+     push Not at hc
+     rw [hdeHom, coeff_sum] at hl
+     exact hl (Finset.sum_eq_zero fun ν hν ↦ by
+       rw [coeff_monomial]
+-      exact ite_eq_right (hc ν hν))
++      exact if_neg (hc ν hν))
+ 
+ omit [DecidableEq κ] in
+ /-- **The index along the forms is the index of Layer 2.3 after dehomogenization.** This is
+diff --git a/DiophantineApproximation/FundamentalInequality.lean b/DiophantineApproximation/FundamentalInequality.lean
+index fc7002c..40ec9d7 100644
+--- a/DiophantineApproximation/FundamentalInequality.lean
++++ b/DiophantineApproximation/FundamentalInequality.lean
+@@ -66,7 +66,7 @@ as they are found avoids rewriting the height of a whole number field into a non
+ 
+ ⚠ **Two `finprod`-versus-`Finset.prod` comparisons are needed and Mathlib has neither.** A
+ subproduct of factors `≥ 1` is at most the whole `finprod`, and a subproduct of factors `≤ 1` is
+-at least it. Both are `finprod_le_finprod₀` against the function that is `f` on the `Finset` and
++at least it. Both are `finprod_le_finprod` against the function that is `f` on the `Finset` and
+ `1` off it, which is the same device `DiophantineApproximation/SAdicHeight.lean` uses.
+ 
+ ## References
+@@ -107,7 +107,7 @@ private theorem finprod_mulIndicator_eq_prod (s : Finset α) (f : α → ℝ) :
+ private theorem prod_le_finprod_of_one_le {f : α → ℝ} (s : Finset α) (hf : ∀ a, 1 ≤ f a)
+     (hfin : Function.HasFiniteMulSupport f) : ∏ a ∈ s, f a ≤ ∏ᶠ a, f a := by
+   rw [← finprod_mulIndicator_eq_prod s f]
+-  exact finprod_le_finprod₀ (hasFiniteMulSupport_mulIndicator s f)
++  exact finprod_le_finprod (hasFiniteMulSupport_mulIndicator s f)
+     (fun a ↦ le_trans zero_le_one (Set.one_le_mulIndicator (fun b _ ↦ hf b) a)) hfin
+     (Set.mulIndicator_le_self' fun b _ ↦ hf b)
+ 
+@@ -115,7 +115,7 @@ private theorem prod_le_finprod_of_one_le {f : α → ℝ} (s : Finset α) (hf :
+ private theorem finprod_le_prod_of_le_one {f : α → ℝ} (s : Finset α) (hf0 : ∀ a, 0 ≤ f a)
+     (hf : ∀ a, f a ≤ 1) (hfin : Function.HasFiniteMulSupport f) : ∏ᶠ a, f a ≤ ∏ a ∈ s, f a := by
+   rw [← finprod_mulIndicator_eq_prod s f]
+-  exact finprod_le_finprod₀ hfin hf0 (hasFiniteMulSupport_mulIndicator s f)
++  exact finprod_le_finprod hfin hf0 (hasFiniteMulSupport_mulIndicator s f)
+     (Set.le_mulIndicator (fun _ _ ↦ le_rfl) fun b _ ↦ hf b)
+ 
+ end Finprod
+@@ -149,15 +149,15 @@ theorem prod_apply_le_mulHeight₁ {x : K} (hx : x ≠ 0) :
+   rw [mulHeight₁_eq]
+   have hinf : (∏ v ∈ Sinf, v x ^ v.mult) ≤ ∏ v : InfinitePlace K, max (v x) 1 ^ v.mult :=
+     calc (∏ v ∈ Sinf, v x ^ v.mult) ≤ ∏ v ∈ Sinf, max (v x) 1 ^ v.mult :=
+-          Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (apply_nonneg _ _) _)
++          Finset.prod_le_prod (fun v _ ↦ pow_nonneg (apply_nonneg _ _) _)
+             fun v _ ↦ pow_le_pow_left₀ (apply_nonneg _ _) (le_max_left _ _) _
+       _ ≤ ∏ v : InfinitePlace K, max (v x) 1 ^ v.mult :=
+-          Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.subset_univ _)
++          Finset.prod_le_prod_of_subset_of_one_le (Finset.subset_univ _)
+             (fun v _ ↦ pow_nonneg (le_trans (apply_nonneg _ _) (le_max_left _ _)) _)
+             fun v _ _ ↦ one_le_pow₀ (le_max_right _ _)
+   have hfin : (∏ v ∈ Sfin, v x) ≤ ∏ᶠ v : FinitePlace K, max (v x) 1 :=
+     calc (∏ v ∈ Sfin, v x) ≤ ∏ v ∈ Sfin, max (v x) 1 :=
+-          Finset.prod_le_prod₀ (fun v _ ↦ apply_nonneg _ _) fun v _ ↦ le_max_left _ _
++          Finset.prod_le_prod (fun v _ ↦ apply_nonneg _ _) fun v _ ↦ le_max_left _ _
+       _ ≤ ∏ᶠ v : FinitePlace K, max (v x) 1 :=
+           prod_le_finprod_of_one_le _ (fun _ ↦ le_max_right _ _)
+             (FinitePlace.hasFiniteMulSupport_max_one hx)
+@@ -233,7 +233,7 @@ theorem inv_mulHeight₁_le_prod_min_one_apply {x : K} (hx : x ≠ 0) :
+     fun _ ↦ le_min zero_le_one (apply_nonneg _ _)
+   have hinf : (∏ v : InfinitePlace K, min 1 (v x) ^ v.mult)
+       ≤ ∏ v ∈ Sinf, min 1 (v x) ^ v.mult :=
+-    Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.subset_univ _)
++    Finset.prod_le_prod_of_subset_of_le_one (Finset.subset_univ _)
+       (fun v _ ↦ pow_nonneg (hle0 v) _) fun v _ _ ↦ pow_le_one₀ (hle0 v) (min_le_left _ _)
+   have hfin : (∏ᶠ v : FinitePlace K, min 1 (v x)) ≤ ∏ v ∈ Sfin, min 1 (v x) :=
+     finprod_min_one_le_prod Sfin hx
+diff --git a/DiophantineApproximation/GeneralPosition.lean b/DiophantineApproximation/GeneralPosition.lean
+index 10d2b09..3145f93 100644
+--- a/DiophantineApproximation/GeneralPosition.lean
++++ b/DiophantineApproximation/GeneralPosition.lean
+@@ -228,7 +228,7 @@ theorem prod_comp_le_prod_inl [Fintype ι] (B : Finset κ) {f : ι → κ ⊕ ι
+     obtain ⟨i, hi⟩ := h1 k hk
+     exact Finset.mem_image.2 ⟨i, Finset.mem_univ i, hi⟩
+   have hrest : ∏ p ∈ ((Finset.univ : Finset ι).image f) \ (B.image Sum.inl), t p ≤ 1 := by
+-    refine Finset.prod_le_one₀ (fun p _ ↦ hnn p) fun p hp ↦ ?_
++    refine Finset.prod_le_one (fun p _ ↦ hnn p) fun p hp ↦ ?_
+     obtain ⟨hp1, hp2⟩ := Finset.mem_sdiff.1 hp
+     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hp1
+     rcases hd : f i with k | j
+@@ -304,7 +304,7 @@ theorem exists_one_le_forall_exists_index_prod_le [Fintype ι] [Nonempty ι]
+       calc (1 / BT T) ^ B.card ≤ (1 / BT T) ^ (B \ T).card :=
+             pow_le_pow_of_le_one (by positivity) hinv1 (Finset.card_le_card Finset.sdiff_subset)
+         _ = ∏ _k ∈ B \ T, (1 / BT T) := (Finset.prod_const _).symm
+-        _ ≤ ∏ k ∈ B \ T, W (M k y) / d := Finset.prod_le_prod₀ (fun k _ ↦ by positivity) hlow
++        _ ≤ ∏ k ∈ B \ T, W (M k y) / d := Finset.prod_le_prod (fun k _ ↦ by positivity) hlow
+     have hlhs : ∏ i, W (extendProj M (Sum.inl (eT i : κ)) y) / d = ∏ k ∈ T, W (M k y) / d := by
+       rw [← Finset.prod_coe_sort T fun k ↦ W (M k y) / d]
+       exact Fintype.prod_equiv eT _ _ fun i ↦ rfl
+diff --git a/DiophantineApproximation/GeneralizedRothLemma.lean b/DiophantineApproximation/GeneralizedRothLemma.lean
+index 5c7ceeb..471c00b 100644
+--- a/DiophantineApproximation/GeneralizedRothLemma.lean
++++ b/DiophantineApproximation/GeneralizedRothLemma.lean
+@@ -160,12 +160,12 @@ theorem mulHeight_le_of_coeff_subfamily {σ τ : Type*} {P : MvPolynomial σ K}
+   classical
+   choose f hf hval using h
+   rw [MvPolynomial.mulHeight, MvPolynomial.mulHeight,
+-    Finsupp.mulHeight_eq_mulHeight_subtype P.coeff (le_of_eq rfl),
+-    Finsupp.mulHeight_eq_mulHeight_subtype Q.coeff (le_of_eq rfl)]
++    Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff P) (le_of_eq rfl),
++    Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff Q) (le_of_eq rfl)]
+   have key := Height.mulHeight_comp_le
+-      (fun ν : {ν // ν ∈ P.coeff.support} ↦ (⟨f ν.val ν.prop, hf ν.val ν.prop⟩ :
+-        {μ // μ ∈ Q.coeff.support}))
+-      (fun μ : {μ // μ ∈ Q.coeff.support} ↦ Q.coeff μ.val)
++      (fun ν : {ν // ν ∈ P.support} ↦ (⟨f ν.val ν.prop, hf ν.val ν.prop⟩ :
++        {μ // μ ∈ Q.support}))
++      (fun μ : {μ // μ ∈ Q.support} ↦ Q.coeff μ.val)
+   refine le_trans (le_of_eq ?_) key
+   exact congrArg Height.mulHeight (funext fun ν ↦ hval ν.val ν.prop)
+ 
+diff --git a/DiophantineApproximation/GlobalBound.lean b/DiophantineApproximation/GlobalBound.lean
+index 81282d1..dc9a7cc 100644
+--- a/DiophantineApproximation/GlobalBound.lean
++++ b/DiophantineApproximation/GlobalBound.lean
+@@ -112,7 +112,7 @@ theorem one_le_of_forall_apply_le
+     calc (∏ v : InfinitePlace K, v y ^ v.mult)
+         ≤ ∏ v : InfinitePlace K,
+             (C * (⨆ i, v (x i)) * (∏ i, max (v (β i)) 1 ^ e i) * s v) ^ v.mult :=
+-          Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (v.1.nonneg _) _)
++          Finset.prod_le_prod (fun v _ ↦ pow_nonneg (v.1.nonneg _) _)
+             fun v _ ↦ pow_le_pow_left₀ (v.1.nonneg _) (hinf v) _
+       _ = (∏ _v : InfinitePlace K, C ^ _v.mult)
+             * (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult)
+@@ -163,7 +163,7 @@ theorem one_le_of_forall_apply_le
+         * ∏ v ∈ Sfin, t v := by
+     calc (∏ᶠ v : FinitePlace K, v y)
+         ≤ ∏ᶠ v : FinitePlace K, (⨆ i, v (x i)) * (∏ i, max (v (β i)) 1 ^ e i) * t v :=
+-          finprod_le_finprod₀ (FinitePlace.hasFiniteMulSupport hy) (fun v ↦ v.1.nonneg _)
++          finprod_le_finprod (FinitePlace.hasFiniteMulSupport hy) (fun v ↦ v.1.nonneg _)
+             (hmulsupp (hmulsupp hfsup hfprod) hft) hfin
+       _ = (∏ᶠ v : FinitePlace K, ⨆ i, v (x i))
+             * (∏ᶠ v : FinitePlace K, ∏ i, max (v (β i)) 1 ^ e i)
+diff --git a/DiophantineApproximation/HeightTransport.lean b/DiophantineApproximation/HeightTransport.lean
+index 6fac89e..29f71c5 100644
+--- a/DiophantineApproximation/HeightTransport.lean
++++ b/DiophantineApproximation/HeightTransport.lean
+@@ -18,7 +18,7 @@ one, and at the nonarchimedean places it has only an inequality: a Hasse derivat
+ increase the local factor, and nothing says it preserves it.
+ 
+ This file proves that transport. The obstruction is that `Height.mulHeight` is a `finprod` over
+-the nonarchimedean absolute values, and `finprod_le_finprod₀` needs both sides to have finite
++the nonarchimedean absolute values, and `finprod_le_finprod` needs both sides to have finite
+ multiplicative support — a fact Mathlib has for a single field element
+ (`AdmissibleAbsValues.hasFiniteMulSupport`) and only privately for the local factor of a family.
+ `Finsupp.hasFiniteMulSupport_iSup_apply` recovers it in three lines: off the finitely many
+@@ -120,7 +120,7 @@ theorem mulHeight_le_pow_of_forall_iSup_le {x : α →₀ K} {z : γ →₀ K} {
+         simp only [Function.mem_mulSupport] at hv ⊢
+         exact fun h ↦ hv (by rw [h, one_pow])
+     rw [finprod_pow (hasFiniteMulSupport_iSup_apply hx)]
+-    exact finprod_le_finprod₀ (hasFiniteMulSupport_iSup_apply hz) (fun v ↦ hGnn v.val)
++    exact finprod_le_finprod (hasFiniteMulSupport_iSup_apply hz) (fun v ↦ hGnn v.val)
+       hFp fun v ↦ hnon v.val v.prop
+   have hXnn : (0 : ℝ) ≤ (archAbsVal.map fun v ↦ ⨆ i : α, v (x i)).prod :=
+     Multiset.prod_nonneg fun a ha ↦ by
+diff --git a/DiophantineApproximation/IndexRename.lean b/DiophantineApproximation/IndexRename.lean
+index 41819b5..2a1d821 100644
+--- a/DiophantineApproximation/IndexRename.lean
++++ b/DiophantineApproximation/IndexRename.lean
+@@ -96,7 +96,7 @@ theorem hasseDeriv_rename (he : Injective e) (μ : σ →₀ ℕ) (P : MvPolynom
+     congr 1
+     rw [Finsupp.prod_mapDomain_index_inj he]
+     exact congrArg _ (Finsupp.prod_congr fun j _ ↦
+-      congrArg (fun t ↦ (t + μ j).choose (μ j)) (Finsupp.mapDomain_apply_of_injective he n' j))
++      congrArg (fun t ↦ (t + μ j).choose (μ j)) (Finsupp.mapDomain_apply he n' j))
+   · obtain ⟨j, hj, hjr⟩ := exists_ne_zero_notMem_range hn
+     have hns : ¬ (((n + μ.mapDomain e).support : Set τ) ⊆ Set.range e) := fun hs ↦
+       hjr (hs (by simp only [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.add_apply]; omega))
+diff --git a/DiophantineApproximation/LinearFormSubspaces.lean b/DiophantineApproximation/LinearFormSubspaces.lean
+index d41a245..9b6cf45 100644
+--- a/DiophantineApproximation/LinearFormSubspaces.lean
++++ b/DiophantineApproximation/LinearFormSubspaces.lean
+@@ -96,7 +96,7 @@ theorem mulHeight_intCast_le_iSup {ι : Type*} (v : InfinitePlace ℚ) {x : ι 
+   have hfin : (∏ᶠ u : FinitePlace ℚ, ⨆ i, u ((x i : ℚ))) ≤ 1 := by
+     by_cases H : Function.HasFiniteMulSupport fun u : FinitePlace ℚ ↦ ⨆ i, u ((x i : ℚ))
+     · calc (∏ᶠ u : FinitePlace ℚ, ⨆ i, u ((x i : ℚ))) ≤ ∏ᶠ _ : FinitePlace ℚ, (1 : ℝ) :=
+-            finprod_le_finprod₀ H
++            finprod_le_finprod H
+               (fun u ↦ Real.iSup_nonneg fun i ↦ AbsoluteValue.nonneg _ _) (by fun_prop)
+               fun u ↦ Real.iSup_le (fun i ↦ u.apply_intCast_le_one (x i)) zero_le_one
+         _ = 1 := finprod_one
+@@ -153,8 +153,8 @@ theorem linearIndependent_projWithSum {a : ι → F} {j : ι} (hj : a j ≠ 0) :
+   have hj0 : g j = 0 := by
+     have h := hev j
+     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j)] at h
+-    rw [ite_eq_left rfl, Finset.sum_eq_zero (fun i hi ↦ by
+-      rw [ite_eq_right (Finset.mem_erase.mp hi).1, ite_eq_right (Finset.mem_erase.mp hi).1]),
++    rw [if_pos rfl, Finset.sum_eq_zero (fun i hi ↦ by
++      rw [if_neg (Finset.mem_erase.mp hi).1, if_neg (Finset.mem_erase.mp hi).1]),
+       add_zero] at h
+     exact (mul_eq_zero.mp h).resolve_right hj
+   intro k
+@@ -162,10 +162,10 @@ theorem linearIndependent_projWithSum {a : ι → F} {j : ι} (hj : a j ≠ 0) :
+   · rw [hk]; exact hj0
+   · have h := hev k
+     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j)] at h
+-    rw [ite_eq_left rfl, hj0, zero_mul, zero_add] at h
++    rw [if_pos rfl, hj0, zero_mul, zero_add] at h
+     rw [Finset.sum_congr rfl (fun i hi ↦ by
+-      rw [ite_eq_right (Finset.mem_erase.mp hi).1]), Finset.sum_ite_eq' (Finset.univ.erase j) k g,
+-      ite_eq_left (Finset.mem_erase.mpr ⟨hk, Finset.mem_univ k⟩)] at h
++      rw [if_neg (Finset.mem_erase.mp hi).1]), Finset.sum_ite_eq' (Finset.univ.erase j) k g,
++      if_pos (Finset.mem_erase.mpr ⟨hk, Finset.mem_univ k⟩)] at h
+     exact h
+ 
+ end Module.Dual
+@@ -214,7 +214,7 @@ theorem approxProd_projWithSum_le (W : AbsoluteValue F ℝ) (hW : W.LiesOver Rat
+       ≤ M ^ (Fintype.card ι - 1) := by
+     calc (∏ i ∈ Finset.univ.erase j, W (algebraMap ℚ F ((x i : ℚ))))
+         ≤ ∏ _i ∈ Finset.univ.erase j, M := by
+-          refine Finset.prod_le_prod₀ (fun i _ ↦ W.nonneg _) fun i _ ↦ ?_
++          refine Finset.prod_le_prod (fun i _ ↦ W.nonneg _) fun i _ ↦ ?_
+           rw [hval i]
+           exact Finite.le_ciSup_of_le i le_rfl
+       _ = M ^ (Fintype.card ι - 1) := by
+@@ -298,7 +298,8 @@ theorem exists_finset_submodule_of_norm_sum_le {ι : Type*} [Fintype ι]
+   have hWapply : ∀ z : F, W z = ‖(algebraMap F ℂ) z‖ := fun z ↦ rfl
+   have hW : W.LiesOver Rat.infinitePlace.1 := by
+     refine ⟨AbsoluteValue.ext fun q ↦ ?_⟩
+-    rw [AbsoluteValue.under_def, AbsoluteValue.comp_apply, hWapply,
++    change W (algebraMap ℚ F q) = _
++    rw [hWapply,
+       ← IsScalarTower.algebraMap_apply ℚ F ℂ, ← NumberField.InfinitePlace.coe_apply,
+       Rat.infinitePlace_apply]
+     simp
+diff --git a/DiophantineApproximation/LinearFormValue.lean b/DiophantineApproximation/LinearFormValue.lean
+index 611f189..4155c42 100644
+--- a/DiophantineApproximation/LinearFormValue.lean
++++ b/DiophantineApproximation/LinearFormValue.lean
+@@ -125,7 +125,7 @@ theorem prod_le_finprod_of_one_le {α : Type*} {f : α → ℝ} (s : Finset α)
+   have h2 : (∏ᶠ a, (s : Set α).mulIndicator f a) = ∏ a ∈ s, f a := by
+     rw [← finprod_mem_def, finprod_mem_coe_finset]
+   rw [← h2]
+-  exact finprod_le_finprod₀ h1
++  exact finprod_le_finprod h1
+     (fun a ↦ le_trans zero_le_one (Set.one_le_mulIndicator (fun b _ ↦ hf b) a)) hfin
+     (Set.mulIndicator_le_self' fun b _ ↦ hf b)
+ 
+@@ -141,7 +141,7 @@ theorem finprod_le_prod_of_le_one_outside {α : Type*} {f : α → ℝ} (s : Fin
+   have h2 : (∏ᶠ a, (s : Set α).mulIndicator f a) = ∏ a ∈ s, f a := by
+     rw [← finprod_mem_def, finprod_mem_coe_finset]
+   rw [← h2]
+-  refine finprod_le_finprod₀ hfin hf0 h1 fun a ↦ ?_
++  refine finprod_le_finprod hfin hf0 h1 fun a ↦ ?_
+   by_cases ha : a ∈ s
+   · rw [Set.mulIndicator_of_mem (by exact_mod_cast ha)]
+   · rw [Set.mulIndicator_of_notMem (by exact_mod_cast ha)]
+@@ -245,7 +245,7 @@ private theorem bound_of_local_lower {z : ρ → K} (hz : z ≠ 0) {c : ℝ} (hc
+       c ^ (∑ u ∈ s, u.mult) ≤ ∏ u ∈ s, (⨆ p, u (z p)) ^ u.mult := by
+     intro s
+     rw [← Finset.prod_pow_eq_pow_sum]
+-    exact Finset.prod_le_prod₀ (fun u _ ↦ pow_nonneg hc0.le _)
++    exact Finset.prod_le_prod (fun u _ ↦ pow_nonneg hc0.le _)
+       fun u _ ↦ pow_le_pow_left₀ hc0.le (hinf u) _
+   have htw : Height.totalWeight K = ∑ u : InfinitePlace K, u.mult :=
+     NumberField.totalWeight_eq_sum_mult K
+diff --git a/DiophantineApproximation/MinimaBounds.lean b/DiophantineApproximation/MinimaBounds.lean
+index b855078..58817e5 100644
+--- a/DiophantineApproximation/MinimaBounds.lean
++++ b/DiophantineApproximation/MinimaBounds.lean
+@@ -149,12 +149,12 @@ theorem exists_pos_forall_one_le_mul_pow_rpow [Fintype ι]
+     rw [NumberField.mulHeight_eq hx]
+     have h1 : (∏ w : InfinitePlace K, (⨆ i, w (x i)) ^ w.mult)
+         ≤ ∏ w : InfinitePlace K, (A' * t * Q ^ (⨆ i, c w.1 i)) ^ w.mult :=
+-      Finset.prod_le_prod₀ (fun w _ ↦ pow_nonneg (hnn w.1) _)
++      Finset.prod_le_prod (fun w _ ↦ pow_nonneg (hnn w.1) _)
+         fun w _ ↦ pow_le_pow_left₀ (hnn w.1) (by rw [mul_assoc]; exact hI w) _
+     have h2 : (∏ᶠ v : FinitePlace K, ⨆ i, v (x i)) ≤ ∏ v ∈ Sfin, A' * Q ^ (⨆ i, c v.1 i) := by
+       refine le_trans (finprod_le_prod_of_le_one_outside Sfin (fun v ↦ hnn v.1) hO
+         (FinitePlace.hasFiniteMulSupport_iSup hx)) ?_
+-      exact Finset.prod_le_prod₀ (fun v _ ↦ hnn v.1) fun v hv ↦ hF v hv
++      exact Finset.prod_le_prod (fun v _ ↦ hnn v.1) fun v hv ↦ hF v hv
+     have h3 : (0 : ℝ) ≤ ∏ᶠ v : FinitePlace K, ⨆ i, v (x i) := finprod_nonneg fun v ↦ hnn v.1
+     have h4 : (0 : ℝ) ≤ ∏ w : InfinitePlace K, (A' * t * Q ^ (⨆ i, c w.1 i)) ^ w.mult :=
+       Finset.prod_nonneg fun w _ ↦ pow_nonneg (by positivity) _
+@@ -351,7 +351,7 @@ theorem exists_pos_forall_rpow_le_successiveMinimum_le
+       conv_lhs => rw [← hmN]
+       rw [Finset.prod_range_succ]
+     have hge : (Q ^ (-B₀)) ^ m ≤ ∏ i ∈ Finset.range m, μ i := by
+-      have := Finset.prod_le_prod₀ (s := Finset.range m) (f := fun _ ↦ Q ^ (-B₀)) (g := μ)
++      have := Finset.prod_le_prod (s := Finset.range m) (f := fun _ ↦ Q ^ (-B₀)) (g := μ)
+         (fun i _ ↦ Real.rpow_nonneg hQ0.le _)
+         (fun i hi ↦ hlowj i (by rw [Finset.mem_range] at hi; omega))
+       rwa [Finset.prod_const, Finset.card_range] at this
+diff --git a/DiophantineApproximation/MinimaGrid.lean b/DiophantineApproximation/MinimaGrid.lean
+index 31bf175..512b40c 100644
+--- a/DiophantineApproximation/MinimaGrid.lean
++++ b/DiophantineApproximation/MinimaGrid.lean
+@@ -237,11 +237,11 @@ private theorem minima_bracket (Q : ℝ) (hγ : 0 < γ) (hμ : ∀ j < Fintype.c
+     have hY : (∑ t ∈ (T : Finset ι), γ * (b (π.symm t) : ℝ) + γ * (minimaJump k b : ℝ))
+         = ∑ t ∈ (T : Finset ι).erase (π ⟨k, hkN⟩), γ * (b (π.symm t) : ℝ)
+           + γ * b ⟨k - 1, by omega⟩ := by
+-      rw [minimaJump, dite_eq_left ⟨hk, hkN⟩, ← sum_add_minimaJump_eq hk hkN hkp π hT htop
++      rw [minimaJump, dif_pos ⟨hk, hkN⟩, ← sum_add_minimaJump_eq hk hkN hkp π hT htop
+         (fun i ↦ γ * (b i : ℝ))]
+       push_cast
+       ring
+-    rw [ite_eq_left htop, ite_eq_left htop, hX, hY]
++    rw [if_pos htop, if_pos htop, hX, hY]
+     have hcard := Finset.card_erase_add_one hmem
+     rw [hT] at hcard
+     have hs1 := Finset.sum_le_sum fun t (_ : t ∈ (T : Finset ι).erase (π ⟨k, hkN⟩)) ↦
+@@ -431,7 +431,7 @@ theorem abs_sum_add_minimaJump_le {k p : ℕ} (hk : 0 < k) (hkN : k < Fintype.ca
+       ≤ p * m := by
+   by_cases htop : ∀ t ∈ T, k ≤ (π.symm t : ℕ)
+   · have hmem := mem_of_forall_le hkN hkp π hT htop
+-    rw [ite_eq_left htop, minimaJump, dite_eq_left ⟨hk, hkN⟩,
++    rw [if_pos htop, minimaJump, dif_pos ⟨hk, hkN⟩,
+       sum_add_minimaJump_eq hk hkN hkp π hT htop b]
+     have hcard := Finset.card_erase_add_one hmem
+     have h1 : |∑ t ∈ T.erase (π ⟨k, hkN⟩), b (π.symm t)| ≤ (T.erase (π ⟨k, hkN⟩)).card * m :=
+diff --git a/DiophantineApproximation/ModuleCovolume.lean b/DiophantineApproximation/ModuleCovolume.lean
+index 0413440..0339df7 100644
+--- a/DiophantineApproximation/ModuleCovolume.lean
++++ b/DiophantineApproximation/ModuleCovolume.lean
+@@ -378,7 +378,7 @@ private theorem det_le_and_exists [DecidableEq ι] (Λ : Submodule (𝓞 K) (ι
+     have hs : v ((σ.sign : ℤ) : K) = 1 := by
+       rcases Int.units_eq_one_or σ.sign with h | h <;> simp [h]
+     rw [hs, one_mul, map_prod]
+-    refine Finset.prod_le_prod₀ (fun i _ ↦ apply_nonneg _ _) fun i _ ↦ ?_
++    refine Finset.prod_le_prod (fun i _ ↦ apply_nonneg _ _) fun i _ ↦ ?_
+     rw [Matrix.of_apply]
+     exact FinitePlace.apply_le_iSup_of_mem_span v (g i) (by rw [hg i]; exact hc (σ i) i)
+   · have hk : ∀ i, ∃ k, v (g i k : K) = ⨆ k, v (g i k : K) := fun i ↦
+diff --git a/DiophantineApproximation/MonomialDeviation.lean b/DiophantineApproximation/MonomialDeviation.lean
+index e4fa48c..01a7d85 100644
+--- a/DiophantineApproximation/MonomialDeviation.lean
++++ b/DiophantineApproximation/MonomialDeviation.lean
+@@ -368,7 +368,7 @@ theorem card_le_of_subset_deviation (hn : 1 ≤ n) (hcard : Fintype.card ι = n
+       ≤ ∏ h : κ, ((#(A h) : ℝ) * Real.exp (-(lam / ((n : ℝ) + 1))
+           + lam ^ 2 / (((n : ℝ) + 1) * ((n : ℝ) + 2))
+           + lam ^ 2 / (2 * (d h) * ((n : ℝ) + 1)))) := by
+-    refine Finset.prod_le_prod₀ (fun h _ ↦ Finset.sum_nonneg fun j _ ↦ (Real.exp_pos _).le)
++    refine Finset.prod_le_prod (fun h _ ↦ Finset.sum_nonneg fun j _ ↦ (Real.exp_pos _).le)
+       (fun h _ ↦ ?_)
+     exact sum_exp_le hn hcard i₀ (hd h) hlam
+   have hinv : ∀ h : κ, lam ^ 2 / (2 * (d h : ℝ) * ((n : ℝ) + 1))
+diff --git a/DiophantineApproximation/MonomialHeight.lean b/DiophantineApproximation/MonomialHeight.lean
+index 1464207..82f950d 100644
+--- a/DiophantineApproximation/MonomialHeight.lean
++++ b/DiophantineApproximation/MonomialHeight.lean
+@@ -45,7 +45,7 @@ is three lines.** `ArithmeticHeights/GaussLemma.lean` has
+ *product* of those of two others and demands **equality** at the nonarchimedean absolute values —
+ what Gauss's lemma supplies and what a row of binomial coefficients does not. What is needed here
+ is the inequality at both kinds of place with a single tuple on each side, and it follows from
+-`Multiset.prod_map_le_prod_map₀` at the archimedean places and `finprod_le_finprod₀` at the
++`Multiset.prod_map_le_prod_map₀` at the archimedean places and `finprod_le_finprod` at the
+ others. Only the constant form (the second tuple being `1`) is stated, because that is the only
+ form used: the rest of the estimate is carried by the Segre relation, which is an equality.
+ 
+@@ -134,7 +134,7 @@ theorem mulHeight_natCast_le {n : ι → ℕ} {N : ℕ} (hN : 1 ≤ N) (hn : ∀
+   · exact Real.iSup_le
+       (fun i ↦ (v.apply_natCast_le (n i)).trans (by exact_mod_cast hn i)) (by positivity)
+   · exact Real.iSup_le
+-      (fun i ↦ (isNonarchimedean v hv).apply_natCast_le_one (by simp) (by simp)) zero_le_one
++      (fun i ↦ (isNonarchimedean v hv).apply_natCast_le_one) zero_le_one
+ 
+ /-- **The height of the tuple of powers `α ^ k`, `k ≤ d`, is `H(α) ^ d`.** -/
+ theorem mulHeight_pow_range (α : K) (d : ℕ) :
+@@ -215,7 +215,7 @@ theorem mulHeight_hasseDerivRow_le {d : σ → ℕ} (α : σ → F) {μ : σ →
+   calc ∏ j, Height.mulHeight (fun k : Fin (d j + 1) ↦
+           (((k : ℕ).choose (μ j) : ℕ) : F) * α j ^ ((k : ℕ) - μ j))
+       ≤ ∏ j, (((2 : ℝ) ^ d j) ^ Height.totalWeight F * Height.mulHeight₁ (α j) ^ d j) :=
+-        Finset.prod_le_prod₀ (fun j _ ↦ (Height.mulHeight_pos _).le) fun j _ ↦ hfac j
++        Finset.prod_le_prod (fun j _ ↦ (Height.mulHeight_pos _).le) fun j _ ↦ hfac j
+     _ = ((2 : ℝ) ^ (∑ j, d j)) ^ Height.totalWeight F * ∏ j, Height.mulHeight₁ (α j) ^ d j := by
+         rw [Finset.prod_mul_distrib, Finset.prod_pow, Finset.prod_pow_eq_pow_sum]
+ 
+diff --git a/DiophantineApproximation/MultiHomogeneous.lean b/DiophantineApproximation/MultiHomogeneous.lean
+index a0c45c3..953e5c3 100644
+--- a/DiophantineApproximation/MultiHomogeneous.lean
++++ b/DiophantineApproximation/MultiHomogeneous.lean
+@@ -281,7 +281,7 @@ theorem blockSubst_coeff_mem_of_row {C : Matrix ι ι R} {i₀ i : ι}
+     set J₁ := J.filter fun p ↦ p.2 = i₀ with hJ₁
+     set J₂ := J.filter fun p ↦ ¬p.2 = i₀ with hJ₂
+     have hsplit : monomial J (1 : R) = monomial J₁ 1 * monomial J₂ 1 := by
+-      rw [monomial_mul_monomial, one_mul, hJ₁, hJ₂, Finsupp.filter_add_filter_not]
++      rw [monomial_mul, one_mul, hJ₁, hJ₂, Finsupp.filter_add_filter_not]
+     have h₁ : blockSubst C (monomial J₁ (1 : R)) = monomial (J₁.mapDomain g) 1 := by
+       rw [blockSubst, aeval_monomial, map_one, one_mul, monomial_eq, C_1, one_mul,
+         Finsupp.prod_mapDomain_index (fun _ ↦ pow_zero _) (fun _ _ _ ↦ pow_add _ _ _)]
+@@ -302,7 +302,7 @@ theorem blockSubst_coeff_mem_of_row {C : Matrix ι ι R} {i₀ i : ι}
+       have : ∀ h : κ, (J₁.mapDomain g) (h, i) = J (h, i₀) := by
+         intro h
+         have e : ((h, i) : κ × ι) = g (h, i₀) := by simp [hg]
+-        rw [e, Finsupp.mapDomain_apply_of_injective hginj, hJ₁,
++        rw [e, Finsupp.mapDomain_apply hginj, hJ₁,
+           Finsupp.filter_apply_pos (p := fun p : κ × ι ↦ p.2 = i₀) _ rfl]
+       simpa only [this] using hJU
+     · exact absurd rfl hN
+@@ -358,7 +358,7 @@ theorem pderiv_blockSubst (A : Matrix ι ι R) (h₀ : κ) (k : ι) (Q : MvPolyn
+           · intro i _ hik
+             rw [pderiv_C_mul, pderiv_X_of_ne (by simp [hik]), mul_zero]
+           · intro hk; exact absurd (Finset.mem_univ k) hk
+-        · rw [ite_eq_right hh, Finset.sum_eq_zero]
++        · rw [if_neg hh, Finset.sum_eq_zero]
+           intro i _
+           rw [pderiv_C_mul, pderiv_X_of_ne (by simp [hh]), mul_zero]
+       rw [map_mul, pderiv_mul, hp, hbX, hd]
+@@ -384,7 +384,7 @@ theorem pderiv_blockSubst (A : Matrix ι ι R) (h₀ : κ) (k : ι) (Q : MvPolyn
+           · intro j _ hj
+             simp [Ne.symm hj]
+           · intro hj; exact absurd (Finset.mem_univ j₁) hj
+-        · rw [ite_eq_right hh, mul_zero, Finset.sum_eq_zero]
++        · rw [if_neg hh, mul_zero, Finset.sum_eq_zero]
+           intro j _
+           simp [hh]
+ 
+@@ -405,7 +405,7 @@ theorem sum_single_block (h₀ : κ) (j : ι) (h : κ) :
+     · intro i _ hij
+       simp [Ne.symm hij]
+     · intro hj; exact absurd (Finset.mem_univ j) hj
+-  · rw [ite_eq_right hh, Finset.sum_eq_zero]
++  · rw [if_neg hh, Finset.sum_eq_zero]
+     intro i _
+     have hne : ((h₀, j) : κ × ι) ≠ (h, i) := fun hc ↦ hh (congrArg Prod.fst hc).symm
+     simp [hne]
+@@ -625,7 +625,7 @@ theorem coeff_ofMulti (x : (multiMons (ι := ι) d) → K) (ν : (multiMons (ι
+   · simp [coeff_monomial]
+   · intro μ _ hμ
+     rw [coeff_monomial]
+-    exact ite_eq_right fun h ↦ absurd (Subtype.ext h) hμ
++    exact if_neg fun h ↦ absurd (Subtype.ext h) hμ
+ 
+ theorem coeff_ofMulti_of_notMem (x : (multiMons (ι := ι) d) → K) {ν : κ × ι →₀ ℕ}
+     (hν : ν ∉ multiMons (ι := ι) d) : (ofMulti d x).coeff ν = 0 := by
+diff --git a/DiophantineApproximation/MvHasseDeriv.lean b/DiophantineApproximation/MvHasseDeriv.lean
+index 181d9dd..1a6325c 100644
+--- a/DiophantineApproximation/MvHasseDeriv.lean
++++ b/DiophantineApproximation/MvHasseDeriv.lean
+@@ -161,17 +161,17 @@ theorem hasseDeriv_coeff (μ : σ →₀ ℕ) (P : MvPolynomial σ R) (n : σ 
+   rw [hasseDeriv_apply, coeff_sum]
+   simp only [coeff_monomial]
+   rw [Finset.sum_eq_single (n + μ)]
+-  · rw [ite_eq_left (add_tsub_cancel_right n μ)]
++  · rw [if_pos (add_tsub_cancel_right n μ)]
+     have h : (μ.prod fun j k ↦ ((n + μ) j).choose k) = μ.prod fun j k ↦ (n j + k).choose k :=
+       Finsupp.prod_congr fun j _ ↦ by rw [Finsupp.add_apply]
+     rw [h]
+   · intro m _ hne
+     by_cases h : m - μ = n
+-    · rw [ite_eq_left h]
++    · rw [if_pos h]
+       have hle : ¬ μ ≤ m := fun hle ↦ hne (by rw [← h, tsub_add_cancel_of_le hle])
+       rw [prod_choose_eq_zero hle]
+       simp
+-    · rw [ite_eq_right h]
++    · rw [if_neg h]
+   · intro h
+     rw [notMem_support_iff.mp h]
+     simp
+diff --git a/DiophantineApproximation/MvHasseDerivHeight.lean b/DiophantineApproximation/MvHasseDerivHeight.lean
+index b7dc152..e6f5cda 100644
+--- a/DiophantineApproximation/MvHasseDerivHeight.lean
++++ b/DiophantineApproximation/MvHasseDerivHeight.lean
+@@ -94,7 +94,7 @@ theorem prod_choose_le_two_pow (μ m : σ →₀ ℕ) :
+     (μ.prod fun j k ↦ (m j).choose k) ≤ 2 ^ (m.sum fun _ k ↦ k) := by
+   classical
+   calc (μ.prod fun j k ↦ (m j).choose k) ≤ ∏ j ∈ μ.support, 2 ^ m j :=
+-        Finset.prod_le_prod fun j _ ↦ Nat.choose_le_two_pow (m j) (μ j)
++        Finset.prod_le_prod (fun _ _ => Nat.zero_le _) fun j _ ↦ Nat.choose_le_two_pow (m j) (μ j)
+     _ = 2 ^ ∑ j ∈ μ.support, m j := Finset.prod_pow_eq_pow_sum _ _ _
+     _ ≤ 2 ^ ∑ j ∈ μ.support ∪ m.support, m j :=
+         Nat.pow_le_pow_right (by norm_num)
+@@ -132,7 +132,7 @@ theorem iSup_coeff_hasseDeriv_le (v : AbsoluteValue K ℝ) (μ : σ →₀ ℕ)
+         _ ≤ ((2 ^ P.totalDegree : ℕ) : ℝ) := by
+             exact_mod_cast Nat.pow_le_pow_right (by norm_num) h2
+         _ = 2 ^ P.totalDegree := by push_cast; ring
+-    exact mul_le_mul hc (le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) (n + μ))
++    exact mul_le_mul hc (le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) (n + μ))
+       (v.nonneg _) (by positivity)
+ 
+ /-- **At a nonarchimedean absolute value a Hasse derivative does not increase the local factor.**
+@@ -145,12 +145,12 @@ theorem iSup_coeff_hasseDeriv_le_of_isNonarchimedean {v : AbsoluteValue K ℝ}
+   refine Real.iSup_le (fun n ↦ ?_) hnn
+   rw [hasseDeriv_coeff, map_mul]
+   have hc : v ((μ.prod fun j k ↦ (n j + k).choose k : ℕ) : K) ≤ 1 :=
+-    hv.apply_natCast_le_one (by simp) (by simp)
++    hv.apply_natCast_le_one
+   calc v ((μ.prod fun j k ↦ (n j + k).choose k : ℕ) : K) * v (P.coeff (n + μ))
+       ≤ 1 * v (P.coeff (n + μ)) := by gcongr
+     _ = v (P.coeff (n + μ)) := one_mul _
+     _ ≤ ⨆ n : σ →₀ ℕ, v (P.coeff n) :=
+-        le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) (n + μ)
++        le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) (n + μ)
+ 
+ /-! ### Acceptance criteria -/
+ 
+diff --git a/DiophantineApproximation/MvHasseDerivTaylor.lean b/DiophantineApproximation/MvHasseDerivTaylor.lean
+index 4f7f571..925f27f 100644
+--- a/DiophantineApproximation/MvHasseDerivTaylor.lean
++++ b/DiophantineApproximation/MvHasseDerivTaylor.lean
+@@ -191,26 +191,26 @@ theorem hasseDeriv_mul_X (μ : σ →₀ ℕ) (P : MvPolynomial σ R) (j : σ) :
+         + if μ j = 0 then 0 else hasseDeriv (μ - (Finsupp.single j 1 : σ →₀ ℕ)) P := by
+   classical
+   by_cases hm : μ j = 0
+-  · rw [ite_eq_left hm, add_zero]
++  · rw [if_pos hm, add_zero]
+     ext n
+     rw [hasseDeriv_coeff, coeff_mul_X', coeff_mul_X']
+     by_cases hn : n j = 0
+     · have h1 : j ∉ (n + μ).support := by
+         simp [Finsupp.mem_support_iff, Finsupp.add_apply, hn, hm]
+-      rw [ite_eq_right h1, ite_eq_right (by simpa using hn), mul_zero]
++      rw [if_neg h1, if_neg (by simpa using hn), mul_zero]
+     · have h1 : j ∈ (n + μ).support := by
+         rw [Finsupp.mem_support_iff, Finsupp.add_apply]; omega
+-      rw [ite_eq_left h1, ite_eq_left (by simpa using hn), hasseDeriv_coeff,
++      rw [if_pos h1, if_pos (by simpa using hn), hasseDeriv_coeff,
+         add_sub_single_left hn, prod_choose_sub_single_left (n := n) hm]
+-  · rw [ite_eq_right hm]
++  · rw [if_neg hm]
+     ext n
+     have h1 : j ∈ (n + μ).support := by
+       rw [Finsupp.mem_support_iff, Finsupp.add_apply]; omega
+-    rw [coeff_add_apply, hasseDeriv_coeff, coeff_mul_X', coeff_mul_X', ite_eq_left h1]
++    rw [coeff_add_apply, hasseDeriv_coeff, coeff_mul_X', coeff_mul_X', if_pos h1]
+     by_cases hn : n j = 0
+-    · rw [ite_eq_right (by simpa using hn), zero_add, hasseDeriv_coeff,
++    · rw [if_neg (by simpa using hn), zero_add, hasseDeriv_coeff,
+         add_sub_single_right hm, prod_choose_sub_single_right hn hm]
+-    · rw [ite_eq_left (by simpa using hn), hasseDeriv_coeff, hasseDeriv_coeff,
++    · rw [if_pos (by simpa using hn), hasseDeriv_coeff, hasseDeriv_coeff,
+         prod_choose_pascal hn hm, Nat.cast_add, add_mul]
+       congr 1
+       · rw [add_sub_single_left hn]
+@@ -231,7 +231,7 @@ theorem coeff_taylor (P : MvPolynomial σ R) (μ : σ →₀ ℕ) :
+         coeff_C, ← monomial_zero', hasseDeriv_monomial]
+       by_cases h : μ = 0
+       · subst h; simp
+-      · rw [ite_eq_right (fun hz ↦ h hz.symm),
++      · rw [if_neg (fun hz ↦ h hz.symm),
+           prod_choose_eq_zero (m := 0) (by simpa using h),
+           Nat.cast_zero, zero_mul, monomial_zero]
+   | add p q hp hq => rw [map_add, coeff_add_apply, hp, hq, map_add]
+@@ -240,8 +240,8 @@ theorem coeff_taylor (P : MvPolynomial σ R) (μ : σ →₀ ℕ) :
+         coeff_C_mul, coeff_mul_X', hp, hasseDeriv_mul_X, mul_comm (X j) (hasseDeriv μ p)]
+       congr 1
+       by_cases h : μ j = 0
+-      · rw [ite_eq_right (by simpa using h), ite_eq_left h]
+-      · rw [ite_eq_left (Finsupp.mem_support_iff.mpr h), ite_eq_right h, hp]
++      · rw [if_neg (by simpa using h), if_pos h]
++      · rw [if_pos (Finsupp.mem_support_iff.mpr h), if_neg h, hp]
+ 
+ /-! ### The Leibniz rule -/
+ 
+diff --git a/DiophantineApproximation/MvPolynomialEvalBound.lean b/DiophantineApproximation/MvPolynomialEvalBound.lean
+index 4fc3014..a2bd055 100644
+--- a/DiophantineApproximation/MvPolynomialEvalBound.lean
++++ b/DiophantineApproximation/MvPolynomialEvalBound.lean
+@@ -108,9 +108,9 @@ private theorem apply_term_le (v : AbsoluteValue K ℝ) {d : σ → ℕ} {P : Mv
+       ≤ (⨆ μ, v (P.coeff μ)) * ∏ j, max (v (x j)) 1 ^ d j := by
+   have hle : ∀ j, ν j ≤ d j := fun j ↦ le_trans (degreeOf_le_iff.mp le_rfl ν hν) (hP j)
+   have hcoeff : v (P.coeff ν) ≤ ⨆ μ, v (P.coeff μ) :=
+-    le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) ν
++    le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) ν
+   have hprod : (∏ j, v (x j) ^ ν j) ≤ ∏ j, max (v (x j)) 1 ^ d j := by
+-    refine Finset.prod_le_prod₀ (fun j _ ↦ pow_nonneg (v.nonneg _) _) fun j _ ↦ ?_
++    refine Finset.prod_le_prod (fun j _ ↦ pow_nonneg (v.nonneg _) _) fun j _ ↦ ?_
+     calc v (x j) ^ ν j ≤ max (v (x j)) 1 ^ ν j :=
+           pow_le_pow_left₀ (v.nonneg _) (le_max_left _ _) _
+       _ ≤ max (v (x j)) 1 ^ d j := pow_le_pow_right₀ (le_max_right _ _) (hle j)
+@@ -162,7 +162,7 @@ box.** Off the box every coefficient vanishes, and the supremum is nonnegative.
+ theorem iSup_coeff_boxMonomial (v : AbsoluteValue K ℝ) {d : σ → ℕ} {P : MvPolynomial σ K}
+     (hP : ∀ j, P.degreeOf j ≤ d j) :
+     (⨆ I : (∀ j, Fin (d j + 1)), v (P.coeff (boxMonomial d I))) = ⨆ ν, v (P.coeff ν) := by
+-  refine le_antisymm (Real.iSup_le (fun I ↦ le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) _)
++  refine le_antisymm (Real.iSup_le (fun I ↦ le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) _)
+     (Real.iSup_nonneg fun _ ↦ v.nonneg _)) ?_
+   refine Real.iSup_le (fun ν ↦ ?_) (Real.iSup_nonneg fun _ ↦ v.nonneg _)
+   rcases eq_or_ne (P.coeff ν) 0 with h | h
+@@ -306,7 +306,7 @@ theorem prod_apply_sub_le (W : AbsoluteValue F ℝ) {d : σ → ℕ} {ν : σ 
+   calc (∏ j, W (b j - a j) ^ ν j)
+       ≤ ∏ j, (2 ^ d j * max (W (a j)) 1 ^ d j * max (W (b j)) 1 ^ d j
+           * min 1 (W (b j - a j)) ^ ν j) :=
+-        Finset.prod_le_prod₀ (fun j _ ↦ pow_nonneg (W.nonneg _) _) fun j _ ↦ key j
++        Finset.prod_le_prod (fun j _ ↦ pow_nonneg (W.nonneg _) _) fun j _ ↦ key j
+     _ = 2 ^ (∑ j, d j) * (∏ j, max (W (a j)) 1 ^ d j) * (∏ j, max (W (b j)) 1 ^ d j)
+           * ∏ j, min 1 (W (b j - a j)) ^ ν j := by
+         rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_mul_distrib,
+diff --git a/DiophantineApproximation/NormForm.lean b/DiophantineApproximation/NormForm.lean
+index f89f39d..be065d1 100644
+--- a/DiophantineApproximation/NormForm.lean
++++ b/DiophantineApproximation/NormForm.lean
+@@ -310,7 +310,7 @@ theorem exists_eq_mul_intermediateField {V : Submodule ℚ K} (hV : V ≠ ⊥)
+     simp only [AlgHom.comp_apply, IntermediateField.val_mk, map_div₀, hγ v hv, hγ w₀ hw₀V]
+     exact mul_div_mul_left _ _ hγ0
+   have hcard : finrank ℚ F ≤ R.card := by
+-    rw [← AlgHom.card_of_splits ℚ F G fun x ↦ by rw [IntermediateField.minpoly_eq]; exact hG x]
++    rw [← AlgHom.card_of_splits ℚ F G fun x ↦ by erw [← minpoly.algHom_eq F.val F.val.injective x]; exact hG x]
+     refine (Fintype.card_le_of_surjective (fun r : R ↦ (r : K →ₐ[ℚ] G).comp F.val)
+       fun φ ↦ ?_).trans (Fintype.card_coe R).le
+     obtain ⟨σ, hσ⟩ := IntermediateField.exists_algHom_of_splits
+@@ -468,6 +468,9 @@ theorem exists_finite_forall_mem_or_div_mem (M : Submodule ℤ K) (hM : M.FG) (c
+   set T := {μ | μ ∈ M ∧ Algebra.norm ℚ μ = c}
+   obtain ⟨S, hS⟩ := exists_finset_forall_mem_unit hD (T := T) (fun μ hμ ↦ hDM μ hμ.1) hc
+     fun μ hμ ↦ hμ.2
++  have normalAC (k : Type) [Field k] : Normal k (AlgebraicClosure k) := inferInstance
++  have : Normal ℚ (AlgebraicClosure ℚ) := by
++    convert! normalAC ℚ using 1
+   let G := IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)
+   have : NumberField G := NumberField.of_module_finite ℚ G
+   have : Nonempty (K →ₐ[ℚ] AlgebraicClosure ℚ) := ⟨IsAlgClosed.lift⟩
+diff --git a/DiophantineApproximation/PlaceProd.lean b/DiophantineApproximation/PlaceProd.lean
+index ab47bc9..31e81ea 100644
+--- a/DiophantineApproximation/PlaceProd.lean
++++ b/DiophantineApproximation/PlaceProd.lean
+@@ -152,9 +152,9 @@ theorem placeProd_le_placeProd {f g : AbsoluteValue K ℝ → ℝ} (hf : ∀ v 
+     · rw [Set.mulIndicator_of_mem hv, Set.mulIndicator_of_mem hv]; exact hfg v hv
+     · rw [Set.mulIndicator_of_notMem hv, Set.mulIndicator_of_notMem hv]
+   exact mul_le_mul
+-    (Finset.prod_le_prod₀ (fun _ _ ↦ pow_nonneg (h0 _) _) fun _ _ ↦
++    (Finset.prod_le_prod (fun _ _ ↦ pow_nonneg (h0 _) _) fun _ _ ↦
+       pow_le_pow_left₀ (h0 _) (h1 _) _)
+-    (Finset.prod_le_prod₀ (fun _ _ ↦ h0 _) fun _ _ ↦ h1 _) (Finset.prod_nonneg fun _ _ ↦ h0 _)
++    (Finset.prod_le_prod (fun _ _ ↦ h0 _) fun _ _ ↦ h1 _) (Finset.prod_nonneg fun _ _ ↦ h0 _)
+     (Finset.prod_nonneg fun _ _ ↦ pow_nonneg ((h0 _).trans (h1 _)) _)
+ 
+ /-- **The product splits along any set `Q`.** -/
+@@ -318,7 +318,7 @@ theorem mulHeight_le_iSup_house_pow {ι : Type*} [Finite ι] {x : ι → K} (hx
+   rw [← InfinitePlace.sum_mult_eq, ← Finset.prod_pow_eq_pow_sum]
+   have h0 : ∀ v : InfinitePlace K, 0 ≤ ⨆ i, v (x i) :=
+     fun v ↦ Real.iSup_nonneg fun i ↦ apply_nonneg _ _
+-  refine Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (h0 v) _) fun v _ ↦
++  refine Finset.prod_le_prod (fun v _ ↦ pow_nonneg (h0 v) _) fun v _ ↦
+     pow_le_pow_left₀ (h0 v) ?_ _
+   exact ciSup_mono (Finite.bddAbove_range _) fun i ↦
+     (v.norm_embedding_eq (x i)).symm.le.trans (norm_embedding_le_house _ _)
+diff --git a/DiophantineApproximation/PlacesOver.lean b/DiophantineApproximation/PlacesOver.lean
+index ca979f3..5bf3267 100644
+--- a/DiophantineApproximation/PlacesOver.lean
++++ b/DiophantineApproximation/PlacesOver.lean
+@@ -159,7 +159,8 @@ theorem exists_liesOver_of_liesOver {F' : Type*} [Field F'] [NumberField F'] [Al
+     obtain ⟨P, t, ht, -, hPt⟩ := exists_finitePlace_rpow_eq_of_liesOver (K := K) v' w
+     obtain ⟨w', hw'⟩ := exists_apply_algebraMap_eq_mk_rpow (F := F') P ht
+     refine ⟨w', ⟨AbsoluteValue.ext fun u => ?_⟩⟩
+-    rw [show (w'.under F) u = w' (algebraMap F F' u) from rfl, hw' u, ← hPt u]
++    change w' (algebraMap F F' u) = _
++    rw [hw' u, ← hPt u]
+ 
+ end NumberField
+ 
+@@ -171,7 +172,7 @@ variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Alge
+ 
+ /-- **The fibre over `v` in the trivial extension is `{v}`.** -/
+ example (v w : AbsoluteValue K ℝ) [w.LiesOver v] : w = v := by
+-  have h := AbsoluteValue.LiesOver.under_eq w v
++  have h := AbsoluteValue.LiesOver.comp_eq w v
+   refine AbsoluteValue.ext fun x => ?_
+   rw [← h]
+   rfl
+@@ -214,8 +215,8 @@ example (v : FinitePlace K) (P : HeightOneSpectrum (𝓞 F))
+     (h : P.asIdeal.ramificationIdx (𝓞 K) * P.asIdeal.inertiaDeg (𝓞 K) = 1) :
+     (FinitePlace.mk P).1.LiesOver v.1 := by
+   refine ⟨AbsoluteValue.ext fun u => ?_⟩
+-  rw [show ((FinitePlace.mk P).1.under K) u = FinitePlace.mk P (algebraMap K F u) from rfl,
+-    FinitePlace.mk_algebraMap v.maximalIdeal P u, h, pow_one, FinitePlace.mk_maximalIdeal]
++  change FinitePlace.mk P (algebraMap K F u) = _
++  rw [FinitePlace.mk_algebraMap v.maximalIdeal P u, h, pow_one, FinitePlace.mk_maximalIdeal]
+   rfl
+ 
+ /-- **An absolute value over an infinite place is archimedean**, on the nose: it sends `2` to `2`.
+diff --git a/DiophantineApproximation/PlacesOverFinite.lean b/DiophantineApproximation/PlacesOverFinite.lean
+index 1960a2f..676a5c9 100644
+--- a/DiophantineApproximation/PlacesOverFinite.lean
++++ b/DiophantineApproximation/PlacesOverFinite.lean
+@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+ 
+ -- Used only inside proofs.
+ import Mathlib.RingTheory.DedekindDomain.AdicValuation
++import Mathlib.NumberTheory.RamificationInertia.Valuation
++import Mathlib.RingTheory.RamificationInertia.Inertia
+ 
+ /-!
+ # The absolute values of a number field lying over a finite place
+@@ -123,8 +125,18 @@ theorem mk_algebraMap {K F : Type*} [Field K] [NumberField K] [Field F] [NumberF
+     [P.asIdeal.LiesOver v.asIdeal] (u : K) :
+     FinitePlace.mk P (algebraMap K F u)
+       = FinitePlace.mk v u ^ (P.asIdeal.ramificationIdx (𝓞 K) * P.asIdeal.inertiaDeg (𝓞 K)) := by
+-  have h := FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap v P u
+-  simpa [FinitePlace.equivHeightOneSpectrum_symm_apply, FinitePlace.mk_apply] using h
++  -- Backport of mathlib4 5e0c4e52, NumberTheory/NumberField/Completion/FinitePlace.
++  -- Copyright (c) 2024 Fabrizio Barroero, Apache 2.0.
++  by_cases hx : u = 0
++  · rw [hx, map_zero, map_zero, map_zero, zero_pow]
++    exact (mul_pos (P.asIdeal.ramificationIdx_pos (𝓞 K)) (P.asIdeal.inertiaDeg_pos (𝓞 K))).ne'
++  simp_rw [FinitePlace.mk_apply, FinitePlace.norm_embedding, HeightOneSpectrum.adicAbv_def]
++  rw [← IsDedekindDomain.HeightOneSpectrum.valuation_liesOver F v P,
++    Ideal.ramificationIdx'_eq_ramificationIdx v.1 P.1 v.ne_bot, map_pow,
++    WithZeroMulInt.toNNReal_neg_apply _ (by simpa), WithZeroMulInt.toNNReal_neg_apply _ (by simpa),
++    ← Ideal.absNorm_pow_inertiaDeg v.1 P.1]
++  simp only [Nat.cast_pow, NNReal.coe_zpow, ← zpow_natCast, ← zpow_mul]
++  grind
+ 
+ end NumberField.FinitePlace
+ 
+@@ -253,7 +265,7 @@ namespace AbsoluteValue
+ theorem apply_algebraMap_of_liesOver {K F : Type*} [Field K] [Field F] [Algebra K F]
+     {v : AbsoluteValue K ℝ} (w : AbsoluteValue F ℝ) [w.LiesOver v] (y : K) :
+     w (algebraMap K F y) = v y := by
+-  conv_rhs => rw [← AbsoluteValue.LiesOver.under_eq w v]
++  conv_rhs => rw [← AbsoluteValue.LiesOver.comp_eq w v]
+   rfl
+ 
+ end AbsoluteValue
+@@ -395,7 +407,8 @@ theorem exists_liesOver_finitePlace (v : FinitePlace K) :
+     ∃ w : AbsoluteValue F ℝ, w.LiesOver v.1 := by
+   obtain ⟨w, hw⟩ := exists_apply_algebraMap_eq_mk_rpow (F := F) v.maximalIdeal zero_lt_one
+   refine ⟨w, ⟨AbsoluteValue.ext fun u => ?_⟩⟩
+-  rw [show (w.under K) u = w (algebraMap K F u) from rfl, hw u, Real.rpow_one,
++  change w (algebraMap K F u) = _
++  rw [hw u, Real.rpow_one,
+     FinitePlace.mk_maximalIdeal]
+   rfl
+ 
+diff --git a/DiophantineApproximation/PlacesOverInfinite.lean b/DiophantineApproximation/PlacesOverInfinite.lean
+index f851464..4c3b53b 100644
+--- a/DiophantineApproximation/PlacesOverInfinite.lean
++++ b/DiophantineApproximation/PlacesOverInfinite.lean
+@@ -163,12 +163,16 @@ theorem NumberField.exists_realRingHom_completion_of_liesOver
+     {K F : Type*} [Field K] [Field F] [Algebra K F]
+     (v : NumberField.InfinitePlace K) (w : AbsoluteValue F ℝ) [w.LiesOver v.1] :
+     ∃ ι : ℝ →+* w.Completion, ∀ r : ℝ, ‖ι r‖ = ‖r‖ := by
++  have hIso : Isometry (WithAbs.map v.1 w (algebraMap K F)) := by
++    rw [AddMonoidHomClass.isometry_iff_norm]
++    intro y
++    exact AbsoluteValue.ext_iff.mp (AbsoluteValue.LiesOver.comp_eq w v.1) y.ofAbs
+   let g : (v.1).Completion →+* w.Completion :=
+     UniformSpace.Completion.mapRingHom (WithAbs.map v.1 w (algebraMap K F))
+-      (WithAbs.isometry_map v.1 w).continuous
++      hIso.continuous
+   have hg : ∀ y : (v.1).Completion, ‖g y‖ = ‖y‖ :=
+     (AddMonoidHomClass.isometry_iff_norm g).mp
+-      (UniformSpace.Completion.isometry_mapRingHom (WithAbs.isometry_map v.1 w))
++      hIso.isometry_mapRingHom
+   have hq : ∀ y : NumberField.InfinitePlace.Completion v,
+       ‖(NumberField.InfinitePlace.Completion.equiv v) y‖ = ‖y‖ := fun y =>
+     NumberField.InfinitePlace.Completion.norm_toCompletion v y
+diff --git a/DiophantineApproximation/PolynomialDeterminantHeight.lean b/DiophantineApproximation/PolynomialDeterminantHeight.lean
+index 799cc2c..7889cfa 100644
+--- a/DiophantineApproximation/PolynomialDeterminantHeight.lean
++++ b/DiophantineApproximation/PolynomialDeterminantHeight.lean
+@@ -84,7 +84,7 @@ theorem card_support_le_two_pow {d : σ → ℕ} {P : MvPolynomial σ R} (h : 
+     #P.support ≤ 2 ^ ∑ j, d j := by
+   refine le_trans (card_support_le_prod h) ?_
+   rw [← Finset.prod_pow_eq_pow_sum]
+-  exact Finset.prod_le_prod fun j _ ↦ Nat.lt_two_pow_self
++  exact Finset.prod_le_prod (fun _ _ ↦ Nat.zero_le _) fun j _ ↦ Nat.lt_two_pow_self
+ 
+ end Support
+ 
+@@ -97,7 +97,7 @@ variable {K : Type*} [Field K] {σ ι : Type*} {v : AbsoluteValue K ℝ}
+ /-- The local factors of a polynomial are bounded. -/
+ theorem bddAbove_range_coeff (P : MvPolynomial σ K) (v : AbsoluteValue K ℝ) :
+     BddAbove (Set.range fun ν ↦ v (P.coeff ν)) :=
+-  Finsupp.bddAbove_range_apply P.coeff v
++  Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v
+ 
+ /-- Each local factor is at most the supremum. -/
+ theorem le_iSup_coeff (P : MvPolynomial σ K) (v : AbsoluteValue K ℝ) (ν : σ →₀ ℕ) :
+@@ -119,12 +119,12 @@ theorem iSup_coeff_one (v : AbsoluteValue K ℝ) :
+     (⨆ ν : σ →₀ ℕ, v ((1 : MvPolynomial σ K).coeff ν)) = 1 := by
+   classical
+   have h0 : v ((1 : MvPolynomial σ K).coeff 0) = 1 := by
+-    rw [MvPolynomial.coeff_one, ite_eq_left rfl, map_one]
++    rw [MvPolynomial.coeff_one, if_pos rfl, map_one]
+   refine le_antisymm (Real.iSup_le (fun ν ↦ ?_) zero_le_one) (le_of_eq_of_le h0.symm
+     (le_iSup_coeff _ v 0))
+   rcases eq_or_ne ν 0 with rfl | h
+   · exact le_of_eq h0
+-  · rw [MvPolynomial.coeff_one, ite_eq_right (Ne.symm h), map_zero]
++  · rw [MvPolynomial.coeff_one, if_neg (Ne.symm h), map_zero]
+     exact zero_le_one
+ 
+ /-- **The local factor of a finite product**, with one support count per factor. -/
+diff --git a/DiophantineApproximation/PolynomialGrid.lean b/DiophantineApproximation/PolynomialGrid.lean
+index 6bc3a78..c7394f3 100644
+--- a/DiophantineApproximation/PolynomialGrid.lean
++++ b/DiophantineApproximation/PolynomialGrid.lean
+@@ -306,7 +306,7 @@ theorem exists_eval_hasseDeriv_ne_zero {k : Type*} [Field k] [CharZero k] {σ :
+             funext j
+             rcases eq_or_ne j a with rfl | hj
+             · rw [Function.update_self, Function.update_self,
+-                ite_eq_left (Finset.mem_insert_self _ _)]
++                if_pos (Finset.mem_insert_self _ _)]
+             · rw [Function.update_of_ne hj, Function.update_of_ne hj, hu]
+               simp only [Finset.mem_insert, hj, false_or]
+           rw [hpt]
+diff --git a/DiophantineApproximation/PolynomialIndex.lean b/DiophantineApproximation/PolynomialIndex.lean
+index 7c12578..df48e3d 100644
+--- a/DiophantineApproximation/PolynomialIndex.lean
++++ b/DiophantineApproximation/PolynomialIndex.lean
+@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Ralf Stephan
+ -/
+ module
++import Mathlib.Algebra.MvPolynomial.CommRing
+ 
+ public import DiophantineApproximation.MvHasseDerivTaylor
+ public import DiophantineApproximation.WeightedOrder
+ public import Mathlib.Algebra.Polynomial.RingDivision
+ public import Mathlib.Algebra.Polynomial.Taylor
+-public import Mathlib.Basic.ENNReal.Real
++public import Mathlib.Data.ENNReal.Real
+ 
+ -- Used only by the acceptance criteria.
+ import Mathlib.Data.ZMod.Basic
+@@ -349,7 +350,7 @@ example {d : Fin 2 → ℝ} (hd : ∀ j, 0 < d j) (a : ℚ) (k : ℕ) :
+         - if Finsupp.single 1 1 = μ then (1 : ℚ) else 0 := fun μ ↦ by
+     rw [show (X 0 - X 1 : MvPolynomial (Fin 2) ℚ).coeff μ
+         = (X 0 : MvPolynomial (Fin 2) ℚ).coeff μ - (X 1 : MvPolynomial (Fin 2) ℚ).coeff μ from
+-      by simp, coeff_X, coeff_X]
++      by rw [coeff_sub], coeff_X, coeff_X]
+   have hbase : index d (fun _ ↦ a) (X 0 - X 1 : MvPolynomial (Fin 2) ℚ)
+       = ENNReal.ofReal (max (d 0) (d 1))⁻¹ := by
+     have hmin : ENNReal.ofReal (max (d 0) (d 1))⁻¹
+@@ -418,7 +419,7 @@ example : index (fun _ ↦ (1 : ℝ)) (0 : Unit → ZMod 4)
+       weightedOrder_monomial h2, Finsupp.weight_single, inv_one]
+     simp
+   refine ⟨(index_eq_top_iff _ (fun _ ↦ zero_le_one) _ _).mpr ?_, by rw [hone]; norm_num⟩
+-  rw [C_mul_X_eq_monomial, monomial_mul_monomial, show (2 : ZMod 4) * 2 = 0 from by decide,
++  rw [C_mul_X_eq_monomial, monomial_mul, show (2 : ZMod 4) * 2 = 0 from by decide,
+     monomial_zero]
+ 
+ end MvPolynomial
+diff --git a/DiophantineApproximation/ProjectiveTarget.lean b/DiophantineApproximation/ProjectiveTarget.lean
+index ee2b2f4..e221c39 100644
+--- a/DiophantineApproximation/ProjectiveTarget.lean
++++ b/DiophantineApproximation/ProjectiveTarget.lean
+@@ -74,11 +74,11 @@ noncomputable def formRoot (a b : F) : OnePoint F :=
+   if b = 0 then ∞ else ((-(a / b) : F) : OnePoint F)
+ 
+ theorem formRoot_of_eq_zero (a : F) : formRoot a (0 : F) = ∞ := by
+-  rw [formRoot, ite_eq_left rfl]
++  rw [formRoot, if_pos rfl]
+ 
+ theorem formRoot_of_ne_zero (a : F) {b : F} (hb : b ≠ 0) :
+     formRoot a b = ((-(a / b) : F) : OnePoint F) := by
+-  rw [formRoot, ite_eq_right hb]
++  rw [formRoot, if_neg hb]
+ 
+ end OnePoint
+ 
+@@ -111,11 +111,11 @@ noncomputable def formConst (a b : F) : ℝ :=
+   if b = 0 then (W a)⁻¹ else (2 + 2 * W (a / b)) / W b
+ 
+ theorem formConst_of_eq_zero (a : F) : W.formConst a (0 : F) = (W a)⁻¹ := by
+-  rw [formConst, ite_eq_left rfl]
++  rw [formConst, if_pos rfl]
+ 
+ theorem formConst_of_ne_zero (a : F) {b : F} (hb : b ≠ 0) :
+     W.formConst a b = (2 + 2 * W (a / b)) / W b := by
+-  rw [formConst, ite_eq_right hb]
++  rw [formConst, if_neg hb]
+ 
+ /-- The constant is positive as soon as the form is not the zero form. -/
+ theorem formConst_pos {a b : F} (hab : a ≠ 0 ∨ b ≠ 0) : 0 < W.formConst a b := by
+diff --git a/DiophantineApproximation/ReducedIntegralBasis.lean b/DiophantineApproximation/ReducedIntegralBasis.lean
+index 2218567..9e3c79a 100644
+--- a/DiophantineApproximation/ReducedIntegralBasis.lean
++++ b/DiophantineApproximation/ReducedIntegralBasis.lean
+@@ -140,7 +140,7 @@ theorem exists_basis_house_le :
+     have hle : lam (d - 1) ≤ ∏ i ∈ Finset.range d, lam i := by
+       rw [← Finset.mul_prod_erase _ _ (Finset.mem_range.2 (Nat.sub_lt hd0 one_pos))]
+       refine le_mul_of_one_le_right (zero_le_one.trans (hlam1 _ (Nat.sub_lt hd0 one_pos))) ?_
+-      exact Finset.one_le_prod₀ fun i hi ↦
++      exact Finset.one_le_prod fun i hi ↦
+         hlam1 i (Finset.mem_range.1 (Finset.mem_of_mem_erase hi))
+     calc lam (d - 1) ≤ ∏ i ∈ Finset.range d, lam i := hle
+       _ ≤ (∏ i ∈ Finset.range d, lam i) * (volume B).toReal := le_mul_of_one_le_right hprod1 hvol
+diff --git a/DiophantineApproximation/RepetitionSubspaces.lean b/DiophantineApproximation/RepetitionSubspaces.lean
+index 0d757cc..a91a3f8 100644
+--- a/DiophantineApproximation/RepetitionSubspaces.lean
++++ b/DiophantineApproximation/RepetitionSubspaces.lean
+@@ -82,7 +82,7 @@ theorem mulHeight_intCast_le_iSup_mul_prod [Finite ι] (S : Finset Nat.Primes) {
+   have hGsupp : Function.mulSupport G ⊆ ((S.image Rat.finitePlace : Finset _) : Set _) := by
+     intro v hv
+     by_contra hvS
+-    exact hv (by simp only [hG]; rw [ite_eq_right (by simpa using hvS)])
++    exact hv (by simp only [hG]; rw [if_neg (by simpa using hvS)])
+   have hMG : M ≤ G := fun v ↦ by
+     simp only [hG]
+     split_ifs
+@@ -90,12 +90,12 @@ theorem mulHeight_intCast_le_iSup_mul_prod [Finite ι] (S : Finset Nat.Primes) {
+     · exact Real.iSup_le (fun i ↦ v.apply_intCast_le_one (x i)) zero_le_one
+   have hfin : ∏ᶠ v, M v ≤ ∏ l ∈ S, ⨆ i, Rat.finitePlace l ((x i : ℚ)) := by
+     calc ∏ᶠ v, M v ≤ ∏ᶠ v, G v :=
+-          finprod_le_finprod₀ (NumberField.FinitePlace.hasFiniteMulSupport_iSup hx) hM0
++          finprod_le_finprod (NumberField.FinitePlace.hasFiniteMulSupport_iSup hx) hM0
+             ((Finset.finite_toSet _).subset hGsupp) hMG
+       _ = ∏ v ∈ S.image Rat.finitePlace, G v :=
+           finprod_eq_finsetProd_of_mulSupport_subset G hGsupp
+       _ = ∏ v ∈ S.image Rat.finitePlace, M v :=
+-          Finset.prod_congr rfl fun v hv ↦ by simp only [hG]; rw [ite_eq_left hv]
++          Finset.prod_congr rfl fun v hv ↦ by simp only [hG]; rw [if_pos hv]
+       _ = ∏ l ∈ S, ⨆ i, Rat.finitePlace l ((x i : ℚ)) :=
+           Finset.prod_image fun l _ l' _ h ↦ Rat.finitePlace_injective h
+   rw [NumberField.mulHeight_eq hx, harch]
+@@ -142,16 +142,16 @@ theorem exists_finset_submodule_of_prod_mul_prod_padicNorm_le [Fintype ι] [Nont
+     rintro ⟨l, hl⟩
+     rw [Rat.finitePlace_val] at hl
+     exact Rat.infinitePlace_val_ne_padic l hl.symm
+-  have hwinf : w Rat.infinitePlace.1 = W := by simp only [hwdef]; rw [dite_eq_right hnofin]
++  have hwinf : w Rat.infinitePlace.1 = W := by simp only [hwdef]; rw [dif_neg hnofin]
+   have hwfin : ∀ l, w (Rat.finitePlace l).1 = wf l := fun l ↦ by
+     have h : ∃ l' : Nat.Primes, (Rat.finitePlace l').1 = (Rat.finitePlace l).1 := ⟨l, rfl⟩
+     simp only [hwdef]
+-    rw [dite_eq_left h]
++    rw [dif_pos h]
+     exact congrArg wf (Rat.finitePlace_injective (Subtype.ext h.choose_spec))
+   have hLinf : Lf Rat.infinitePlace.1 = L := by simp [hLfdef]
+   have hLfin : ∀ l, Lf (Rat.finitePlace l).1 = fun i ↦ LinearMap.proj i := fun l ↦ by
+     simp only [hLfdef]
+-    refine ite_eq_right fun h ↦ ?_
++    refine if_neg fun h ↦ ?_
+     rw [Rat.finitePlace_val] at h
+     exact Rat.infinitePlace_val_ne_padic l h.symm
+   obtain ⟨T, hTproper, hTmem⟩ := NumberField.exists_finset_submodule_of_approxProd_le_extension
+@@ -229,8 +229,7 @@ theorem exists_finset_submodule_of_repetition {ξ : ℝ} (hξ : IsAlgebraic ℚ
+   have hWapply : ∀ z : ℚ⟮ξ⟯, W z = |(algebraMap ℚ⟮ξ⟯ ℝ) z| := fun z ↦ rfl
+   have hW : W.LiesOver Rat.infinitePlace.1 := by
+     refine ⟨AbsoluteValue.ext fun q ↦ ?_⟩
+-    rw [AbsoluteValue.under_def]
+-    simp only [AbsoluteValue.comp_apply]
++    change W (algebraMap ℚ ℚ⟮ξ⟯ q) = _
+     rw [hWapply, ← IsScalarTower.algebraMap_apply ℚ ℚ⟮ξ⟯ ℝ,
+       ← NumberField.InfinitePlace.coe_apply, Rat.infinitePlace_apply]
+     simp
+diff --git a/DiophantineApproximation/RothDecomposition.lean b/DiophantineApproximation/RothDecomposition.lean
+index a67ff83..6ce9801 100644
+--- a/DiophantineApproximation/RothDecomposition.lean
++++ b/DiophantineApproximation/RothDecomposition.lean
+@@ -171,9 +171,9 @@ theorem coeff_sum_monomial_single {n : ℕ} (u : Fin n → K) (k : Fin n) :
+         (Finsupp.single 0 (k : ℕ)) = u k := by
+   classical
+   rw [coeff_sum, Finset.sum_eq_single k]
+-  · rw [coeff_monomial, ite_eq_left rfl]
++  · rw [coeff_monomial, if_pos rfl]
+   · intro j _ hj
+-    refine (coeff_monomial _ _ _).trans (ite_eq_right fun h ↦ hj ?_)
++    refine (coeff_monomial _ _ _).trans (if_neg fun h ↦ hj ?_)
+     exact Fin.val_injective (Finsupp.single_injective 0 h)
+   · intro h
+     exact absurd (Finset.mem_univ k) h
+diff --git a/DiophantineApproximation/RothInfinity.lean b/DiophantineApproximation/RothInfinity.lean
+index 690dfd7..0d76db6 100644
+--- a/DiophantineApproximation/RothInfinity.lean
++++ b/DiophantineApproximation/RothInfinity.lean
+@@ -315,8 +315,8 @@ theorem finite_setOf_prod_onePointApprox_le (Sinf : Finset (InfinitePlace K))
+     fun v hv ↦ one_le_mobiusConst _ (hc v hv)
+   have hCtot1 : 1 ≤ Ctot := by
+     refine one_le_mul_of_one_le_of_one_le ?_ ?_
+-    · exact Finset.one_le_prod₀ fun u hu ↦ one_le_pow₀ (hCfun1 u.1 (Or.inl ⟨u, hu, rfl⟩))
+-    · exact Finset.one_le_prod₀ fun u hu ↦ hCfun1 u.1 (Or.inr ⟨u, hu, rfl⟩)
++    · exact Finset.one_le_prod fun u hu ↦ one_le_pow₀ (hCfun1 u.1 (Or.inl ⟨u, hu, rfl⟩))
++    · exact Finset.one_le_prod fun u hu ↦ hCfun1 u.1 (Or.inr ⟨u, hu, rfl⟩)
+   set M : ℝ := 2 ^ totalWeight K * mulHeight₁ c with hMdef
+   have hM1 : 1 ≤ M := by
+     refine one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (one_le_mulHeight₁ c)
+@@ -361,14 +361,14 @@ theorem finite_setOf_prod_onePointApprox_le (Sinf : Finset (InfinitePlace K))
+       ≤ (∏ v ∈ Sinf, Cfun v.1 ^ v.mult) *
+         ∏ v ∈ Sinf, (w v.1).onePointApprox (α v.1) (algebraMap K F β) ^ v.mult := by
+     rw [← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun u _ ↦ pow_nonneg (hnn u.1) _) fun u hu ↦ ?_
++    refine Finset.prod_le_prod (fun u _ ↦ pow_nonneg (hnn u.1) _) fun u hu ↦ ?_
+     rw [← mul_pow]
+     exact pow_le_pow_left₀ (hnn u.1) (hstep u.1 (Or.inl ⟨u, hu, rfl⟩)) _
+   have hBb : (∏ v ∈ Sfin, min 1 (w v.1 (algebraMap K F γ - α' v.1)))
+       ≤ (∏ v ∈ Sfin, Cfun v.1) *
+         ∏ v ∈ Sfin, (w v.1).onePointApprox (α v.1) (algebraMap K F β) := by
+     rw [← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun u _ ↦ hnn u.1) fun u hu ↦ hstep u.1 (Or.inr ⟨u, hu, rfl⟩)
++    refine Finset.prod_le_prod (fun u _ ↦ hnn u.1) fun u hu ↦ hstep u.1 (Or.inr ⟨u, hu, rfl⟩)
+   -- the height comparison
+   have hheight : mulHeight₁ γ ≤ M * mulHeight₁ β := by
+     rw [hγdef, mulHeight₁_inv, hMdef]
+diff --git a/DiophantineApproximation/RothKeyInequality.lean b/DiophantineApproximation/RothKeyInequality.lean
+index d8a79c8..551977b 100644
+--- a/DiophantineApproximation/RothKeyInequality.lean
++++ b/DiophantineApproximation/RothKeyInequality.lean
+@@ -150,7 +150,7 @@ theorem roth_key_inequality
+     rw [hMboxdef]
+     calc (1 : ℝ) = ∏ _j : ι, (1 : ℝ) := by simp
+       _ ≤ ∏ j, ((d j : ℝ) + 1) :=
+-        Finset.prod_le_prod₀ (fun j _ ↦ zero_le_one)
++        Finset.prod_le_prod (fun j _ ↦ zero_le_one)
+           (fun j _ ↦ le_add_of_nonneg_left (Nat.cast_nonneg (d j)))
+   have hMbox0 : (0 : ℝ) < Mbox := lt_of_lt_of_le zero_lt_one hMbox1
+   have hCα0 : ∀ j, (0 : ℝ) < Cα j := fun j ↦ lt_of_lt_of_le zero_lt_one (hCα1 j)
+@@ -221,7 +221,7 @@ theorem roth_key_inequality
+     intro a
+     have hmax : (∏ j, max (w (sPlaceAbsValue a) (α j (sPlaceAbsValue a))) 1 ^ d j) ^ 2 ≤ Pα := by
+       rw [← Finset.prod_pow, hPαdef]
+-      refine Finset.prod_le_prod₀ (fun j _ ↦ pow_nonneg (pow_nonneg
++      refine Finset.prod_le_prod (fun j _ ↦ pow_nonneg (pow_nonneg
+         (le_trans zero_le_one (le_max_right _ _)) _) _) fun j _ ↦ ?_
+       rw [← pow_mul, Nat.mul_comm]
+       exact pow_le_pow_left₀ (le_trans zero_le_one (le_max_right _ _))
+@@ -280,7 +280,7 @@ theorem roth_key_inequality
+             ring_nf
+     calc (∏ j, localApprox Sinf Sfin w (α j) a (β j) ^ ν a j)
+         ≤ ∏ j, Real.exp (-(κ * lam a) * ((ν a j : ℝ) * logHeight₁ (β j))) :=
+-          Finset.prod_le_prod₀ (fun j _ ↦ pow_nonneg (localApprox_nonneg _ _ _ _ _ _) _)
++          Finset.prod_le_prod (fun j _ ↦ pow_nonneg (localApprox_nonneg _ _ _ _ _ _) _)
+             fun j _ ↦ hterm j
+       _ = Real.exp (∑ j, -(κ * lam a) * ((ν a j : ℝ) * logHeight₁ (β j))) :=
+           (Real.exp_sum _ _).symm
+@@ -292,7 +292,7 @@ theorem roth_key_inequality
+       ≤ Real.exp (-(κ * (∑ a : ↥Sinf ⊕ ↥Sfin, lam a) * T * D)) := by
+     calc (∏ a : ↥Sinf ⊕ ↥Sfin, ∏ j, localApprox Sinf Sfin w (α j) a (β j) ^ ν a j)
+         ≤ ∏ a : ↥Sinf ⊕ ↥Sfin, Real.exp (-(κ * lam a * (T * D))) :=
+-          Finset.prod_le_prod₀ (fun a _ ↦ Finset.prod_nonneg fun j _ ↦
++          Finset.prod_le_prod (fun a _ ↦ Finset.prod_nonneg fun j _ ↦
+             pow_nonneg (localApprox_nonneg _ _ _ _ _ _) _) fun a _ ↦ hsmall a
+       _ = Real.exp (∑ a : ↥Sinf ⊕ ↥Sfin, -(κ * lam a * (T * D))) := (Real.exp_sum _ _).symm
+       _ = Real.exp (-(κ * (∑ a : ↥Sinf ⊕ ↥Sfin, lam a) * T * D)) := by
+@@ -318,7 +318,7 @@ theorem roth_key_inequality
+               (algebraMap K F (β j) - α j (sPlaceAbsValue a))) ^ ν a j)) ^ sPlaceWeight a)
+         ≤ ∏ a : ↥Sinf ⊕ ↥Sfin, ((Mbox ^ 2 * 4 ^ n * Pα) ^ sPlaceWeight a
+             * ∏ j, localApprox Sinf Sfin w (α j) a (β j) ^ ν a j) :=
+-          Finset.prod_le_prod₀ (fun a _ ↦ pow_nonneg (mul_nonneg hMbox0.le (hg0 a)) _)
++          Finset.prod_le_prod (fun a _ ↦ pow_nonneg (mul_nonneg hMbox0.le (hg0 a)) _)
+             fun a _ ↦ hstep a
+       _ = (Mbox ^ 2 * 4 ^ n * Pα) ^ Wsum
+             * ∏ a : ↥Sinf ⊕ ↥Sfin, ∏ j, localApprox Sinf Sfin w (α j) a (β j) ^ ν a j := by
+diff --git a/DiophantineApproximation/RothLocalBound.lean b/DiophantineApproximation/RothLocalBound.lean
+index 5104351..57b2362 100644
+--- a/DiophantineApproximation/RothLocalBound.lean
++++ b/DiophantineApproximation/RothLocalBound.lean
+@@ -66,7 +66,7 @@ theorem exists_apply_eval_le_of_liesOver {v : AbsoluteValue K ℝ} {W : Absolute
+         * ((∏ j, ((d j : ℝ) + 1)) * 4 ^ (∑ j, d j) * (∏ j, max (W (α j)) 1 ^ d j) ^ 2
+           * ∏ j, min 1 (W (algebraMap K F (β j) - α j)) ^ ν j) := by
+   have hWv : ∀ z : K, W (algebraMap K F z) = v z := fun z ↦ by
+-    rw [show W (algebraMap K F z) = (W.under K) z from rfl, AbsoluteValue.LiesOver.under_eq W v]
++    rw [show W (algebraMap K F z) = (W.comp (algebraMap K F).injective) z from rfl, AbsoluteValue.LiesOver.comp_eq W v]
+   have hQFdeg : ∀ j, (Q.map (algebraMap K F)).degreeOf j ≤ d j := fun j ↦
+     le_trans (degreeOf_map_le _ Q j) (hQ j)
+   have hkey : ∀ P : MvPolynomial σ K,
+diff --git a/DiophantineApproximation/RothTheorem.lean b/DiophantineApproximation/RothTheorem.lean
+index 63734ff..aeacf00 100644
+--- a/DiophantineApproximation/RothTheorem.lean
++++ b/DiophantineApproximation/RothTheorem.lean
+@@ -830,10 +830,10 @@ private theorem prod_min_one_le_one (Sinf : Finset (InfinitePlace K))
+   have hnn : ∀ u : AbsoluteValue K ℝ, (0 : ℝ) ≤ min 1 (w u (algebraMap K F β - α u)) :=
+     fun u ↦ le_min zero_le_one ((w u).nonneg _)
+   have hA : (∏ v ∈ Sinf, min 1 (w v.1 (algebraMap K F β - α v.1)) ^ v.mult) ≤ 1 :=
+-    Finset.prod_le_one₀ (fun v _ ↦ pow_nonneg (hnn v.1) _)
++    Finset.prod_le_one (fun v _ ↦ pow_nonneg (hnn v.1) _)
+       fun v _ ↦ pow_le_one₀ (hnn v.1) (min_le_left _ _)
+   have hB : (∏ v ∈ Sfin, min 1 (w v.1 (algebraMap K F β - α v.1))) ≤ 1 :=
+-    Finset.prod_le_one₀ (fun v _ ↦ hnn v.1) fun v _ ↦ min_le_left _ _
++    Finset.prod_le_one (fun v _ ↦ hnn v.1) fun v _ ↦ min_le_left _ _
+   have hB0 : (0 : ℝ) ≤ ∏ v ∈ Sfin, min 1 (w v.1 (algebraMap K F β - α v.1)) :=
+     Finset.prod_nonneg fun v _ ↦ hnn v.1
+   calc (∏ v ∈ Sinf, min 1 (w v.1 (algebraMap K F β - α v.1)) ^ v.mult) *
+diff --git a/DiophantineApproximation/SAdicHeight.lean b/DiophantineApproximation/SAdicHeight.lean
+index 4e0b9d6..73d3b1e 100644
+--- a/DiophantineApproximation/SAdicHeight.lean
++++ b/DiophantineApproximation/SAdicHeight.lean
+@@ -36,7 +36,7 @@ form.
+ 
+ ## Main definitions
+ 
+-* `Set.IsPrimitive`: a tuple of `S`-integers whose coordinates generate the unit ideal of
++* `Set.IsSIntegralPrimitive`: a tuple of `S`-integers whose coordinates generate the unit ideal of
+   `S.integer K`, stated as `1 ∈ Submodule.span ↥(S.integer K) (Set.range x)`.
+ 
+ ## Main results
+@@ -172,7 +172,7 @@ theorem finprod_iSup_le_prod {x : ι → K} (hx : x ≠ 0)
+     · exact le_rfl
+     · exact iSup_mk_le_one S hxS hv
+   calc ∏ᶠ v, F v ≤ ∏ᶠ v, G v :=
+-        finprod_le_finprod₀ (hasFiniteMulSupport_iSup_mk hx) hF0 hGfin hFG
++        finprod_le_finprod (hasFiniteMulSupport_iSup_mk hx) hF0 hGfin hFG
+     _ = ∏ v ∈ S, G v := finprod_eq_finsetProd_of_mulSupport_subset G (by simpa using hGsupp)
+     _ = ∏ v ∈ S, F v := Finset.prod_congr rfl fun v hv ↦ by rw [hGv]; simp [hv]
+ 
+@@ -195,13 +195,13 @@ omit [Finite ι] in
+ of the ring of `S`-integers. Since the coordinates lie in `S.integer K`, the submodule they span
+ is contained in it, so the condition `1 ∈ span` says exactly that the span is all of
+ `S.integer K`. -/
+-def _root_.Set.IsPrimitive (S : Set (HeightOneSpectrum (𝓞 K))) (x : ι → K) : Prop :=
++def _root_.Set.IsSIntegralPrimitive (S : Set (HeightOneSpectrum (𝓞 K))) (x : ι → K) : Prop :=
+   (∀ i, x i ∈ S.integer K) ∧ (1 : K) ∈ Submodule.span ↥(S.integer K) (Set.range x)
+ 
+ omit [Finite ι] in
+-/-- `Set.IsPrimitive` written out as a linear combination, which is the form every proof uses. -/
+-theorem _root_.Set.isPrimitive_iff [Fintype ι] (S : Set (HeightOneSpectrum (𝓞 K))) (x : ι → K) :
+-    S.IsPrimitive x ↔ (∀ i, x i ∈ S.integer K) ∧
++/-- `Set.IsSIntegralPrimitive` written out as a linear combination, which is the form every proof uses. -/
++theorem _root_.Set.isSIntegralPrimitive_iff [Fintype ι] (S : Set (HeightOneSpectrum (𝓞 K))) (x : ι → K) :
++    S.IsSIntegralPrimitive x ↔ (∀ i, x i ∈ S.integer K) ∧
+       ∃ c : ι → K, (∀ i, c i ∈ S.integer K) ∧ ∑ i, c i * x i = 1 := by
+   refine and_congr_right fun _ ↦ ?_
+   rw [Submodule.mem_span_range_iff_exists_fun ↥(S.integer K)]
+@@ -212,8 +212,8 @@ theorem _root_.Set.isPrimitive_iff [Fintype ι] (S : Set (HeightOneSpectrum (
+     exact ⟨fun i ↦ ⟨c i, hcmem i⟩, by simpa [Algebra.smul_def] using hc⟩
+ 
+ omit [Finite ι] in
+-theorem _root_.Set.IsPrimitive.ne_zero {S : Set (HeightOneSpectrum (𝓞 K))} {x : ι → K}
+-    (h : S.IsPrimitive x) : x ≠ 0 := by
++theorem _root_.Set.IsSIntegralPrimitive.ne_zero {S : Set (HeightOneSpectrum (𝓞 K))} {x : ι → K}
++    (h : S.IsSIntegralPrimitive x) : x ≠ 0 := by
+   rintro rfl
+   have hle : Submodule.span ↥(S.integer K) (Set.range (0 : ι → K)) ≤ ⊥ :=
+     Submodule.span_le.mpr (by rintro y ⟨i, rfl⟩; simp)
+@@ -222,11 +222,11 @@ theorem _root_.Set.IsPrimitive.ne_zero {S : Set (HeightOneSpectrum (𝓞 K))} {x
+ /-- **An `S`-primitive tuple loses no local factor away from `S`.** The ultrametric inequality
+ applied to `1 = ∑ c i x i`, the coefficients being `S`-integers. -/
+ theorem iSup_mk_eq_one_of_isPrimitive {x : ι → K}
+-    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x)
++    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive x)
+     {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) :
+     (⨆ i, FinitePlace.mk v (x i)) = 1 := by
+   let _i : Fintype ι := Fintype.ofFinite ι
+-  obtain ⟨hxS, c, hcS, hc⟩ := (Set.isPrimitive_iff _ x).mp hprim
++  obtain ⟨hxS, c, hcS, hc⟩ := (Set.isSIntegralPrimitive_iff _ x).mp hprim
+   have hι : Nonempty ι := by
+     by_contra hι
+     rw [not_nonempty_iff] at hι
+@@ -246,7 +246,7 @@ theorem iSup_mk_eq_one_of_isPrimitive {x : ι → K}
+ /-- **The height of an `S`-primitive tuple is the product of the local sup norms over the infinite
+ places and `S`.** Bombieri–Gubler, Theorem 7.2.6, second half. -/
+ theorem mulHeight_eq_prod_of_isPrimitive {x : ι → K}
+-    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x) :
++    (hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive x) :
+     mulHeight x = (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult)
+       * ∏ v ∈ S, ⨆ i, FinitePlace.mk v (x i) := by
+   classical
+@@ -265,7 +265,7 @@ multiple.** Clear denominators, take a generator `g` of the ideal the coordinate
+ scale by `g⁻¹`. -/
+ theorem exists_isPrimitive_mul (S : Set (HeightOneSpectrum (𝓞 K)))
+     [IsPrincipalIdealRing ↥(S.integer K)] {x : ι → K} (hx : x ≠ 0) :
+-    ∃ c : K, c ≠ 0 ∧ S.IsPrimitive fun i ↦ c * x i := by
++    ∃ c : K, c ≠ 0 ∧ S.IsSIntegralPrimitive fun i ↦ c * x i := by
+   classical
+   let _i : Fintype ι := Fintype.ofFinite ι
+   obtain ⟨i₀, hi₀⟩ : ∃ i, x i ≠ 0 := Function.ne_iff.mp hx
+@@ -289,7 +289,7 @@ theorem exists_isPrimitive_mul (S : Set (HeightOneSpectrum (𝓞 K)))
+     rw [hg, Submodule.span_singleton_eq_bot.mpr rfl] at hgmem
+     exact hY0 hgmem
+   have hgK : (g : K) ≠ 0 := fun h ↦ hg0 (Subtype.ext h)
+-  refine ⟨(g : K)⁻¹ * d, mul_ne_zero (inv_ne_zero hgK) hd0, (Set.isPrimitive_iff _ _).mpr ⟨?_, ?_⟩⟩
++  refine ⟨(g : K)⁻¹ * d, mul_ne_zero (inv_ne_zero hgK) hd0, (Set.isSIntegralPrimitive_iff _ _).mpr ⟨?_, ?_⟩⟩
+   · intro i
+     have hmem : Y i ∈ (↥(S.integer K) ∙ g) := by
+       rw [← hg]; exact Submodule.subset_span ⟨i, rfl⟩
+@@ -358,13 +358,13 @@ theorem prod_apply_eq_one_of_mem_unit (S : Finset (HeightOneSpectrum (𝓞 K)))
+ `NumberField.mulHeight_eq_prod_of_isPrimitive` is not vacuous, and the affine points of
+ Bombieri–Gubler's Theorem 7.2.6 — those with a coordinate normalised to `1` — satisfy it. -/
+ example (S : Set (HeightOneSpectrum (𝓞 K))) {x : ι → K}
+-    (hx : ∀ i, x i ∈ S.integer K) {i₀ : ι} (h : x i₀ = 1) : S.IsPrimitive x :=
++    (hx : ∀ i, x i ∈ S.integer K) {i₀ : ι} (h : x i₀ = 1) : S.IsSIntegralPrimitive x :=
+   ⟨hx, h ▸ Submodule.subset_span ⟨i₀, rfl⟩⟩
+ 
+ /-- **Conformance: an `S`-unit is an `S`-primitive `1`-tuple in the `2`-tuple `(1, u)`.** The
+ `S`-product formula and the height display are then the same statement read twice. -/
+ example (S : Set (HeightOneSpectrum (𝓞 K))) {u : Kˣ} (hu : u ∈ S.unit K) :
+-    S.IsPrimitive ![(1 : K), (u : K)] :=
++    S.IsSIntegralPrimitive ![(1 : K), (u : K)] :=
+   ⟨fun i ↦ by fin_cases i <;> simp [Set.mem_integer_of_mem_unit hu, one_mem],
+     Submodule.subset_span ⟨0, rfl⟩⟩
+ 
+diff --git a/DiophantineApproximation/SimultaneousSubspaces.lean b/DiophantineApproximation/SimultaneousSubspaces.lean
+index 656c73b..e93b92a 100644
+--- a/DiophantineApproximation/SimultaneousSubspaces.lean
++++ b/DiophantineApproximation/SimultaneousSubspaces.lean
+@@ -172,7 +172,8 @@ theorem exists_finset_submodule_of_prod_norm_le [Nontrivial ι]
+   have hWapply : ∀ z : F, W z = ‖(algebraMap F ℂ) z‖ := fun z ↦ rfl
+   have hW : W.LiesOver Rat.infinitePlace.1 := by
+     refine ⟨AbsoluteValue.ext fun q ↦ ?_⟩
+-    rw [AbsoluteValue.under_def, AbsoluteValue.comp_apply, hWapply,
++    change W (algebraMap ℚ F q) = _
++    rw [hWapply,
+       ← IsScalarTower.algebraMap_apply ℚ F ℂ, ← NumberField.InfinitePlace.coe_apply,
+       Rat.infinitePlace_apply]
+     simp
+diff --git a/DiophantineApproximation/SmallPoint.lean b/DiophantineApproximation/SmallPoint.lean
+index d540714..3a6ee9a 100644
+--- a/DiophantineApproximation/SmallPoint.lean
++++ b/DiophantineApproximation/SmallPoint.lean
+@@ -145,7 +145,7 @@ theorem isMultiHomogeneous_monomial (μ : κ × ι →₀ ℕ) (c : R) :
+   intro ν hν h
+   rcases eq_or_ne μ ν with rfl | hne
+   · rfl
+-  · rw [coeff_monomial, ite_eq_right hne] at hν
++  · rw [coeff_monomial, if_neg hne] at hν
+     exact absurd rfl hν
+ 
+ /-- Every exponent of a multihomogeneous polynomial is at most the degree of its block. -/
+diff --git a/DiophantineApproximation/SubspaceAffine.lean b/DiophantineApproximation/SubspaceAffine.lean
+index 726419a..3a3943b 100644
+--- a/DiophantineApproximation/SubspaceAffine.lean
++++ b/DiophantineApproximation/SubspaceAffine.lean
+@@ -98,7 +98,7 @@ theorem exists_finset_superset_forall_exists_isPrimitive_smul {ι : Type*} [Fini
+     (S : Finset (HeightOneSpectrum (𝓞 K))) :
+     ∃ S' : Finset (HeightOneSpectrum (𝓞 K)), S ⊆ S' ∧
+       ∀ x : ι → K, x ≠ 0 → ∃ c : K, c ≠ 0 ∧
+-        (S' : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive (c • x) := by
++        (S' : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive (c • x) := by
+   classical
+   obtain ⟨T, hST, hTfin, hTprin⟩ :=
+     exists_finite_superset_isPrincipalIdealRing (S : Set (HeightOneSpectrum (𝓞 K)))
+@@ -196,7 +196,7 @@ theorem exists_finset_forall_exists_smul_affineProd_le
+       (∀ v ∈ S, LinearIndependent F (L' (FinitePlace.mk v).1)) ∧
+       ∀ x : ι → K, x ≠ 0 →
+         approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-(Fintype.card ι : ℝ) - ε) →
+-        ∃ c : K, c ≠ 0 ∧ (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive (c • x) ∧
++        ∃ c : K, c ≠ 0 ∧ (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive (c • x) ∧
+           affineProd S w' L' (c • x) ≤ mulHeight (c • x) ^ (-ε) := by
+   obtain ⟨S, hS₀S, hprim⟩ := exists_finset_superset_forall_exists_isPrimitive_smul
+     (ι := ι) (Sfin.image FinitePlace.maximalIdeal)
+@@ -331,7 +331,7 @@ example [Nontrivial ι] (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (Finite
+   refine ⟨T, hT, fun x hx hb ↦ ?_⟩
+   obtain ⟨c, hc0, hprimx, haff⟩ := hkey x hx hb
+   obtain ⟨W, hWT, hmem⟩ := hcov (c • x) (smul_ne_zero hc0 hx)
+-    ((Set.isPrimitive_iff _ _).mp hprimx).1 haff
++    ((Set.isSIntegralPrimitive_iff _ _).mp hprimx).1 haff
+   refine ⟨W, hWT, ?_⟩
+   rw [← inv_smul_smul₀ hc0 x]
+   exact W.smul_mem c⁻¹ hmem
+diff --git a/DiophantineApproximation/SubspaceAlgebraic.lean b/DiophantineApproximation/SubspaceAlgebraic.lean
+index 95327fb..331a12b 100644
+--- a/DiophantineApproximation/SubspaceAlgebraic.lean
++++ b/DiophantineApproximation/SubspaceAlgebraic.lean
+@@ -207,10 +207,10 @@ theorem exists_finset_submodule_of_approxProd_le_extension [Nontrivial ι]
+       obtain ⟨W, hW⟩ := exists_liesOver_of_liesOver (F' := E) u hplace (w u)
+       have hWF : ∀ z : F, W (algebraMap F E z) = w u z := fun z ↦
+         congrFun (congrArg (fun (a : AbsoluteValue F ℝ) ↦ (a : F → ℝ))
+-          (AbsoluteValue.LiesOver.under_eq W (w u) (K := F))) z
++          (AbsoluteValue.LiesOver.comp_eq W (w u) (K := F))) z
+       have hwK : ∀ y : K, w u (algebraMap K F y) = u y := fun y ↦
+         congrFun (congrArg (fun (a : AbsoluteValue K ℝ) ↦ (a : K → ℝ))
+-          (AbsoluteValue.LiesOver.under_eq (w u) u (K := K))) y
++          (AbsoluteValue.LiesOver.comp_eq (w u) u (K := K))) y
+       refine ⟨W, fun _ ↦ ⟨⟨AbsoluteValue.ext fun y ↦ ?_⟩, hWF⟩⟩
+       change W (algebraMap K E y) = u y
+       rw [IsScalarTower.algebraMap_apply K F E y, hWF, hwK]
+diff --git a/DiophantineApproximation/SubspaceAuxiliary.lean b/DiophantineApproximation/SubspaceAuxiliary.lean
+index 2abaefa..49acea3 100644
+--- a/DiophantineApproximation/SubspaceAuxiliary.lean
++++ b/DiophantineApproximation/SubspaceAuxiliary.lean
+@@ -114,7 +114,7 @@ used for it across the module boundary, because it would have to name the privat
+ ⚠ **Only the `≤` direction of the height transport is available.** Mathlib's
+ `Finsupp.mulHeight_le_of_forall_iSup_le` needs *equality* of the local factors at the
+ nonarchimedean absolute values. The archimedean product and the nonarchimedean `finprod` are
+-therefore compared separately here (`finprod_le_finprod₀`, `finprod_pow`, `finprod_mul_distrib`).
++therefore compared separately here (`finprod_le_finprod`, `finprod_pow`, `finprod_mul_distrib`).
+ 
+ ## References
+ 
+@@ -222,7 +222,7 @@ theorem mulHeight_le_pow_mul_mul_pow {τ : Type*} [Finite τ] {x : ι → K} {z
+         (fun v : nonarchAbsVal (K := K) ↦ (⨆ t, v.val (z t)) * (⨆ r, v.val (y r)) ^ D) :=
+       Set.Finite.subset (Set.Finite.union hfz hfyD) (Function.mulSupport_mul _ _)
+     rw [finprod_pow hfy D, ← finprod_mul_distrib hfz hfyD]
+-    exact finprod_le_finprod₀ hfx (fun v ↦ Real.iSup_nonneg fun _ ↦ v.val.nonneg _)
++    exact finprod_le_finprod hfx (fun v ↦ Real.iSup_nonneg fun _ ↦ v.val.nonneg _)
+       hfzy fun v ↦ hnon v.val v.prop
+   have hnn1 : (0 : ℝ) ≤ ∏ᶠ v : nonarchAbsVal (K := K), ⨆ i, v.val (x i) :=
+     finprod_nonneg fun v ↦ Real.iSup_nonneg fun _ ↦ v.val.nonneg _
+@@ -311,13 +311,13 @@ theorem iSup_coeff_blockSubst_X_le (v : AbsoluteValue K ℝ) (A : Matrix ι ι K
+         intro hc
+         exact hl (Prod.ext_iff.mp
+           (Finsupp.single_left_injective (b := (1 : ℕ)) one_ne_zero hc)).2
+-      rw [coeff_X, ite_eq_right hne, mul_zero]
++      rw [coeff_X, if_neg hne, mul_zero]
+     · intro hl; exact absurd (Finset.mem_univ l₀) hl
+   · rw [Finset.sum_eq_zero, map_zero]
+     · exact le_sup_of_le_right zero_le_one
+     · intro l _
+       have hne : Finsupp.single ((h, l) : κ × ι) 1 ≠ m := fun hc ↦ hm ⟨l, hc.symm⟩
+-      rw [coeff_X, ite_eq_right hne, mul_zero]
++      rw [coeff_X, if_neg hne, mul_zero]
+ 
+ omit [DecidableEq ι] [DecidableEq κ] in
+ /-- **The local factor of a monomial in the substituted variables**, with a multiplicativity
+@@ -405,7 +405,7 @@ theorem iSup_coeff_C_mul_le (v : AbsoluteValue K ℝ) (a : K) (Q : MvPolynomial
+     (mul_nonneg (v.nonneg a) (Real.iSup_nonneg fun _ ↦ v.nonneg _))
+   rw [coeff_C_mul, map_mul]
+   exact mul_le_mul_of_nonneg_left
+-    (le_ciSup (Finsupp.bddAbove_range_apply Q.coeff v) m) (v.nonneg a)
++    (le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff Q) v) m) (v.nonneg a)
+ 
+ omit [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
+ /-- Multiplying by a substituted variable multiplies the local factor by at most `#ι`. -/
+@@ -460,7 +460,7 @@ theorem iSup_coeff_blockSubst_le [Nonempty ι] (v : AbsoluteValue K ℝ) (M : Ma
+           * ((Fintype.card ι : ℝ) * ((⨆ p : ι × ι, v (M p.1 p.2)) ⊔ 1)) ^ D := by
+     intro ν hν
+     refine (iSup_coeff_C_mul_le v _ _).trans ?_
+-    refine mul_le_mul (le_ciSup (Finsupp.bddAbove_range_apply R.coeff v) ν) ?_
++    refine mul_le_mul (le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff R) v) ν) ?_
+       (Real.iSup_nonneg fun _ ↦ v.nonneg _) (Real.iSup_nonneg fun _ ↦ v.nonneg _)
+     exact (iSup_coeff_blockSubst_monomial_le_of v M hcard hmul (∑ t, ν t) ν rfl).trans
+       (pow_le_pow_right₀ hB (hR ν hν))
+@@ -488,7 +488,7 @@ theorem iSup_coeff_blockSubst_le_of_isNonarchimedean {v : AbsoluteValue K ℝ}
+         ≤ (⨆ m : κ × ι →₀ ℕ, v (R.coeff m)) * ((⨆ p : ι × ι, v (M p.1 p.2)) ⊔ 1) ^ D := by
+     intro ν hν
+     refine (iSup_coeff_C_mul_le v _ _).trans ?_
+-    refine mul_le_mul (le_ciSup (Finsupp.bddAbove_range_apply R.coeff v) ν) ?_
++    refine mul_le_mul (le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff R) v) ν) ?_
+       (Real.iSup_nonneg fun _ ↦ v.nonneg _) (Real.iSup_nonneg fun _ ↦ v.nonneg _)
+     have hmon := iSup_coeff_blockSubst_monomial_le_of v M le_rfl hmul (∑ t, ν t) ν rfl
+     rw [one_mul] at hmon
+@@ -514,21 +514,19 @@ theorem mulHeight_le_pow_mul_mul_pow {σ : Type*} {P Q : MvPolynomial σ K} {y :
+     P.mulHeight ≤ C ^ Height.totalWeight K * (Q.mulHeight * Height.mulHeight y ^ D) := by
+   have hPeq : P.mulHeight
+       = Height.mulHeight fun i : P.support ↦ P.coeff (i : σ →₀ ℕ) :=
+-    Finsupp.mulHeight_eq_mulHeight_subtype P.coeff (le_of_eq rfl)
++    Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff P) (le_of_eq rfl)
+   have hQeq : Q.mulHeight
+       = Height.mulHeight fun i : Q.support ↦ Q.coeff (i : σ →₀ ℕ) :=
+-    Finsupp.mulHeight_eq_mulHeight_subtype Q.coeff (le_of_eq rfl)
++    Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff Q) (le_of_eq rfl)
+   have hQ0 : (fun i : Q.support ↦ Q.coeff (i : σ →₀ ℕ)) ≠ 0 := by
+-    obtain ⟨m, hm⟩ := Finsupp.support_nonempty_iff.mpr
+-      (show Q.coeff ≠ 0 from fun hc ↦ hQ (MvPolynomial.ext _ _ fun m ↦ by
+-        rw [show Q.coeff m = (Q.coeff : (σ →₀ ℕ) →₀ K) m from rfl, hc]; simp))
++    obtain ⟨m, hm⟩ := MvPolynomial.support_nonempty.mpr hQ
+     exact Function.ne_iff.mpr ⟨⟨m, hm⟩, Finsupp.mem_support_iff.mp hm⟩
+   have hPs : ∀ w : AbsoluteValue K ℝ, (⨆ m : σ →₀ ℕ, w (P.coeff m))
+       = ⨆ i : P.support, w (P.coeff (i : σ →₀ ℕ)) :=
+-    fun w ↦ Finsupp.iSup_apply_eq_iSup_support P.coeff w
++    fun w ↦ Finsupp.iSup_apply_eq_iSup_support (AddMonoidAlgebra.coeff P) w
+   have hQs : ∀ w : AbsoluteValue K ℝ, (⨆ m : σ →₀ ℕ, w (Q.coeff m))
+       = ⨆ i : Q.support, w (Q.coeff (i : σ →₀ ℕ)) :=
+-    fun w ↦ Finsupp.iSup_apply_eq_iSup_support Q.coeff w
++    fun w ↦ Finsupp.iSup_apply_eq_iSup_support (AddMonoidAlgebra.coeff Q) w
+   rw [hPeq, hQeq]
+   refine Height.mulHeight_le_pow_mul_mul_pow hC hQ0 hy (fun w hw ↦ ?_) fun w hw ↦ ?_
+   · rw [← hPs w, ← hQs w]
+@@ -701,7 +699,7 @@ theorem mulHeight_matrix_blockSubst_monomial_le [Nonempty ι] {α β : Type*} [F
+         ≤ ((Fintype.card ι : ℝ) * ((⨆ p : ι × ι, w (Mat q.1 p.1 p.2)) ⊔ 1)) ^ D := by
+     intro w q
+     exact (le_ciSup (Finsupp.bddAbove_range_apply
+-      (blockSubst (Mat q.1) (monomial (c q.2) (1 : K))).coeff w) (N q.1)).trans
++      (AddMonoidAlgebra.coeff (blockSubst (Mat q.1) (monomial (c q.2) (1 : K)))) w) (N q.1)).trans
+         (iSup_coeff_blockSubst_monomial_le w (Mat q.1) (hc q.2))
+   refine Height.mulHeight_le_pow_mul_pow hcD hy (fun w _ ↦ ?_) fun w hw ↦ ?_
+   · refine Real.iSup_le (fun q ↦ (hentry w q).trans ?_)
+@@ -712,7 +710,7 @@ theorem mulHeight_matrix_blockSubst_monomial_le [Nonempty ι] {α β : Type*} [F
+   · refine Real.iSup_le (fun q ↦ ?_) (pow_nonneg (Real.iSup_nonneg fun _ ↦ w.nonneg _) D)
+     have hB1 : (1 : ℝ) ≤ (⨆ p : ι × ι, w (Mat q.1 p.1 p.2)) ⊔ 1 := le_sup_right
+     refine le_trans ((le_ciSup (Finsupp.bddAbove_range_apply
+-      (blockSubst (Mat q.1) (monomial (c q.2) (1 : K))).coeff w) (N q.1)).trans
++      (AddMonoidAlgebra.coeff (blockSubst (Mat q.1) (monomial (c q.2) (1 : K)))) w) (N q.1)).trans
+         (iSup_coeff_blockSubst_monomial_le_of_isNonarchimedean (isNonarchimedean w hw)
+           (Mat q.1) (hc q.2))) ?_
+     exact pow_le_pow_left₀ (by linarith) (hMy q.1 w) D
+@@ -732,7 +730,7 @@ theorem mulHeight_eq_mulHeight_coeff_multiMons {P : MvPolynomial (κ × ι) K}
+     (hP : IsMultiHomogeneous d P) :
+     P.mulHeight
+       = Height.mulHeight fun ν : (multiMons (ι := ι) d) ↦ P.coeff (ν : κ × ι →₀ ℕ) :=
+-  Finsupp.mulHeight_eq_mulHeight_subtype P.coeff fun _ hν ↦
++  Finsupp.mulHeight_eq_mulHeight_subtype (AddMonoidAlgebra.coeff P) fun _ hν ↦
+     mem_multiMons.mpr fun h ↦ hP (Finsupp.mem_support_iff.mp hν) h
+ 
+ omit [AdmissibleAbsValues K] in
+diff --git a/DiophantineApproximation/SubspaceGeneralPosition.lean b/DiophantineApproximation/SubspaceGeneralPosition.lean
+index 7989ac3..7d31241 100644
+--- a/DiophantineApproximation/SubspaceGeneralPosition.lean
++++ b/DiophantineApproximation/SubspaceGeneralPosition.lean
+@@ -152,14 +152,14 @@ theorem approxProd_le_mul_generalProd (Sinf : Finset (InfinitePlace K))
+       ≤ (∏ v ∈ Sinf, c v.1 ^ v.mult) * ∏ v ∈ Sinf,
+         (∏ k ∈ B v.1, w v.1 (L v.1 k fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j)) ^ v.mult := by
+     rw [← Finset.prod_mul_distrib]
+-    refine Finset.prod_le_prod₀ (fun v _ ↦ pow_nonneg (hanna _ _) _) fun v hv ↦ ?_
++    refine Finset.prod_le_prod (fun v _ ↦ pow_nonneg (hanna _ _) _) fun v hv ↦ ?_
+     rw [← mul_pow]
+     exact pow_le_pow_left₀ (hanna _ _) (hI v hv) _
+   have h2 : (∏ v ∈ Sfin, ∏ i, w v.1 (L' v.1 i fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j))
+       ≤ (∏ v ∈ Sfin, c v.1) * ∏ v ∈ Sfin,
+         ∏ k ∈ B v.1, w v.1 (L v.1 k fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j) := by
+     rw [← Finset.prod_mul_distrib]
+-    exact Finset.prod_le_prod₀ (fun v _ ↦ hanna _ _) fun v hv ↦ hF v hv
++    exact Finset.prod_le_prod (fun v _ ↦ hanna _ _) fun v hv ↦ hF v hv
+   have hnn1 : (0 : ℝ) ≤ (∏ v ∈ Sinf, c v.1 ^ v.mult) * ∏ v ∈ Sinf,
+       (∏ k ∈ B v.1, w v.1 (L v.1 k fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j)) ^ v.mult :=
+     mul_nonneg (Finset.prod_nonneg fun v _ ↦ pow_nonneg (by linarith [hc v.1]) _)
+@@ -209,8 +209,8 @@ theorem exists_finset_submodule_of_generalProd_le [Nontrivial ι] [Finite κ]
+   set Cglob : ℝ := (∏ v ∈ Sinf, cloc v.1 ^ v.mult) * ∏ v ∈ Sfin, cloc v.1 with hCglobdef
+   have hCglob1 : 1 ≤ Cglob := by
+     refine one_le_mul_of_one_le_of_one_le ?_ ?_
+-    · exact Finset.one_le_prod₀ fun v _ ↦ one_le_pow₀ (hcloc1 v.1)
+-    · exact Finset.one_le_prod₀ fun v _ ↦ hcloc1 v.1
++    · exact Finset.one_le_prod fun v _ ↦ one_le_pow₀ (hcloc1 v.1)
++    · exact Finset.one_le_prod fun v _ ↦ hcloc1 v.1
+   -- the finitely many systems of `#ι` forms
+   set P : Finset (AbsoluteValue K ℝ) := Sinf.image (·.1) ∪ Sfin.image (·.1) with hPdef
+   set Lg : (P → ι → κ ⊕ ι) → AbsoluteValue K ℝ → ι → Dual F (ι → F) :=
+@@ -221,11 +221,11 @@ theorem exists_finset_submodule_of_generalProd_le [Nontrivial ι] [Finite κ]
+   have hLgind : ∀ (g : P → ι → κ ⊕ ι) (u : AbsoluteValue K ℝ), LinearIndependent F (Lg g u) := by
+     intro g u
+     by_cases h : u ∈ P
+-    · simp only [hLgdef, dite_eq_left h]
++    · simp only [hLgdef, dif_pos h]
+       split_ifs with hh
+       · exact hh
+       · exact linearIndependent_proj
+-    · simp only [hLgdef, dite_eq_right h]
++    · simp only [hLgdef, dif_neg h]
+       exact linearIndependent_proj
+   have hfam : ∀ g : P → ι → κ ⊕ ι, ∃ T : Finset (Submodule K (ι → K)),
+       (∀ W ∈ T, W ≠ ⊤) ∧ ∀ x : ι → K, x ≠ 0 →
+@@ -287,7 +287,7 @@ theorem exists_finset_submodule_of_generalProd_le [Nontrivial ι] [Finite κ]
+             ≤ cloc u * ∏ k ∈ B u, w u (L u k fun j ↦ algebraMap K F (x j)) / ⨆ j, u (x j) := by
+         intro u hu hlo
+         have hLgu : Lg g u = fun i ↦ extendProj (L u) (g ⟨u, hu⟩ i) := by
+-          simp only [hLgdef, dite_eq_left hu, ite_eq_left (hg1 ⟨u, hu⟩)]
++          simp only [hLgdef, dif_pos hu, if_pos (hg1 ⟨u, hu⟩)]
+         rw [hLgu, ← iSup_apply_algebraMap_eq hlo x]
+         exact hg2 ⟨u, hu⟩
+       have hcmp : approxProd Sinf Sfin w (Lg g) x ≤ Cglob * generalProd Sinf Sfin w B L x :=
+diff --git a/DiophantineApproximation/SubspaceHeightBounds.lean b/DiophantineApproximation/SubspaceHeightBounds.lean
+index 7527c09..50a2dd8 100644
+--- a/DiophantineApproximation/SubspaceHeightBounds.lean
++++ b/DiophantineApproximation/SubspaceHeightBounds.lean
+@@ -94,7 +94,7 @@ theorem exists_pos_forall_le {α : Type*} (s : Finset α) (f : α → ℝ) (hf :
+   refine ⟨∏ a ∈ s, min 1 (f a), Finset.prod_pos fun a ha ↦ lt_min zero_lt_one (hf a ha), rfl,
+     fun a ha ↦ ?_⟩
+   have h1 : ∏ b ∈ s.erase a, min 1 (f b) ≤ 1 :=
+-    Finset.prod_le_one₀ (fun b hb ↦ le_min zero_le_one (hf b (Finset.mem_of_mem_erase hb)).le)
++    Finset.prod_le_one (fun b hb ↦ le_min zero_le_one (hf b (Finset.mem_of_mem_erase hb)).le)
+       fun b _ ↦ min_le_left _ _
+   have h2 : (0 : ℝ) < min 1 (f a) := lt_min zero_lt_one (hf a ha)
+   calc ∏ b ∈ s, min 1 (f b) = (∏ b ∈ s.erase a, min 1 (f b)) * min 1 (f a) :=
+@@ -427,13 +427,13 @@ theorem exists_one_le_forall_mulHeight_plucker_le
+   rw [NumberField.mulHeight_eq hz]
+   have h1 : (∏ w : InfinitePlace K, (⨆ t, w (plucker n y t)) ^ w.mult)
+       ≤ ∏ w : InfinitePlace K, (A * Q ^ ((n : ℝ) * cMax c w.1)) ^ w.mult :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ pow_nonneg (hnn w.1) _)
++    Finset.prod_le_prod (fun w _ ↦ pow_nonneg (hnn w.1) _)
+       fun w _ ↦ pow_le_pow_left₀ (hnn w.1) (hIsup w) _
+   have h2 : (∏ᶠ w : FinitePlace K, ⨆ t, w (plucker n y t))
+       ≤ ∏ w ∈ S₀, A * Q ^ ((n : ℝ) * cMax c w.1) := by
+     refine le_trans (finprod_le_prod_of_le_one_outside S₀ (fun w ↦ hnn w.1) hOsup
+       (FinitePlace.hasFiniteMulSupport_iSup hz)) ?_
+-    exact Finset.prod_le_prod₀ (fun w _ ↦ hnn w.1) fun w hw ↦ hFsup w hw
++    exact Finset.prod_le_prod (fun w _ ↦ hnn w.1) fun w hw ↦ hFsup w hw
+   have h3 : (0 : ℝ) ≤ ∏ᶠ w : FinitePlace K, ⨆ t, w (plucker n y t) :=
+     finprod_nonneg fun w ↦ hnn w.1
+   have h4 : (0 : ℝ) ≤ ∏ w : InfinitePlace K, (A * Q ^ ((n : ℝ) * cMax c w.1)) ^ w.mult :=
+@@ -595,14 +595,14 @@ theorem prod_apply_plucker_pi_le (hlk : 1 + n = Fintype.card ι) {Q : ℝ} (hQ :
+           (Set.powersetCard.omitOne hlk (k w.1))) ^ w.mult)
+       ≤ ∏ w : InfinitePlace K,
+           ((n.factorial : ℝ) * Q ^ ((∑ i, c w.1 i) - c w.1 (k w.1))) ^ w.mult :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
++    Finset.prod_le_prod (fun w _ ↦ pow_nonneg (w.1.nonneg _) _)
+       fun w _ ↦ pow_le_pow_left₀ (w.1.nonneg _) (hI w) _
+   have h2 : (∏ w ∈ S₀, w (plucker n (fun j i ↦ L w.1 i (y j))
+           (Set.powersetCard.omitOne hlk (k w.1))))
+       ≤ ∏ w ∈ S₀,
+           ((1 : ℝ) * Q ^ ((∑ i, c w.1 i) - c w.1 (k w.1))) ^ (fun _ ↦ 1 : FinitePlace K → ℕ) w := by
+     simp only [pow_one]
+-    exact Finset.prod_le_prod₀ (fun w _ ↦ w.1.nonneg _) fun w hw ↦ hF w hw
++    exact Finset.prod_le_prod (fun w _ ↦ w.1.nonneg _) fun w hw ↦ hF w hw
+   refine le_trans (mul_le_mul h1 h2 (Finset.prod_nonneg fun w _ ↦ w.1.nonneg _)
+     (Finset.prod_nonneg fun w _ ↦ pow_nonneg (by positivity) _)) (le_of_eq ?_)
+   rw [prod_mul_rpow_pow hQ0 univ (fun w : InfinitePlace K ↦ (∑ i, c w.1 i) - c w.1 (k w.1))
+@@ -672,11 +672,11 @@ theorem exists_pos_forall_prod_le (hlk : 1 + n = Fintype.card ι)
+   have h1 : (∏ w : InfinitePlace K, κ * (⨆ t, w (plucker n y t)) ^ w.mult)
+       ≤ ∏ w : InfinitePlace K,
+           H * w (plucker n (fun j i ↦ L w.1 i (y j)) (s w.1)) ^ w.mult :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ mul_nonneg hκ0.le (pow_nonneg (hnn w.1) _))
++    Finset.prod_le_prod (fun w _ ↦ mul_nonneg hκ0.le (pow_nonneg (hnn w.1) _))
+       fun w _ ↦ hI w (s w.1) (hsI w)
+   have h2 : (∏ w ∈ S₀, κ * ⨆ t, w (plucker n y t))
+       ≤ ∏ w ∈ S₀, H * w (plucker n (fun j i ↦ L w.1 i (y j)) (s w.1)) :=
+-    Finset.prod_le_prod₀ (fun w _ ↦ mul_nonneg hκ0.le (hnn w.1))
++    Finset.prod_le_prod (fun w _ ↦ mul_nonneg hκ0.le (hnn w.1))
+       fun w hw ↦ hF w hw (s w.1) (hsF w hw)
+   rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const, Finset.prod_const,
+     Finset.card_univ] at h1
+diff --git a/DiophantineApproximation/SubspaceKeyInequality.lean b/DiophantineApproximation/SubspaceKeyInequality.lean
+index ddc5925..b84e071 100644
+--- a/DiophantineApproximation/SubspaceKeyInequality.lean
++++ b/DiophantineApproximation/SubspaceKeyInequality.lean
+@@ -94,7 +94,7 @@ theorem one_le_prod_max_one' {Θ : Type*} (v : AbsoluteValue K ℝ) (β : Θ →
+     (s : Finset Θ) : (1 : ℝ) ≤ ∏ θ' ∈ s, max (v (β θ')) 1 := by
+   calc (1 : ℝ) = ∏ _θ' ∈ s, (1 : ℝ) := Finset.prod_const_one.symm
+     _ ≤ ∏ θ' ∈ s, max (v (β θ')) 1 :=
+-        Finset.prod_le_prod₀ (fun _ _ ↦ zero_le_one) (fun _ _ ↦ le_max_right _ _)
++        Finset.prod_le_prod (fun _ _ ↦ zero_le_one) (fun _ _ ↦ le_max_right _ _)
+ 
+ theorem le_prod_max_one {Θ : Type*} [Fintype Θ] (v : AbsoluteValue K ℝ) (β : Θ → K) (θ : Θ) :
+     max (v (β θ)) 1 ≤ ∏ θ', max (v (β θ')) 1 := by
+@@ -343,7 +343,7 @@ theorem subspace_key_inequality
+   have hPb1 : ∀ v, (1 : ℝ) ≤ Pb v := fun v ↦ one_le_prod_max_one v β
+   have hC1 : (1 : ℝ) ≤ C := by
+     refine one_le_mul_of_one_le_of_one_le ?_ ?_
+-    · refine one_le_pow₀ (Finset.one_le_prod₀ fun p _ ↦ ?_)
++    · refine one_le_pow₀ (Finset.one_le_prod fun p _ ↦ ?_)
+       have : (0 : ℝ) ≤ (d p.1 : ℝ) := Nat.cast_nonneg _
+       linarith
+     · refine one_le_pow₀ ?_
+diff --git a/DiophantineApproximation/SubspaceNormal.lean b/DiophantineApproximation/SubspaceNormal.lean
+index 4074800..3f2dba7 100644
+--- a/DiophantineApproximation/SubspaceNormal.lean
++++ b/DiophantineApproximation/SubspaceNormal.lean
+@@ -167,7 +167,7 @@ theorem apply_plucker_pi_le (v : AbsoluteValue K ℝ) (l : ι → Dual K (ι →
+   rw [plucker_apply]
+   refine AbsoluteValue.apply_det_le v _ fun σ ↦ ?_
+   rw [← Set.powersetCard.prod_comp_ofFinEmbEquiv_symm s b]
+-  exact Finset.prod_le_prod₀ (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
++  exact Finset.prod_le_prod (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
+ 
+ /-- **A Plücker coordinate is bounded by the products of the local bounds on the entries**, with
+ a factorial at an archimedean place. -/
+@@ -177,7 +177,7 @@ theorem apply_plucker_le (v : AbsoluteValue K ℝ) (y : Fin n → ι → K) {b :
+   rw [plucker_apply]
+   refine AbsoluteValue.apply_det_le v _ fun σ ↦ ?_
+   rw [← Set.powersetCard.prod_comp_ofFinEmbEquiv_symm s b]
+-  exact Finset.prod_le_prod₀ (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
++  exact Finset.prod_le_prod (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
+ 
+ /-- The nonarchimedean companion of `exteriorPower.apply_plucker_pi_le`: no factorial. -/
+ theorem apply_plucker_pi_le_of_isNonarchimedean {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
+@@ -188,7 +188,7 @@ theorem apply_plucker_pi_le_of_isNonarchimedean {v : AbsoluteValue K ℝ} (hv :
+   refine AbsoluteValue.apply_det_le_of_isNonarchimedean hv _
+     (Finset.prod_nonneg fun i _ ↦ hb0 i) fun σ ↦ ?_
+   rw [← Set.powersetCard.prod_comp_ofFinEmbEquiv_symm s b]
+-  exact Finset.prod_le_prod₀ (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
++  exact Finset.prod_le_prod (fun a _ ↦ v.nonneg _) fun a _ ↦ hb _ _
+ 
+ end exteriorPower
+ 
+diff --git a/DiophantineApproximation/SubspaceReduction.lean b/DiophantineApproximation/SubspaceReduction.lean
+index 4651d92..700cc65 100644
+--- a/DiophantineApproximation/SubspaceReduction.lean
++++ b/DiophantineApproximation/SubspaceReduction.lean
+@@ -134,7 +134,7 @@ theorem prod_proj_div_iSup_le_one [Fintype ι] (W : AbsoluteValue F ℝ)
+     (v : AbsoluteValue K ℝ) [W.LiesOver v] (x : ι → K) :
+     ∏ i, W ((LinearMap.proj i : Dual F (ι → F)) fun j ↦ algebraMap K F (x j)) /
+       ⨆ j, v (x j) ≤ 1 := by
+-  refine Finset.prod_le_one₀ (fun i _ ↦ div_nonneg (W.nonneg _)
++  refine Finset.prod_le_one (fun i _ ↦ div_nonneg (W.nonneg _)
+     (Real.iSup_nonneg fun j ↦ v.nonneg _)) fun i _ ↦ ?_
+   rw [LinearMap.proj_apply, AbsoluteValue.apply_algebraMap_of_liesOver (v := v) W]
+   exact div_le_one_of_le₀ (le_ciSup_of_le (Finite.bddAbove_range _) i le_rfl)
+@@ -166,11 +166,11 @@ theorem approxProd_le_approxProd_of_subset [Fintype ι] {Sinf Sinf' : Finset (In
+   rw [← Finset.prod_sdiff hinf, ← Finset.prod_sdiff hfin, e1, e2]
+   have h1 : ∏ v ∈ Sinf' \ Sinf,
+       (∏ i, w v.1 (L' v.1 i fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j)) ^ v.mult ≤ 1 :=
+-    Finset.prod_le_one₀ (fun v _ ↦ pow_nonneg (hfac _ _) _) fun v hv ↦
++    Finset.prod_le_one (fun v _ ↦ pow_nonneg (hfac _ _) _) fun v hv ↦
+       pow_le_one₀ (hfac _ _) (hnewInf v (Finset.mem_sdiff.1 hv).1 (Finset.mem_sdiff.1 hv).2)
+   have h2 : ∏ v ∈ Sfin' \ Sfin,
+       ∏ i, w v.1 (L' v.1 i fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j) ≤ 1 :=
+-    Finset.prod_le_one₀ (fun v _ ↦ hfac _ _) fun v hv ↦
++    Finset.prod_le_one (fun v _ ↦ hfac _ _) fun v hv ↦
+       hnewFin v (Finset.mem_sdiff.1 hv).1 (Finset.mem_sdiff.1 hv).2
+   have h3 : 0 ≤ ∏ v ∈ Sinf, (∏ i, w v.1 (L v.1 i fun j ↦ algebraMap K F (x j)) /
+       ⨆ j, v (x j)) ^ v.mult := Finset.prod_nonneg fun v _ ↦ pow_nonneg (hfac _ _) _
+diff --git a/DiophantineApproximation/SubspaceValueBound.lean b/DiophantineApproximation/SubspaceValueBound.lean
+index 4796a5f..2ab75da 100644
+--- a/DiophantineApproximation/SubspaceValueBound.lean
++++ b/DiophantineApproximation/SubspaceValueBound.lean
+@@ -100,7 +100,7 @@ theorem apply_eval_le_of_forall_support (v : AbsoluteValue K ℝ) {P : MvPolynom
+     (hsupp : ∀ ν ∈ P.support, ∏ j, v (x j) ^ ν j ≤ G) (hN : (#P.support : ℝ) ≤ N) :
+     v (eval x P) ≤ N * (⨆ ν, v (P.coeff ν)) * G := by
+   have hiSup : ∀ ν : σ →₀ ℕ, v (P.coeff ν) ≤ ⨆ μ, v (P.coeff μ) :=
+-    fun ν ↦ le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) ν
++    fun ν ↦ le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) ν
+   have hnn : (0 : ℝ) ≤ (⨆ ν, v (P.coeff ν)) * G :=
+     mul_nonneg (Real.iSup_nonneg fun _ ↦ v.nonneg _) hG
+   rw [eval_eq', mul_assoc]
+@@ -123,7 +123,7 @@ theorem apply_eval_le_of_forall_support_of_isNonarchimedean {v : AbsoluteValue K
+     (hsupp : ∀ ν ∈ P.support, ∏ j, v (x j) ^ ν j ≤ G) :
+     v (eval x P) ≤ (⨆ ν, v (P.coeff ν)) * G := by
+   have hiSup : ∀ ν : σ →₀ ℕ, v (P.coeff ν) ≤ ⨆ μ, v (P.coeff μ) :=
+-    fun ν ↦ le_ciSup (Finsupp.bddAbove_range_apply P.coeff v) ν
++    fun ν ↦ le_ciSup (Finsupp.bddAbove_range_apply (AddMonoidAlgebra.coeff P) v) ν
+   have hnn : (0 : ℝ) ≤ (⨆ ν, v (P.coeff ν)) * G :=
+     mul_nonneg (Real.iSup_nonneg fun _ ↦ v.nonneg _) hG
+   rcases eq_or_ne P 0 with rfl | hP0
+@@ -226,7 +226,7 @@ theorem prod_pow_apply_le (v : AbsoluteValue K ℝ) {Z : ℝ} (hZ : 1 ≤ Z)
+           + (∑ h, q h) * ∑ j, |c j|) := by
+   have hZ0 : (0 : ℝ) < Z := lt_of_lt_of_le zero_lt_one hZ
+   have h1 : ∏ p, v (w p) ^ J p ≤ ∏ p : κ × ι, (Z * Real.exp (c p.2 * q p.1)) ^ J p :=
+-    Finset.prod_le_prod₀ (fun p _ ↦ pow_nonneg (v.nonneg _) _)
++    Finset.prod_le_prod (fun p _ ↦ pow_nonneg (v.nonneg _) _)
+       (fun p _ ↦ pow_le_pow_left₀ (v.nonneg _) (hw p) _)
+   have h2 : ∏ p : κ × ι, (Z * Real.exp (c p.2 * q p.1)) ^ J p
+       = Z ^ (∑ p : κ × ι, J p) * Real.exp (∑ p : κ × ι, c p.2 * q p.1 * (J p : ℝ)) := by
+@@ -422,14 +422,14 @@ theorem apply_eval_hasseDeriv_le_place (v : AbsoluteValue K ℝ) {A M : Matrix 
+     exact le_trans (le_of_eq ((hT.blockSubst M) (mem_support_iff.mp hJ) h)) (hTle h)
+   have hNbox0 : (1 : ℝ) ≤ Nbox := by
+     rw [hNbox]
+-    refine Finset.one_le_prod₀ fun p _ ↦ ?_
++    refine Finset.one_le_prod fun p _ ↦ ?_
+     have : (0 : ℝ) ≤ (d p.1 : ℝ) := Nat.cast_nonneg _
+     linarith
+   have hnat : ∀ Pq : MvPolynomial (κ × ι) K,
+       IsMultiHomogeneous (fun h ↦ d h - ∑ i, I (h, i)) Pq → (#Pq.support : ℝ) ≤ Nbox := by
+     intro Pq hPq
+     have h0 : #Pq.support ≤ ∏ p : κ × ι, (d p.1 + 1) :=
+-      le_trans hPq.card_support_le (Finset.prod_le_prod fun p _ ↦ by omega)
++      le_trans hPq.card_support_le (Finset.prod_le_prod (fun _ _ ↦ Nat.zero_le _) fun p _ ↦ by omega)
+     have h1 : (#Pq.support : ℝ) ≤ ((∏ p : κ × ι, (d p.1 + 1) : ℕ) : ℝ) := by exact_mod_cast h0
+     refine le_trans h1 (le_of_eq ?_)
+     rw [hNbox, Nat.cast_prod]
+@@ -554,7 +554,7 @@ theorem apply_eval_hasseDeriv_le_of_isNonarchimedean {v : AbsoluteValue K ℝ}
+   have hsupp : ∀ ν ∈ T.support, ∏ p, v (X p) ^ ν p ≤ Pb ^ Dsum := by
+     intro ν hν
+     calc ∏ p, v (X p) ^ ν p ≤ ∏ p : κ × ι, Pb ^ ν p :=
+-          Finset.prod_le_prod₀ (fun p _ ↦ pow_nonneg (v.nonneg _) _)
++          Finset.prod_le_prod (fun p _ ↦ pow_nonneg (v.nonneg _) _)
+             (fun p _ ↦ pow_le_pow_left₀ (v.nonneg _) (hXle p) _)
+       _ = Pb ^ (∑ p : κ × ι, ν p) := Finset.prod_pow_eq_pow_sum _ _ _
+       _ ≤ Pb ^ Dsum := pow_le_pow_right₀ hPb (hTsupp ν hν)
+diff --git a/DiophantineApproximation/UnitEquation.lean b/DiophantineApproximation/UnitEquation.lean
+index afcc25d..f747a01 100644
+--- a/DiophantineApproximation/UnitEquation.lean
++++ b/DiophantineApproximation/UnitEquation.lean
+@@ -163,8 +163,8 @@ theorem generalProd_unitEquationForms_eq (S : Finset (HeightOneSpectrum (𝓞 K)
+   have himg : ∀ f : FinitePlace K → ℝ,
+       ∏ v ∈ S.image FinitePlace.mk, f v = ∏ v ∈ S, f (FinitePlace.mk v) :=
+     fun f ↦ Finset.prod_image fun a _ b _ h ↦ FinitePlace.mk_injective h
+-  have hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive z := by
+-    refine (Set.isPrimitive_iff _ z).mpr ⟨fun i ↦ ?_, fun _ ↦ 1, fun _ ↦ one_mem _, ?_⟩
++  have hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive z := by
++    refine (Set.isSIntegralPrimitive_iff _ z).mpr ⟨fun i ↦ ?_, fun _ ↦ 1, fun _ ↦ one_mem _, ?_⟩
+     · fin_cases i
+       · exact Set.mem_integer_of_mem_unit hx
+       · exact Set.mem_integer_of_mem_unit hy
+diff --git a/DiophantineApproximation/UnitEquationSeveral.lean b/DiophantineApproximation/UnitEquationSeveral.lean
+index 049b5cd..b63df02 100644
+--- a/DiophantineApproximation/UnitEquationSeveral.lean
++++ b/DiophantineApproximation/UnitEquationSeveral.lean
+@@ -264,8 +264,8 @@ theorem generalProd_sumEquationForms_eq (S : Finset (HeightOneSpectrum (𝓞 K))
+   have himg : ∀ f : FinitePlace K → ℝ,
+       ∏ v ∈ S.image FinitePlace.mk, f v = ∏ v ∈ S, f (FinitePlace.mk v) :=
+     fun f ↦ Finset.prod_image fun a _ b _ h ↦ FinitePlace.mk_injective h
+-  have hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive z :=
+-    (Set.isPrimitive_iff _ z).mpr ⟨fun i ↦ Set.mem_integer_of_mem_unit (hx i), fun _ ↦ 1,
++  have hprim : (S : Set (HeightOneSpectrum (𝓞 K))).IsSIntegralPrimitive z :=
++    (Set.isSIntegralPrimitive_iff _ z).mpr ⟨fun i ↦ Set.mem_integer_of_mem_unit (hx i), fun _ ↦ 1,
+       fun _ ↦ one_mem _, by simpa [hz] using hsum⟩
+   have hH := mulHeight_eq_prod_of_isPrimitive S hprim
+   have hnum : (∏ v : InfinitePlace K, (∏ i, v.1 (x i : K)) ^ v.mult) *
+diff --git a/DiophantineApproximation/WedgeDomain.lean b/DiophantineApproximation/WedgeDomain.lean
+index 5b7e108..5937f38 100644
+--- a/DiophantineApproximation/WedgeDomain.lean
++++ b/DiophantineApproximation/WedgeDomain.lean
+@@ -202,7 +202,7 @@ private theorem prod_min_le {N k p : ℕ} {μ : ℕ → ℝ} (hμm : MonotoneOn
+     have hk0 : 0 < μ k := hμp k hkN
+     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ b₀),
+       ← Finset.mul_prod_erase _ (fun b ↦ μ (i b)) (Finset.mem_univ b₀), ← mul_assoc]
+-    refine mul_le_mul ?_ (Finset.prod_le_prod₀ (fun b _ ↦ hm0 b) fun b _ ↦ min_le_left _ _)
++    refine mul_le_mul ?_ (Finset.prod_le_prod (fun b _ ↦ hm0 b) fun b _ ↦ min_le_left _ _)
+       (Finset.prod_nonneg fun b _ ↦ hm0 b) ?_
+     · calc min (μ (i b₀)) (μ (j b₀)) ≤ μ (j b₀) := min_le_right _ _
+         _ ≤ μ (k - 1) := hμm (hj b₀) (by simp only [Set.mem_Iio]; omega) (by omega)
+@@ -212,7 +212,7 @@ private theorem prod_min_le {N k p : ℕ} {μ : ℕ → ℝ} (hμm : MonotoneOn
+           exact div_nonneg (hμp _ (by omega)).le hk0.le
+     · exact mul_nonneg (div_nonneg (hμp _ (by omega)).le hk0.le) (hμp _ (hi b₀)).le
+   · rw [one_mul]
+-    exact Finset.prod_le_prod₀ (fun b _ ↦ hm0 b) fun b _ ↦ min_le_left _ _
++    exact Finset.prod_le_prod (fun b _ ↦ hm0 b) fun b _ ↦ min_le_left _ _
+ 
+ omit [NumberField K] in
+ open scoped Classical in
+@@ -269,7 +269,7 @@ theorem apply_wedgeForms_plucker_le (v : AbsoluteValue K ℝ) (l : ι → Dual K
+       have h := hy (σ.symm (eT (τ b))) (eJ b)
+       rw [Equiv.apply_symm_apply] at h
+       exact h
+-    refine (Finset.prod_le_prod₀ (fun b _ ↦ v.nonneg _) fun b _ ↦ hb b).trans ?_
++    refine (Finset.prod_le_prod (fun b _ ↦ v.nonneg _) fun b _ ↦ hb b).trans ?_
+     rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
+       Fintype.card_fin, hperm τ ν, ← hperm τ fun t ↦ μ (σ.symm t)]
+     have hmin := prod_min_le (N := Fintype.card ι) hμm hμp
+@@ -391,7 +391,7 @@ theorem exists_plucker_mem_approxDomain_wedgeForms : ∃ C : ℝ, 0 < C ∧
+     refine AbsoluteValue.apply_det_le_of_isNonarchimedean (hna v) _
+       (Finset.prod_nonneg fun t _ ↦ (Real.rpow_pos_of_pos hQ0 _).le) fun σ ↦ ?_
+     rw [← hperm T σ fun t ↦ Q ^ c v.1 t]
+-    refine Finset.prod_le_prod₀ (fun b _ ↦ v.1.nonneg _) fun b _ ↦ ?_
++    refine Finset.prod_le_prod (fun b _ ↦ v.1.nonneg _) fun b _ ↦ ?_
+     have h := hπfin v hv ((π v.1).symm (Set.powersetCard.ofFinEmbEquiv.symm T (σ b))) (eJ b)
+     simp only [Equiv.apply_symm_apply, hμ', hν, hna v, ↓reduceIte, min_self, mul_one] at h
+     exact h
+@@ -691,7 +691,7 @@ theorem exists_successiveMinimum_wedge : ∃ C : ℝ, 0 < C ∧
+   have hM1 : 1 ≤ M := by omega
+   have hPle : ∏ m ∈ Finset.range M, lamW m ≤ lamW (M - 1) := by
+     rw [show M = M - 1 + 1 by omega, Finset.prod_range_succ, Nat.add_sub_cancel]
+-    exact mul_le_of_le_one_left (hlamW0 _) (Finset.prod_le_one₀ (fun m _ ↦ hlamW0 m)
++    exact mul_le_of_le_one_left (hlamW0 _) (Finset.prod_le_one (fun m _ ↦ hlamW0 m)
+       fun m hm ↦ hle1 m (Finset.mem_range.1 hm))
+   have hP0 : 0 ≤ ∏ m ∈ Finset.range M, lamW m := Finset.prod_nonneg fun m _ ↦ hlamW0 m
+   rw [Real.rpow_neg hQ0.le] at hlow
+@@ -741,7 +741,7 @@ theorem exists_div_pow_le_inv {μ : ℕ → ℝ} {R N : ℕ} (hR : 0 < R) (hRN :
+   calc (μ (k - 1) / μ k) ^ (N - R) = ∏ _j ∈ Finset.Ico R N, μ (k - 1) / μ k := by
+         rw [Finset.prod_const, Nat.card_Ico]
+     _ ≤ ∏ j ∈ Finset.Ico R N, μ (j - 1) / μ j :=
+-        Finset.prod_le_prod₀ (fun _ _ ↦ (hpos k hk).le) fun j hj ↦ hmin j hj
++        Finset.prod_le_prod (fun _ _ ↦ (hpos k hk).le) fun j hj ↦ hmin j hj
+     _ = μ (R - 1) / μ (N - 1) := by
+         have := prod_Ico_div hR hμ (N - R) (by omega)
+         rwa [show R + (N - R) = N by omega] at this
+@@ -755,7 +755,7 @@ omit [NumberField K] [LinearOrder ι] in
+ private theorem prod_min_one_le {a : ℕ → ℝ} (ha : ∀ j, 0 < a j) {n j : ℕ} (hj : j < n) :
+     ∏ i ∈ Finset.range n, min 1 (a i) ≤ a j := by
+   rw [← Finset.mul_prod_erase _ _ (Finset.mem_range.2 hj)]
+-  exact (mul_le_of_le_one_right (lt_min one_pos (ha j)).le (Finset.prod_le_one₀
++  exact (mul_le_of_le_one_right (lt_min one_pos (ha j)).le (Finset.prod_le_one
+     (fun i _ ↦ (lt_min one_pos (ha i)).le) fun i _ ↦ min_le_left _ _)).trans (min_le_right _ _)
+ 
+ variable (K ι) in
+@@ -842,7 +842,7 @@ theorem exists_successiveMinimum_wedge_pow : ∃ C : ℝ, 0 < C ∧
+   choose A hA0 hAP using hA
+   set B := ∏ i ∈ Finset.range N, min 1 (A i) with hB
+   have hB0 : 0 < B := Finset.prod_pos fun i _ ↦ lt_min one_pos (hA0 i)
+-  have hB1 : B ≤ 1 := Finset.prod_le_one₀ (fun i _ ↦ (lt_min one_pos (hA0 i)).le)
++  have hB1 : B ≤ 1 := Finset.prod_le_one (fun i _ ↦ (lt_min one_pos (hA0 i)).le)
+     fun i _ ↦ min_le_left _ _
+   set a₁ : ℝ := 2 ^ (d * N) / ((d * N).factorial * integralBasisHouse K ^ (d * N) *
+     approxConst Sfin L) with ha₁
+diff --git a/DiophantineApproximation/WedgeDomainAt.lean b/DiophantineApproximation/WedgeDomainAt.lean
+index f6d981f..eb805ef 100644
+--- a/DiophantineApproximation/WedgeDomainAt.lean
++++ b/DiophantineApproximation/WedgeDomainAt.lean
+@@ -487,7 +487,7 @@ theorem exists_plucker_mem_approxDomain_wedgeForms_at : ∃ C : ℝ, 0 < C ∧
+     refine AbsoluteValue.apply_det_le_of_isNonarchimedean (hna v) _
+       (Finset.prod_nonneg fun t _ ↦ (Real.rpow_pos_of_pos hQ0 _).le) fun σ ↦ ?_
+     rw [← hperm T σ fun t ↦ Q ^ c v.1 t]
+-    refine Finset.prod_le_prod₀ (fun b _ ↦ v.1.nonneg _) fun b _ ↦ ?_
++    refine Finset.prod_le_prod (fun b _ ↦ v.1.nonneg _) fun b _ ↦ ?_
+     have h := hπfin v hv ((π v.1).symm (Set.powersetCard.ofFinEmbEquiv.symm T (σ b)))
+       (Set.powersetCard.ofFinEmbEquiv.symm J b)
+     simp only [Equiv.apply_symm_apply, hμ', hν, hvw₀ v, ↓reduceIte, min_self, mul_one] at h
+diff --git a/DiophantineApproximation/WedgeForm.lean b/DiophantineApproximation/WedgeForm.lean
+index 3b4ae81..5c6be4f 100644
+--- a/DiophantineApproximation/WedgeForm.lean
++++ b/DiophantineApproximation/WedgeForm.lean
+@@ -7,7 +7,7 @@ module
+ 
+ public import ArithmeticHeights.Plucker
+ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ public import Mathlib.LinearAlgebra.Dual.Defs
+ 
+ -- Used only inside proofs.
+@@ -294,7 +294,7 @@ theorem apply_plucker_le_one {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
+     v (plucker p y s) ≤ 1 := by
+   rw [plucker_apply]
+   exact AbsoluteValue.apply_det_le_of_isNonarchimedean hv _ zero_le_one fun σ ↦
+-    Finset.prod_le_one₀ (fun _ _ ↦ v.nonneg _) fun _ _ ↦ hy _ _
++    Finset.prod_le_one (fun _ _ ↦ v.nonneg _) fun _ _ ↦ hy _ _
+ 
+ /-! ### The wedges of a basis away from the top block -/
+ 
+diff --git a/DiophantineApproximation/WeightedOrder.lean b/DiophantineApproximation/WeightedOrder.lean
+index ffc2b73..4de2a89 100644
+--- a/DiophantineApproximation/WeightedOrder.lean
++++ b/DiophantineApproximation/WeightedOrder.lean
+@@ -6,7 +6,7 @@ Authors: Ralf Stephan
+ module
+ 
+ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+-public import Mathlib.Basic.ENNReal.BigOperators
++public import Mathlib.Data.ENNReal.BigOperators
+ 
+ /-!
+ # The weighted order of a multivariate polynomial
+@@ -123,7 +123,7 @@ theorem weightedOrder_eq_top_iff (hw : ∀ j, w j ≠ ⊤) : weightedOrder w P =
+ theorem weightedOrder_monomial {a : R} (ha : a ≠ 0) :
+     weightedOrder w (monomial μ a) = Finsupp.weight w μ := by
+   classical
+-  rw [weightedOrder, support_monomial, ite_eq_right ha, Finset.inf_singleton]
++  rw [weightedOrder, support_monomial, if_neg ha, Finset.inf_singleton]
+ 
+ @[simp]
+ theorem weightedOrder_one [Nontrivial R] : weightedOrder w (1 : MvPolynomial σ R) = 0 := by
+@@ -185,11 +185,11 @@ theorem weightedOrder_mul [NoZeroDivisors R] (hw : ∀ j, w j ≠ ⊤) (P Q : Mv
+   have hntop : n ≠ ⊤ := hmρ ▸ Finsupp.weight_ne_top hw ρ
+   have hP₀ : weightedHomogeneousComponent w m P ≠ 0 := fun h ↦ hν <| by
+     have h2 := coeff_weightedHomogeneousComponent (w := w) m P ν
+-    rw [h, ite_eq_left hmν.symm] at h2
++    rw [h, if_pos hmν.symm] at h2
+     simpa using h2.symm
+   have hQ₀ : weightedHomogeneousComponent w n Q ≠ 0 := fun h ↦ hρ <| by
+     have h2 := coeff_weightedHomogeneousComponent (w := w) n Q ρ
+-    rw [h, ite_eq_left hmρ.symm] at h2
++    rw [h, if_pos hmρ.symm] at h2
+     simpa using h2.symm
+   obtain ⟨μ, hμ⟩ := ne_zero_iff.mp (mul_ne_zero hP₀ hQ₀)
+   have hdeg : Finsupp.weight w μ = m + n :=
+@@ -217,7 +217,7 @@ theorem weightedOrder_mul [NoZeroDivisors R] (hw : ∀ j, w j ≠ ⊤) (P Q : Mv
+     by_cases h2 : Q.coeff p.2 = 0
+     · rw [h2]; simp
+     obtain ⟨e1, e2⟩ := key p hp h1 h2
+-    rw [ite_eq_left e1, ite_eq_left e2]
++    rw [if_pos e1, if_pos e2]
+   calc weightedOrder w (P * Q)
+       ≤ Finsupp.weight w μ := weightedOrder_le_of_coeff_ne_zero (hcoeff ▸ hμ)
+     _ = m + n := hdeg
+@@ -279,7 +279,7 @@ example : weightedOrder (fun _ ↦ (1 : ℝ≥0∞))
+     rw [C_mul_X_eq_monomial, weightedOrder_monomial h2]
+     simp [Finsupp.weight_single]
+   refine ⟨?_, by rw [horder]; norm_num⟩
+-  rw [C_mul_X_eq_monomial, monomial_mul_monomial, show (2 : ZMod 4) * 2 = 0 from by decide,
++  rw [C_mul_X_eq_monomial, monomial_mul, show (2 : ZMod 4) * 2 = 0 from by decide,
+     monomial_zero, weightedOrder_zero]
+ 
+ /-- **Rejection test: a variable of infinite weight.** Then `weightedOrder w P = ⊤` no longer
