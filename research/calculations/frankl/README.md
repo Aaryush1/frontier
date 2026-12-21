@@ -30,7 +30,7 @@ The [spectrum bound](threshold/README.md) constrains a possible counterexample. 
 
 * **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
 * **Up to nine distinct nonempty columns** in the membership table, with no bound on the number of sets. See the [proof](Nine.md) of `FranklTrace.union_closed_nine`. It implies the result for at most nine ground points.
-* **Up to seven distinct maximal columns.** The [entropy proof](seven/README.md) allows any number of subordinate columns. More generally, if one can designate seven points such that every active point always occurs with at least one fixed point on the list, a point occurs in at least half the sets.
+* **Up to eight distinct maximal columns.** The [proof for eight](eight/README.md) extends the [seven-column entropy proof](seven/README.md) with signed quadratic forms and three integer certificates. It allows any number of subordinate columns. More generally, if one can designate eight points such that every active point always occurs with at least one fixed point on the list, a point occurs in at least half the sets.
 * **Many rows compared with maximal columns.** Let $r$ count the distinct nonempty columns maximal under inclusion, allowing any number of other columns. The [dimension bound](dimension/README.md) proves the half threshold when $m>(1+\sum_{j=3}^r\binom{r}{j})^r$ and locates a witness in a maximal column. It also proves $m\le 2^{r^2}$ whenever all frequencies are at most half. The [sharper projection bound](kernel/README.md) gives $\log_2 m\le r+1+[(1-\varphi/2)(r+1)+(1+\sqrt{r+1})/2]r$, where $\varphi$ is the golden ratio. The leading quadratic coefficient is about $0.191$.
 * **The 50-set case** is an intermediate step. [FranklDensity.lean](FranklDensity.lean) proves `FranklTrace.family_card`, matching the exact type of the known 50-member variant in Formal Conjectures. The [counting proof](Fifty.md) uses separating families, entropy and a separate analysis of a three-element row.
 * **Few or sparsely overlapping generators.** A set of $g$ members generates the family if every nonempty member is a union of some of them. The conclusion holds when $g\le 8$, when $2^g$ is at most four times the family size, or when each point occurs in at most two generators. These are three separate tests. [The generator proof](Graph.md) uses a directed graph and two injections. The [extension to eight](GraphProfiles.md) uses projections of disjoint blocks and also gives the half threshold when there are more than $2^{g-5}$ distinct nonempty incidence columns.
@@ -136,6 +136,7 @@ bash research/calculations/frankl/descent/replay.sh
 bash research/calculations/frankl/star/replay.sh
 bash research/calculations/frankl/dimension/replay.sh
 bash research/calculations/frankl/seven/replay.sh
+bash research/calculations/frankl/eight/replay.sh
 bash research/calculations/frankl/kernel/replay.sh
 bash research/calculations/frankl/threshold/replay.sh
 python3 research/calculations/frankl/four/replay.py
