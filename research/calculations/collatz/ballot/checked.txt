@@ -1,0 +1,55 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sparse  324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+Summability  2d6200bed56046040c806bee3006ed9d1e410edb378e88565cc9b36c81adc8b8
+MergeBarrier  0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+UnitBarrier  5669686d97ea524bbea2bf60c2b04c11f4fb1a7dca5310438ca8935acb3b3087
+CriticalEntropy  3cdd123a00b9ad2662d0ea124736a7ef35e6ae04c9ae31d3443786a0e8d2d6ef
+RecedingWall  f315f5314e2afb7de22ff5422a1d14f92110e0ec01af2c2de00e258c91c6a10f
+BridgeBound  c1e3e22fe4bf7bede2ebf4d225781161682c32c4695c01728baf250563707c8b
+SharpVisits  38479c1a946dce052d4455cd9a742faa1163f543be0af18c511b0d8f064893b2
+TranslatedIntervals  48b4675c34e7122ec19d37f3b520da672a8e29027b7e889999a98953f193880d
+Backward  fdd7a44c6778581f73928f8b5ecdb3855e123b3731ec037bb11f8a99c6c4ace6
+Counting  38ec351522fc8f0b13aec837655c74e6f3506ac0c3daedb47b4f454e86437c49
+Lower  514a0acebc2ad3f97c54223fb461126c15c6f96f1f71186f1e1b630cb79aac16
+Approximants  0f5ecdcd22f2b86cd728faa46fefb7957dc43386d9cff547a4b8eb1d45c82bce
+CrossingBound  f1d374120b45cffa628e7cd2910e7b6afb653ceacdd13f1512185e422c4477f6
+GainDensity  3cafdc2c750804d655c35c05d7f4d95807e09ad3d4729ece2150f125c5fc4465
+EscapeTests  06ebd1cd4a2e77292cd7ea9967ed952b591dfdb11e0f596470df39d38fd194a6
+Compression  a08a98c6d664c53d58c4e1da381dd96992653c6237988d0f8558d8c2311a1c97
+'CollatzVisits.Critical.Edge.Synchronous.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Synchronous.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Synchronous.several' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint  8446b8ccd08481ee106cd7ff62082bce9e675011da72005c498cba73b340e6f7
+'CollatzVisits.Critical.Edge.Synchronous.base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeakMass  fc2d10387be7d82fc2ef6394cd13e58da7f3932ed45dfd6fffc35865e90756c4
+PeakLower  e368d5a8c18583a8adc42ab7b53d16aa9a545dbeaec42e363ac2b96d84445727
+PositiveWords  2b3f18001cdddb0905e66bfdeaa0c60398567ff31eb2bfcd112b31a477d2b1fa
+'CollatzVisits.Critical.Edge.Ballot.positive_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.positive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShiftPrice  8acc6d82f0ff64488ebae2b71fd739ca56db28b80393b6c7ac4295ac4d1c9906
+GreenSum  62e8aac138c62b1207a88d6893dac7ddb21cf59724cff873591a070d1abd01ea
+Correction  8459bb55404e32192da9e2297735b55250f956dc6bf53cfab737543677b5d4ef
+LiftBound  bf3c02e32badcc21db31afcac8f03f1f265e8c16d58c075db7c8a6d1e3870548
+Transfer  c938caa570425efc8d263a891241d4839f61d73f92ff90c9284e3d12d4175cbb
+EndpointLower  0d760f2564035ee9a7b4daa55e9332f9032b69a7933c9235c59c6402c634d160
+'CollatzVisits.Critical.Edge.Ballot.chosen_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.shortcut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.ordinary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Survival  7b71da086b52930a118717edebb3e5dcd3d05ddea49496f445717d77f24cb0a3
+'CollatzVisits.Critical.Edge.Ballot.shortcut_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.ordinary_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tiling  280a1dde62af571b6e9abdbe4cb3f2ca0e3bb2babf7fc46274ebd94504834b0d
+SharpTail  a716cf3bce42c6585cc6c43b30eaf06142a55220d9ed13763fde474149957d94
+'CollatzVisits.Critical.Edge.Ballot.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.lowerPrice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.survivalPrice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.shortcut_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.ordinary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collision  e4f645279899b593a8d43042c328a22681c35de0ba38ccb637f221f1eb79fa1b
+'CollatzVisits.Critical.Edge.Ballot.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twins  9b3af16ed414a0808845019ff70f22f94d6b7a5acd122c7a21fe6d5427b38847
+TwinCount  71c2e7016f2bf05b01917083c470d2987db23e76aa021d9113cc234ae63603c9
+Loss  d14d0ebfcb0fbb664873ad1c38f761d255a58b406010ab97daea07b8dd94dbc7
+'CollatzVisits.Critical.Edge.Ballot.shortcut_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Critical.Edge.Ballot.ordinary_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 34 modules and 19 axiom reports.

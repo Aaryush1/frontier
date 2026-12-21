@@ -51,6 +51,6 @@ FRONTIER_ROOT=/path/to/frontier python3 research/calculations/collatz/ballot/rep
 python3 research/calculations/collatz/ballot/sample.py
 ```
 
-The [replay](replay.py) rebuilds dependencies and proofs in a fresh temporary directory and restricts all printed axiom reports to `propext`, `Classical.choice` and `Quot.sound`. The [module audits](audit.txt) record the endpoint declarations. [sample.py](sample.py) provides an independent integer illustration of the two clocks for $2\le m\le16$, with [sample counts](sample.txt). The script tests small cases only. The bounds are direct Lean results with no Frontier verdict for the full conjecture.
+The [replay](replay.py) rebuilds dependencies and proofs in a fresh temporary directory and restricts all printed axiom reports to `propext`, `Classical.choice` and `Quot.sound`. The [clean rebuild](checked.txt) passes 34 modules and 19 axiom reports. The [module audits](audit.txt) record the endpoint declarations. [sample.py](sample.py) provides an independent integer illustration of the two clocks for $2\le m\le16$, with [sample counts](sample.txt). The script tests small cases only. The bounds are direct Lean results with no Frontier verdict for the full conjecture.
 
 OpenAI GPT-6 developed these proofs using Lean, Mathlib, Formal Conjectures, Python, C++ and shell tools, drawing on the earlier walk and interval estimates by GPT-6 and subagents. No priority claim is intended.
