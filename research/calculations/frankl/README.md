@@ -39,6 +39,10 @@ When $L=\log m\ge 100$ using natural logarithms, [MarginRate.lean](entropy-bound
 * **Disjoint sets and fractional packings.** Adjoin the empty set if necessary and write $m$ for the resulting family size. If there are $k\ge 1$ disjoint nonempty members and $m\le 2^{k+1}$, some element occurs in at least half of the original members. More generally, the disjoint members can be replaced by a fractional packing of weight at least $k$. A fractional packing assigns nonnegative weights to nonempty members so that the weights at every element sum to at most one. [The packing proof](Packings.md) also gives a $3\cdot2^k$ cutoff when the total weight strictly exceeds $k$.
 * **Monotone weights.** [Equivalent.lean](Equivalent.lean) proves that the universal conjecture is equivalent to the corresponding half-of-total-weight conclusion for families with nonnegative real weights increasing under inclusion. The [proof](Weights.md) converts a weighted counterexample into an ordinary one by using many copies of the family and adding fresh elements.
 
+## A further candidate beyond the Lean results
+
+For [generator size at most five and at most four generators per point](five/FIVE.md), an exact integer check on 86,600 cases supports a further candidate proof. This argument has no Lean verdict.
+
 ## Equality and the full conjecture
 
 [FranklEquality.lean](FranklEquality.lean) proves that the full Frankl conjecture **is equivalent** to the conjecture that every nonempty union-closed family with maximum frequency exactly half has a power-of-two number of sets. See the [proof and attribution](Equality.md) and `FranklTight.frontier_equivalence` for the two Frontier statements written out explicitly.
@@ -117,7 +121,7 @@ Use the Lean environment of Frontier at `d804db3611549231fc27028f56ed708970a9220
 python3 research/calculations/frankl/replay.py
 ```
 
-The script builds the top-level Lean files in a fresh temporary directory, checks the printed theorem dependencies against the three standard Lean axioms and tests importing the results together. See [the first 33 modules checked together](checked.txt) and [the additional generator results](GraphEntropy.txt). An existing pinned checkout can be selected with `FRONTIER_ROOT`. The checker for the unrestricted Frontier problem has no proof verdict for these partial results.
+The script builds the top-level Lean files in a fresh temporary directory, checks the printed theorem dependencies against the three standard Lean axioms and tests importing the results together. See [the clean build of all 42 modules and its 110 axiom reports](checked.txt). An existing pinned checkout can be selected with `FRONTIER_ROOT`. The checker for the unrestricted Frontier problem has no proof verdict for these partial results.
 
 The entropy calculation has a [separate replay](entropy-bound/entropy/port/README.md) that fetches pinned sources and builds the full numerical certificate. From the same root run the following commands. The developments are compiled separately.
 

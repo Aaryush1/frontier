@@ -103,6 +103,28 @@ GraphSix
 'FranklSix.linear_six_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 GraphSeven
 'FranklSeven.linear_seven_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphSource
+'FranklSource.lower_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphProjection
+'FranklSource.upper_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphUniform
+'FranklSource.linear_uniform_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphVariable
+'FranklSource.lower_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSource.risk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphEstimates
+'FranklSource.likely_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSource.adjustment_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphOrder
+'FranklSource.prior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphPredict
+'FranklSource.protected_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSource.large_linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphBias
+'FranklSource.biased_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSource.biased_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphCover
+'FranklSource.rare_cover_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 FranklEquality
 'FranklTight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.cover_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

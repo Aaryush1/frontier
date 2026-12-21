@@ -1,0 +1,178 @@
+00A  [3, 12]  240 bounds
+01A  [3, 28]  1888 bounds
+02A  [3, 5, 6]  64 bounds
+03A  [3, 5, 14]  352 bounds
+04A  [3, 13, 50]  6784 bounds
+05A  [3, 13, 22]  1712 bounds
+06A  [3, 13, 14]  464 bounds
+07A  [7, 56, 448]  237056 bounds
+08A  [14, 49, 193]  79488 bounds
+09A  [28, 35, 67]  27904 bounds
+10A  [13, 50, 67]  25088 bounds
+11A  [25, 38, 7]  5760 bounds
+11B  [25, 38, 7]  4800 bounds
+11C  [25, 38, 7]  5504 bounds
+11D  [25, 38, 7]  5696 bounds
+12A  [11, 21, 38]  7296 bounds
+13A  [19, 13, 14]  1888 bounds
+13B  [19, 13, 14]  1504 bounds
+14A  [7, 11, 13, 14]  464 bounds
+OK. 15 shapes, 19 tables, 218 admissible marked sets and 413952 bounds.
+all closed 4542 valid 4772 ties 51 bad 0
+kind lights all valid ties failures omitting closure example
+0 1 4628 2145 8 4 ([1, 3, 5, 15], 300)
+0 2 1253 1023 6 0 None
+0 3 509 509 3 0 None
+0 4 278 278 4 0 None
+1 1 96 79 14 0 None
+1 2 55 55 4 0 None
+1 3 42 42 2 0 None
+2 1 548 404 7 0 None
+2 2 237 237 3 0 None
+table  petal masks           need ban   pay outputs
+00A    (3, 12)                  0   0     9     240
+01A    (3, 28)                  0   0    21    1888
+06A    (3, 13, 14)              0   0    10     464
+11A    (25, 38, 7)              0   7    46    5760
+11B    (25, 38, 7)              4   3    32    4800
+11C    (25, 38, 7)              2   1    32    5504
+11D    (25, 38, 7)              1   0    28    5696
+13A    (19, 13, 14)             0   4    23    1888
+13B    (19, 13, 14)             4   0    16    1504
+14A    (7, 11, 13, 14)          0   0    11     464
+Verified 228 input obligations and 28208 output inequalities in 10 tables.
+SHA256 1d984643bfe2be126a5ae46428b61501910fb0819caa87887d3dbbdaa6d97e64
+[1/68] FranklGraph.lean
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2/68] GraphLinear.lean
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/68] GraphTransversal.lean
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/68] GraphQuartic.lean
+'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[5/68] QuarticDef.lean
+[6/68] HeavyOrder.lean
+[7/68] study/Prices.lean
+[8/68] MarkedStar.lean
+[9/68] PushMap.lean
+[10/68] PricePull.lean
+[11/68] PayStar.lean
+[12/68] BlockImage.lean
+[13/68] class/Venn.lean
+'FranklFour.Shape.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+[14/68] class/Projection.lean
+'FranklFour.eliminate_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+[15/68] class/Maximum.lean
+'FranklFour.three_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.reduce_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[16/68] class/Corners.lean
+'FranklFour.four_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+[17/68] class/Petals.lean
+'FranklFour.Setup.core_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.Setup.only_pair_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.Setup.petals' depends on axioms: [propext, Classical.choice, Quot.sound]
+[18/68] class/Order.lean
+'FranklFour.Shape.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+[19/68] class/Tables.lean
+'FranklFour.Shape.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+[20/68] class/Shapes.lean
+'FranklFour.Petals.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.Setup.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+[21/68] aggregate/WeightedFlow.lean
+[22/68] aggregate/PrivateSender.lean
+[23/68] aggregate/PureArithmetic.lean
+[24/68] aggregate/PureBlock.lean
+[25/68] aggregate/Global.lean
+[26/68] minor/MinorLight.lean
+[27/68] minor/MinorCodes.lean
+[28/68] minor/MinorPrice.lean
+[29/68] aggregate/PriceBook.lean
+[30/68] cells/Trace.lean
+[31/68] fiber/ScoreDef.lean
+[32/68] cells/Actual.lean
+[33/68] cells/Toggle.lean
+[34/68] cells/BlockCells.lean
+[35/68] cells/Transfer.lean
+[36/68] cells/MixedBase.lean
+'FranklFour.mixed_from_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+[37/68] QuarticReduction.lean
+'FranklFour.High.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.star_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.star_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.subordinate_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.prices_of_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.per_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.output_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.Setup.heavy_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+[38/68] study/CheckPrice.lean
+[39/68] study/CertTables.lean
+[40/68] study/CellMask.lean
+[41/68] study/Footprint.lean
+[42/68] study/LabelData.lean
+[43/68] study/TraceCheck.lean
+[44/68] study/PriceSound.lean
+[45/68] study/TableBranches.lean
+[46/68] minor/DisjointPrices.lean
+[47/68] minor/ForkCosts.lean
+[48/68] minor/ForkPrices.lean
+[49/68] minor/TwinNumbers.lean
+[50/68] minor/TwinMenu.lean
+[51/68] minor/TwinPrices.lean
+[52/68] aggregate/TripleFree.lean
+[53/68] aggregate/LinearTriple.lean
+[54/68] study/ConcretePrices.lean
+'FranklFour.High.Tab.pass11A' depends on axioms: [propext]
+'FranklFour.High.Tab.pass13B' depends on axioms: [propext]
+'FranklFour.High.Tab.enc_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.sets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.good_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.good_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.each_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.numeric_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.integer_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.Tab.shape11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.concrete_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+[55/68] fiber/FiberNumbers.lean
+[56/68] fiber/FiberRows.lean
+[57/68] fiber/FiberBounds.lean
+[58/68] fiber/FiberCounts.lean
+[59/68] fiber/FiberRational.lean
+[60/68] fiber/FiberBalance.lean
+[61/68] fiber/FiberZero.lean
+[62/68] fiber/FiberScore.lean
+[63/68] Four.lean
+'FranklFour.four_generator_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[64/68] aggregate/AuditTriple.lean
+'FranklFour.High.LinearStar.load_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.LinearStar.free_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.LinearStar.marked_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.LinearStar.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.LinearStar.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.LinearStar.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.linear_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+[65/68] minor/CoarseAudit.lean
+'FranklFour.High.disjoint_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.disjoint_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.High.fork_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+[66/68] minor/TwinAudit.lean
+'FranklFour.High.twin_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+[67/68] fiber/FiberAudit.lean
+FranklFiber.score_nonpos.{u_1} {n : Type u_1} [DecidableEq n] {x : Finset n} {F : Finset (Finset n)} {l u h : Finset n}
+  (hv : FranklFiber.Valid x F l u h) : FranklFiber.balance x F l u h + FranklFiber.adjustment x F l u h ≤ 0
+'FranklFiber.Counts.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFiber.ZeroRow.Data.check_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFiber.Valid.score_with_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFiber.Valid.rootless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFiber.score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+[68/68] cells/Mixed.lean
+'FranklFour.mixed_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 68 modules including shared support. 63 axiom reports.

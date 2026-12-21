@@ -40,7 +40,7 @@ For $r\ge0$, the series defining $S_r$ converges exactly when $r<4$. In contrast
 | An unbounded trajectory from $x$ forces $\liminf_N M_2(N)\ge S_2+1/(16x)$ | `excess_ordinary` |
 | Even convergence to $S_2$ along a cofinal subsequence would imply all trajectories are bounded | `bounded_of_exchange` |
 
-This leaves a gap between $88/85$ and $2$. Boundedness would still leave the separate problem of ruling out other cycles.
+The [later argument](../moments/README.md) extends exchange through the endpoint $2^{1-\alpha}\approx1.03529684$. There is still a gap to $2$. Boundedness would still leave the separate problem of ruling out other cycles.
 
 ## How long can a start avoid every smaller orbit?
 

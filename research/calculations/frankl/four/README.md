@@ -2,7 +2,7 @@
 
 Consider a finite union-closed family $A$ containing a nonempty set. Suppose a collection $G$ of its members generates every nonempty member by unions, and every generator has at most four points. We seek a point in at least half of $A$. There is no restriction on how the generators intersect, the number of generators, the number of sets or the size of their union.
 
-**Lean has verified the half-frequency conclusion.** [Four.lean](Four.lean) proves `FranklFour.four_generator_half` by discharging both local inequalities in [the reduction](QuarticReduction.lean). Neither certificate is an assumption. See [the axiom reports](audit.txt). This settles a special case, leaving the unrestricted Frontier problem open.
+**Lean has verified the half-frequency conclusion.** [Four.lean](Four.lean) proves `FranklFour.four_generator_half` by discharging both local inequalities in [the reduction](QuarticReduction.lean). Neither certificate is an assumption. The [clean rebuild](checked.txt) passed all 68 modules and 63 axiom reports, including the shared sources. This settles a special case, leaving the unrestricted Frontier problem open.
 
 ## Finite certificates
 

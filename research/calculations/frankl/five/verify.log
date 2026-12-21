@@ -1,0 +1,12 @@
+(3, 0, 0, False) 28 1
+(4, 0, 0, False) 330 3
+(4, 1, 1, False) 664 16
+(4, 1, 1, True) 162 15
+(5, 0, 0, False) 28960 2
+(5, 1, 1, False) 30564 17
+(5, 1, 1, True) 1688 24
+(5, 2, 1, False) 11244 16
+(5, 2, 1, True) 1258 78
+(5, 2, 2, False) 9186 12
+(5, 2, 2, True) 2516 156
+Total marked cells checked up to symmetry: 86600 tight: 340
