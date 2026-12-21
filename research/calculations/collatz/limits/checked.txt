@@ -1,0 +1,196 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Pinned and verified 33 TaoCollatz sources at 907302e6dcf796ad64261d668b18b12fecdd7096
+TaoCollatz/Fourier/ZMod3.lean b1bb7defc616831078f0bc492b1bf03c9f09e12037b8358e900340211e2bf13c
+TaoCollatz/Fourier/Parseval.lean 158a9e028bcc588d78ca077e503d0f9ac84a8e149142d4d00637435d2e5e79c2
+TaoCollatz/Basic/Collatz.lean dc39a420d9aac2522a23333a90af6908008265cf581fc6b382e468d2a0d47569
+TaoCollatz/Basic/Valuation.lean b61baf2e5de909df6ec5b003160936be1cfd93e18a71932524692e84b9f12de6
+TaoCollatz/Prob/Basic.lean 3c5faedd1ee269a9e35f4dc8cabff222173d5f872044082811380703d0bfe722
+TaoCollatz/Prob/Geometric.lean 4411de2a557e6ff895e8a6efe5762e3d9260823b49df658c33b735ef4a89fe58
+TaoCollatz/Syracuse/SyracRV.lean e00e6dcb8b54afb9b7c119854d8ceea8bb05d91c389c3a0bc4caf2aec310a007
+TaoCollatz/Sec7/Setup.lean c993ec6d63570e05215c081e49880ddc503362b5b7f410c87b8fa059c8583864
+TaoCollatz/Sec7/Holding.lean 52fc2317ea88ca94347ca633c27f82a303b909bdf51cc46af5255e8101a84fb8
+TaoCollatz/Sec7/Triangles.lean 5c9de38736fa573d8481a789610b8c2cdc93732e96944c488100101fac6bbf75
+TaoCollatz/Sec7/Monotone.lean c1c1a365cb1263c405e46a1c88b4b40c811dde9793f4f50f1146e7b07242e082
+TaoCollatz/Prob/LocalBound.lean b92d3123db14a3e0270621eea59310458a889beaf2b1b6c78beab4e36cd4f86e
+TaoCollatz/Prob/CharFn.lean dcde6e7cc01608e9189c62d8a57dc8d382ce433d76c1945d1eb71fa7b0a916de
+TaoCollatz/Sec7/Unroll.lean b78652859f52a72d2e69ae24970749ed5606e180c590a3cbb3a38360d28dc057
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+TaoCollatz/Prob/Tilt.lean 569db104573b30bf60ebf721e0028c1e7ae29b25bd3bb67c0468e2ad5ce31e59
+TaoCollatz/Prob/Mgf.lean 184ef835e638c17acbeb38a3f0f3f2201bd9580969bce613e9792152957b41ee
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+TaoCollatz/Prob/CharFn1.lean d91da8c533c3221d599054daa95b9822c0fa50aa65c554ca055566c70acfcd19
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+TaoCollatz/Prob/LocalInstances.lean a6296f061c0076a8ecda9d017386c96fd2b49fab1c2240105bc2e34e7bd4b1e7
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+TaoCollatz/Sec7/HoldLocal.lean 1abb66b552c3cd6e3fec235ed0cc7b05ca2512ccb5d647d87cd997bfde1d5976
+TaoCollatz/Sec7/FpLocation.lean f6390fe23c20dd8338932072a2ec2efedb3969d136564e1ea190d33c4d66225b
+TaoCollatz/Sec7/BlackEdge.lean e6d0202dfc01806f70f8dd7ca53c6df1e69d83364b02867de5451ef0a166f164
+TaoCollatz/Sec7/ManyTriangles.lean 3dfd364dd9ef9d8cda72c2b8370c9f63a4620ec360765a4982e4c650994a2de5
+TaoCollatz/Sec7/BlackEdgeQ.lean 15ce9eee2cb4ca6b58b337030ee632a7c562644b65652f039eef56595f973b9d
+TaoCollatz/Sec7/Case3.lean 35f578a8301ab9f423f8e668c77610c9c43c2ae055da4a6037ad1812697565c2
+TaoCollatz/Sec7/Bridge.lean f1992c2e254dd396c112a944d83040c26ea2f92194b18aea357fde442c28055b
+TaoCollatz/Sec7/White.lean a07bf0b05d5a30d53d06f574d5cefb81e21a0e048e11e1cda5c7ef76ad566a2c
+TaoCollatz/Sec7/Reduction.lean ced2fed5314615ad4a0561c28305da21e43e2c3044c5fd3af88a7e68c4fc5693
+TaoCollatz/Sec7/Decay.lean 0cbb03f220e70850eec50598870278981a25dcc0e26ae6beea00b49a46151366
+TaoCollatz/Sec6/MixingCore.lean 6364c1b36d3374e5ebc36fdf2244fb307e0d083931ee0517717abf3de2b3cbdd
+TaoCollatz/Sec6/MixingMain.lean f4e0c7efe0ea51afe2d485065e5f07811173b7ca4e2f053876c37d15ee0ffe27
+TaoCollatz/Sec6/MixingError.lean e891a355dd013f1b9c0ddf5e641919d961deab87d4809fca09fb2bf5401bb979
+TaoCollatz/Sec6/MixingRegime.lean 2fa6ede5547a1d75efe52c55134776937d62fedd5908278cc769dd5c6d1bd4a4
+TaoCollatz/Sec6/MixingFromDecay.lean 1f04f0cff3e26fd3ea6ad720aee218a92d4c4bc609d102834739fa2f8e9433e3
+Sparse.lean 324d7746501bb2c9aa5b5a29b9e37ac4320a047f65a3ede5e9d6da9d30a620e8
+MergeBarrier.lean 0e6b452f3d6fd44010214e07d8c9bc079ae64d42512a1643066b0594b5ffce20
+TwinWalk.lean 0389b51d2f186d4d15fe027db425bd6c4061fbec027c530438407560a7c71d58
+TwinMoments.lean 01f2bb01ddb3bc3c3dde863d169b28f87562418a8bf92ddebf64d9697ce7325a
+TwinLower.lean 56741b90a2f25c0ec960e6a9b9acb5d6a8333128b164d010c170f02bdc41c3d3
+TwinHold.lean 81a8a7d3cc12b02df3886a71dfd15b7ee2280ad0f57eb9a7bc6179d234a5d70c
+TwinDelay.lean cf6587faa2e0904ad1760a35fe5c2c5a6aedbe0a702d7941229af4ab342c9bd9
+TwinOffset.lean 554d0418e6b74bd9e8f8be5ec65500a036ca13104c4750817a93040a662dc909
+TwinCharge.lean 090db1644e7dd3f875814064c5d668b12679cc2a07750f05341743dcf3162e17
+TwinAbsorb.lean 0f30a5aba406d1e00b34134661f730e0bba0a660db246a57c14618d3df55122b
+TwinBond.lean f52260c03430a61a4653550a589391f6d4949e55dec2b824ec280e304225ecdd
+TwinCapital.lean 92ef23c2d25c58816a047aeddd3921f04238ae3593400f42c546999d685ba0b8
+TwinTail.lean 1101b99b85b4c55a037a1291db4705f5087e534880122a0b59ba20e2d7337f8e
+TwinUpper.lean eb8ca432fafa4c5d0b15567e035aff9c4dbc6ff408900465067367c105a0d0b8
+TwinMove.lean b7197eb62030d0c5259277d766e8ba090f71e7338658913333365d4ed8f0d4af
+TwinBlocks.lean 86a97dd1083811d18427523f4cbb6af3a9b0681ea652572236ce998e2826998f
+TwinClocks.lean aee7fe97dfedf25eebb6865955bca97bf116df3b881db06b8eef0ba1259e434e
+TwinDensity.lean 4e1897b3733fe3978379d310c44081f8614f0c51f3c973ca3e6593442d48f9ef
+TwinIntervals.lean 5307e96f64c4aa2e19edcdd766c72c16dd7c0fbdb1184c719bb0ca23c4050e51
+ScaleVariance.lean 139624fba5d674ac99555bec3a9a053340a2875c5f402f83e0a73b28271f4def
+ScaleLink.lean fa0cf3dc60aec4e26140e8d57a448eaccf8837576fc8468d59b77f458df52443
+ScaleMismatch.lean 49ff191c329fffb2bec20ed99586365a0cd79e05d81dc30ae02f6a254756696b
+MeanCost.lean 51ebeb2c971e086f2deac920db8eb35431ab85db562f0c74449826a7de7a8e84
+'CollatzVisits.Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Events.lean 6ad9ce9c76f6000349d93de29df7551f23871d2b093e16ee0730ca16df216a8c
+BlockMean.lean 7a75e772fe47204d641b95df196104d1397a570cdc0a2243fe79fd6d0dcd61ec
+PrefixScale.lean 4896c1ceac5c06949e99f675c2509bf974ca87bfe654a627d30f3f991c506e44
+'CollatzVisits.Transfer.Test.prefix_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallRatio.lean 1b8547549e3511ebc6d7474c96991679473b95f86f9aa731c29252e204494ed6
+Grid.lean da57d79626f3945afc9fb98ddbaf325444129f8c5893770a1189fa6f4a872c5f
+RoundScale.lean 332eb38b5144f8be22437e4c8c136794828a76aea21f4d9c32cd49794b26fade
+WindowRate.lean 496aeacf04da438284ea8238f768fffb7e45cf9dffdf8868655c21cf8043473c
+UniformWindow.lean 52091eba7cf1952b5f67954d972d5c8b393ed46f6799e2ccf360656677d47968
+'CollatzVisits.Transfer.uniform_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Harmonic.lean 0381e52275e4bb658e3539808299c0467748a8634964fe1b886a06cc7a6dedf3
+ResidueWeights.lean 28883dc6e3a809e67181c12ce116235400e8e87bde985b333a553adcb072fd04
+TernaryStep.lean cbb5638e366ffc7d1d976b1a33eeeb80dfef230abbbe2a245c5add7e34709498
+PhaseSums.lean d3a53f2ed9afab2743eed55eb5edaee8d96c8818818199a1f5d13e52ba3c5b26
+QuadraticCharge.lean bc88977e214cde20a7872d71c7b6f5a8c81eeeaf9d979f4e108adff2cb22dc4d
+TransportLaw.lean 7fe960b974de9faae49b432076d26b14f6b52560dd8d5b0a5206e79c62e214bc
+'CollatzVisits.Transfer.Test.after_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChangeBase.lean 33623fa6bac40ce76a4e239e23b44ff7b74aaabe74a3cc530a999aef91b76280
+ResidueSource.lean 8b316adaad8d8f9e624784db428fa15b8e9d442b15ea5e4aecaba8a5f16d22b0
+ResidueRecursion.lean 1b7d9a6fa2bef54c8e8966741ad7c9edc012ed6365c712cdcbc87556ef227868
+SyracuseLaw.lean 28ab7cae678e5d91b81fd2cfdc6dc3394a15834c86c8376249b8cb9b7b9df766
+'CollatzVisits.Transfer.coherent_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+HighDigits.lean 8022e90cbd2d10081f86f37c506978a4c5c26ed692564be0168574b7d3636526
+ResidueBlocks.lean 94efeb5cfebf9a174ab8812e8dbcb7983ae12e82d75fb2cb40a74b14cf2c0914
+SmoothLaw.lean 5428c7fa6ba7bd3caa08692c492c1892ebfbe24ee572a11af03fe8ace12e06ce
+PhaseVariation.lean 736e1a491e9e3131dde01e01523cc7c6d18cb129f397ddc34fba3d04680d48ff
+HarmonicTransfer.lean 9e5646b15dda16bc87c491204fc2d6ea6daee18396052e9a701d5555b59716fe
+'CollatzVisits.Transfer.Test.harmonic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicRounding.lean de251f23779b7a37c344f7d3efc57c5212b096af6f9450aa4c312754e331cacf
+HarmonicWindows.lean 3ba2a292328451b785b42e82468d36af55a9454763bfb06775b9c8c3dc0d54be
+MixingProof.lean 01e10baff6b6c9c68cb41b0f3010b9af2faafdb34912373ddbb88adbbafeedaa
+'TaoCollatz.fine_scale_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.mixing_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.harmonic_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+HarmonicMean.lean 7a8d93ff225a0677ead7ef508dc845e4dac3cb7d861ca622d14a6e7ccf43e792
+AllWindows.lean 6be1564c0976848213281b7e9a5e8b4de0d6c7b3e86e34c8855605ed4ce7fbcf
+AbelWindows.lean b9e2e0a27b9b33cc532c58834529f448b17151769c4f6341ff2988d044a43bc2
+PrefixLimit.lean 8e5f84406bcc2c77281a05bff14597a3861d3a360b792a938544b1d7174b4976
+'CollatzVisits.Transfer.Test.tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.uniform_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.WindowBound.center_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingThreshold.lean 2b16df875047f8ea91e7f1032926473392a6080d76980c9bdcda0c04b3ccada9
+RelativeDensity.lean ebbbfc362350a434c5bd487a8aa1d1b6545a5b26edf2d95fb89305242c366e27
+'CollatzVisits.Transfer.relative_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.positive_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Experiments.lean a4e85fdd972100f08ef0d6ac5600b30c32532054dcdffef464447345f2e3aa69
+'CollatzVisits.Transfer.relative_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountableLaw.lean 83724325b73e081ee7f0886a1c578ebeb14532e1c078c69b4a7b1cdf355c774a
+'CollatzVisits.Transfer.Converges.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstEntry.lean a572018e3f6fb7eb91a75419ee1fa46043c53b8e8dfcc90a306c0fa710603515
+'CollatzVisits.Transfer.same_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.entry_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.uniform_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MissingMass.lean 1ef803453c2429f79a82ff77526ee8b006c3536f8579e8ff50c8333a1b0c9657
+'CollatzVisits.Transfer.quantitative_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ApproximationLaw.lean 04697abe26b79ad401b425f6f7746fed1687d4aa5777b8fbbdfceb593bf24431
+MinimumLaw.lean ce75e8748297e64a358b7954224d2f9ff7753cd842332c34ef6d2e9913d6741f
+'CollatzVisits.Transfer.minimum_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.minimum_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.minimum_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.density_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+NaturalBounds.lean 3f21ad069d2a98be03aba35fbd106b2e4eb3e376872941a32502653b415256e4
+'CollatzVisits.Transfer.natural_almost_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntryThreshold.lean 99263cb1af6e2001727d8d120ba7479a6edec8d5b637aec20c1e91c5a9026072
+'CollatzVisits.Transfer.moving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ComponentLaw.lean ba5222a70863eb52c79c5b3aac60784c44fa65793a714d9c9c9160022eef28b2
+'CollatzVisits.Transfer.component_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.label_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.basin_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+EarlyLanding.lean c80f8e0f5a8d2fe61464ca75aae231db482fb964c10d730d6cd66c04923aa33f
+LandingLift.lean 3cbb55a53572caede6e76a15ca27e1d536727c4784b3c09980174613cc39ef13
+LandingCount.lean 31322a90eccf7bafb4d3498e96ae8c991e603117022d15ff802a8951bb9a0741
+EntrySmoothing.lean 5b5d45f9d7c06db24c11b4f60d4c943c195776ccbb5d8cff7462acfa6fc83a5c
+'CollatzVisits.Transfer.entry_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+AverageTranslations.lean 3bc947637d301c665a4e904c3b6442f4da60f83ae5b3ae78dfa4f6ecf171ce29
+SparseEntry.lean 7fcead41fe1432222d2efe848736395cb0135e820c51eb12fe7e67dc5616d80e
+'CollatzVisits.Transfer.entry_sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.entry_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LandingTest.lean 124e89a7c59eeb2775281fe5637a58d61bf5f1aeffcc1b855aff8996cf721dd7
+ResidueUniform.lean fa6278b5c26fb554f05f51ed7e2c093345727c29afb62b562a05b34779649820
+'CollatzVisits.Transfer.trit_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+LandingBins.lean ca1fc4fcfaa7061684c1819f1a9ab1a83f7ff0cf268587bc564d384dab934a85
+'CollatzVisits.Transfer.bin_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClippedBins.lean 094f19d4146a1c37638bee362c58413c485c943351937959a7a4e6362fc02834
+BinObstruction.lean 681595559fe4bc968da0dd9ebabe9734225fe14a84d9533e1cf35a1dccfca043
+'CollatzVisits.Transfer.bias_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpBins.lean 1abd7d6a87e89dea9a0ae4be91f4cbbae292ce687829f18d5ecbe7a8543174f0
+'CollatzVisits.Transfer.independence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LandingParity.lean 017c8a63adb9b9941dcf932de941956ea5c0b0a8ae1676f8d4002fbbc8abd344
+FairParity.lean 39b9fef332fcf2979864d19e77751e4968649b764f5504080e718acc228afc8e
+'CollatzVisits.Transfer.fair_parities_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernarySupport.lean 589fde7744aebdc31f88bb5ccfad0999c1e15fc0d898c9a7e97c05485eae6b40
+'CollatzVisits.Transfer.three_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThirdTest.lean 48e99e4585330a5b2fff6ad2835af221a73edd96f5eb09baddd7842d1bde0c6a
+SharpEntrance.lean d1ea869cf5a42a7335c1764970ef2219c3e8c533819359901536b2da52f061fd
+'CollatzVisits.Transfer.entrance_independence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlatPrefix.lean cd28ea26ea902baa1f913e9f98252e8922681bbe6af806b2090ea309e4b0f7bb
+SharpSamples.lean d9908d6d7fba763385cbf5b90b8439b9f63efe35e65f4f6250fea4bc283bfdff
+'CollatzVisits.Transfer.sample_independence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditLimits.lean 153df48a5ba76499680b74b4b2b175059eb2a69f17fbd12d303017ce6f02b382
+'CollatzVisits.Transfer.Coherent.smooth_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Coherent.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Converges.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Converges.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Stable.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.Test.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.WindowBound.at_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.WindowBound.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.early_landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.label_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.relative_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.sample_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.seen_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.small_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.uniform_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzVisits.Transfer.window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. Checked 117 modules and 56 axiom reports.

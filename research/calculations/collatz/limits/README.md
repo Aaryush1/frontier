@@ -68,4 +68,4 @@ Related work includes [Lucas Valbuena on fixed basins and labels](https://github
 
 From a Frontier checkout with the pinned Lean 4.33.1 toolchain and Mathlib, run `python3 research/calculations/collatz/limits/replay.py`. This fetches the fixed Git commit named in the notice. To use an existing clone set `TAO_REPO` to its path. The script applies the patch to temporary copies, checks every selected source digest and builds the dependency chain and [chapters](chapters.txt) in order. It rejects warnings, nonzero exit codes and axiom reports containing anything beyond propext, Classical.choice and Quot.sound. This is direct Lean verification of partial results. Frontier's proof checker asks for the entire conjecture or its negation.
 
-The chapter proofs passed incremental checks. A full from-source replay is in progress.
+The [clean replay](checked.txt) passed all 117 modules, including 33 pinned external sources, with 56 axiom reports. The output includes messages from intermediate `linarith` and `ring` attempts in the external sources. All files compiled successfully with warnings treated as errors.
