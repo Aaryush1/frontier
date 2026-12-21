@@ -1,0 +1,491 @@
+Pinned and verified 148 Subspace-Theorems modules at 09835cb23557ae5ae0cf55a9c4ab9055f5d60338
+[1/352] ArithmeticHeights/Arakelov.lean
+[2/352] ArithmeticHeights/Extension.lean
+[3/352] ArithmeticHeights/FinitePlaceIdeal.lean
+[4/352] ArithmeticHeights/UnitHeight.lean
+[5/352] ArithmeticHeights/SUnit.lean
+[6/352] ArithmeticHeights/SUnitTheorem.lean
+[7/352] ArithmeticHeights/SRegulator.lean
+[8/352] DiophantineApproximation/SIntegerLocalization.lean
+[9/352] DiophantineApproximation/SAdicHeight.lean
+[10/352] DiophantineApproximation/Nonarchimedean.lean
+[11/352] DiophantineApproximation/PlacesOverFinite.lean
+  Third-party diagnostics: 1 warnings
+[12/352] DiophantineApproximation/PlacesOverInfinite.lean
+[13/352] DiophantineApproximation/PlacesOver.lean
+  Third-party diagnostics: 1 warnings
+[14/352] DiophantineApproximation/LogComparison.lean
+[15/352] ArithmeticHeights/Absolute.lean
+[16/352] ArithmeticHeights/Plucker.lean
+[17/352] ArithmeticHeights/Subspace.lean
+[18/352] ArithmeticHeights/Affine.lean
+[19/352] ArithmeticHeights/LinearForm.lean
+[20/352] ArithmeticHeights/Matrix.lean
+[21/352] ArithmeticHeights/RowSpace.lean
+  Third-party diagnostics: 2 warnings
+[22/352] ArithmeticHeights/Duality.lean
+[23/352] ArithmeticHeights/Extraction.lean
+[24/352] ArithmeticHeights/AdaptedBasis.lean
+[25/352] ArithmeticHeights/QuotientFubini.lean
+[26/352] ArithmeticHeights/SuccessiveMinima.lean
+[27/352] ArithmeticHeights/MinkowskiSecond.lean
+[28/352] ArithmeticHeights/GaussMeasure.lean
+[29/352] ArithmeticHeights/PrekopaLeindler.lean
+[30/352] ArithmeticHeights/LogConcave.lean
+[31/352] ArithmeticHeights/SliceBound.lean
+[32/352] ArithmeticHeights/ProductOfBalls.lean
+[33/352] ArithmeticHeights/CubeSlicing.lean
+[34/352] ArithmeticHeights/CauchyBinet.lean
+[35/352] ArithmeticHeights/NormProd.lean
+[36/352] ArithmeticHeights/MixedLattice.lean
+[37/352] ArithmeticHeights/PseudoBasis.lean
+[38/352] ArithmeticHeights/GramCovolume.lean
+[39/352] ArithmeticHeights/NumberFieldLattice.lean
+[40/352] ArithmeticHeights/MixedBall.lean
+[41/352] ArithmeticHeights/MixedCube.lean
+[42/352] ArithmeticHeights/BombieriVaalerMaxNorm.lean
+[43/352] ArithmeticHeights/Hadamard.lean
+[44/352] ArithmeticHeights/Nonarchimedean.lean
+[45/352] ArithmeticHeights/RowEntryHeight.lean
+[46/352] ArithmeticHeights/BombieriVaalerEntries.lean
+[47/352] ArithmeticHeights/RestrictScalars.lean
+[48/352] ArithmeticHeights/BombieriVaalerRelative.lean
+[49/352] ArithmeticHeights/Polynomial.lean
+[50/352] DiophantineApproximation/MvHasseDeriv.lean
+[51/352] DiophantineApproximation/BoxMonomial.lean
+[52/352] DiophantineApproximation/CountingVolume.lean
+[53/352] DiophantineApproximation/MvHasseDerivTaylor.lean
+[54/352] DiophantineApproximation/WeightedOrder.lean
+[55/352] DiophantineApproximation/PolynomialIndex.lean
+[56/352] DiophantineApproximation/IndexConditions.lean
+[57/352] DiophantineApproximation/MvHasseDerivHeight.lean
+[58/352] DiophantineApproximation/MonomialHeight.lean
+[59/352] DiophantineApproximation/AuxiliaryPolynomial.lean
+[60/352] DiophantineApproximation/HeightTransport.lean
+[61/352] DiophantineApproximation/MvPolynomialEvalBound.lean
+[62/352] DiophantineApproximation/DisjointVariables.lean
+[63/352] ArithmeticHeights/GaussLemma.lean
+[64/352] ArithmeticHeights/Gelfond.lean
+[65/352] DiophantineApproximation/IndexRename.lean
+[66/352] DiophantineApproximation/RothBaseCase.lean
+[67/352] DiophantineApproximation/Wronskian.lean
+[68/352] DiophantineApproximation/GeneralizedWronskian.lean
+[69/352] DiophantineApproximation/RothDecomposition.lean
+[70/352] DiophantineApproximation/PolynomialDeterminantHeight.lean
+[71/352] DiophantineApproximation/RothDeterminant.lean
+[72/352] DiophantineApproximation/RothEstimates.lean
+[73/352] DiophantineApproximation/RothLemma.lean
+[74/352] DiophantineApproximation/RothAuxiliary.lean
+[75/352] DiophantineApproximation/ApproximationClass.lean
+[76/352] DiophantineApproximation/IndependentHeights.lean
+[77/352] DiophantineApproximation/RothClass.lean
+[78/352] DiophantineApproximation/FundamentalInequality.lean
+  Third-party diagnostics: 1 warnings
+[79/352] DiophantineApproximation/GlobalBound.lean
+[80/352] DiophantineApproximation/RothLocalBound.lean
+[81/352] DiophantineApproximation/RothKeyInequality.lean
+[82/352] DiophantineApproximation/RothTheorem.lean
+[83/352] DiophantineApproximation/RothInfinity.lean
+[84/352] DiophantineApproximation/ProjectiveTarget.lean
+[85/352] DiophantineApproximation/ApproxProd.lean
+  Third-party diagnostics: 2 warnings
+[86/352] DiophantineApproximation/FormBaseChange.lean
+[87/352] DiophantineApproximation/ConjugatePlaces.lean
+  Third-party diagnostics: 1 warnings
+[88/352] DiophantineApproximation/LocalExtension.lean
+[89/352] DiophantineApproximation/PlaceConjugation.lean
+[90/352] DiophantineApproximation/ExtensionApproxProd.lean
+  Third-party diagnostics: 1 warnings
+[91/352] DiophantineApproximation/FinitePlaceValues.lean
+[92/352] DiophantineApproximation/ModuleCovolume.lean
+[93/352] DiophantineApproximation/ApproximationDomain.lean
+[94/352] DiophantineApproximation/RationalPlaces.lean
+[95/352] DiophantineApproximation/UnitNormalization.lean
+[96/352] DiophantineApproximation/SubspaceReduction.lean
+[97/352] DiophantineApproximation/ApproximationVolume.lean
+[98/352] ArithmeticHeights/MinimaBasis.lean
+[99/352] DiophantineApproximation/ReducedIntegralBasis.lean
+[100/352] DiophantineApproximation/FieldMinima.lean
+[101/352] DiophantineApproximation/FieldMinkowski.lean
+[102/352] DiophantineApproximation/ApproximationRank.lean
+[103/352] DiophantineApproximation/WedgeForm.lean
+[104/352] DiophantineApproximation/SIntegerApproximation.lean
+[105/352] DiophantineApproximation/EvertseLemma.lean
+[106/352] DiophantineApproximation/WedgeDomain.lean
+[107/352] DiophantineApproximation/SubspaceNormal.lean
+[108/352] DiophantineApproximation/LinearFormValue.lean
+[109/352] DiophantineApproximation/SubspaceHeightBounds.lean
+[110/352] DiophantineApproximation/MinimaBounds.lean
+[111/352] DiophantineApproximation/WedgeExponentBound.lean
+[112/352] DiophantineApproximation/WedgeRecovery.lean
+[113/352] DiophantineApproximation/WedgeDomainAt.lean
+[114/352] DiophantineApproximation/ExponentGrid.lean
+[115/352] DiophantineApproximation/MinimaGrid.lean
+[116/352] ArithmeticHeights/Northcott.lean
+[117/352] ArithmeticHeights/NorthcottSubspace.lean
+[118/352] DiophantineApproximation/ExceptionalSubspace.lean
+[119/352] DiophantineApproximation/MultiHomogeneous.lean
+[120/352] DiophantineApproximation/FormIndex.lean
+[121/352] DiophantineApproximation/PolynomialGrid.lean
+[122/352] DiophantineApproximation/SmallPoint.lean
+[123/352] DiophantineApproximation/FormIndexSubspace.lean
+[124/352] DiophantineApproximation/FormSpecialization.lean
+[125/352] DiophantineApproximation/GeneralizedRothLemma.lean
+[126/352] DiophantineApproximation/MonomialDeviation.lean
+[127/352] DiophantineApproximation/SubspaceAuxiliary.lean
+[128/352] DiophantineApproximation/SubspaceValueBound.lean
+[129/352] DiophantineApproximation/SubspaceKeyInequality.lean
+[130/352] DiophantineApproximation/PenultimateMinimum.lean
+[131/352] DiophantineApproximation/ParametricSubspace.lean
+[132/352] DiophantineApproximation/SubspaceTheorem.lean
+[133/352] DiophantineApproximation/SubspaceAlgebraic.lean
+[134/352] DiophantineApproximation/GeneralPosition.lean
+[135/352] DiophantineApproximation/SubspaceGeneralPosition.lean
+[136/352] DiophantineApproximation/AffineProd.lean
+[137/352] DiophantineApproximation/UnitEquation.lean
+[138/352] DiophantineApproximation/SIntegerSquares.lean
+[139/352] DiophantineApproximation/LinearFormSubspaces.lean
+[140/352] DiophantineApproximation/SimultaneousSubspaces.lean
+[141/352] DiophantineApproximation/RepetitionSubspaces.lean
+[142/352] DiophantineApproximation/UnitEquationSeveral.lean
+[143/352] DiophantineApproximation/NormForm.lean
+[144/352] DiophantineApproximation/PlaceProd.lean
+[145/352] DiophantineApproximation/SumForms.lean
+[146/352] DiophantineApproximation/SubspaceAffine.lean
+[147/352] Evertse1984/SumForms.lean
+[148/352] Evertse1984/SUnitSums.lean
+[149/352] Sparse.lean
+[150/352] Summability.lean
+[151/352] LogLaw.lean
+[152/352] MergeBarrier.lean
+[153/352] Collatz/ThirdParty/EvanOman/TwoLogBound.lean
+[154/352] Pieces.lean
+[155/352] Window.lean
+[156/352] Grouping.lean
+[157/352] Threshold.lean
+[158/352] CycleSize.lean
+[159/352] Parity.lean
+[160/352] Rotate.lean
+[161/352] TilingBounds.lean
+[162/352] Valleys.lean
+[163/352] Landing.lean
+[164/352] Adic23.lean
+[165/352] Powers.lean
+[166/352] Sharp.lean
+[167/352] Clock.lean
+[168/352] RawTiles.lean
+[169/352] OrdinaryBounds.lean
+[170/352] RawComplexity.lean
+[171/352] Climb.lean
+[172/352] Peaks.lean
+[173/352] Factors.lean
+[174/352] Places23.lean
+[175/352] TopTerm.lean
+[176/352] MonomialBox.lean
+[177/352] EvaluateWords.lean
+[178/352] EliminateTop.lean
+[179/352] Scale.lean
+[180/352] Pivot.lean
+[181/352] RelationBox.lean
+[182/352] Primitive.lean
+[183/352] Shape.lean
+[184/352] Adjoin.lean
+[185/352] IndependentHeight.lean
+[186/352] MinimalCost.lean
+[187/352] PureRate.lean
+[188/352] Separate.lean
+[189/352] ArchRigidity.lean
+[190/352] LocalMag.lean
+[191/352] GrowthDefs.lean
+[192/352] GrowthLimits.lean
+[193/352] IntegerMag.lean
+[194/352] IntegerGrowth.lean
+[195/352] ModerateRing.lean
+[196/352] GrowthRates.lean
+[197/352] SpeedSum.lean
+[198/352] TransferBases.lean
+[199/352] ThreePlaces.lean
+[200/352] GermForms.lean
+[201/352] TriangleLower.lean
+[202/352] TriangleRates.lean
+[203/352] SubspaceTriangle.lean
+[204/352] ModerateBases.lean
+[205/352] ScaleBases.lean
+[206/352] ActualScale.lean
+[207/352] LateCloseness.lean
+[208/352] ClockGap.lean
+[209/352] ModeratePower.lean
+[210/352] UnitFromVariables.lean
+[211/352] ClockShift.lean
+[212/352] Alphabet.lean
+[213/352] ClockEstimate.lean
+[214/352] ScaledStates.lean
+[215/352] GroupPower.lean
+[216/352] LatticeBasis.lean
+[217/352] BoundedBasis.lean
+[218/352] PowerWords.lean
+[219/352] MonomialFormula.lean
+[220/352] PairBasis.lean
+[221/352] PowerLattice.lean
+[222/352] UnitIndependent.lean
+[223/352] EvalInjective.lean
+[224/352] PowerBridge.lean
+[225/352] CommonClock.lean
+[226/352] Dependence.lean
+[227/352] PaletteDependence.lean
+[228/352] WordAxis.lean
+[229/352] SharedScale.lean
+[230/352] Coding.lean
+[231/352] IndexedCoding.lean
+[232/352] IndexedDependence.lean
+[233/352] HighExclusion.lean
+[234/352] HeightFailure.lean
+[235/352] HeightTerms.lean
+[236/352] PowerMag.lean
+[237/352] RelativeHeight.lean
+[238/352] HeightNormal.lean
+[239/352] PolynomialBound.lean
+[240/352] HeightUpper.lean
+[241/352] UniformHeight.lean
+[242/352] UniformCoding.lean
+[243/352] ParseGraphApi.lean
+[244/352] BinaryFactors.lean
+[245/352] RauzyWalk.lean
+[246/352] LowArcs.lean
+[247/352] FiniteArcs.lean
+[248/352] MarksRadius.lean
+[249/352] FiniteRadius.lean
+[250/352] ShortPeriods.lean
+[251/352] ParseGraph.lean
+[252/352] BinScan.lean
+[253/352] GraphTiling.lean
+[254/352] JointMarks.lean
+[255/352] FiniteBlock.lean
+[256/352] Splice.lean
+[257/352] FiniteMarks.lean
+[258/352] PrefixDef.lean
+[259/352] PrefixFour.lean
+[260/352] RoundPrefix.lean
+[261/352] OrdinaryReading.lean
+[262/352] OrdinaryFactors.lean
+[263/352] OrdinaryPrefix.lean
+[264/352] FiniteKernel.lean
+[265/352] DigitAutomaton.lean
+[266/352] GraphIntervals.lean
+[267/352] Parsing.lean
+[268/352] LocalParsing.lean
+[269/352] JumpDef.lean
+[270/352] JumpProof.lean
+[271/352] Automatic.lean
+[272/352] OrdinaryJump.lean
+[273/352] Shortcut.lean
+[274/352] OrdinaryResult.lean
+[275/352] Dichotomy.lean
+[276/352] ParityGrowth.lean
+[277/352] CyclicPrefix.lean
+[278/352] LocalPrefix.lean
+[279/352] ExtendedGrowth.lean
+[280/352] RepeatedTiles.lean
+[281/352] MorphicTiles.lean
+[282/352] ReachableTiles.lean
+[283/352] ExponentialTiles.lean
+[284/352] PrimitiveTiles.lean
+[285/352] BinaryMorphism.lean
+[286/352] DecodeTiles.lean
+[287/352] OrdinaryTiles.lean
+[288/352] MorphicDichotomy.lean
+[289/352] AuditJump.lean
+'Vocabulary.subspace_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.power_unit_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.principal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.actualScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.LargeHeight.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.LargeHeight.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.height_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.parse_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.codingLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+[290/352] LogWindow.lean
+[291/352] UniformLog.lean
+[292/352] LogarithmicResult.lean
+[293/352] AuditComplexity.lean
+'CollatzAlphabet.finite_kernel_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.automatic_iff_finite_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_automatic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_automatic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_log_banach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_log_banach' depends on axioms: [propext, Classical.choice, Quot.sound]
+[294/352] AuditPrefix.lean
+'Vocabulary.UnitMap.rate_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.support_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.clock_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.time_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.exponential_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.scaled_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.parsed_dependence_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.high_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.uniform_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.prefix_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[295/352] AuditApplications.lean
+'CollatzAlphabet.shortcut_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.shortcut_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.PrefixGrowth.local_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.no_repeated_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.no_ordinary_repeated_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Substitution.Generates.repeated_of_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAlphabet.Substitution.Generates.repeated_of_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAlphabet.shortcut_morphic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.ordinary_morphic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[296/352] ExplicitHeight.lean
+[297/352] ExplicitPrefix.lean
+[298/352] ScalePrefix.lean
+[299/352] WindowCover.lean
+[300/352] RadiusBudget.lean
+[301/352] CutWindows.lean
+[302/352] CutGrowth.lean
+[303/352] RelativeGrowth.lean
+[304/352] FirstHits.lean
+[305/352] LZParsing.lean
+[306/352] HammingCuts.lean
+[307/352] RotationCuts.lean
+[308/352] Superlog.lean
+[309/352] NovelBounds.lean
+[310/352] RelativeBounds.lean
+[311/352] LZConclusions.lean
+[312/352] CycleDistance.lean
+[313/352] AuditNovel.lean
+'CollatzAlphabet.Novel.endpoint_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.explicit_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.radius_bound' depends on axioms: [propext, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.relative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.lz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.relative_lz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.relative_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_lz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_lz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_cyclic_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_cyclic_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+[314/352] Alignment.lean
+[315/352] EditBounds.lean
+[316/352] CycleEdit.lean
+[317/352] AuditEdit.lean
+'CollatzAlphabet.Novel.Alignment.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.levenshtein_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.Alignment.min_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.AvoidsOnly.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.RichPrefixes.relative_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.shortcut_cyclic_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Novel.ordinary_cyclic_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+[318/352] FreshIntervals.lean
+[319/352] MixedFragments.lean
+[320/352] PowerPrograms.lean
+[321/352] ProgramAudit.lean
+'CollatzAlphabet.Fragments.Budget.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Fragments.Pieces.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Fragments.Program.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Fragments.shortcut_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Fragments.ordinary_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+[322/352] FiniteDifference.lean
+[323/352] FiniteArch.lean
+[324/352] FiniteThreshold.lean
+[325/352] EffectiveGap.lean
+[326/352] ParityLaw.lean
+[327/352] Segments.lean
+[328/352] SegmentHeight.lean
+[329/352] ArithmeticGaps.lean
+[330/352] QuadraticTiles.lean
+[331/352] SharpGaps.lean
+[332/352] AuditAffine.lean
+'AffineGap.Window.same_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Window.no_adjacent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Window.form_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Window.arch_bound' depends on axioms: [propext, Quot.sound]
+'AffineGap.Window.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Data.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Window.finite_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.shortcut_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.ordinary_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.finite_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.schedule_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.shortcut_no_arithmetic_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.ordinary_no_arithmetic_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.quadratic_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.no_quadratic_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.shortcut_no_coprime_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.ordinary_no_coprime_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.quadratic_read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[333/352] AuditSharp.lean
+'AffineGap.word_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.Law.inj_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.odd_rows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGap.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+[334/352] DigitOverlap.lean
+[335/352] DigitPair.lean
+[336/352] DigitPotential.lean
+[337/352] DigitSeparation.lean
+[338/352] SparseCounting.lean
+[339/352] DigitClock.lean
+[340/352] DigitVisits.lean
+[341/352] TernaryChain.lean
+[342/352] DigitBounds.lean
+[343/352] ClusterCount.lean
+[344/352] EscapeDigits.lean
+[345/352] Multiplicative.lean
+[346/352] DigitBanach.lean
+[347/352] RationalTail.lean
+[348/352] UnitLocal.lean
+[349/352] SparseRatio.lean
+[350/352] RootRate.lean
+[351/352] TransRatio.lean
+[352/352] DigitAudit.lean
+'Vocabulary.DigitOverlap.matching_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.match_at_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.binary_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.bounded_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.sparse_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.clusters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.digit_banach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.ternary_scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vocabulary.DigitOverlap.poly_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAlphabet.Digits.Fast.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 352 modules including 178 in this chapter. 126 axiom reports.

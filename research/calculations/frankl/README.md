@@ -45,6 +45,10 @@ The [spectrum bound](threshold/README.md) constrains a possible counterexample. 
 * **Disjoint sets and fractional packings.** Adjoin the empty set if necessary and write $m$ for the resulting family size. If there are $k\ge 1$ disjoint nonempty members and $m\le 2^{k+1}$, some element occurs in at least half of the original members. More generally, the disjoint members can be replaced by a fractional packing of weight at least $k$. A fractional packing assigns nonnegative weights to nonempty members so that the weights at every element sum to at most one. [The packing proof](Packings.md) also gives a $3\cdot2^k$ cutoff when the total weight strictly exceeds $k$.
 * **Monotone weights.** [Equivalent.lean](Equivalent.lean) proves that the universal conjecture is equivalent to the corresponding half-of-total-weight conclusion for families with nonnegative real weights increasing under inclusion. The [proof](Weights.md) converts a weighted counterexample into an ordinary one by using many copies of the family and adding fresh elements.
 
+## Five generators per point, each of size at most five
+
+[A mathematical argument with an integer scan](five/FIVEFIVE.md) extends the size-five case to multiplicity five. The [independent calculation](five/verify5.log) covered 1,521,204 combinations, with 651 ties and no violations. The Lean proof above still assumes multiplicity at most four.
+
 ## Equality and the full conjecture
 
 [FranklEquality.lean](FranklEquality.lean) proves that the full Frankl conjecture **is equivalent** to the conjecture that every nonempty union-closed family with maximum frequency exactly half has a power-of-two number of sets. See the [proof and attribution](Equality.md) and `FranklTight.frontier_equivalence` for the two Frontier statements written out explicitly.

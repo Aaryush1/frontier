@@ -1,0 +1,124 @@
+[1/60] FranklGraph.lean
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2/60] GraphLinear.lean
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/60] GraphTransversal.lean
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/60] GraphQuartic.lean
+'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[5/60] QuarticDef.lean
+[6/60] class/Projection.lean
+'FranklFour.eliminate_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+[7/60] class/Maximum.lean
+'FranklFour.three_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.reduce_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[8/60] minor/MinorCodes.lean
+[9/60] aggregate/WeightedFlow.lean
+[10/60] cells/Trace.lean
+[11/60] fiber/ScoreDef.lean
+[12/60] cells/Actual.lean
+[13/60] cells/Toggle.lean
+[14/60] cells/BlockCells.lean
+[15/60] FiveDef.lean
+[16/60] FiveGlobal.lean
+'FranklFive.pieces_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[17/60] FiveVisibility.lean
+'FranklFive.fan_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+[18/60] FiveRows.lean
+'FranklFive.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+[19/60] FiveMarks.lean
+'FranklFive.Base.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[20/60] FiveMachine.lean
+[21/60] FiveBits.lean
+[22/60] FiveBoard.lean
+'FranklFive.M.Board.by_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[23/60] FiveBudget.lean
+[24/60] FiveRootMachine.lean
+[25/60] FiveRootBoard.lean
+'FranklFive.M.Framed.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[26/60] FiveLabels.lean
+[27/60] FiveRoots.lean
+'FranklFive.root_senders' depends on axioms: [propext, Classical.choice, Quot.sound]
+[28/60] FiveEncode.lean
+[29/60] FiveFrame.lean
+'FranklFive.M.Label.framed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[30/60] FiveEdges.lean
+'FranklFive.M.Label.border_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[31/60] FiveFreePrice.lean
+'FranklFive.free_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+[32/60] FiveReserve.lean
+'FranklFive.free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[33/60] FiveAtoms.lean
+'FranklFive.M.Label.coupon_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+[34/60] FivePoint.lean
+'FranklFive.M.Label.point_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[35/60] FiveRootShare.lean
+'FranklFive.root_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+[36/60] FiveRootPoint.lean
+'FranklFive.M.Label.root_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+[37/60] FiveFreeCert0.lean
+'FranklFive.M.FreeCert.check0' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check1' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check2' depends on axioms: [propext]
+[38/60] FiveFreeCert1.lean
+'FranklFive.M.FreeCert.check3' depends on axioms: [propext]
+[39/60] FiveFreeCert2.lean
+'FranklFive.M.FreeCert.check4' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check5' depends on axioms: [propext]
+[40/60] FiveFreeCert3.lean
+'FranklFive.M.FreeCert.check6' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check7' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check8' depends on axioms: [propext]
+[41/60] FiveFreeCert4.lean
+'FranklFive.M.FreeCert.check9' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check10' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check11' depends on axioms: [propext]
+[42/60] FiveFreeCert5.lean
+'FranklFive.M.FreeCert.check12' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check13' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check14' depends on axioms: [propext]
+[43/60] FiveFreeCert6.lean
+'FranklFive.M.FreeCert.check15' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check16' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check17' depends on axioms: [propext]
+[44/60] FiveFreeCert7.lean
+'FranklFive.M.FreeCert.check18' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check19' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check20' depends on axioms: [propext]
+[45/60] FiveFreeCert8.lean
+'FranklFive.M.FreeCert.check21' depends on axioms: [propext]
+'FranklFive.M.FreeCert.check22' depends on axioms: [propext]
+[46/60] FiveFreeCert.lean
+'FranklFive.M.FreeCert.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+[47/60] FiveReduce.lean
+'FranklFive.five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[48/60] FiveCharge.lean
+'FranklFive.Base.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+[49/60] FiveJoin.lean
+'FranklFive.from_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+[50/60] FiveFreeSum.lean
+'FranklFive.M.free_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+[51/60] FiveRootLine.lean
+'FranklFive.M.Label.root_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[52/60] FiveRootCert300.lean
+'FranklFive.M.RootCert.check300' depends on axioms: [propext]
+[53/60] FiveRootCert400.lean
+'FranklFive.M.RootCert.check400' depends on axioms: [propext]
+[54/60] FiveRootCert500.lean
+'FranklFive.M.RootCert.check500' depends on axioms: [propext]
+[55/60] FiveRootCert411.lean
+'FranklFive.M.RootCert.check411' depends on axioms: [propext]
+[56/60] FiveRootCert511.lean
+'FranklFive.M.RootCert.check511' depends on axioms: [propext]
+[57/60] FiveRootCert521.lean
+'FranklFive.M.RootCert.check521' depends on axioms: [propext]
+[58/60] FiveRootCert522.lean
+'FranklFive.M.RootCert.check522' depends on axioms: [propext]
+[59/60] FiveRootCert.lean
+'FranklFive.M.RootCert.checked' depends on axioms: [propext]
+[60/60] FiveFinal.lean
+'FranklFive.M.root_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFive.five_half_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 60 modules including shared support. 63 axiom reports.

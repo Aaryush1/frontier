@@ -8,7 +8,7 @@ In this directory run
 
     FRONTIER_ROOT=/path/to/frontier python3 replay.py
 
-Use the Frontier Lean project and its initialized dependencies, with Lean 4.33.1. The script builds fourteen shared modules from the parent and sibling `four` directories, then the forty-six modules in `lean` in dependency order. It creates fresh temporary object files and verifies the axiom reports. The only axioms reported for the final theorem are `propext`, `Classical.choice`, and `Quot.sound`. All finite certificates are literal natural numbers validated by kernel reduction. No external enumeration or solver is needed to build the Lean proof. This is a direct Lean verification of a special case. It does not constitute an acceptance of the original unrestricted Frontier problem.
+Use the Frontier Lean project and its initialized dependencies, with Lean 4.33.1. The script builds fourteen shared modules from the parent and sibling `four` directories, then the forty-six modules in `lean` in dependency order. It creates fresh temporary object files and verifies the axiom reports. The only axioms reported for the final theorem are `propext`, `Classical.choice`, and `Quot.sound`. The [clean replay](checked.txt) passed 60 modules with 63 axiom reports. All finite certificates are literal natural numbers validated by kernel reduction. No external enumeration or solver is needed to build the Lean proof. This is a direct Lean verification of a special case. It does not constitute an acceptance of the original unrestricted Frontier problem.
 
 The optional commands
 
