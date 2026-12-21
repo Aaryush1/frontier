@@ -97,6 +97,12 @@ GraphTriples
 'FranklTransversal.three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 GraphQuartic
 'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphQuintic
+'FranklQuintic.linear_five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphSix
+'FranklSix.linear_six_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphSeven
+'FranklSeven.linear_seven_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 FranklEquality
 'FranklTight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklTight.cover_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
