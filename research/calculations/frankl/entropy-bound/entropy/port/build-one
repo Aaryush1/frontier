@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(cd -- "$(dirname -- "$0")" && pwd)"
+mod="$1"
+echo "Queued $mod at $(date -u +%FT%T)"
+export PATH="$HOME/.elan/bin:$PATH"
+cd "${FRONTIER_LEAN:-/workspace/frontier/lean}"
+runner=()
+if [[ -x /workspace/scratch/frontier-parallel/lean-job ]]; then
+  runner=(/workspace/scratch/frontier-parallel/lean-job)
+fi
+"${runner[@]}" timeout 1200s lake env bash -c '
+  export LEAN_PATH="$1/build:$1/adapted:$1:$1/../bridge:$1/../../structure:${LEAN_PATH:-}"
+  source_root="$1/adapted"
+  if [[ -f "$1/$2.lean" ]]; then source_root="$1"; fi
+  echo "Started $2 at $(date -u +%FT%T)" >&2
+  time lean -j2 -M 8500 -DmaxHeartbeats=3000000 -DmaxRecDepth=6000 -DautoImplicit=false -DrelaxedAutoImplicit=false \
+    --root="$source_root" -o "$1/build/$2.olean" "$source_root/$2.lean"
+' bash "$base" "$mod" >"$base/logs/$mod.log" 2>&1 || {
+  echo "Failed $mod"
+  grep -m 12 -E 'error|timeout|PANIC' "$base/logs/$mod.log" || true
+  tail -4 "$base/logs/$mod.log"
+  exit 1
+}
+echo "Checked $mod"
+tail -3 "$base/logs/$mod.log"

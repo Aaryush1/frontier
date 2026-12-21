@@ -2,6 +2,31 @@
 
 **Lean-checked partial results.** A finite family of sets is union-closed if the union of any two members belongs to the family. Frankl asks whether some element occurs in at least half the members, excluding the singleton family consisting of the empty set. We use the [pinned statement](https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Wikipedia/UnionClosed.lean) and its nonempty ambient type. The unrestricted question remains open in this work.
 
+## A lower bound at every family size
+
+For any such family containing a nonempty set, **some element occurs in strictly more than 40.05% of its members**. The same bound holds for a probability distribution on the sets with weights increasing under inclusion. The [proof and certificate](entropy-bound/entropy/port/README.md) adapt Luke Ivers’ Lean proof of 40.02%, based on the method of Yaoran Yang and Yutong Zhang. See the [Lean axiom reports](entropy-bound/entropy/port/evidence/axioms.log) and [integer checks](entropy-bound/entropy/port/evidence/check_certificate.log). Long Mathematics reports a stronger [general bound of 40.168055558%](https://hexagonmath.org/2612.01607v1) and [larger finite cases](https://github.com/long-mathematics/frankl-union-closed-sets). No record claim is intended.
+
+## The half-frequency threshold
+
+* **Up to 54 sets**, with no bound on the number of elements. The [extended counting argument](FiftyFour.md) proves `FranklTrace.union_closed_54`.
+* **Up to nine distinct nonempty columns** in the membership table, with no bound on the number of sets. See the [proof](Nine.md) of `FranklTrace.union_closed_nine`. It implies the result for at most nine ground points.
+* **The 50-set case** is an intermediate step. [FranklDensity.lean](FranklDensity.lean) proves `FranklTrace.family_card`, matching the exact type of the known 50-member variant in Formal Conjectures. The [counting proof](Fifty.md) uses separating families, entropy and a separate analysis of a three-element row.
+* **Disjoint sets and fractional packings.** Adjoin the empty set if necessary and write $m$ for the resulting family size. If there are $k\ge 1$ disjoint nonempty members and $m\le 2^{k+1}$, some element occurs in at least half of the original members. More generally, the disjoint members can be replaced by a fractional packing of weight at least $k$. A fractional packing assigns nonnegative weights to nonempty members so that the weights at every element sum to at most one. [The packing proof](Packings.md) also gives a $3\cdot2^k$ cutoff when the total weight strictly exceeds $k$.
+* **Monotone weights.** [Equivalent.lean](Equivalent.lean) proves that the universal conjecture is equivalent to the corresponding half-of-total-weight conclusion for families with nonnegative real weights increasing under inclusion. The [proof](Weights.md) converts a weighted counterexample into an ordinary one by using many copies of the family and adding fresh elements.
+
+## Equality and the full conjecture
+
+[Unique.lean](Unique.lean) proves `FranklTight.frankl_iff_unique`. The following question is equivalent to the full conjecture, when both are quantified over all nonempty ground types.
+
+> Can a union-closed family with more than two sets have exactly one element that occurs half the time, with all other elements occurring strictly less often?
+
+Frankl holds if and only if the answer is no.
+
+* From any counterexample, first make its size odd by toggling the empty set if needed. The strict minority gap at even size makes this safe. Form two copies of each set, adding a fresh point to just the second copy. The fresh point is the only point of half frequency. [Double.lean](Double.lean) proves this construction and shows that the general power-of-two conjecture for equality cases implies Frankl. The doubled size exceeds two and is congruent to two modulo four.
+* Conversely, assume Frankl. Given a family as in the question with the unique point $i$, apply Frankl to the half of the family avoiding $i$. It supplies another point $j$. Since $j$ is below half on the whole family, more sets containing $j$ avoid $i$ than contain it. Increase the weight of every set containing $j$ by one, starting from uniform integer weight twice the family size plus one. This makes $i$ a strict minority while all other points stay below half. The weights increase under inclusion, so the [weighted equivalence](Weights.md) rules this out.
+
+Neither the unrestricted Frankl statement nor the unrestricted equality statement is proved here.
+
 ## Counting distinct patterns
 
 In a table of sets versus elements, two elements have the same column if they occur in exactly the same sets. Write $d$ for the number of distinct nonempty columns and $m$ for the number of sets after adjoining the empty set. Thus $m-1$ counts the nonempty members. All the half-frequency conclusions concern the original family.
@@ -32,7 +57,11 @@ $$
 \frac{d}{m-1}\le 1-\frac{\varphi}{2}+\frac{\varphi\log3}{2\log m}.
 $$
 
-Consequently, along any sequence of counterexamples of increasing size, the limiting lower bound for the number of nonempty rows per distinct nonzero column is $2/(2-\varphi)\approx5.236$. The proof for $h$ encodes a row $s$ by all the counted rows $r$ for which $s$ is not a subset of $r$. This preserves unions. The rows $K_x$ distinguish every pair of different inputs in a hypothetical counterexample.
+Consequently, along any sequence of counterexamples of increasing size, the resulting lower bound for the limit inferior for the number of nonempty rows per distinct nonzero column is $2/(2-\varphi)\approx5.236$. The proof for $h$ encodes a row $s$ by all the counted rows $r$ for which $s$ is not a subset of $r$. This preserves unions. The rows $K_x$ distinguish every pair of different inputs in a hypothetical counterexample.
+
+### Stronger counts from the 40.05% bound
+
+The separate [entropy calculation](entropy-bound/entropy/port/README.md#results) strengthens the lower bound for the limit inferior to $1199/199$ (about $6.0251$). In particular, it proves Frankl when $m\ge 10^4$ and $m-1\le 5d$, and when $m\ge 10^{134}$ and $m-1\le 6d$. The conclusion applies to the original family.
 
 ## Other checked results
 
@@ -49,6 +78,13 @@ Use the Lean environment of Frontier at `d804db3611549231fc27028f56ed708970a9220
 python3 research/calculations/frankl/replay.py
 ```
 
-The script builds the five files in a fresh temporary directory, checks the printed theorem dependencies against the three standard Lean axioms and tests importing the results together. See [the recorded output](checked.txt). An existing pinned checkout can be selected with `FRONTIER_ROOT`. The checker for the unrestricted Frontier problem has no proof verdict for these partial results.
+The script builds the top-level Lean files in a fresh temporary directory, checks the printed theorem dependencies against the three standard Lean axioms and tests importing the results together. See [the recorded output](checked.txt). An existing pinned checkout can be selected with `FRONTIER_ROOT`. The checker for the unrestricted Frontier problem has no proof verdict for these partial results.
 
-The separation argument draws on the work of Falgas-Ravry. The entropy method follows [Gilmer](https://arxiv.org/abs/2211.09055), [Sawin](https://arxiv.org/abs/2211.11504), Chase and Lovett, Boppana and others. OpenAI GPT-6 and subagents developed the Lean proofs and investigated the bounds using Lean, Mathlib, Frontier, Bun, Python and shell tools. No claim of literature priority is intended.
+The entropy calculation has a [separate replay](entropy-bound/entropy/port/README.md) that fetches pinned sources and builds the full numerical certificate. From the same root run the following commands. The two developments share proofs and declarations, and are compiled separately.
+
+```sh
+export FRONTIER_LEAN="$PWD/lean"
+bash research/calculations/frankl/entropy-bound/entropy/port/replay.sh
+```
+
+The separation argument draws on the work of Falgas-Ravry. The entropy method follows [Gilmer](https://arxiv.org/abs/2211.09055), [Sawin](https://arxiv.org/abs/2211.11504), Chase and Lovett, Boppana and others. OpenAI GPT-6 and subagents developed the Lean proofs and investigated the bounds using Lean, Mathlib, Frontier, Bun, Python, NumPy, SciPy and shell tools. No claim of literature priority is intended.

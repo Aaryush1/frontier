@@ -1,0 +1,33 @@
+This research bundle uses the following third-party work.
+
+Luke Ivers, "A 2001/5000 Lower Bound for Frankl's Union-Closed Sets
+Conjecture and Inclusion-Monotone Distributions", 12 December 2026.
+https://github.com/lukeivers/frankl-union-closed-4002-lean4/tree/5a66e6cc573ce790ac6819fd6c2e13584d952714
+Distributed under the Apache License 2.0. LICENSE is copied unchanged.
+The pinned repository is a build dependency. Its source library, estimates,
+proofs, grid nodes, forecasts, original band assignments, interval bounds
+and packed supporting-plane witnesses are due to Ivers and his project.
+His PREPRINT.md credits AI assistance. No claim is made to authorship of
+the upstream proof or to priority relative to other work.
+
+Ivers develops the conditioned resampling method of Yaoran Yang and Yutong
+Zhang, "A two-fifths bound for union-closed families", 12 December 2026.
+https://hexagonmath.org/2612.01413v1
+
+OpenAI GPT-6 with subagents prepared the local changes and accompanying
+mathematics. The proof-module splits, Lean 4.33.1 compatibility changes, stronger small-entropy
+range, 0.4005 dual multipliers and prices, revised boundary of the last two
+bands, mask cost argument, product amplification and density consequences
+are local additions or adaptations. The generated CoverMask and TightCover
+proofs explicitly reuse part of YangZhangReduction.lean. The routines in
+check_certificate.py and search.py use formulas and inputs derived from
+the Ivers library. Generated changes are marked in the Lean sources.
+The package retains separate provenance for these Apache-2.0 materials.
+The upstream verification receipt is used only to identify the dependencies.
+No verification results for a different theorem or toolchain are inherited.
+
+Tools used here include Lean 4.33.1, Mathlib, Formal Conjectures, Python,
+NumPy, SciPy (HiGHS), Bash, Git and GitHub for source access. The structural
+deletion lemmas and conditional amplification proofs are local work from
+the same research session. The pinned Formal Conjectures module is imported
+for its definitions. No open theorem from it is used as a proof.

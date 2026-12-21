@@ -1,3 +1,47 @@
+FranklDensity
+'FranklTrace.rank_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.ground_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.no_small_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.pure_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.rowExcess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.refined_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.weighted_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_many_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.counterexample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_of_many_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTrace.union_closed_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonotoneLift
+'FranklPosterior.lift_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Equivalent
+'FranklPosterior.frankl_iff_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Double
+'FranklTight.counterexample_to_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.tight_implies_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unique
+'FranklTight.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklTight.frankl_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedSplit
+'FranklEntropy.Labelled.splitEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packing
+'FranklPacking.roundStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklPacking.roundPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntropyCost
+'FranklBlocks.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks
+'FranklBlocks.boundary_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube
+'FranklBlocks.disjoint_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Consequence
+'FranklBlocks.fractional_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlocks.fractional_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlocks.remove_empty_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Profile
+'FranklProfile.pack_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklProfile.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Transversal
 'FranklQuant.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FranklQuant.floorlog_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,11 +68,4 @@ FranklQuotient
 'FranklQuotient.Core.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Boundary
 'FranklQuotient.Residual.five_forces_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-FranklDensity
-'FranklTrace.weighted_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FranklTrace.union_closed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FranklTrace.union_closed_many_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FranklTrace.counterexample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FranklTrace.union_closed_of_many_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FranklTrace.union_closed_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK

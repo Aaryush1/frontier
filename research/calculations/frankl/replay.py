@@ -8,7 +8,11 @@ import tempfile
 here = Path(__file__).resolve().parent
 repo = Path(os.environ.get("FRONTIER_ROOT", here.parents[2])).resolve()
 driver = [os.environ["LEAN_JOB"]] if os.environ.get("LEAN_JOB") else []
-modules = ["Transversal", "FranklCompression", "FranklQuotient", "Boundary", "FranklDensity"]
+modules = [
+    "FranklDensity", "MonotoneLift", "Equivalent", "Double", "Unique", "WeightedSplit", "Packing", "EntropyCost",
+    "Blocks", "Cube", "Consequence", "Profile", "Transversal", "FranklCompression",
+    "FranklQuotient", "Boundary",
+]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 with tempfile.TemporaryDirectory(prefix="frankl-") as tmp:

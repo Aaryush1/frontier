@@ -1,0 +1,13 @@
+Frankl4005.frequency uses [propext, Classical.choice, Quot.sound]
+Frankl4005.frequency_nat uses [propext, Classical.choice, Quot.sound]
+Frankl4005.frequency_rational uses [propext, Classical.choice, Quot.sound]
+Frankl4005.weighted_frequency uses [propext, Classical.choice, Quot.sound]
+FranklMask.mask4005 uses [propext, Classical.choice, Quot.sound]
+FranklMask.posteriorGrowth uses [propext, Classical.choice, Quot.sound]
+FranklMask.posterior_upper_tight uses [propext, Classical.choice, Quot.sound]
+FranklMask.tight4005 uses [propext, Classical.choice, Quot.sound]
+FranklMask.posteriorGrowthTight uses [propext, Classical.choice, Quot.sound]
+Frankl4005.counterexample_size uses [propext, Classical.choice, Quot.sound]
+Frankl4005.half_by_columns uses [propext, Classical.choice, Quot.sound]
+Frankl4005.six_columns uses [propext, Classical.choice, Quot.sound]
+Checked 53 port modules and the stated dependencies of 12 results.

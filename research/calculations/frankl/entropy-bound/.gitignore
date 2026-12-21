@@ -1,0 +1,9 @@
+**/__pycache__/
+**/build/
+*.olean
+*.olean.*
+*.ilean
+/entropy/port/upstream/
+/entropy/port/adapted/
+/entropy/port/logs/
+/entropy/port/candidate.json

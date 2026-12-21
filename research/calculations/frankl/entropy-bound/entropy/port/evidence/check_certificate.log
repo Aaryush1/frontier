@@ -1,0 +1,13 @@
+Band  1  pairs  5151  corners 11704  all positive
+Band  2  pairs  5253  corners  9940  all positive
+Band  3  pairs  8001  corners  8320  all positive
+Band  4  pairs  8911  corners  7080  all positive
+Band  5  pairs  9870  corners  5940  all positive
+Band  6  pairs  8646  corners  5304  all positive
+Band  7  pairs  5565  corners  4704  all positive
+Band  8  pairs  6670  corners  4140  all positive
+Band  9  pairs  3828  corners  3612  all positive
+Band 10  pairs  3081  corners  5100  all positive
+Band 11  pairs  3570  corners  5100  all positive
+Band 12  pairs  2080  corners  5100  all positive
+PASS at 4005/10000. Total packed pairs 70626. Total corners 76044.
