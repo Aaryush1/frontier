@@ -2,7 +2,7 @@
 
 ## Status and claim
 
-This is a mathematical argument with a finite integer calculation. The Lean proof in the parent directory currently covers multiplicity four. The extension here uses two additional observations about forced points and supports. The argument does not give unrestricted Frankl.
+This is a mathematical argument with a finite integer calculation. [A Lean proof of the same conclusion](saturation/FORMAL.md) extends the [multiplicity-four proof](FORMAL.md) and checks separate certificates. The extension here uses two additional observations about forced points and supports. The argument does not give unrestricted Frankl.
 
 Let A be a finite union-closed family on a nonempty ground set, other than {∅}. Assume G ⊆ A generates A by unions, every member of G has at most five points, and every point belongs to at most five members of G. Then some point occurs at least half the time in A.
 

@@ -1,0 +1,558 @@
+[1/163] FranklGraph.lean
+'FranklGraph.rank_two_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklGraph.dense_generators_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2/163] GraphLinear.lean
+'FranklLinear.linear_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/163] GraphTransversal.lean
+'FranklTransversal.transversal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/163] GraphQuartic.lean
+'FranklQuartic.linear_four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[5/163] QuarticDef.lean
+[6/163] class/Projection.lean
+'FranklFour.eliminate_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+[7/163] class/Maximum.lean
+'FranklFour.three_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.reduce_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklFour.four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[8/163] minor/MinorCodes.lean
+[9/163] aggregate/WeightedFlow.lean
+[10/163] cells/Trace.lean
+[11/163] fiber/ScoreDef.lean
+[12/163] cells/Actual.lean
+[13/163] cells/Toggle.lean
+[14/163] cells/BlockCells.lean
+[15/163] FiveDef.lean
+[16/163] FiveGlobal.lean
+'FranklFive.pieces_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[17/163] FiveVisibility.lean
+'FranklFive.fan_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+[18/163] FiveRows.lean
+'FranklFive.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+[19/163] FiveMarks.lean
+'FranklFive.Base.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[20/163] FiveMachine.lean
+[21/163] FiveBits.lean
+[22/163] FiveBoard.lean
+'FranklFive.M.Board.by_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[23/163] FiveBudget.lean
+[24/163] FiveRootMachine.lean
+[25/163] FiveRootBoard.lean
+'FranklFive.M.Framed.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[26/163] FiveLabels.lean
+[27/163] FiveRoots.lean
+'FranklFive.root_senders' depends on axioms: [propext, Classical.choice, Quot.sound]
+[28/163] FiveEncode.lean
+[29/163] FiveFrame.lean
+'FranklFive.M.Label.framed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[30/163] FiveReduce.lean
+'FranklFive.five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[31/163] FiveEdges.lean
+'FranklFive.M.Label.border_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[32/163] FiveFreePrice.lean
+'FranklFive.free_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+[33/163] FiveReserve.lean
+'FranklFive.free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[34/163] FiveAtoms.lean
+'FranklFive.M.Label.coupon_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+[35/163] FivePoint.lean
+'FranklFive.M.Label.point_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[36/163] FiveRootShare.lean
+'FranklFive.root_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+[37/163] SquareBase.lean
+'FranklSquare.five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Base.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[38/163] SquareDef.lean
+'FranklSquare.Base.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[39/163] SquareMachine.lean
+[40/163] SquareRun.lean
+[41/163] SquareBoard.lean
+'FranklSquare.Claim.by_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[42/163] SquareRole.lean
+'FranklSquare.Match.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+[43/163] SquareSort.lean
+'FranklSquare.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+[44/163] SquarePanel.lean
+[45/163] SquareRootBoard.lean
+'FranklSquare.Panel.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[46/163] SquareChoices.lean
+'FranklSquare.Base.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+[47/163] SquareCatalog.lean
+'FranklSquare.covers' depends on axioms: [propext]
+[48/163] SquareNum00.lean
+'FranklSquare.Num.check0' depends on axioms: [propext]
+'FranklSquare.Num.check1' depends on axioms: [propext]
+'FranklSquare.Num.check2' depends on axioms: [propext]
+[49/163] SquareNum01.lean
+'FranklSquare.Num.check3' depends on axioms: [propext]
+'FranklSquare.Num.check4' depends on axioms: [propext]
+[50/163] SquareNum02.lean
+'FranklSquare.Num.check5' depends on axioms: [propext]
+'FranklSquare.Num.check6' depends on axioms: [propext]
+'FranklSquare.Num.check7' depends on axioms: [propext]
+'FranklSquare.Num.check8' depends on axioms: [propext]
+'FranklSquare.Num.check9' depends on axioms: [propext]
+[51/163] SquareNum03.lean
+'FranklSquare.Num.check10' depends on axioms: [propext]
+'FranklSquare.Num.check11' depends on axioms: [propext]
+'FranklSquare.Num.check12' depends on axioms: [propext]
+'FranklSquare.Num.check13' depends on axioms: [propext]
+'FranklSquare.Num.check14' depends on axioms: [propext]
+'FranklSquare.Num.check15' depends on axioms: [propext]
+[52/163] SquareNum04.lean
+'FranklSquare.Num.check16' depends on axioms: [propext]
+'FranklSquare.Num.check17' depends on axioms: [propext]
+'FranklSquare.Num.check18' depends on axioms: [propext]
+'FranklSquare.Num.check19' depends on axioms: [propext]
+'FranklSquare.Num.check20' depends on axioms: [propext]
+'FranklSquare.Num.check21' depends on axioms: [propext]
+[53/163] SquareNum05.lean
+'FranklSquare.Num.check22' depends on axioms: [propext]
+'FranklSquare.Num.check23' depends on axioms: [propext]
+'FranklSquare.Num.check24' depends on axioms: [propext]
+[54/163] SquareNum06.lean
+'FranklSquare.Num.check25' depends on axioms: [propext]
+'FranklSquare.Num.check26' depends on axioms: [propext]
+'FranklSquare.Num.check27' depends on axioms: [propext]
+[55/163] SquareNum07.lean
+'FranklSquare.Num.check28' depends on axioms: [propext]
+'FranklSquare.Num.check29' depends on axioms: [propext]
+'FranklSquare.Num.check30' depends on axioms: [propext]
+[56/163] SquareNum08.lean
+'FranklSquare.Num.check31' depends on axioms: [propext]
+'FranklSquare.Num.check32' depends on axioms: [propext]
+'FranklSquare.Num.check33' depends on axioms: [propext]
+'FranklSquare.Num.check34' depends on axioms: [propext]
+[57/163] SquareNum09.lean
+'FranklSquare.Num.check35' depends on axioms: [propext]
+'FranklSquare.Num.check36' depends on axioms: [propext]
+[58/163] SquareNum10.lean
+'FranklSquare.Num.check37' depends on axioms: [propext]
+'FranklSquare.Num.check38' depends on axioms: [propext]
+[59/163] SquareNum11.lean
+'FranklSquare.Num.check39' depends on axioms: [propext]
+'FranklSquare.Num.check40' depends on axioms: [propext]
+'FranklSquare.Num.check41' depends on axioms: [propext]
+'FranklSquare.Num.check42' depends on axioms: [propext]
+'FranklSquare.Num.check43' depends on axioms: [propext]
+[60/163] SquareNum12.lean
+'FranklSquare.Num.check44' depends on axioms: [propext]
+'FranklSquare.Num.check45' depends on axioms: [propext]
+'FranklSquare.Num.check46' depends on axioms: [propext]
+'FranklSquare.Num.check47' depends on axioms: [propext]
+'FranklSquare.Num.check48' depends on axioms: [propext]
+'FranklSquare.Num.check49' depends on axioms: [propext]
+[61/163] SquareNum13.lean
+'FranklSquare.Num.check50' depends on axioms: [propext]
+'FranklSquare.Num.check51' depends on axioms: [propext]
+'FranklSquare.Num.check52' depends on axioms: [propext]
+'FranklSquare.Num.check53' depends on axioms: [propext]
+'FranklSquare.Num.check54' depends on axioms: [propext]
+'FranklSquare.Num.check55' depends on axioms: [propext]
+[62/163] SquareNum14.lean
+'FranklSquare.Num.check56' depends on axioms: [propext]
+'FranklSquare.Num.check57' depends on axioms: [propext]
+'FranklSquare.Num.check58' depends on axioms: [propext]
+[63/163] SquareNum15.lean
+'FranklSquare.Num.check59' depends on axioms: [propext]
+'FranklSquare.Num.check60' depends on axioms: [propext]
+[64/163] SquareNum16.lean
+'FranklSquare.Num.check61' depends on axioms: [propext]
+'FranklSquare.Num.check62' depends on axioms: [propext]
+'FranklSquare.Num.check63' depends on axioms: [propext]
+[65/163] SquareNum17.lean
+'FranklSquare.Num.check64' depends on axioms: [propext]
+'FranklSquare.Num.check65' depends on axioms: [propext]
+'FranklSquare.Num.check66' depends on axioms: [propext]
+[66/163] SquareNum18.lean
+'FranklSquare.Num.check67' depends on axioms: [propext]
+'FranklSquare.Num.check68' depends on axioms: [propext]
+[67/163] SquareNum19.lean
+'FranklSquare.Num.check69' depends on axioms: [propext]
+'FranklSquare.Num.check70' depends on axioms: [propext]
+'FranklSquare.Num.check71' depends on axioms: [propext]
+[68/163] SquareNum20.lean
+'FranklSquare.Num.check72' depends on axioms: [propext]
+'FranklSquare.Num.check73' depends on axioms: [propext]
+'FranklSquare.Num.check74' depends on axioms: [propext]
+'FranklSquare.Num.check75' depends on axioms: [propext]
+'FranklSquare.Num.check76' depends on axioms: [propext]
+[69/163] SquareNum21.lean
+'FranklSquare.Num.check77' depends on axioms: [propext]
+'FranklSquare.Num.check78' depends on axioms: [propext]
+'FranklSquare.Num.check79' depends on axioms: [propext]
+'FranklSquare.Num.check80' depends on axioms: [propext]
+'FranklSquare.Num.check81' depends on axioms: [propext]
+[70/163] SquareNum22.lean
+'FranklSquare.Num.check82' depends on axioms: [propext]
+'FranklSquare.Num.check83' depends on axioms: [propext]
+'FranklSquare.Num.check84' depends on axioms: [propext]
+[71/163] SquareNum23.lean
+'FranklSquare.Num.check85' depends on axioms: [propext]
+'FranklSquare.Num.check86' depends on axioms: [propext]
+[72/163] SquareNum24.lean
+'FranklSquare.Num.check87' depends on axioms: [propext]
+'FranklSquare.Num.check88' depends on axioms: [propext]
+'FranklSquare.Num.check89' depends on axioms: [propext]
+'FranklSquare.Num.check90' depends on axioms: [propext]
+[73/163] SquareNum25.lean
+'FranklSquare.Num.check91' depends on axioms: [propext]
+'FranklSquare.Num.check92' depends on axioms: [propext]
+'FranklSquare.Num.check93' depends on axioms: [propext]
+[74/163] SquareNum26.lean
+'FranklSquare.Num.check94' depends on axioms: [propext]
+'FranklSquare.Num.check95' depends on axioms: [propext]
+'FranklSquare.Num.check96' depends on axioms: [propext]
+[75/163] SquareNum27.lean
+'FranklSquare.Num.check97' depends on axioms: [propext]
+'FranklSquare.Num.check98' depends on axioms: [propext]
+'FranklSquare.Num.check99' depends on axioms: [propext]
+'FranklSquare.Num.check100' depends on axioms: [propext]
+[76/163] SquareNum28.lean
+'FranklSquare.Num.check101' depends on axioms: [propext]
+'FranklSquare.Num.check102' depends on axioms: [propext]
+'FranklSquare.Num.check103' depends on axioms: [propext]
+'FranklSquare.Num.check104' depends on axioms: [propext]
+'FranklSquare.Num.check105' depends on axioms: [propext]
+[77/163] SquareNum29.lean
+'FranklSquare.Num.check106' depends on axioms: [propext]
+'FranklSquare.Num.check107' depends on axioms: [propext]
+'FranklSquare.Num.check108' depends on axioms: [propext]
+'FranklSquare.Num.check109' depends on axioms: [propext]
+'FranklSquare.Num.check110' depends on axioms: [propext]
+'FranklSquare.Num.check111' depends on axioms: [propext]
+[78/163] SquareNum30.lean
+'FranklSquare.Num.check112' depends on axioms: [propext]
+'FranklSquare.Num.check113' depends on axioms: [propext]
+'FranklSquare.Num.check114' depends on axioms: [propext]
+'FranklSquare.Num.check115' depends on axioms: [propext]
+'FranklSquare.Num.check116' depends on axioms: [propext]
+'FranklSquare.Num.check117' depends on axioms: [propext]
+[79/163] SquareNum31.lean
+'FranklSquare.Num.check118' depends on axioms: [propext]
+'FranklSquare.Num.check119' depends on axioms: [propext]
+'FranklSquare.Num.check120' depends on axioms: [propext]
+'FranklSquare.Num.check121' depends on axioms: [propext]
+[80/163] SquareNum32.lean
+'FranklSquare.Num.check122' depends on axioms: [propext]
+'FranklSquare.Num.check123' depends on axioms: [propext]
+[81/163] SquareNum33.lean
+'FranklSquare.Num.check124' depends on axioms: [propext]
+'FranklSquare.Num.check125' depends on axioms: [propext]
+[82/163] SquareNum34.lean
+'FranklSquare.Num.check126' depends on axioms: [propext]
+'FranklSquare.Num.check127' depends on axioms: [propext]
+'FranklSquare.Num.check128' depends on axioms: [propext]
+[83/163] SquareNum35.lean
+'FranklSquare.Num.check129' depends on axioms: [propext]
+'FranklSquare.Num.check130' depends on axioms: [propext]
+[84/163] SquareNum36.lean
+'FranklSquare.Num.check131' depends on axioms: [propext]
+'FranklSquare.Num.check132' depends on axioms: [propext]
+'FranklSquare.Num.check133' depends on axioms: [propext]
+[85/163] SquareNum37.lean
+'FranklSquare.Num.check134' depends on axioms: [propext]
+'FranklSquare.Num.check135' depends on axioms: [propext]
+'FranklSquare.Num.check136' depends on axioms: [propext]
+[86/163] SquareNum38.lean
+'FranklSquare.Num.check137' depends on axioms: [propext]
+'FranklSquare.Num.check138' depends on axioms: [propext]
+'FranklSquare.Num.check139' depends on axioms: [propext]
+'FranklSquare.Num.check140' depends on axioms: [propext]
+'FranklSquare.Num.check141' depends on axioms: [propext]
+'FranklSquare.Num.check142' depends on axioms: [propext]
+[87/163] SquareNum39.lean
+'FranklSquare.Num.check143' depends on axioms: [propext]
+'FranklSquare.Num.check144' depends on axioms: [propext]
+'FranklSquare.Num.check145' depends on axioms: [propext]
+[88/163] SquareNum40.lean
+'FranklSquare.Num.check146' depends on axioms: [propext]
+'FranklSquare.Num.check147' depends on axioms: [propext]
+'FranklSquare.Num.check148' depends on axioms: [propext]
+'FranklSquare.Num.check149' depends on axioms: [propext]
+'FranklSquare.Num.check150' depends on axioms: [propext]
+[89/163] SquareNum41.lean
+'FranklSquare.Num.check151' depends on axioms: [propext]
+'FranklSquare.Num.check152' depends on axioms: [propext]
+'FranklSquare.Num.check153' depends on axioms: [propext]
+'FranklSquare.Num.check154' depends on axioms: [propext]
+'FranklSquare.Num.check155' depends on axioms: [propext]
+[90/163] SquareNum42.lean
+'FranklSquare.Num.check156' depends on axioms: [propext]
+'FranklSquare.Num.check157' depends on axioms: [propext]
+'FranklSquare.Num.check158' depends on axioms: [propext]
+'FranklSquare.Num.check159' depends on axioms: [propext]
+'FranklSquare.Num.check160' depends on axioms: [propext]
+[91/163] SquareNum43.lean
+'FranklSquare.Num.check161' depends on axioms: [propext]
+'FranklSquare.Num.check162' depends on axioms: [propext]
+'FranklSquare.Num.check163' depends on axioms: [propext]
+'FranklSquare.Num.check164' depends on axioms: [propext]
+'FranklSquare.Num.check165' depends on axioms: [propext]
+'FranklSquare.Num.check166' depends on axioms: [propext]
+[92/163] SquareNum44.lean
+'FranklSquare.Num.check167' depends on axioms: [propext]
+'FranklSquare.Num.check168' depends on axioms: [propext]
+'FranklSquare.Num.check169' depends on axioms: [propext]
+[93/163] SquareNum45.lean
+'FranklSquare.Num.check170' depends on axioms: [propext]
+'FranklSquare.Num.check171' depends on axioms: [propext]
+'FranklSquare.Num.check172' depends on axioms: [propext]
+'FranklSquare.Num.check173' depends on axioms: [propext]
+[94/163] SquareNum46.lean
+'FranklSquare.Num.check174' depends on axioms: [propext]
+'FranklSquare.Num.check175' depends on axioms: [propext]
+[95/163] SquareNum47.lean
+'FranklSquare.Num.check176' depends on axioms: [propext]
+'FranklSquare.Num.check177' depends on axioms: [propext]
+[96/163] SquareNum48.lean
+'FranklSquare.Num.check178' depends on axioms: [propext]
+'FranklSquare.Num.check179' depends on axioms: [propext]
+'FranklSquare.Num.check180' depends on axioms: [propext]
+[97/163] SquareNum49.lean
+'FranklSquare.Num.check181' depends on axioms: [propext]
+'FranklSquare.Num.check182' depends on axioms: [propext]
+'FranklSquare.Num.check183' depends on axioms: [propext]
+[98/163] SquareNum50.lean
+'FranklSquare.Num.check184' depends on axioms: [propext]
+'FranklSquare.Num.check185' depends on axioms: [propext]
+'FranklSquare.Num.check186' depends on axioms: [propext]
+'FranklSquare.Num.check187' depends on axioms: [propext]
+'FranklSquare.Num.check188' depends on axioms: [propext]
+[99/163] SquareNum51.lean
+'FranklSquare.Num.check189' depends on axioms: [propext]
+'FranklSquare.Num.check190' depends on axioms: [propext]
+'FranklSquare.Num.check191' depends on axioms: [propext]
+'FranklSquare.Num.check192' depends on axioms: [propext]
+[100/163] SquareNum52.lean
+'FranklSquare.Num.check193' depends on axioms: [propext]
+'FranklSquare.Num.check194' depends on axioms: [propext]
+'FranklSquare.Num.check195' depends on axioms: [propext]
+'FranklSquare.Num.check196' depends on axioms: [propext]
+[101/163] SquareNum53.lean
+'FranklSquare.Num.check197' depends on axioms: [propext]
+'FranklSquare.Num.check198' depends on axioms: [propext]
+'FranklSquare.Num.check199' depends on axioms: [propext]
+'FranklSquare.Num.check200' depends on axioms: [propext]
+'FranklSquare.Num.check201' depends on axioms: [propext]
+[102/163] SquareNum54.lean
+'FranklSquare.Num.check202' depends on axioms: [propext]
+'FranklSquare.Num.check203' depends on axioms: [propext]
+'FranklSquare.Num.check204' depends on axioms: [propext]
+[103/163] SquareNum55.lean
+'FranklSquare.Num.check205' depends on axioms: [propext]
+'FranklSquare.Num.check206' depends on axioms: [propext]
+'FranklSquare.Num.check207' depends on axioms: [propext]
+'FranklSquare.Num.check208' depends on axioms: [propext]
+'FranklSquare.Num.check209' depends on axioms: [propext]
+'FranklSquare.Num.check210' depends on axioms: [propext]
+[104/163] SquareNum56.lean
+'FranklSquare.Num.check211' depends on axioms: [propext]
+'FranklSquare.Num.check212' depends on axioms: [propext]
+'FranklSquare.Num.check213' depends on axioms: [propext]
+'FranklSquare.Num.check214' depends on axioms: [propext]
+[105/163] SquareNum57.lean
+'FranklSquare.Num.check215' depends on axioms: [propext]
+'FranklSquare.Num.check216' depends on axioms: [propext]
+'FranklSquare.Num.check217' depends on axioms: [propext]
+'FranklSquare.Num.check218' depends on axioms: [propext]
+'FranklSquare.Num.check219' depends on axioms: [propext]
+[106/163] SquareNum58.lean
+'FranklSquare.Num.check220' depends on axioms: [propext]
+'FranklSquare.Num.check221' depends on axioms: [propext]
+'FranklSquare.Num.check222' depends on axioms: [propext]
+'FranklSquare.Num.check223' depends on axioms: [propext]
+'FranklSquare.Num.check224' depends on axioms: [propext]
+'FranklSquare.Num.check225' depends on axioms: [propext]
+[107/163] SquareNum59.lean
+'FranklSquare.Num.check226' depends on axioms: [propext]
+'FranklSquare.Num.check227' depends on axioms: [propext]
+[108/163] SquareNum60.lean
+'FranklSquare.Num.check228' depends on axioms: [propext]
+'FranklSquare.Num.check229' depends on axioms: [propext]
+'FranklSquare.Num.check230' depends on axioms: [propext]
+'FranklSquare.Num.check231' depends on axioms: [propext]
+[109/163] SquareNum61.lean
+'FranklSquare.Num.check232' depends on axioms: [propext]
+'FranklSquare.Num.check233' depends on axioms: [propext]
+'FranklSquare.Num.check234' depends on axioms: [propext]
+'FranklSquare.Num.check235' depends on axioms: [propext]
+[110/163] SquareNum62.lean
+'FranklSquare.Num.check236' depends on axioms: [propext]
+'FranklSquare.Num.check237' depends on axioms: [propext]
+'FranklSquare.Num.check238' depends on axioms: [propext]
+[111/163] SquareNum63.lean
+'FranklSquare.Num.check239' depends on axioms: [propext]
+'FranklSquare.Num.check240' depends on axioms: [propext]
+'FranklSquare.Num.check241' depends on axioms: [propext]
+'FranklSquare.Num.check242' depends on axioms: [propext]
+[112/163] SquareNum64.lean
+'FranklSquare.Num.check243' depends on axioms: [propext]
+'FranklSquare.Num.check244' depends on axioms: [propext]
+'FranklSquare.Num.check245' depends on axioms: [propext]
+'FranklSquare.Num.check246' depends on axioms: [propext]
+[113/163] SquareNum65.lean
+'FranklSquare.Num.check247' depends on axioms: [propext]
+'FranklSquare.Num.check248' depends on axioms: [propext]
+'FranklSquare.Num.check249' depends on axioms: [propext]
+[114/163] SquareNum66.lean
+'FranklSquare.Num.check250' depends on axioms: [propext]
+'FranklSquare.Num.check251' depends on axioms: [propext]
+'FranklSquare.Num.check252' depends on axioms: [propext]
+'FranklSquare.Num.check253' depends on axioms: [propext]
+[115/163] SquareNum67.lean
+'FranklSquare.Num.check254' depends on axioms: [propext]
+'FranklSquare.Num.check255' depends on axioms: [propext]
+'FranklSquare.Num.check256' depends on axioms: [propext]
+'FranklSquare.Num.check257' depends on axioms: [propext]
+[116/163] SquareNum68.lean
+'FranklSquare.Num.check258' depends on axioms: [propext]
+'FranklSquare.Num.check259' depends on axioms: [propext]
+'FranklSquare.Num.check260' depends on axioms: [propext]
+[117/163] SquareNum69.lean
+'FranklSquare.Num.check261' depends on axioms: [propext]
+'FranklSquare.Num.check262' depends on axioms: [propext]
+[118/163] SquareNum70.lean
+'FranklSquare.Num.check263' depends on axioms: [propext]
+'FranklSquare.Num.check264' depends on axioms: [propext]
+'FranklSquare.Num.check265' depends on axioms: [propext]
+[119/163] SquareNum71.lean
+'FranklSquare.Num.check266' depends on axioms: [propext]
+'FranklSquare.Num.check267' depends on axioms: [propext]
+'FranklSquare.Num.check268' depends on axioms: [propext]
+'FranklSquare.Num.check269' depends on axioms: [propext]
+[120/163] SquareNum72.lean
+'FranklSquare.Num.check270' depends on axioms: [propext]
+'FranklSquare.Num.check271' depends on axioms: [propext]
+'FranklSquare.Num.check272' depends on axioms: [propext]
+'FranklSquare.Num.check273' depends on axioms: [propext]
+[121/163] SquareNum73.lean
+'FranklSquare.Num.check274' depends on axioms: [propext]
+'FranklSquare.Num.check275' depends on axioms: [propext]
+'FranklSquare.Num.check276' depends on axioms: [propext]
+[122/163] SquareNum74.lean
+'FranklSquare.Num.check277' depends on axioms: [propext]
+'FranklSquare.Num.check278' depends on axioms: [propext]
+'FranklSquare.Num.check279' depends on axioms: [propext]
+'FranklSquare.Num.check280' depends on axioms: [propext]
+[123/163] SquareNum75.lean
+'FranklSquare.Num.check281' depends on axioms: [propext]
+'FranklSquare.Num.check282' depends on axioms: [propext]
+'FranklSquare.Num.check283' depends on axioms: [propext]
+[124/163] SquareNum76.lean
+'FranklSquare.Num.check284' depends on axioms: [propext]
+'FranklSquare.Num.check285' depends on axioms: [propext]
+[125/163] SquareNum77.lean
+'FranklSquare.Num.check286' depends on axioms: [propext]
+'FranklSquare.Num.check287' depends on axioms: [propext]
+[126/163] SquareNum78.lean
+'FranklSquare.Num.check288' depends on axioms: [propext]
+'FranklSquare.Num.check289' depends on axioms: [propext]
+'FranklSquare.Num.check290' depends on axioms: [propext]
+[127/163] SquareNum79.lean
+'FranklSquare.Num.check291' depends on axioms: [propext]
+'FranklSquare.Num.check292' depends on axioms: [propext]
+[128/163] SquareNum80.lean
+'FranklSquare.Num.check293' depends on axioms: [propext]
+[129/163] SquareFreeCert.lean
+'FranklSquare.Num.checked22' depends on axioms: [propext, Classical.choice, Quot.sound]
+[130/163] SquareToken.lean
+'FranklSquare.hit_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+[131/163] SquareSample.lean
+'FranklSquare.trial_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.trial_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+[132/163] SquareCharge.lean
+'FranklSquare.Base.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+[133/163] SquareCell.lean
+'FranklSquare.Cell.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[134/163] SquareRow.lean
+'FranklSquare.Cell.score_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[135/163] SquarePrices.lean
+'FranklSquare.Cell.nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Match.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[136/163] SquareCases.lean
+'FranklSquare.Cell.at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Cell.at_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+[137/163] SquarePoint.lean
+'FranklSquare.Cell.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+[138/163] SquareCoarse.lean
+'FranklSquare.Cell.by_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+[139/163] SquareBlank.lean
+'FranklSquare.Cell.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+[140/163] SquareFixed.lean
+'FranklSquare.Cell.exact_optional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Cell.exact_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+[141/163] SquareAnchor.lean
+'FranklSquare.Cell.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Joint.frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+[142/163] SquareIncome.lean
+'FranklSquare.Cell.income' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Cell.force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+[143/163] SquareDivide.lean
+'FranklSquare.Cell.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+[144/163] SquareFree.lean
+'FranklSquare.Cell.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+[145/163] SquareRoots.lean
+'FranklSquare.Cell.pick_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSquare.Cell.optional' depends on axioms: [propext, Classical.choice, Quot.sound]
+[146/163] SquareRootCost.lean
+'FranklSquare.Cell.root_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+[147/163] SquareWidth.lean
+'FranklSquare.Cell.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[148/163] SquareLoad.lean
+'FranklSquare.Cell.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+[149/163] SquareRootLine.lean
+'FranklSquare.Cell.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+[150/163] SquareGlobal.lean
+'FranklSquare.pieces_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[151/163] SquareBridge.lean
+'FranklSquare.by_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+[152/163] SquareProof00.lean
+'FranklSquare.RootNum.check0' depends on axioms: [propext]
+'FranklSquare.RootNum.check1' depends on axioms: [propext]
+'FranklSquare.RootNum.check2' depends on axioms: [propext]
+'FranklSquare.RootNum.check3' depends on axioms: [propext]
+'FranklSquare.RootNum.check4' depends on axioms: [propext]
+'FranklSquare.RootNum.check5' depends on axioms: [propext]
+[153/163] SquareProof01.lean
+'FranklSquare.RootNum.check6' depends on axioms: [propext]
+'FranklSquare.RootNum.check7' depends on axioms: [propext]
+[154/163] SquareProof02.lean
+'FranklSquare.RootNum.check8' depends on axioms: [propext]
+[155/163] SquareProof03.lean
+'FranklSquare.RootNum.check9' depends on axioms: [propext]
+[156/163] SquareProof04.lean
+'FranklSquare.RootNum.check10' depends on axioms: [propext]
+[157/163] SquareProof05.lean
+'FranklSquare.RootNum.check11' depends on axioms: [propext]
+[158/163] SquareProof06.lean
+'FranklSquare.RootNum.check12' depends on axioms: [propext]
+[159/163] SquareProof07.lean
+'FranklSquare.RootNum.check13' depends on axioms: [propext]
+'FranklSquare.RootNum.check14' depends on axioms: [propext]
+'FranklSquare.RootNum.check15' depends on axioms: [propext]
+[160/163] SquareProof08.lean
+'FranklSquare.RootNum.check16' depends on axioms: [propext]
+'FranklSquare.RootNum.check17' depends on axioms: [propext]
+'FranklSquare.RootNum.check18' depends on axioms: [propext]
+[161/163] SquareProof09.lean
+'FranklSquare.RootNum.check19' depends on axioms: [propext]
+'FranklSquare.RootNum.check20' depends on axioms: [propext]
+'FranklSquare.RootNum.check21' depends on axioms: [propext]
+[162/163] SquareProof10.lean
+'FranklSquare.RootNum.check22' depends on axioms: [propext]
+'FranklSquare.RootNum.check23' depends on axioms: [propext]
+'FranklSquare.RootNum.check24' depends on axioms: [propext]
+'FranklSquare.RootNum.check25' depends on axioms: [propext]
+'FranklSquare.RootNum.check26' depends on axioms: [propext]
+'FranklSquare.RootNum.check27' depends on axioms: [propext]
+'FranklSquare.RootNum.check28' depends on axioms: [propext]
+'FranklSquare.RootNum.check29' depends on axioms: [propext]
+'FranklSquare.RootNum.check30' depends on axioms: [propext]
+'FranklSquare.RootNum.check31' depends on axioms: [propext]
+'FranklSquare.RootNum.check32' depends on axioms: [propext]
+'FranklSquare.RootNum.check33' depends on axioms: [propext]
+'FranklSquare.RootNum.check34' depends on axioms: [propext]
+'FranklSquare.RootNum.check35' depends on axioms: [propext]
+[163/163] SquareFinal.lean
+'FranklSquare.five_five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 163 modules including shared support. 394 axiom reports.
